@@ -581,6 +581,13 @@ body::before {
             navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
                 .then((reg) => reg.update().catch(() => {}))
                 .catch(err => console.log(err));
+            navigator.serviceWorker.ready
+                .then((reg) => {
+                    if (reg.active && navigator.onLine !== false) {
+                        reg.active.postMessage({ action: 'ensureOfflineCache' });
+                    }
+                })
+                .catch(() => {});
         }
     </script>
 </body>

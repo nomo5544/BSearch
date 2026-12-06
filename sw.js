@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-searcher-v1.0204'; // версія
+const CACHE_NAME = 'bible-searcher-v1.0205'; // версія
 
 const CORE_ASSETS = [
   './',
@@ -20,20 +20,56 @@ const DATA_ASSETS = [
   'bibleTextPL.json'
 ];
 
+const MATCH_OPTIONS = { ignoreSearch: true, ignoreVary: true };
+
 function isDataAsset(pathname) {
   return DATA_ASSETS.some((asset) => pathname.endsWith('/' + asset) || pathname === asset);
 }
 
-// 1. Встановлення — кешуємо легку оболонку, щоб SW завжди ставився миттєво
+let dataCachingPromise = null;
+
+function ensureDataAssetsCached() {
+  if (dataCachingPromise) return dataCachingPromise;
+  dataCachingPromise = (async () => {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      for (const asset of DATA_ASSETS) {
+        const found = await cache.match(asset, MATCH_OPTIONS);
+        if (!found) {
+          try {
+            const response = await fetch(asset, { cache: 'no-cache' });
+            if (response && response.ok) {
+              await cache.put(asset, response);
+            }
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+  })().finally(() => {
+    dataCachingPromise = null;
+  });
+  return dataCachingPromise;
+}
+
+// 1. Встановлення — кешуємо оболонку, щоб SW швидко встановився й одразу активувався
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) =>
+        Promise.all(
+          CORE_ASSETS.map((asset) =>
+            fetch(asset, { cache: 'no-cache' }).then((res) => {
+              if (!res || !res.ok) throw new Error(`Failed to cache ${asset}`);
+              return cache.put(asset, res);
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
 
-// 2. Активація (очищення старих версій і послідовне фонове докешування текстів)
+// 2. Активація (очищення старих версій, захоплення клієнтів і послідовне кешування всіх текстів у межах waitUntil)
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -47,22 +83,7 @@ self.addEventListener('activate', (event) => {
         )
       )
       .then(() => self.clients.claim())
-      .then(() => {
-        // Неблокуюче послідовне фонове кешування файлів перекладів, щоб не перевантажувати мережу на старті
-        setTimeout(async () => {
-          try {
-            const cache = await caches.open(CACHE_NAME);
-            for (const asset of DATA_ASSETS) {
-              const found = await cache.match(asset);
-              if (!found) {
-                try {
-                  await cache.add(asset);
-                } catch (e) {}
-              }
-            }
-          } catch (e) {}
-        }, 1500);
-      })
+      .then(() => ensureDataAssetsCached())
   );
 });
 
@@ -84,16 +105,28 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.js');
 
   if (isCodeOrPage) {
-    // Network-First із таймаутом fallback на кеш для HTML/JS, щоб повільна мережа не підвішувала інтерфейс
+    // Network-First із миттєвим fallback без мережі та таймаутом 3с для повільної мережі
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(event.request, { ignoreSearch: true });
-      const fallback = cached || (event.request.mode === 'navigate' ? await cache.match('index.html') : null);
+      const cached = await cache.match(event.request, MATCH_OPTIONS);
+      const fallback = cached || (event.request.mode === 'navigate' ? await cache.match('index.html', MATCH_OPTIONS) : null);
+
+      if (fallback && self.navigator && self.navigator.onLine === false) {
+        return fallback;
+      }
+
+      const cacheKey = (url.pathname.endsWith('.html') || url.pathname.endsWith('/'))
+        ? (url.origin + url.pathname)
+        : event.request;
 
       const networkPromise = fetch(event.request, { cache: 'no-cache' })
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            cache.put(event.request, networkResponse.clone());
+          if (networkResponse && networkResponse.ok) {
+            cache.put(cacheKey, networkResponse.clone());
+            return networkResponse;
+          }
+          if (fallback) {
+            throw new Error(`HTTP ${networkResponse ? networkResponse.status : 'error'}`);
           }
           return networkResponse;
         });
@@ -107,46 +140,40 @@ self.addEventListener('fetch', (event) => {
         timerId = setTimeout(() => resolve(fallback), 3000);
       });
 
-      try {
-        const res = await Promise.race([networkPromise, timeoutPromise]);
-        clearTimeout(timerId);
-        return res || fallback;
-      } catch (e) {
-        clearTimeout(timerId);
-        return fallback;
-      }
+      const safeNetworkPromise = networkPromise.catch(() => fallback);
+      const res = await Promise.race([safeNetworkPromise, timeoutPromise]);
+      clearTimeout(timerId);
+      return res || fallback;
     })());
     return;
   }
 
   // Cache-First для великих JSON-файлів перекладів (оновлюються при зміні CACHE_NAME)
   if (isDataAsset(url.pathname)) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          return fetch(event.request).then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          });
-        })
-      )
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cachedResponse = await cache.match(event.request, MATCH_OPTIONS);
+      if (cachedResponse) return cachedResponse;
+
+      const networkResponse = await fetch(event.request);
+      if (networkResponse && networkResponse.ok) {
+        cache.put(url.origin + url.pathname, networkResponse.clone());
+      }
+      return networkResponse;
+    })());
     return;
   }
 
   // Stale-While-Revalidate для легких статичних ресурсів (іконки, фон, маніфест)
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+      return cache.match(event.request, MATCH_OPTIONS).then((cachedResponse) => {
         const fetchPromise = fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-            cache.put(event.request, networkResponse.clone());
+          if (networkResponse && networkResponse.ok) {
+            cache.put(url.origin + url.pathname, networkResponse.clone());
           }
           return networkResponse;
-        }).catch(() => {});
+        }).catch(() => cachedResponse);
 
         return cachedResponse || fetchPromise;
       });
@@ -154,11 +181,14 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// 4. Подія для отримання версії
+// 4. Події повідомлень (отримання версії та докешування текстів у фоні)
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.action === 'getVersion' && event.source) {
+  if (!event.data) return;
+  if (event.data.action === 'getVersion' && event.source) {
     event.source.postMessage({
       version: CACHE_NAME
     });
+  } else if (event.data.action === 'ensureOfflineCache') {
+    event.waitUntil(ensureDataAssetsCached());
   }
 });

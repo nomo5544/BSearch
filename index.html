@@ -572,6 +572,13 @@ body::after {
             navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
                 .then((reg) => reg.update().catch(() => {}))
                 .catch(err => console.log(err));
+            navigator.serviceWorker.ready
+                .then((reg) => {
+                    if (reg.active && navigator.onLine !== false) {
+                        reg.active.postMessage({ action: 'ensureOfflineCache' });
+                    }
+                })
+                .catch(() => {});
         }
     </script>
     <script>
@@ -693,6 +700,16 @@ body::after {
         window.updateAboutUI(getActiveUILang());
       })();
 
+      try {
+        const cachedVer = localStorage.getItem('appVersionText');
+        if (cachedVer) {
+          window.__appVersionText = cachedVer;
+          if (typeof window.updateAboutUI === 'function') {
+            window.updateAboutUI(getActiveUILang());
+          }
+        }
+      } catch (e) {}
+
       async function displayVersion() {
         try {
           const response = await fetch('sw.js?_=' + Date.now(), { cache: 'no-store' });
@@ -700,12 +717,15 @@ body::after {
           const match = text.match(/v\d+\.\d+/);
           if (match) {
             window.__appVersionText = match[0];
+            try { localStorage.setItem('appVersionText', match[0]); } catch (e) {}
             if (typeof window.updateAboutUI === 'function') {
               window.updateAboutUI(getActiveUILang());
             }
           }
         } catch (e) {
-          console.log("Помилка отримання версії");
+          if (!window.__appVersionText) {
+            console.log("Помилка отримання версії");
+          }
         }
       }
       displayVersion();
