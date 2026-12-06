@@ -24,6 +24,7 @@ if (!urlParams.has('fromSearch')) {
     const exactMatch = document.getElementById('exactMatch');
     const copyRefsBtn = document.getElementById('copyRefsBtn');
     const fontSizeRange = document.getElementById('fontSizeRange');
+    const openReaderBtn = document.getElementById('openReaderBtn');
     const titleHeading = document.querySelector('.main-container h1');
 
     const LANG_CONFIG = {
@@ -32,6 +33,7 @@ if (!urlParams.has('fromSearch')) {
             htmlLang: 'uk',
             appTitle: 'Біблійний Пошук',
             file: 'bibleTextUA.json',
+            firstChapterRef: 'Буття 1',
             placeholder: 'Введи слово чи посилання...',
             copyTitle: 'Копіювати посилання до всіх знайдених віршів',
             copyBtnText: 'Копіювати посилання',
@@ -44,6 +46,7 @@ if (!urlParams.has('fromSearch')) {
             clearTitle: 'Очистити результати пошуку',
             langTitle: 'Змінити мову пошуку',
             exactTitle: 'Точний пошук',
+            readerBtnTitle: 'Перейти до текстів Біблії',
             emptyFilePrefix: 'Файл перекладу',
             emptyFileSuffix: 'порожній або відсутній.'
         },
@@ -52,6 +55,7 @@ if (!urlParams.has('fromSearch')) {
             htmlLang: 'ru',
             appTitle: 'Библейский Поиск',
             file: 'bibleTextRU.json',
+            firstChapterRef: 'Бытие 1',
             placeholder: 'Введите слово или ссылку...',
             copyTitle: 'Копировать ссылки на все найденные стихи',
             copyBtnText: 'Копировать ссылки',
@@ -64,6 +68,7 @@ if (!urlParams.has('fromSearch')) {
             clearTitle: 'Очистить результаты поиска',
             langTitle: 'Сменить язык поиска',
             exactTitle: 'Точный поиск',
+            readerBtnTitle: 'Перейти к текстам Библии',
             emptyFilePrefix: 'Файл перевода',
             emptyFileSuffix: 'пуст или отсутствует.'
         },
@@ -72,6 +77,7 @@ if (!urlParams.has('fromSearch')) {
             htmlLang: 'en',
             appTitle: 'Bible Search',
             file: 'bibleTextEN.json',
+            firstChapterRef: 'Genesis 1',
             placeholder: 'Enter a word or reference...',
             copyTitle: 'Copy references to all found verses',
             copyBtnText: 'Copy references',
@@ -84,6 +90,7 @@ if (!urlParams.has('fromSearch')) {
             clearTitle: 'Clear search results',
             langTitle: 'Change search language',
             exactTitle: 'Exact match',
+            readerBtnTitle: 'Open Bible texts',
             emptyFilePrefix: 'Translation file',
             emptyFileSuffix: 'is empty or missing.'
         },
@@ -92,6 +99,7 @@ if (!urlParams.has('fromSearch')) {
             htmlLang: 'es',
             appTitle: 'Búsqueda Bíblica',
             file: 'bibleTextES.json',
+            firstChapterRef: 'Génesis 1',
             placeholder: 'Introduce una palabra o referencia...',
             copyTitle: 'Copiar referencias de todos los versículos encontrados',
             copyBtnText: 'Copiar referencias',
@@ -104,6 +112,7 @@ if (!urlParams.has('fromSearch')) {
             clearTitle: 'Limpiar resultados de búsqueda',
             langTitle: 'Cambiar idioma de búsqueda',
             exactTitle: 'Búsqueda exacta',
+            readerBtnTitle: 'Ir a los textos de la Biblia',
             emptyFilePrefix: 'El archivo de traducción',
             emptyFileSuffix: 'está vacío o falta.'
         },
@@ -112,6 +121,7 @@ if (!urlParams.has('fromSearch')) {
             htmlLang: 'pl',
             appTitle: 'Wyszukiwarka Biblijna',
             file: 'bibleTextPL.json',
+            firstChapterRef: '1 Mojżeszowa – Rodzaju 1',
             placeholder: 'Wpisz słowo lub odnośnik...',
             copyTitle: 'Kopiuj odnośniki do wszystkich znalezionych wersetów',
             copyBtnText: 'Kopiuj odnośniki',
@@ -124,6 +134,7 @@ if (!urlParams.has('fromSearch')) {
             clearTitle: 'Wyczyść wyniki wyszukiwania',
             langTitle: 'Zmień język wyszukiwania',
             exactTitle: 'Dokładne wyszukiwanie',
+            readerBtnTitle: 'Przejdź do tekstów Biblii',
             emptyFilePrefix: 'Plik tłumaczenia',
             emptyFileSuffix: 'jest pusty lub go brakuje.'
         }
@@ -851,6 +862,10 @@ if (!urlParams.has('fromSearch')) {
         if (countDisplay) countDisplay.title = cfg.clearTitle;
         const exactLabel = document.querySelector('.toggle-label');
         if (exactLabel) exactLabel.title = cfg.exactTitle;
+        if (openReaderBtn) {
+            openReaderBtn.title = cfg.readerBtnTitle;
+            openReaderBtn.setAttribute('aria-label', cfg.readerBtnTitle);
+        }
 
         updateEmptyFileHeading();
 
@@ -1027,6 +1042,20 @@ if (!urlParams.has('fromSearch')) {
             if (typeof window.openAboutModal === 'function') {
                 window.openAboutModal();
             }
+        };
+    }
+
+    if (openReaderBtn) {
+        openReaderBtn.onclick = () => {
+            const activeLang = normalizeLang(window.currentLang || localStorage.getItem('selectedLang') || 'ukr');
+            const lastRef = localStorage.getItem('lastBibleRef');
+            const lastLang = localStorage.getItem('lastBibleLang');
+            const useLast = Boolean(lastRef && (!lastLang || normalizeLang(lastLang) === activeLang));
+            const targetRef = useLast ? lastRef : LANG_CONFIG[activeLang].firstChapterRef;
+            saveScrollPosition();
+            flushSaveState();
+            history.replaceState(null, '', '?fromSearch=true');
+            window.location.href = `reader.html?ref=${encodeURIComponent(targetRef)}&lang=${activeLang}`;
         };
     }
 

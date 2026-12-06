@@ -152,6 +152,8 @@ body::after {
         #menuBtn { font-size: 36px; font-weight: 400; line-height: 1; padding: 0; overflow: hidden; color: #1a1a1a; }
         #langToggle { font-size: 19px; }
         .toggle-label { font-size: 22px; }
+        #openReaderBtn { padding: 0; }
+        #openReaderBtn svg { display: block; width: 24px; height: 24px; pointer-events: none; }
 
         .app-menu-dropdown {
             position: relative;
@@ -523,6 +525,15 @@ body::after {
                 <input type="checkbox" id="exactMatch">
                 <span class="toggle-label" title="Точний пошук">📚</span>
             </label>
+
+            <button type="button" id="openReaderBtn" class="btn-ui" title="Перейти до текстів Біблії" aria-label="Перейти до текстів Біблії">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 5.5C2 5.5 6 4 12 6.8C18 4 22 5.5 22 5.5V19C22 19 18 17.5 12 20.2C6 17.5 2 19 2 19V5.5Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M12 6.8V20.2" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M4.8 9.2C6.8 8.6 8.6 8.9 9.7 9.5M4.8 12.2C6.8 11.6 8.6 11.9 9.7 12.5M4.8 15.2C6.8 14.6 8.6 14.9 9.7 15.5" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M19.2 9.2C17.2 8.6 15.4 8.9 14.3 9.5M19.2 12.2C17.2 11.6 15.4 11.9 14.3 12.5M19.2 15.2C17.2 14.6 15.4 14.9 14.3 15.5" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+            </button>
         </div>
     </div>
 
