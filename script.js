@@ -7,7 +7,12 @@
     const langMenu = document.getElementById('langMenu');
     const exactMatch = document.getElementById('exactMatch');
     const copyRefsBtn = document.getElementById('copyRefsBtn');
+    const rangeBtn = document.getElementById('rangeBtn');
     const openReaderBtn = document.getElementById('openReaderBtn');
+    const searchRangeModal = document.getElementById('searchRangeModal');
+    const rangeModalTitle = document.getElementById('rangeModalTitle');
+    const rangeModalBody = document.getElementById('rangeModalBody');
+    const rangeCloseBtn = document.getElementById('rangeCloseBtn');
     const titleHeading = document.querySelector('.main-container h1');
 
     const LANG_CONFIG = {
@@ -23,6 +28,13 @@
             langTitle: 'Змінити мову пошуку',
             exactTitle: 'Точний пошук',
             readerBtnTitle: 'Перейти до текстів Біблії',
+            rangeTitle: 'Діапазон пошуку',
+            allBibleLabel: 'Уся Біблія',
+            otLabel: 'Старий Завіт',
+            ntLabel: 'Новий Завіт',
+            allBtn: 'Всі',
+            noneBtn: 'Жодної',
+            closeLabel: 'Закрити',
             emptyFilePrefix: 'Файл перекладу',
             emptyFileSuffix: 'порожній або відсутній.'
         },
@@ -38,6 +50,13 @@
             langTitle: 'Сменить язык поиска',
             exactTitle: 'Точный поиск',
             readerBtnTitle: 'Перейти к текстам Библии',
+            rangeTitle: 'Диапазон поиска',
+            allBibleLabel: 'Вся Библия',
+            otLabel: 'Ветхий Завет',
+            ntLabel: 'Новый Завет',
+            allBtn: 'Все',
+            noneBtn: 'Ни одной',
+            closeLabel: 'Закрыть',
             emptyFilePrefix: 'Файл перевода',
             emptyFileSuffix: 'пуст или отсутствует.'
         },
@@ -53,6 +72,13 @@
             langTitle: 'Change search language',
             exactTitle: 'Exact match',
             readerBtnTitle: 'Open Bible texts',
+            rangeTitle: 'Search range',
+            allBibleLabel: 'Whole Bible',
+            otLabel: 'Old Testament',
+            ntLabel: 'New Testament',
+            allBtn: 'All',
+            noneBtn: 'None',
+            closeLabel: 'Close',
             emptyFilePrefix: 'Translation file',
             emptyFileSuffix: 'is empty or missing.'
         },
@@ -68,6 +94,13 @@
             langTitle: 'Cambiar idioma de búsqueda',
             exactTitle: 'Búsqueda exacta',
             readerBtnTitle: 'Ir a los textos de la Biblia',
+            rangeTitle: 'Rango de búsqueda',
+            allBibleLabel: 'Toda la Biblia',
+            otLabel: 'Antiguo Testamento',
+            ntLabel: 'Nuevo Testamento',
+            allBtn: 'Todos',
+            noneBtn: 'Ninguno',
+            closeLabel: 'Cerrar',
             emptyFilePrefix: 'El archivo de traducción',
             emptyFileSuffix: 'está vacío o falta.'
         },
@@ -83,6 +116,13 @@
             langTitle: 'Zmień język wyszukiwania',
             exactTitle: 'Dokładne wyszukiwanie',
             readerBtnTitle: 'Przejdź do tekstów Biblii',
+            rangeTitle: 'Zakres wyszukiwania',
+            allBibleLabel: 'Cała Biblia',
+            otLabel: 'Stary Testament',
+            ntLabel: 'Nowy Testament',
+            allBtn: 'Wszystkie',
+            noneBtn: 'Żadnej',
+            closeLabel: 'Zamknij',
             emptyFilePrefix: 'Plik tłumaczenia',
             emptyFileSuffix: 'jest pusty lub go brakuje.'
         }
@@ -183,12 +223,17 @@
         const len = refs.length;
         const texts = new Array(len);
         const lowerTexts = new Array(len);
+        const bookNames = new Array(len);
         for (let i = 0; i < len; i++) {
-            const t = data[refs[i]];
+            const r = refs[i];
+            const t = data[r];
             texts[i] = t;
             lowerTexts[i] = t.toLowerCase();
+            const colonIdx = r.lastIndexOf(':');
+            const spaceIdx = colonIdx !== -1 ? r.lastIndexOf(' ', colonIdx) : r.lastIndexOf(' ');
+            bookNames[i] = spaceIdx !== -1 ? r.slice(0, spaceIdx) : '';
         }
-        const index = { refs, texts, lowerTexts };
+        const index = { refs, texts, lowerTexts, bookNames };
         searchIndexByLang[lang] = index;
         return index;
     }
@@ -553,6 +598,313 @@
         return normMap ? normMap[normKey] || null : null;
     }
 
+    const BOOKS = [
+        { ukr: "Буття", ru: "Бытие", en: "Genesis", es: "Génesis", pl: "1 Mojżeszowa – Rodzaju" },
+        { ukr: "Вихід", ru: "Исход", en: "Exodus", es: "Éxodo", pl: "2 Mojżeszowa - Wyjścia" },
+        { ukr: "Левит", ru: "Левит", en: "Leviticus", es: "Levítico", pl: "3 Mojżeszowa - Kapłańska" },
+        { ukr: "Числа", ru: "Числа", en: "Numbers", es: "Números", pl: "4 Mojżeszowa - Liczb" },
+        { ukr: "Повторення Закону", ru: "Второзаконие", en: "Deuteronomy", es: "Deuteronomio", pl: "5 Mojżeszowa - Powtórzonego Prawa" },
+        { ukr: "Ісус Навин", ru: "Иисус Навин", en: "Joshua", es: "Josué", pl: "Jozuego" },
+        { ukr: "Судді", ru: "Судьи", en: "Judges", es: "Jueces", pl: "Sędziów" },
+        { ukr: "Рут", ru: "Руфь", en: "Ruth", es: "Rut", pl: "Ruty" },
+        { ukr: "1 Самуїлова", ru: "1 Царств", en: "1 Samuel", es: "1 Samuel", pl: "1. Samuelowa" },
+        { ukr: "2 Самуїлова", ru: "2 Царств", en: "2 Samuel", es: "2 Samuel", pl: "2. Samuelowa" },
+        { ukr: "1 Царів", ru: "3 Царств", en: "1 Kings", es: "1 Reyes", pl: "1. Królewska" },
+        { ukr: "2 Царів", ru: "4 Царств", en: "2 Kings", es: "2 Reyes", pl: "2. Królewska" },
+        { ukr: "1 Хронік", ru: "1 Паралипоменон", en: "1 Chronicles", es: "1 Crónicas", pl: "1. Kronik" },
+        { ukr: "2 Хронік", ru: "2 Паралипоменон", en: "2 Chronicles", es: "2 Crónicas", pl: "2. Kronik" },
+        { ukr: "Ездра", ru: "Ездра", en: "Ezra", es: "Esdras", pl: "Ezdraszowa" },
+        { ukr: "Неемія", ru: "Неемия", en: "Nehemiah", es: "Nehemías", pl: "Nehemijaszowa" },
+        { ukr: "Естер", ru: "Есфирь", en: "Esther", es: "Esther", pl: "Estery" },
+        { ukr: "Йов", ru: "Иов", en: "Job", es: "Job", pl: "Ijobowa" },
+        { ukr: "Псалми", ru: "Псалтирь", en: "Psalms", es: "Salmos", pl: "Psalmów" },
+        { ukr: "Приповісті", ru: "Притчи", en: "Proverbs", es: "Proverbios", pl: "Przypowieści Salomonowych" },
+        { ukr: "Екклезіяст", ru: "Екклезиаст", en: "Ecclesiastes", es: "Ecclesiastés", pl: "Kaznodziei Salomona" },
+        { ukr: "Пісня Над Піснями", ru: "Песнь Песней", en: "Song of Solomon", es: "Canción de canciones", pl: "Pieśń Salomona" },
+        { ukr: "Ісая", ru: "Исаия", en: "Isaiah", es: "Isaías", pl: "Izajasz" },
+        { ukr: "Єремія", ru: "Иеремия", en: "Jeremiah", es: "Jeremías", pl: "Jeremijasz" },
+        { ukr: "Плач Єремії", ru: "Плач Иеремии", en: "Lamentations", es: "Lamentaciones", pl: "Treny Jeremijaszowe" },
+        { ukr: "Єзекіїль", ru: "Иезекииль", en: "Ezekiel", es: "Ezequiel", pl: "Ezechyjel" },
+        { ukr: "Даниїл", ru: "Даниил", en: "Daniel", es: "Daniel", pl: "Danijel" },
+        { ukr: "Осія", ru: "Осия", en: "Hosea", es: "Oseas", pl: "Ozeasza" },
+        { ukr: "Йоїл", ru: "Иоиль", en: "Joel", es: "Joel", pl: "Joel" },
+        { ukr: "Амос", ru: "Амос", en: "Amos", es: "Amós", pl: "Amos" },
+        { ukr: "Овадія", ru: "Авдий", en: "Obadiah", es: "Abdías", pl: "Abdyjasz" },
+        { ukr: "Йона", ru: "Ион", en: "Jonah", es: "Jonás", pl: "Jonasz" },
+        { ukr: "Михей", ru: "Михей", en: "Micah", es: "Miqueas", pl: "Micheasz" },
+        { ukr: "Наум", ru: "Наум", en: "Nahum", es: "Nahum", pl: "Nahum" },
+        { ukr: "Авакум", ru: "Аввакум", en: "Habakkuk", es: "Habacuc", pl: "Abakuk" },
+        { ukr: "Софонія", ru: "Софония", en: "Zephaniah", es: "Sofonías", pl: "Sofonijasz" },
+        { ukr: "Огій", ru: "Аггей", en: "Haggai", es: "Haggeo", pl: "Aggieusz" },
+        { ukr: "Захарія", ru: "Захария", en: "Zechariah", es: "Zacarías", pl: "Zacharyjasz" },
+        { ukr: "Малахія", ru: "Малахия", en: "Malachi", es: "Malaquías", pl: "Malachyjasz" },
+        { ukr: "Від Матвія", ru: "Матфея", en: "Matthew", es: "Mateo", pl: "Mateusza" },
+        { ukr: "Від Марка", ru: "Марка", en: "Mark", es: "Marcos", pl: "Marka" },
+        { ukr: "Від Луки", ru: "Луки", en: "Luke", es: "Lucas", pl: "Łukasza" },
+        { ukr: "Від Івана", ru: "Иоанна", en: "John", es: "Juan", pl: "Jana" },
+        { ukr: "Дії Апостолів", ru: "Деяния", en: "Acts", es: "Hechos", pl: "Dzieje Apostolskie" },
+        { ukr: "До Римлян", ru: "Римлянам", en: "Romans", es: "Romanos", pl: "Rzymian" },
+        { ukr: "1 до Коринтян", ru: "1 Коринфянам", en: "1 Corinthians", es: "1 Corintios", pl: "1. Koryntów" },
+        { ukr: "2 до Коринтян", ru: "2 Коринфянам", en: "2 Corinthians", es: "2 Corintios", pl: "2. Koryntów" },
+        { ukr: "До Галатів", ru: "Галатам", en: "Galatians", es: "Gálatas", pl: "Galatów" },
+        { ukr: "До Ефесян", ru: "Ефесянам", en: "Ephesians", es: "Efesios", pl: "Efezów" },
+        { ukr: "До Филип'ян", ru: "Филиппийцам", en: "Philippians", es: "Filipenses", pl: "Filipensów" },
+        { ukr: "До Колосян", ru: "Колоссянам", en: "Colossians", es: "Colosenses", pl: "Kolosensów" },
+        { ukr: "1 до Солунян", ru: "1 Фессалоникийцам", en: "1 Thessalonians", es: "1 Tesalonicenses", pl: "1. Tesalonicensów" },
+        { ukr: "2 до Солунян", ru: "2 Фессалоникийцам", en: "2 Thessalonians", es: "2 Tesalonicenses", pl: "2. Tesalonicensów" },
+        { ukr: "1 до Тимофія", ru: "1 Тимофею", en: "1 Timothy", es: "1 Timoteo", pl: "1. Tymoteusza" },
+        { ukr: "2 до Тимофія", ru: "2 Тимофею", en: "2 Timothy", es: "2 Timoteo", pl: "2. Tymoteusza" },
+        { ukr: "До Тита", ru: "Титу", en: "Titus", es: "Tito", pl: "Tytusa" },
+        { ukr: "До Филимона", ru: "Филимону", en: "Philemon", es: "Filemón", pl: "Filemona" },
+        { ukr: "До Євреїв", ru: "Евреям", en: "Hebrews", es: "Hebreos", pl: "Żydów" },
+        { ukr: "Якова", ru: "Иакова", en: "James", es: "Santiago", pl: "Jakóba" },
+        { ukr: "1 Петра", ru: "1 Петра", en: "1 Peter", es: "1 Pedro", pl: "1. Piotra" },
+        { ukr: "2 Петра", ru: "2 Петра", en: "2 Peter", es: "2 Pedro", pl: "2. Piotra" },
+        { ukr: "1 Івана", ru: "1 Иоанна", en: "1 John", es: "1 Juan", pl: "1. Jana" },
+        { ukr: "2 Івана", ru: "2 Иоанна", en: "2 John", es: "2 Juan", pl: "2. Jana" },
+        { ukr: "3 Івана", ru: "3 Иоанна", en: "3 John", es: "3 Juan", pl: "3. Jana" },
+        { ukr: "Юди", ru: "Иуды", en: "Jude", es: "Judas", pl: "Judasa" },
+        { ukr: "Об'явлення", ru: "Откровение", en: "Revelation", es: "Revelación", pl: "Objawienie Jana" }
+    ];
+
+    const BOOK_ABBR = [
+        { ukr: "Бут", ru: "Быт", en: "Gen", es: "Gén", pl: "Rdz" },
+        { ukr: "Вих", ru: "Исх", en: "Exod", es: "Éxo", pl: "Wj" },
+        { ukr: "Лев", ru: "Лев", en: "Lev", es: "Lev", pl: "Kpł" },
+        { ukr: "Чис", ru: "Чис", en: "Num", es: "Núm", pl: "Lb" },
+        { ukr: "Повт", ru: "Втор", en: "Deut", es: "Deut", pl: "Pwt" },
+        { ukr: "Іс.Н", ru: "Нав", en: "Josh", es: "Jos", pl: "Joz" },
+        { ukr: "Суд", ru: "Суд", en: "Judg", es: "Jue", pl: "Sdz" },
+        { ukr: "Рут", ru: "Руф", en: "Ruth", es: "Rut", pl: "Rt" },
+        { ukr: "1Сам", ru: "1Цар", en: "1Sam", es: "1Sam", pl: "1Sm" },
+        { ukr: "2Сам", ru: "2Цар", en: "2Sam", es: "2Sam", pl: "2Sm" },
+        { ukr: "1Цар", ru: "3Цар", en: "1Kgs", es: "1Rey", pl: "1Krl" },
+        { ukr: "2Цар", ru: "4Цар", en: "2Kgs", es: "2Rey", pl: "2Krl" },
+        { ukr: "1Хр", ru: "1Пар", en: "1Chr", es: "1Cr", pl: "1Krn" },
+        { ukr: "2Хр", ru: "2Пар", en: "2Chr", es: "2Cr", pl: "2Krn" },
+        { ukr: "Езд", ru: "Езд", en: "Ezra", es: "Esd", pl: "Ezd" },
+        { ukr: "Неєм", ru: "Неем", en: "Neh", es: "Neh", pl: "Ne" },
+        { ukr: "Ест", ru: "Есф", en: "Esth", es: "Est", pl: "Est" },
+        { ukr: "Йов", ru: "Иов", en: "Job", es: "Job", pl: "Hi" },
+        { ukr: "Пс", ru: "Пс", en: "Ps", es: "Sal", pl: "Ps" },
+        { ukr: "Прип", ru: "Прит", en: "Prov", es: "Prov", pl: "Prz" },
+        { ukr: "Еккл", ru: "Еккл", en: "Eccl", es: "Ecl", pl: "Kzn" },
+        { ukr: "Пісн", ru: "Песн", en: "Song", es: "Cant", pl: "Pnp" },
+        { ukr: "Іс", ru: "Ис", en: "Isa", es: "Isa", pl: "Iz" },
+        { ukr: "Єр", ru: "Иер", en: "Jer", es: "Jer", pl: "Jr" },
+        { ukr: "Плач", ru: "Плач", en: "Lam", es: "Lam", pl: "Lm" },
+        { ukr: "Єзк", ru: "Иез", en: "Ezek", es: "Ez", pl: "Ez" },
+        { ukr: "Дан", ru: "Дан", en: "Dan", es: "Dan", pl: "Dn" },
+        { ukr: "Ос", ru: "Ос", en: "Hos", es: "Os", pl: "Oz" },
+        { ukr: "Йоїл", ru: "Иоил", en: "Joel", es: "Joel", pl: "Jl" },
+        { ukr: "Ам", ru: "Ам", en: "Amos", es: "Am", pl: "Am" },
+        { ukr: "Овд", ru: "Авд", en: "Obad", es: "Abd", pl: "Ab" },
+        { ukr: "Йона", ru: "Ион", en: "Jonah", es: "Jon", pl: "Jon" },
+        { ukr: "Мих", ru: "Мих", en: "Mic", es: "Miq", pl: "Mi" },
+        { ukr: "Наум", ru: "Наум", en: "Nah", es: "Nah", pl: "Na" },
+        { ukr: "Авк", ru: "Авв", en: "Hab", es: "Hab", pl: "Ha" },
+        { ukr: "Соф", ru: "Соф", en: "Zeph", es: "Sof", pl: "So" },
+        { ukr: "Ог", ru: "Агг", en: "Hag", es: "Hag", pl: "Ag" },
+        { ukr: "Зах", ru: "Зах", en: "Zech", es: "Zac", pl: "Za" },
+        { ukr: "Мал", ru: "Мал", en: "Mal", es: "Mal", pl: "Ml" },
+        { ukr: "Мт", ru: "Мф", en: "Matt", es: "Mat", pl: "Mt" },
+        { ukr: "Мр", ru: "Мк", en: "Mark", es: "Mar", pl: "Mk" },
+        { ukr: "Лк", ru: "Лк", en: "Luke", es: "Luc", pl: "Łk" },
+        { ukr: "Ів", ru: "Ин", en: "John", es: "Juan", pl: "J" },
+        { ukr: "Дії", ru: "Деян", en: "Acts", es: "Hch", pl: "Dz" },
+        { ukr: "Рим", ru: "Рим", en: "Rom", es: "Rom", pl: "Rz" },
+        { ukr: "1Кор", ru: "1Кор", en: "1Cor", es: "1Cor", pl: "1Kor" },
+        { ukr: "2Кор", ru: "2Кор", en: "2Cor", es: "2Cor", pl: "2Kor" },
+        { ukr: "Гал", ru: "Гал", en: "Gal", es: "Gál", pl: "Ga" },
+        { ukr: "Еф", ru: "Еф", en: "Eph", es: "Ef", pl: "Ef" },
+        { ukr: "Фил", ru: "Флп", en: "Phil", es: "Fil", pl: "Flp" },
+        { ukr: "Кол", ru: "Кол", en: "Col", es: "Col", pl: "Kol" },
+        { ukr: "1Сол", ru: "1Фес", en: "1Thes", es: "1Tes", pl: "1Tes" },
+        { ukr: "2Сол", ru: "2Фес", en: "2Thes", es: "2Tes", pl: "2Tes" },
+        { ukr: "1Тим", ru: "1Тим", en: "1Tim", es: "1Tim", pl: "1Tm" },
+        { ukr: "2Тим", ru: "2Тим", en: "2Tim", es: "2Tim", pl: "2Tm" },
+        { ukr: "Тит", ru: "Тит", en: "Titus", es: "Tit", pl: "Tt" },
+        { ukr: "Флм", ru: "Флм", en: "Phlm", es: "Flm", pl: "Flm" },
+        { ukr: "Євр", ru: "Евр", en: "Heb", es: "Heb", pl: "Hbr" },
+        { ukr: "Як", ru: "Иак", en: "Jas", es: "Sant", pl: "Jk" },
+        { ukr: "1Пет", ru: "1Пет", en: "1Pet", es: "1Ped", pl: "1P" },
+        { ukr: "2Пет", ru: "2Пет", en: "2Pet", es: "2Ped", pl: "2P" },
+        { ukr: "1Ів", ru: "1Ин", en: "1John", es: "1Jn", pl: "1J" },
+        { ukr: "2Ів", ru: "2Ин", en: "2John", es: "2Jn", pl: "2J" },
+        { ukr: "3Ів", ru: "3Ин", en: "3John", es: "3Jn", pl: "3J" },
+        { ukr: "Юди", ru: "Иуд", en: "Jude", es: "Jud", pl: "Jud" },
+        { ukr: "Об'яв", ru: "Откр", en: "Rev", es: "Apoc", pl: "Ap" }
+    ];
+
+    const OT_COUNT = 39;
+    function loadSelectedRange() {
+        try {
+            const raw = localStorage.getItem('searchRangeBooks');
+            if (raw !== null) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    return new Set(parsed.filter(i => Number.isInteger(i) && i >= 0 && i < BOOKS.length));
+                }
+            }
+        } catch (e) {}
+        return new Set(BOOKS.map((_, idx) => idx));
+    }
+    const selectedRangeBooks = loadSelectedRange();
+
+    function saveSelectedRange() {
+        try {
+            localStorage.setItem('searchRangeBooks', JSON.stringify(Array.from(selectedRangeBooks).sort((a, b) => a - b)));
+        } catch (e) {}
+    }
+
+    function updateRangeBtnState() {
+        if (!rangeBtn) return;
+        const isFiltered = selectedRangeBooks.size < BOOKS.length;
+        rangeBtn.classList.toggle('active', isFiltered);
+    }
+
+    function getAllowedBookSet(langCode) {
+        const set = new Set();
+        for (const idx of selectedRangeBooks) {
+            if (BOOKS[idx] && BOOKS[idx][langCode]) {
+                set.add(BOOKS[idx][langCode]);
+            }
+        }
+        return set;
+    }
+
+    function isRangeModalOpen() {
+        return Boolean(searchRangeModal && searchRangeModal.classList.contains('open'));
+    }
+
+    function closeRangeModal() {
+        if (!searchRangeModal) return;
+        searchRangeModal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (rangeBtn) rangeBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function onRangeChanged() {
+        saveSelectedRange();
+        updateRangeBtnState();
+        renderRangeModal();
+        if (searchInput && searchInput.value.trim().length >= 2) {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = null;
+            window.performSearch();
+        }
+    }
+
+    function areRangeIndicesAllSelected(startIdx, endIdx) {
+        for (let i = startIdx; i < endIdx; i++) {
+            if (!selectedRangeBooks.has(i)) return false;
+        }
+        return true;
+    }
+
+    function renderRangeModal() {
+        if (!searchRangeModal || !rangeModalBody || !rangeModalTitle) return;
+        const uiLang = normalizeLang(window.currentUILang);
+        const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+        rangeModalTitle.innerText = uiCfg.rangeTitle;
+        if (rangeCloseBtn) {
+            rangeCloseBtn.title = uiCfg.closeLabel;
+            rangeCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+        }
+
+        rangeModalBody.innerHTML = '';
+
+        const buildSectionRow = (labelText, startIdx, endIdx, extraClass) => {
+            const row = document.createElement('div');
+            row.className = extraClass ? `nav-section-row ${extraClass}` : 'nav-section-row';
+
+            const label = document.createElement('div');
+            label.className = 'nav-section-label';
+            label.innerText = labelText;
+
+            const allSelected = areRangeIndicesAllSelected(startIdx, endIdx);
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'nav-range-toggle-btn';
+            toggleBtn.innerText = allSelected ? uiCfg.noneBtn : uiCfg.allBtn;
+            toggleBtn.onclick = () => {
+                if (areRangeIndicesAllSelected(startIdx, endIdx)) {
+                    for (let i = startIdx; i < endIdx; i++) {
+                        selectedRangeBooks.delete(i);
+                    }
+                } else {
+                    for (let i = startIdx; i < endIdx; i++) {
+                        selectedRangeBooks.add(i);
+                    }
+                }
+                onRangeChanged();
+            };
+
+            row.appendChild(label);
+            row.appendChild(toggleBtn);
+            return row;
+        };
+
+        const buildBooksGrid = (startIdx, endIdx) => {
+            const grid = document.createElement('div');
+            grid.className = 'nav-books-grid';
+            for (let i = startIdx; i < endIdx; i++) {
+                const uiBookName = BOOKS[i][uiLang] || BOOKS[i].ukr;
+                const abbr = (BOOK_ABBR[i] && BOOK_ABBR[i][uiLang]) || uiBookName;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = selectedRangeBooks.has(i) ? 'nav-grid-btn active' : 'nav-grid-btn';
+                btn.innerText = abbr;
+                btn.title = uiBookName;
+                btn.onclick = () => {
+                    if (selectedRangeBooks.has(i)) {
+                        selectedRangeBooks.delete(i);
+                    } else {
+                        selectedRangeBooks.add(i);
+                    }
+                    onRangeChanged();
+                };
+                grid.appendChild(btn);
+            }
+            return grid;
+        };
+
+        rangeModalBody.appendChild(buildSectionRow(uiCfg.allBibleLabel, 0, BOOKS.length, 'all-bible-row'));
+        rangeModalBody.appendChild(buildSectionRow(uiCfg.otLabel, 0, OT_COUNT, ''));
+        rangeModalBody.appendChild(buildBooksGrid(0, OT_COUNT));
+        rangeModalBody.appendChild(buildSectionRow(uiCfg.ntLabel, OT_COUNT, BOOKS.length, 'nt-row'));
+        rangeModalBody.appendChild(buildBooksGrid(OT_COUNT, BOOKS.length));
+    }
+
+    function openRangeModal() {
+        if (!searchRangeModal) return;
+        closeLangMenu();
+        renderRangeModal();
+        if (rangeModalBody) rangeModalBody.scrollTop = 0;
+        searchRangeModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (rangeBtn) rangeBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    if (rangeBtn) {
+        rangeBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (isRangeModalOpen()) {
+                closeRangeModal();
+            } else {
+                openRangeModal();
+            }
+        };
+    }
+    if (rangeCloseBtn) {
+        rangeCloseBtn.onclick = closeRangeModal;
+    }
+    if (searchRangeModal) {
+        searchRangeModal.addEventListener('click', (e) => {
+            if (e.target === searchRangeModal) closeRangeModal();
+        });
+    }
+
     const refRegex = /^(.+?)(?:\s*[\s.:]\s*|(?<=[^\d\s.:]))(\d+)(?:[\s:.\-]+(\d+)(?:-(\d+))?)?$/;
 
     function getClickedRefs() {
@@ -617,6 +969,9 @@
         }
         document.body.classList.add('has-results');
 
+        const allBooksSelected = selectedRangeBooks.size === BOOKS.length;
+        const allowedBookSet = allBooksSelected ? null : getAllowedBookSet(window.currentLang);
+
         const match = query.match(refRegex);
         if (match && /\p{L}/u.test(match[1])) {
             const fullBookName = lookupBook(match[1], window.currentLang);
@@ -624,7 +979,7 @@
             const vStart = parseInt(match[3] || '1', 10);
             const vEnd = match[4] ? parseInt(match[4], 10) : vStart;
 
-            if (fullBookName) {
+            if (fullBookName && (!allowedBookSet || allowedBookSet.has(fullBookName))) {
                 let combinedText = '';
                 let foundAny = false;
                 for (let v = vStart; v <= vEnd; v++) {
@@ -651,6 +1006,7 @@
         const refs = index.refs;
         const texts = index.texts;
         const lowerTexts = index.lowerTexts;
+        const bookNames = index.bookNames;
         const total = refs.length;
         const clickedSet = new Set(getClickedRefs());
         const htmlParts = [];
@@ -666,6 +1022,7 @@
                 highlightRegex = new RegExp(`(?<![\\p{L}\\p{N}])${escapedQuery}(?![\\p{L}\\p{N}])`, 'giu');
             } catch (e) { return; }
             for (let i = 0; i < total; i++) {
+                if (allowedBookSet && !allowedBookSet.has(bookNames[i])) continue;
                 const text = texts[i];
                 if (testRegex.test(text)) {
                     count++;
@@ -688,6 +1045,7 @@
             const highlightRegex = new RegExp(`(${pattern})`, 'gi');
 
             for (let i = 0; i < total; i++) {
+                if (allowedBookSet && !allowedBookSet.has(bookNames[i])) continue;
                 const textLower = lowerTexts[i];
                 let matched = true;
                 for (let w = 0; w < wordCount; w++) {
@@ -787,6 +1145,10 @@
             copyRefsBtn.title = cfg.copyTitle;
             copyRefsBtn.setAttribute('aria-label', cfg.copyTitle);
         }
+        if (rangeBtn) {
+            rangeBtn.title = cfg.rangeTitle;
+            rangeBtn.setAttribute('aria-label', cfg.rangeTitle);
+        }
         if (countDisplay) countDisplay.title = cfg.clearTitle;
         const exactLabel = document.querySelector('.toggle-label');
         if (exactLabel) exactLabel.title = cfg.exactTitle;
@@ -795,6 +1157,10 @@
             openReaderBtn.setAttribute('aria-label', cfg.readerBtnTitle);
         }
 
+        updateRangeBtnState();
+        if (isRangeModalOpen()) {
+            renderRangeModal();
+        }
         updateEmptyFileHeading();
 
         if (typeof window.updateInstallUI === 'function') {
@@ -935,6 +1301,9 @@
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (isRangeModalOpen()) {
+                closeRangeModal();
+            }
             closeLangMenu();
         }
     });

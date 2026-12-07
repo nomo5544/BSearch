@@ -147,6 +147,25 @@
             background: #e3f2fd;
             border-color: var(--accent-color);
         }
+        #rangeBtn {
+            padding: 0;
+            color: #1a1a1a;
+        }
+        #rangeBtn svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+        }
+        #rangeBtn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        #rangeBtn.active:hover {
+            background-color: #187bcd !important;
+            border-color: #187bcd !important;
+        }
         #langToggle { font-size: 19px; }
         .toggle-label { font-size: 22px; }
         #openReaderBtn { padding: 0; }
@@ -315,10 +334,199 @@
             background-color: #dcdcdc !important;
         }
 
+        /* Діалогове вікно вибору діапазону книг */
+        .nav-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            box-sizing: border-box;
+        }
+        .nav-modal-backdrop.open {
+            display: flex;
+        }
+        .nav-modal {
+            background: #ffffff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            max-height: 90dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+        }
+        .nav-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .nav-modal-icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            font-size: 18px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            color: #1a1a1a;
+            padding: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .nav-modal-icon-btn:hover {
+            background-color: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .nav-modal-title {
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-modal-body {
+            padding: 12px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        .nav-section-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 2px 0 8px;
+        }
+        .nav-section-row.nt-row {
+            margin-top: 14px;
+        }
+        .nav-section-row.all-bible-row {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ececec;
+        }
+        .nav-section-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .nav-range-toggle-btn {
+            min-height: 30px;
+            padding: 4px 12px;
+            border: 1px solid #d4d4d4;
+            border-radius: 6px;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-range-toggle-btn:hover {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .nav-books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+            gap: 6px;
+        }
+        .nav-grid-btn {
+            min-height: 44px;
+            padding: 6px 4px;
+            border: 1px solid #d4d4d4;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 400;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-grid-btn:hover {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        .nav-grid-btn.active:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+
         @media (max-width: 768px) {
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
             .verse { line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.01em; }
             h1 { font-size: 1.1rem; line-height: 1.4; padding: 0 5px; margin: 6px 0; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-modal-backdrop { padding: 6px; }
+            .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
+            .nav-modal-header { padding: 7px 10px; }
+            .nav-modal-icon-btn { width: 32px; height: 32px; font-size: 16px; }
+            .nav-modal-title { font-size: 15px; }
+            .nav-modal-body { padding: 8px; }
+            .nav-section-row { margin: 0 0 6px; }
+            .nav-section-row.nt-row { margin-top: 8px; }
+            .nav-section-row.all-bible-row { margin-bottom: 8px; padding-bottom: 6px; }
+            .nav-section-label { font-size: 11px; }
+            .nav-range-toggle-btn { min-height: 26px; padding: 3px 10px; font-size: 12px; }
+            .nav-books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+            .nav-books-grid .nav-grid-btn {
+                min-height: 0;
+                height: clamp(30px, 4.8dvh, 40px);
+                font-size: clamp(14.5px, 4.2vw, 17.5px);
+                letter-spacing: -0.03em;
+                padding: 2px 1px;
+                border-radius: 6px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .top-bar { gap: 4px; padding: 0 4px; }
+            .btn-ui, .lang-button, .toggle-label { width: 34px; height: 34px; }
+            input#searchInput { height: 34px; font-size: 15px; padding: 0 7px; }
+            #resultCount { min-width: 34px; font-size: 15px; }
+            #copyRefsBtn { font-size: 18px; }
+            #langToggle { font-size: 15px; }
+            .toggle-label { font-size: 18px; }
+            #openReaderBtn svg, #rangeBtn svg { width: 20px; height: 20px; }
         }
     </style>
 </head>
@@ -337,6 +545,12 @@
     <div class="header">
         <div class="top-bar">
             <button type="button" id="copyRefsBtn" class="btn-ui" title="Копіювати посилання до всіх знайдених віршів" aria-label="Копіювати посилання до всіх знайдених віршів">📋</button>
+
+            <button type="button" id="rangeBtn" class="btn-ui" title="Діапазон пошуку" aria-label="Діапазон пошуку" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 6H20M6 12H18M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
 
             <div id="resultCount" class="btn-ui" title="Очистити результати пошуку">0</div>
 
@@ -383,6 +597,16 @@
             <div id="installGuideTitle" style="font-size: 16px; font-weight: 600; margin-bottom: 10px;">Встановлення додатка</div>
             <div id="installGuideBody" style="font-size: 14px; line-height: 1.45; margin-bottom: 14px;"></div>
             <button type="button" id="closeInstallModalBtn" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
+        </div>
+    </div>
+
+    <div id="searchRangeModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div id="rangeModalTitle" class="nav-modal-title">Діапазон пошуку</div>
+                <button type="button" id="rangeCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="rangeModalBody" class="nav-modal-body"></div>
         </div>
     </div>
 

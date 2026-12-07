@@ -729,12 +729,43 @@ function buildSinglePaneContent(container, langCode, bName, chapStr, highlightSt
 
 let renderRequestToken = 0;
 let scrollSaveTimer = null;
+let pendingRotateAnchor = null;
 
 const portraitMobileMQ = window.matchMedia ? window.matchMedia('(max-width: 768px) and (orientation: portrait)') : null;
 function isMobilePortraitParallel() {
     if (!parallelMode) return false;
     if (portraitMobileMQ) return portraitMobileMQ.matches;
     return window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
+}
+
+function getTopVisibleVerseInfo(pane) {
+    if (!pane) return null;
+    const items = pane.querySelectorAll('.verse-item[data-vnum]');
+    const top = pane.scrollTop;
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (item.offsetTop + item.offsetHeight > top + 4) {
+            const h = Math.max(1, item.offsetHeight);
+            const ratio = Math.max(0, Math.min(1, (top - item.offsetTop) / h));
+            return { vNum: item.dataset.vnum, ratio };
+        }
+    }
+    return null;
+}
+
+function getWindowTopVisibleVerseInfo() {
+    if (!readerLayoutEl) return null;
+    const items = readerLayoutEl.querySelectorAll(`.verse-item[data-lang="${currentLang}"][data-vnum]`);
+    const headerBottom = 57;
+    for (let i = 0; i < items.length; i++) {
+        const rect = items[i].getBoundingClientRect();
+        if (rect.bottom > headerBottom + 4) {
+            const h = Math.max(1, rect.height);
+            const ratio = Math.max(0, Math.min(1, (headerBottom - rect.top) / h));
+            return { vNum: items[i].dataset.vnum, ratio };
+        }
+    }
+    return null;
 }
 
 function saveCurrentScroll() {
@@ -881,6 +912,16 @@ function renderAll() {
                         window.scrollTo(0, Math.max(0, targetY));
                     }
                     readerLayoutEl.style.visibility = 'visible';
+                } else if (pendingRotateAnchor) {
+                    const anchor = pendingRotateAnchor;
+                    pendingRotateAnchor = null;
+                    const targetEl = readerLayoutEl.querySelector(`.verse-item[data-lang="${currentLang}"][data-vnum="${anchor.vNum}"]`);
+                    if (targetEl) {
+                        const rect = targetEl.getBoundingClientRect();
+                        const y = Math.max(0, rect.top + window.scrollY - 57 + anchor.ratio * rect.height);
+                        window.scrollTo(0, y);
+                        requestAnimationFrame(() => window.scrollTo(0, y));
+                    }
                 } else {
                     const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
                     if (savedScroll > 0) {
@@ -891,6 +932,9 @@ function renderAll() {
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
                 readerLayoutEl.classList.add('async-panes');
+                if (window.scrollY > 0) {
+                    window.scrollTo(0, 0);
+                }
                 const p2Parsed = syncParallel ? null : parseRefString(parallelRef);
                 const book2 = syncParallel
                     ? getTranslatedBookName(bookName, parallelLang)
@@ -918,19 +962,6 @@ function renderAll() {
 
                 let ignorePane1Until = 0;
                 let ignorePane2Until = 0;
-                const getTopVisibleVerseInfo = (pane) => {
-                    const items = pane.querySelectorAll('.verse-item[data-vnum]');
-                    const top = pane.scrollTop;
-                    for (let i = 0; i < items.length; i++) {
-                        const item = items[i];
-                        if (item.offsetTop + item.offsetHeight > top + 4) {
-                            const h = Math.max(1, item.offsetHeight);
-                            const ratio = Math.max(0, Math.min(1, (top - item.offsetTop) / h));
-                            return { vNum: item.dataset.vnum, ratio };
-                        }
-                    }
-                    return null;
-                };
 
                 const syncScrollBetweenPanes = (sourcePane, targetPane) => {
                     if (!syncParallel) return;
@@ -974,27 +1005,66 @@ function renderAll() {
                     }, { passive: true });
                 }
 
-                if (vStart !== null) {
-                    const el = pane1.querySelector('#target');
-                    if (el) {
-                        pane1.scrollTop = Math.max(0, el.offsetTop - pane1.clientHeight / 2 + el.clientHeight / 2);
-                    }
-                } else {
-                    const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
-                    if (savedScroll > 0) {
-                        pane1.scrollTop = savedScroll;
+                const applyInitialPaneScroll = () => {
+                    if (window.scrollY > 0) window.scrollTo(0, 0);
+                    if (vStart !== null) {
+                        const el = pane1.querySelector('#target');
+                        if (el) {
+                            pane1.scrollTop = Math.max(0, el.offsetTop - pane1.clientHeight / 2 + el.clientHeight / 2);
+                        }
                         if (syncParallel) {
-                            syncScrollBetweenPanes(pane1, pane2);
+                            const p2Target = pane2.querySelector(`[data-vnum="${vStart}"]`);
+                            if (p2Target) {
+                                pane2.scrollTop = Math.max(0, p2Target.offsetTop - pane2.clientHeight / 2 + p2Target.clientHeight / 2);
+                            }
+                        }
+                    } else if (pendingRotateAnchor && syncParallel) {
+                        const anchor = pendingRotateAnchor;
+                        pendingRotateAnchor = null;
+                        const el1 = pane1.querySelector(`.verse-item[data-vnum="${anchor.vNum}"]`);
+                        if (el1) {
+                            pane1.scrollTop = Math.max(0, el1.offsetTop + anchor.ratio * el1.offsetHeight);
+                        }
+                        const el2 = pane2.querySelector(`.verse-item[data-vnum="${anchor.vNum}"]`);
+                        if (el2) {
+                            pane2.scrollTop = Math.max(0, el2.offsetTop + anchor.ratio * el2.offsetHeight);
+                        }
+                    } else {
+                        const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                        if (savedScroll > 0) {
+                            const lastVerse1 = pane1.querySelector('.verse-item[data-vnum]:last-of-type');
+                            const maxSafeScroll = lastVerse1 ? Math.max(0, lastVerse1.offsetTop) : savedScroll;
+                            pane1.scrollTop = Math.min(savedScroll, maxSafeScroll);
+                            if (syncParallel) {
+                                syncScrollBetweenPanes(pane1, pane2);
+                            }
                         }
                     }
-                }
 
-                if (p2vStart !== null) {
-                    const p2V = pane2.querySelector(`[data-vnum="${p2vStart}"]`);
-                    if (p2V) {
-                        pane2.scrollTop = Math.max(0, p2V.offsetTop - pane2.clientHeight / 2 + p2V.clientHeight / 2);
+                    if (!syncParallel && p2vStart !== null) {
+                        const p2V = pane2.querySelector(`[data-vnum="${p2vStart}"]`);
+                        if (p2V) {
+                            pane2.scrollTop = Math.max(0, p2V.offsetTop - pane2.clientHeight / 2 + p2V.clientHeight / 2);
+                        }
                     }
-                }
+                };
+
+                applyInitialPaneScroll();
+                requestAnimationFrame(() => {
+                    if (token === renderRequestToken) {
+                        if (window.scrollY > 0) window.scrollTo(0, 0);
+                        if (syncParallel) {
+                            const info = getTopVisibleVerseInfo(pane1);
+                            if (!info && pane1.scrollTop > 0) {
+                                const lastVerse1 = pane1.querySelector('.verse-item[data-vnum]:last-of-type');
+                                if (lastVerse1) {
+                                    pane1.scrollTop = Math.max(0, lastVerse1.offsetTop);
+                                    syncScrollBetweenPanes(pane1, pane2);
+                                }
+                            }
+                        }
+                    }
+                });
             }
         })
         .catch(() => {
@@ -1491,6 +1561,14 @@ let prevPortraitParallel = isMobilePortraitParallel();
 const handleViewportOrientationChange = () => {
     const nextPortraitParallel = isMobilePortraitParallel();
     if (parallelMode && nextPortraitParallel !== prevPortraitParallel) {
+        if (syncParallel) {
+            if (nextPortraitParallel) {
+                pendingRotateAnchor = getWindowTopVisibleVerseInfo();
+            } else {
+                const p1 = document.getElementById('parallelPane1');
+                pendingRotateAnchor = getTopVisibleVerseInfo(p1);
+            }
+        }
         prevPortraitParallel = nextPortraitParallel;
         renderAll();
     } else {
@@ -1505,6 +1583,10 @@ if (portraitMobileMQ) {
     }
 }
 window.addEventListener('resize', handleViewportOrientationChange);
+window.addEventListener('orientationchange', () => {
+    setTimeout(handleViewportOrientationChange, 60);
+    setTimeout(handleViewportOrientationChange, 220);
+});
 
 // Початковий запуск
 renderAll();
