@@ -742,6 +742,10 @@
             <div class="app-menu-dropdown">
                 <button type="button" id="menuBtn" class="btn-ui" title="Меню" aria-haspopup="true" aria-expanded="false">&#8801;</button>
                 <div id="appMenu" class="app-menu" role="menu">
+                    <label id="syncParallelLabel" class="app-menu-item-check" for="syncParallelCheckbox" title="Синхронізувати тексти для паралельного читання">
+                        <span id="syncParallelText">Синхронізувати тексти</span>
+                        <input type="checkbox" id="syncParallelCheckbox" checked>
+                    </label>
                     <div id="fontSizeItem" class="app-menu-item-range" title="Розмір шрифту">
                         <div class="app-menu-range-row">
                             <input type="range" id="fontSizeRange" min="14" max="40" value="22">
@@ -756,10 +760,6 @@
                         <button type="button" class="app-menu-subbtn" data-uilang="es" role="menuitem">Español</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="pl" role="menuitem">Polski</button>
                     </div>
-                    <label id="syncParallelLabel" class="app-menu-item-check" for="syncParallelCheckbox" title="Синхронізувати тексти для паралельного читання">
-                        <span id="syncParallelText">Синхронізувати тексти</span>
-                        <input type="checkbox" id="syncParallelCheckbox" checked>
-                    </label>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
             </div>
