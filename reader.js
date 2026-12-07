@@ -782,6 +782,7 @@ function renderAll() {
             readerLayoutEl.textContent = '';
 
             if (!parallelMode) {
+                readerLayoutEl.classList.remove('async-panes');
                 if (vStart !== null) {
                     readerLayoutEl.style.visibility = 'hidden';
                 }
@@ -813,6 +814,7 @@ function renderAll() {
             const useStackedPortrait = isMobilePortraitParallel();
 
             if (syncParallel && !useStackedPortrait) {
+                readerLayoutEl.classList.remove('async-panes');
                 const book2 = getTranslatedBookName(bookName, parallelLang);
 
                 const index1 = getBibleIndexFor(currentLang, data1);
@@ -888,6 +890,7 @@ function renderAll() {
                 }
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
+                readerLayoutEl.classList.add('async-panes');
                 const p2Parsed = syncParallel ? null : parseRefString(parallelRef);
                 const book2 = syncParallel
                     ? getTranslatedBookName(bookName, parallelLang)

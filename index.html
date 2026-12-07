@@ -385,7 +385,7 @@
             width: 100%;
             max-width: 920px;
             margin: 0 auto;
-            padding: 0 20px 28px;
+            padding: 0 20px;
             box-sizing: border-box;
         }
 
@@ -395,6 +395,12 @@
 
         #reader-layout {
             padding-top: 18px;
+            padding-bottom: 50vh;
+            padding-bottom: 50dvh;
+        }
+
+        #reader-layout.async-panes {
+            padding-bottom: 12px;
         }
 
         /* Стилі віршів (звичайний режим) */
@@ -468,6 +474,8 @@
             max-height: calc(100dvh - 85px);
             overflow-y: auto;
             padding-right: 4px;
+            padding-bottom: calc(50vh - 42px);
+            padding-bottom: calc(50dvh - 42px);
             box-sizing: border-box;
             overscroll-behavior: contain;
         }
@@ -669,7 +677,7 @@
                 margin-bottom: var(--verse-spacing);
             }
             .ref-header { font-size: 14px; padding: 0 6px; }
-            .book-container { padding: 0 10px 24px; }
+            .book-container { padding: 0 10px; }
             .parallel-row,
             .parallel-async-grid {
                 gap: 8px;
@@ -677,8 +685,8 @@
         }
 
         @media (max-width: 768px) and (orientation: portrait) {
-            body.parallel-mode .book-container {
-                padding-bottom: 12px;
+            #reader-layout.async-panes {
+                padding-bottom: 0;
             }
             .parallel-async-grid {
                 grid-template-columns: 1fr;
@@ -691,10 +699,11 @@
                 height: 100%;
                 max-height: none;
                 padding-right: 4px;
+                padding-bottom: 25vh;
+                padding-bottom: 25dvh;
             }
             #parallelPane1 {
                 border-bottom: 1px solid #d4d4d4;
-                padding-bottom: 6px;
             }
         }
 
