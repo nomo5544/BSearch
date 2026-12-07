@@ -548,6 +548,9 @@ function applyReaderUILanguage(uiCode) {
     if (typeof window.updateAboutUI === 'function') {
         window.updateAboutUI(normalizedUI);
     }
+    if (typeof window.updateInstallUI === 'function') {
+        window.updateInstallUI(normalizedUI);
+    }
 }
 
 function syncLangControls() {
@@ -727,9 +730,16 @@ function buildSinglePaneContent(container, langCode, bName, chapStr, highlightSt
 let renderRequestToken = 0;
 let scrollSaveTimer = null;
 
+const portraitMobileMQ = window.matchMedia ? window.matchMedia('(max-width: 768px) and (orientation: portrait)') : null;
+function isMobilePortraitParallel() {
+    if (!parallelMode) return false;
+    if (portraitMobileMQ) return portraitMobileMQ.matches;
+    return window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
+}
+
 function saveCurrentScroll() {
     if (vStart !== null) return;
-    if (parallelMode && !syncParallel) {
+    if (parallelMode && (!syncParallel || isMobilePortraitParallel())) {
         const p1 = document.getElementById('parallelPane1');
         if (p1) localStorage.setItem('lastBibleScroll', String(Math.round(p1.scrollTop)));
         return;
@@ -739,7 +749,7 @@ function saveCurrentScroll() {
 }
 
 window.addEventListener('scroll', () => {
-    if (parallelMode && !syncParallel) return;
+    if (parallelMode && (!syncParallel || isMobilePortraitParallel())) return;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
 }, { passive: true });
@@ -800,8 +810,9 @@ function renderAll() {
             // Паралельний режим
             const data1 = bibleDataCache[currentLang] || {};
             const data2 = bibleDataCache[parallelLang] || {};
+            const useStackedPortrait = isMobilePortraitParallel();
 
-            if (syncParallel) {
+            if (syncParallel && !useStackedPortrait) {
                 const book2 = getTranslatedBookName(bookName, parallelLang);
 
                 const index1 = getBibleIndexFor(currentLang, data1);
@@ -876,10 +887,14 @@ function renderAll() {
                     }
                 }
             } else {
-                // Незалежний паралельний режим (без синхронізації)
-                const p2Parsed = parseRefString(parallelRef);
-                const book2 = p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang);
-                const chap2 = p2Parsed.chapterNum || '1';
+                // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
+                const p2Parsed = syncParallel ? null : parseRefString(parallelRef);
+                const book2 = syncParallel
+                    ? getTranslatedBookName(bookName, parallelLang)
+                    : (p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang));
+                const chap2 = syncParallel ? chapterNum : (p2Parsed.chapterNum || '1');
+                const p2vStart = syncParallel ? vStart : p2Parsed.vStart;
+                const p2vEnd = syncParallel ? vEnd : p2Parsed.vEnd;
 
                 const asyncGrid = document.createElement('div');
                 asyncGrid.className = 'parallel-async-grid';
@@ -892,16 +907,69 @@ function renderAll() {
                 const pane2 = document.createElement('div');
                 pane2.id = 'parallelPane2';
                 pane2.className = 'parallel-pane';
-                buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2Parsed.vStart, p2Parsed.vEnd, false);
+                buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2vStart, p2vEnd, false);
 
                 asyncGrid.appendChild(pane1);
                 asyncGrid.appendChild(pane2);
                 readerLayoutEl.appendChild(asyncGrid);
 
+                let ignorePane1Until = 0;
+                let ignorePane2Until = 0;
+                const getTopVisibleVerseInfo = (pane) => {
+                    const items = pane.querySelectorAll('.verse-item[data-vnum]');
+                    const top = pane.scrollTop;
+                    for (let i = 0; i < items.length; i++) {
+                        const item = items[i];
+                        if (item.offsetTop + item.offsetHeight > top + 4) {
+                            const h = Math.max(1, item.offsetHeight);
+                            const ratio = Math.max(0, Math.min(1, (top - item.offsetTop) / h));
+                            return { vNum: item.dataset.vnum, ratio };
+                        }
+                    }
+                    return null;
+                };
+
+                const syncScrollBetweenPanes = (sourcePane, targetPane) => {
+                    if (!syncParallel) return;
+                    const now = Date.now();
+                    if (sourcePane === pane1 && now < ignorePane1Until) return;
+                    if (sourcePane === pane2 && now < ignorePane2Until) return;
+                    if (targetPane === pane2) {
+                        ignorePane2Until = now + 120;
+                    } else {
+                        ignorePane1Until = now + 120;
+                    }
+
+                    const maxSource = sourcePane.scrollHeight - sourcePane.clientHeight;
+                    const maxTarget = targetPane.scrollHeight - targetPane.clientHeight;
+                    if (maxSource > 0 && sourcePane.scrollTop >= maxSource - 3) {
+                        targetPane.scrollTop = Math.max(0, maxTarget);
+                    } else if (sourcePane.scrollTop <= 2) {
+                        targetPane.scrollTop = 0;
+                    } else {
+                        const info = getTopVisibleVerseInfo(sourcePane);
+                        const targetEl = info ? targetPane.querySelector(`.verse-item[data-vnum="${info.vNum}"]`) : null;
+                        if (targetEl) {
+                            targetPane.scrollTop = Math.max(0, targetEl.offsetTop + info.ratio * targetEl.offsetHeight);
+                        } else if (maxSource > 0 && maxTarget > 0) {
+                            targetPane.scrollTop = (sourcePane.scrollTop / maxSource) * maxTarget;
+                        }
+                    }
+                };
+
                 pane1.addEventListener('scroll', () => {
+                    if (syncParallel) {
+                        syncScrollBetweenPanes(pane1, pane2);
+                    }
                     clearTimeout(scrollSaveTimer);
                     scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
                 }, { passive: true });
+
+                if (syncParallel) {
+                    pane2.addEventListener('scroll', () => {
+                        syncScrollBetweenPanes(pane2, pane1);
+                    }, { passive: true });
+                }
 
                 if (vStart !== null) {
                     const el = pane1.querySelector('#target');
@@ -910,11 +978,16 @@ function renderAll() {
                     }
                 } else {
                     const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
-                    if (savedScroll > 0) pane1.scrollTop = savedScroll;
+                    if (savedScroll > 0) {
+                        pane1.scrollTop = savedScroll;
+                        if (syncParallel) {
+                            syncScrollBetweenPanes(pane1, pane2);
+                        }
+                    }
                 }
 
-                if (p2Parsed.vStart !== null) {
-                    const p2V = pane2.querySelector(`[data-vnum="${p2Parsed.vStart}"]`);
+                if (p2vStart !== null) {
+                    const p2V = pane2.querySelector(`[data-vnum="${p2vStart}"]`);
                     if (p2V) {
                         pane2.scrollTop = Math.max(0, p2V.offsetTop - pane2.clientHeight / 2 + p2V.clientHeight / 2);
                     }
@@ -984,6 +1057,7 @@ function closeAppMenu() {
     if (appMenu) appMenu.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 }
+window.closeAppMenu = closeAppMenu;
 
 function closeLangMenus() {
     [
@@ -1409,6 +1483,25 @@ document.addEventListener('touchend', (e) => {
     yDown = null;
     swipeTargetPane2 = false;
 }, { passive: true });
+
+let prevPortraitParallel = isMobilePortraitParallel();
+const handleViewportOrientationChange = () => {
+    const nextPortraitParallel = isMobilePortraitParallel();
+    if (parallelMode && nextPortraitParallel !== prevPortraitParallel) {
+        prevPortraitParallel = nextPortraitParallel;
+        renderAll();
+    } else {
+        prevPortraitParallel = nextPortraitParallel;
+    }
+};
+if (portraitMobileMQ) {
+    if (portraitMobileMQ.addEventListener) {
+        portraitMobileMQ.addEventListener('change', handleViewportOrientationChange);
+    } else if (portraitMobileMQ.addListener) {
+        portraitMobileMQ.addListener(handleViewportOrientationChange);
+    }
+}
+window.addEventListener('resize', handleViewportOrientationChange);
 
 // Початковий запуск
 renderAll();

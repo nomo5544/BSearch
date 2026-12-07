@@ -462,6 +462,7 @@
         }
 
         .parallel-pane {
+            position: relative;
             min-width: 0;
             max-height: calc(100vh - 85px);
             max-height: calc(100dvh - 85px);
@@ -643,14 +644,14 @@
             font-family: Arial, sans-serif;
             color: #1a1a1a;
         }
-        #closeAboutModalBtn, #aboutUpdateBtn {
+        #closeAboutModalBtn, #aboutUpdateBtn, #closeInstallModalBtn {
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        #closeAboutModalBtn:hover {
+        #closeAboutModalBtn:hover, #closeInstallModalBtn:hover {
             background-color: #e2e2e2 !important;
             border-color: #b8b8b8 !important;
         }
-        #closeAboutModalBtn:active {
+        #closeAboutModalBtn:active, #closeInstallModalBtn:active {
             background-color: #dcdcdc !important;
         }
         #aboutUpdateBtn:hover {
@@ -672,6 +673,28 @@
             .parallel-row,
             .parallel-async-grid {
                 gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: portrait) {
+            body.parallel-mode .book-container {
+                padding-bottom: 12px;
+            }
+            .parallel-async-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 10px;
+                height: calc(100vh - 90px);
+                height: calc(100dvh - 90px);
+            }
+            .parallel-pane {
+                height: 100%;
+                max-height: none;
+                padding-right: 4px;
+            }
+            #parallelPane1 {
+                border-bottom: 1px solid #d4d4d4;
+                padding-bottom: 6px;
             }
         }
 
@@ -760,6 +783,7 @@
                         <button type="button" class="app-menu-subbtn" data-uilang="es" role="menuitem">Español</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="pl" role="menuitem">Polski</button>
                     </div>
+                    <button type="button" id="installAppBtn" class="app-menu-btn" role="menuitem" style="display: none;">Встановити додаток</button>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
             </div>
@@ -821,6 +845,14 @@
                 <button type="button" id="aboutUpdateBtn" style="flex: 1; padding: 8px 12px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Оновити програму</button>
                 <button type="button" id="closeAboutModalBtn" style="flex: 1; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
             </div>
+        </div>
+    </div>
+
+    <div id="installGuideModal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 340px;">
+            <div id="installGuideTitle" style="font-size: 16px; font-weight: 600; margin-bottom: 10px; text-align: center;">Встановлення додатка</div>
+            <div id="installGuideBody" style="font-size: 14px; line-height: 1.45; margin-bottom: 14px;"></div>
+            <button type="button" id="closeInstallModalBtn" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
         </div>
     </div>
 
@@ -983,6 +1015,129 @@
         } catch (e) {}
       }
       displayVersion();
+
+      (function initPWAInstall() {
+        const installBtn = document.getElementById('installAppBtn');
+        const guideModal = document.getElementById('installGuideModal');
+        const guideTitle = document.getElementById('installGuideTitle');
+        const guideBody = document.getElementById('installGuideBody');
+        const closeBtn = document.getElementById('closeInstallModalBtn');
+        if (!installBtn) return;
+
+        const isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+        if (isStandalone) return;
+
+        const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+        const isInIframe = window.self !== window.top;
+
+        const INSTALL_I18N = {
+          ukr: {
+            btn: 'Встановити додаток',
+            close: 'Закрити',
+            iosTitle: 'Встановлення на iPhone / iPad',
+            iosBody: '1. Натисніть кнопку <strong>Поділитися</strong> на панелі Safari.<br>2. Прокрутіть вниз і оберіть <strong>На початковий екран</strong>.',
+            otherTitle: 'Встановлення додатка',
+            otherBody: isInIframe
+              ? '1. Відкрийте сторінку в окремій вкладці браузера.<br>2. Натисніть меню браузера (⋮) і оберіть <strong>Встановити додаток</strong> або <strong>Додати на головний екран</strong>.'
+              : '1. Відкрийте меню браузера (⋮).<br>2. Оберіть <strong>Встановити додаток</strong> або <strong>Додати на головний екран</strong>.'
+          },
+          ru: {
+            btn: 'Установить приложение',
+            close: 'Закрыть',
+            iosTitle: 'Установка на iPhone / iPad',
+            iosBody: '1. Нажмите кнопку <strong>Поделиться</strong> на панели Safari.<br>2. Прокрутите вниз и выберите <strong>На экран «Домой»</strong>.',
+            otherTitle: 'Установка приложения',
+            otherBody: isInIframe
+              ? '1. Откройте страницу в отдельной вкладке браузера.<br>2. Нажмите меню браузера (⋮) и выберите <strong>Установить приложение</strong> или <strong>Добавить на главный экран</strong>.'
+              : '1. Откройте меню браузера (⋮).<br>2. Выберите <strong>Установить приложение</strong> или <strong>Добавить на главный экран</strong>.'
+          },
+          en: {
+            btn: 'Install App',
+            close: 'Close',
+            iosTitle: 'Install on iPhone / iPad',
+            iosBody: '1. Tap the <strong>Share</strong> button in Safari toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.',
+            otherTitle: 'Install App',
+            otherBody: isInIframe
+              ? '1. Open this page in a standalone browser tab.<br>2. Open the browser menu (⋮) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.'
+              : '1. Open the browser menu (⋮).<br>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.'
+          },
+          es: {
+            btn: 'Instalar aplicación',
+            close: 'Cerrar',
+            iosTitle: 'Instalar en iPhone / iPad',
+            iosBody: '1. Pulsa el botón <strong>Compartir</strong> en la barra de Safari.<br>2. Desplázate y elige <strong>Añadir a pantalla de inicio</strong>.',
+            otherTitle: 'Instalar aplicación',
+            otherBody: isInIframe
+              ? '1. Abre esta página en una pestaña independiente del navegador.<br>2. Abre el menú del navegador (⋮) y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.'
+              : '1. Abre el menú del navegador (⋮).<br>2. Elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.'
+          },
+          pl: {
+            btn: 'Zainstaluj aplikację',
+            close: 'Zamknij',
+            iosTitle: 'Instalacja na iPhone / iPad',
+            iosBody: '1. Naciśnij przycisk <strong>Udostępnij</strong> w Safari.<br>2. Przewiń w dół i wybierz <strong>Do ekranu początkowego</strong>.',
+            otherTitle: 'Instalacja aplikacji',
+            otherBody: isInIframe
+              ? '1. Otwórz tę stronę w osobnej karcie przeglądarki.<br>2. Otwórz menu przeglądarki (⋮) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.'
+              : '1. Otwórz menu przeglądarki (⋮).<br>2. Wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.'
+          }
+        };
+
+        window.updateInstallUI = function(langCode) {
+          const t = INSTALL_I18N[langCode] || INSTALL_I18N.ukr;
+          installBtn.innerText = t.btn;
+          if (closeBtn) closeBtn.innerText = t.close;
+          if (guideTitle) guideTitle.innerText = isIOS ? t.iosTitle : t.otherTitle;
+          if (guideBody) guideBody.innerHTML = isIOS ? t.iosBody : t.otherBody;
+        };
+
+        window.updateInstallUI(getActiveUILang());
+        installBtn.style.display = 'flex';
+
+        window.addEventListener('pwa-prompt-ready', () => {
+          installBtn.style.display = 'flex';
+        });
+
+        window.addEventListener('appinstalled', () => {
+          window.__deferredInstallPrompt = null;
+          installBtn.style.display = 'none';
+        });
+
+        installBtn.addEventListener('click', async () => {
+          if (typeof window.closeAppMenu === 'function') {
+            window.closeAppMenu();
+          }
+          const deferredPrompt = window.__deferredInstallPrompt;
+          if (deferredPrompt) {
+            await deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+              installBtn.style.display = 'none';
+            }
+            window.__deferredInstallPrompt = null;
+          } else if (guideModal) {
+            window.updateInstallUI(getActiveUILang());
+            guideModal.style.display = 'flex';
+          }
+        });
+
+        if (closeBtn && guideModal) {
+          const closeGuide = () => {
+            guideModal.style.display = 'none';
+          };
+          closeBtn.addEventListener('click', closeGuide);
+          guideModal.addEventListener('click', (e) => {
+            if (e.target === guideModal) closeGuide();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && guideModal.style.display === 'flex') {
+              closeGuide();
+            }
+          });
+        }
+      })();
     </script>
 </body>
 </html>
