@@ -1370,7 +1370,7 @@
                 clearTimeout(copyFeedbackTimer);
                 copyFeedbackTimer = setTimeout(() => {
                     const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-                    copyRefsBtn.textContent = '📋';
+                    copyRefsBtn.textContent = '📝';
                     copyRefsBtn.classList.remove('copied');
                     copyRefsBtn.title = activeCfg.copyTitle;
                 }, 1500);
