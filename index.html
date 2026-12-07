@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="BS">
-    <title>Біблійний Пошук</title>
+    <title>🕇 Біблія говорить</title>
     <link rel="manifest" href="app.webmanifest.json" crossorigin="use-credentials">
     <link rel="icon" type="image/png" sizes="192x192" href="icon192.png">
     <link rel="apple-touch-icon" href="icon192.png">
@@ -26,72 +26,54 @@
             --header-bg: #f8f8f8;
             --border-color: #ddd;
             --accent-color: #1E90FF;
+            --text-color: #1a1a1a;
             --btn-bg: #ececec;
+            --line-height: 1.3;
+            --verse-spacing: 2px;
         }
 
-html {
-    background-color: var(--bg-color);
-}
+        html {
+            background-color: var(--bg-color);
+        }
 
-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background-color: transparent;
-    -webkit-tap-highlight-color: transparent;
-}
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--text-color);
+            line-height: var(--line-height);
+            background-color: transparent;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-body::after {
-    content: "";
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-image: url('bg.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
-    pointer-events: none;
-    transform: translateZ(0);
-}
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            pointer-events: none;
+            transform: translateZ(0);
+        }
 
-/* Додаємо оверлей (напівпрозорий шар), щоб текст на фоні картинки читався чітко */
-/* Стандартний шар (до пошуку) */
         body::before {
             content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 255, 255, 0.3); /* Прозорість 0.6 */
+            background-color: rgba(255, 255, 255, 0.95);
             z-index: -1;
             pointer-events: none;
             transform: translateZ(0);
         }
 
-        /* Шар, коли результати знайдено */
-        body.has-results::before {
-            background-color: rgba(255, 255, 255, 0.9); /* Прозорість 0.9 */
-        }
-
-        /* Посилання та вірші */
-        .ref {
-            color: #0000EE !important;
-            text-decoration: none !important;
-            cursor: pointer;
-        }
-        .ref:hover { color: #6495ED !important; }
-        .ref.clicked { color: #6495ED !important; }
-
-        .verse { 
-            display: block; 
-            margin-bottom: 6px; 
-            line-height: 1.3; 
-            text-align: justify;
-        }
-
-        /* Хедер та панель керування */
-        .header { 
+        /* Хедер */
+        .header {
             position: sticky;
             top: 0;
             background: var(--header-bg);
@@ -103,11 +85,11 @@ body::after {
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             height: 57px;
         }
-        
+
         .top-bar {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             width: 100%;
             max-width: 900px;
             padding: 0 7px;
@@ -115,8 +97,7 @@ body::after {
             box-sizing: border-box;
         }
 
-        /* Уніфіковані кнопки (об'єднано всі повтори) */
-        .btn-ui, .lang-button, .toggle-label {
+        .btn-ui, .lang-button {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -128,48 +109,77 @@ body::after {
             cursor: pointer;
             flex-shrink: 0;
             user-select: none;
+            -webkit-user-select: none;
             box-sizing: border-box;
             font-family: Arial, sans-serif !important;
+            color: #1a1a1a;
+            padding: 0;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        .btn-ui:not(#resultCount):hover,
-        #resultCount.active:hover,
-        .lang-button:hover,
-        .toggle-label:hover {
+        .btn-ui:hover, .lang-button:hover {
             background-color: #e2e2e2;
             border-color: #b8b8b8;
         }
 
-        .btn-ui:not(#resultCount):active,
-        #resultCount.active:active,
-        .lang-button:active,
-        .toggle-label:active {
+        .btn-ui:active, .lang-button:active {
             background-color: #dcdcdc;
         }
 
-        /* Специфічні розміри іконок */
-        #menuBtn { font-size: 36px; font-weight: 400; line-height: 1; padding: 0; overflow: hidden; color: #1a1a1a; }
-        #langToggle { font-size: 19px; }
-        .toggle-label { font-size: 22px; }
-        #openReaderBtn { padding: 0; }
-        #openReaderBtn svg { display: block; width: 24px; height: 24px; pointer-events: none; }
+        #menuBtn { font-size: 36px; font-weight: 400; line-height: 1; overflow: hidden; }
+        #prevBtn, #nextBtn { font-size: 24px; }
+        #searchBackBtn { font-size: 20px; }
+        #langBtn, #lang2Btn { font-size: 17px; font-weight: 400; text-transform: uppercase; }
+        .lang-button:disabled {
+            opacity: 0.42;
+            cursor: default;
+            pointer-events: none;
+        }
+        #parallelBtn { font-size: 20px; font-weight: 400; }
+        #parallelBtn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        #parallelBtn.active:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
 
-        .app-menu-dropdown {
+        .ref-header {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: auto;
+            height: 40px;
+            line-height: 38px;
+            font-size: 17px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-align: center;
+            font-family: Arial, sans-serif !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+            justify-content: center;
+        }
+
+        .ref-header:empty {
+            visibility: hidden;
+        }
+
+        /* Випадні меню */
+        .app-menu-dropdown, .lang-dropdown {
             position: relative;
             display: inline-flex;
             flex-shrink: 0;
-        }
-
-        body.has-results #installFooter {
-            display: none;
         }
 
         .app-menu {
             position: absolute;
             top: calc(100% + 6px);
             left: 0;
-            width: 236px;
+            width: 248px;
             background: #ffffff;
             border: 1px solid #ccc;
             border-radius: 8px;
@@ -189,7 +199,7 @@ body::after {
         .app-menu-btn,
         .app-menu-item-range {
             width: 100%;
-            height: 38px;
+            min-height: 38px;
             border: 1px solid #ccc;
             background: var(--btn-bg);
             border-radius: 8px;
@@ -203,6 +213,7 @@ body::after {
         }
 
         .app-menu-btn {
+            height: 38px;
             cursor: pointer;
             justify-content: center;
             text-align: center;
@@ -219,6 +230,43 @@ body::after {
 
         .app-menu-btn:active {
             background-color: #dcdcdc;
+        }
+
+        .app-menu-item-range {
+            height: 38px;
+        }
+
+        .app-menu-item-check {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid #ccc;
+            background: var(--btn-bg);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #1a1a1a;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .app-menu-item-check:hover {
+            background-color: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+
+        .app-menu-item-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            accent-color: var(--accent-color);
         }
 
         .app-menu-range-row {
@@ -280,31 +328,16 @@ body::after {
             border-color: #b8b8b8;
         }
 
-        .app-menu-subbtn:active {
-            background-color: #dcdcdc;
-        }
-
         .app-menu-subbtn.active {
             background: var(--accent-color);
             border-color: var(--accent-color);
             color: #ffffff;
         }
 
-        .app-menu-subbtn.active:hover {
-            background: #187bcd;
-            border-color: #187bcd;
-        }
-
-        .lang-dropdown {
-            position: relative;
-            display: inline-flex;
-            flex-shrink: 0;
-        }
-
         .lang-menu {
             position: absolute;
             top: calc(100% + 6px);
-            left: 0;
+            right: 0;
             width: max-content;
             background: #ffffff;
             border: 1px solid #ccc;
@@ -326,7 +359,7 @@ body::after {
             display: flex;
             align-items: center;
             width: 100%;
-            padding: 6px 8px;
+            padding: 6px 10px;
             border: none;
             background: transparent;
             border-radius: 6px;
@@ -347,152 +380,372 @@ body::after {
             display: none;
         }
 
-        /* Поля вводу та текст */
-        input#searchInput { 
-            flex: 1;
-            min-width: 50px;
-            height: 40px;
-            padding: 0 10px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 18px;
-            outline: none;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        #resultCount {
-            min-width: 40px;
-            text-align: center;
-            font-size: 20px;
-            flex-shrink: 0;
-            font-family: Arial, sans-serif;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Контейнер контенту */
-        .main-container {
+        /* Контейнер тексту */
+        .book-container {
             width: 100%;
             max-width: 920px;
-            padding: 0 20px;
-            box-sizing: border-box;
             margin: 0 auto;
+            padding: 0 20px 28px;
+            box-sizing: border-box;
         }
 
-        h1 { 
-            text-align: center; 
-            margin: 20px 0; 
-            font-size: 1.4rem; 
-            line-height: 1.3; 
+        body.parallel-mode .book-container {
+            max-width: 1200px;
         }
 
-        body.has-results #installAppBtn {
-            display: none !important;
+        #reader-layout {
+            padding-top: 18px;
         }
 
-        #installAppBtn {
+        /* Стилі віршів (звичайний режим) */
+        .verse-item {
+            margin-bottom: var(--verse-spacing);
+            font-size: var(--verse-font-size, 22px);
+            text-align: justify;
+            line-height: var(--line-height);
+            border-radius: 4px;
+            display: block;
+            transition: background-color 0.6s ease;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .verse-num {
+            font-size: 0.6em;
+            font-weight: bold;
+            margin-right: 8px;
+            opacity: 0.5;
+            display: inline-block;
+            vertical-align: baseline;
+        }
+
+        .verse-item.pressing {
+            background-color: rgba(255, 215, 0, 0.3) !important;
+            transition: background-color 0.6s ease;
+        }
+
+        .verse-item.shared-flash {
+            background-color: rgba(255, 215, 0, 0.6) !important;
+            transition: background-color 0.1s;
+        }
+
+        .highlight {
+            background-color: #FFFACD;
+            border-radius: 4px;
+        }
+
+        /* Паралельне читання */
+        .parallel-sync-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .parallel-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .parallel-row .verse-item {
+            margin-bottom: 0;
+            padding: 2px 4px;
+        }
+
+        .parallel-async-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        .parallel-pane {
+            min-width: 0;
+            max-height: calc(100vh - 85px);
+            max-height: calc(100dvh - 85px);
+            overflow-y: auto;
+            padding-right: 4px;
+            box-sizing: border-box;
+            overscroll-behavior: contain;
+        }
+
+        /* Діалогове вікно вибору книг/розділів/віршів */
+        .nav-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            box-sizing: border-box;
+        }
+
+        .nav-modal-backdrop.open {
+            display: flex;
+        }
+
+        .nav-modal {
+            background: #ffffff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            max-height: 90dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+        }
+
+        .nav-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .nav-modal-icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            font-size: 18px;
+            line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 18px;
-            font-size: 15px;
-            font-weight: 600;
-            font-family: Arial, sans-serif;
-            background: rgba(255, 255, 255, 0.92);
-            color: #1a1a1a;
-            border: 1px solid #ccc;
-            border-radius: 10px;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            flex-shrink: 0;
+            color: #1a1a1a;
+            padding: 0;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        #installAppBtn:hover {
+        .nav-modal-icon-btn:hover {
+            background-color: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+
+        .nav-modal-icon-btn.hidden {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .nav-modal-title {
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-modal-body {
+            padding: 12px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+
+        .nav-section-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 2px 0 8px;
+        }
+
+        .nav-section-label.nt-label {
+            margin-top: 14px;
+        }
+
+        .nav-books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+            gap: 6px;
+        }
+
+        .nav-num-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+            gap: 6px;
+        }
+
+        .nav-grid-btn {
+            min-height: 40px;
+            padding: 6px 4px;
+            border: 1px solid #d4d4d4;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-books-grid .nav-grid-btn {
+            min-height: 44px;
+            font-size: 19px;
+        }
+
+        .nav-grid-btn:hover {
             background: #e2e2e2;
             border-color: #b8b8b8;
         }
 
-        #installAppBtn:active {
-            background: #dcdcdc;
+        .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
         }
 
-        /* Перемикач "Точний пошук" */
-        #exactMatch { display: none; }
-        #exactMatch:checked + .toggle-label { 
-            background: var(--accent-color); 
-            color: white; 
-            border-color: var(--accent-color); 
-        }
-        #exactMatch:checked + .toggle-label:hover {
-            background: #187bcd;
-            border-color: #187bcd;
-        }
+        .hidden { display: none !important; }
 
-        mark { 
-            background-color: #FFFF99; 
-            color: #000; 
-            padding: 0 2px; 
-            border-radius: 4px; 
+        /* Модальне вікно Про програму */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
         }
-
-        /* Результати пошуку */
-        #results ul { list-style: none; padding: 0; }
-        #results a, #results a:visited {
-            color: var(--accent-color);
-            text-decoration: none;
+        .modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 360px;
+            width: 100%;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
         }
-        #results a:hover { text-decoration: underline; color: #0056b3; }
-
-        /* Робимо лічильник клікабельним лише коли там не 0 */
-#resultCount.active {
-    cursor: pointer;
-}
-
-        #closeInstallModalBtn, #cancelUpdateBtn, #confirmUpdateBtn, #closeAboutModalBtn, #aboutUpdateBtn {
+        #closeAboutModalBtn, #aboutUpdateBtn {
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        #closeInstallModalBtn:hover, #cancelUpdateBtn:hover, #closeAboutModalBtn:hover {
+        #closeAboutModalBtn:hover {
             background-color: #e2e2e2 !important;
             border-color: #b8b8b8 !important;
         }
-        #closeInstallModalBtn:active, #cancelUpdateBtn:active, #closeAboutModalBtn:active {
+        #closeAboutModalBtn:active {
             background-color: #dcdcdc !important;
         }
-        #confirmUpdateBtn:hover, #aboutUpdateBtn:hover {
+        #aboutUpdateBtn:hover {
             background-color: #187bcd !important;
             border-color: #187bcd !important;
         }
 
-        /* Адаптація 📌 ✏✒︎📋 */
         @media (max-width: 768px) {
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-            .verse { line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.01em; }
-            h1 { font-size: 1.1rem; line-height: 1.4; padding: 0 5px; margin: 6px 0; }
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            }
+            .verse-item {
+                font-size: var(--verse-font-size, 19px);
+                line-height: 1.25;
+                margin-bottom: var(--verse-spacing);
+            }
+            .ref-header { font-size: 14px; padding: 0 6px; }
+            .book-container { padding: 0 10px 24px; }
+            .parallel-row,
+            .parallel-async-grid {
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .top-bar { gap: 3px; padding: 0 4px; }
+            .btn-ui, .lang-button {
+                width: 34px;
+                height: 34px;
+            }
+            #menuBtn { font-size: 28px; }
+            #prevBtn, #nextBtn { font-size: 18px; }
+            #searchBackBtn, #parallelBtn { font-size: 17px; }
+            #langBtn, #lang2Btn { font-size: 14px; }
+            .ref-header {
+                height: 34px;
+                line-height: 32px;
+                font-size: 12.5px;
+                padding: 0 4px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .top-bar { gap: 2px; padding: 0 3px; }
+            .btn-ui, .lang-button {
+                width: 30px;
+                height: 32px;
+            }
+            #menuBtn { font-size: 25px; }
+            #prevBtn, #nextBtn { font-size: 16px; }
+            #searchBackBtn, #parallelBtn { font-size: 15px; }
+            #langBtn, #lang2Btn { font-size: 12.5px; }
+            .ref-header {
+                height: 32px;
+                line-height: 30px;
+                font-size: 12px;
+                padding: 0 3px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-modal-backdrop { padding: 6px; }
+            .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
+            .nav-modal-header { padding: 7px 10px; }
+            .nav-modal-icon-btn { width: 32px; height: 32px; font-size: 16px; }
+            .nav-modal-title { font-size: 15px; }
+            .nav-modal-body { padding: 8px; }
+            .nav-section-label { font-size: 11px; margin: 0 0 5px; }
+            .nav-section-label.nt-label { margin-top: 8px; }
+            .nav-books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+            .nav-books-grid .nav-grid-btn {
+                min-height: 0;
+                height: clamp(30px, 4.8dvh, 40px);
+                font-size: clamp(14.5px, 4.2vw, 17.5px);
+                letter-spacing: -0.03em;
+                padding: 2px 1px;
+                border-radius: 6px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            .nav-num-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+            .nav-num-grid .nav-grid-btn { min-height: 38px; font-size: 14px; padding: 4px 2px; }
         }
     </style>
 </head>
 <body>
-    <script>
-      (function () {
-        try {
-          var q = (sessionStorage.getItem('lastSearchQuery') || '').trim();
-          if (sessionStorage.getItem('lastSearchResults') || q.length >= 2) {
-            document.body.classList.add('has-results');
-          }
-        } catch (e) {}
-      })();
-    </script>
-
     <div class="header">
         <div class="top-bar">
             <div class="app-menu-dropdown">
                 <button type="button" id="menuBtn" class="btn-ui" title="Меню" aria-haspopup="true" aria-expanded="false">&#8801;</button>
                 <div id="appMenu" class="app-menu" role="menu">
-                    <button type="button" id="copyRefsBtn" class="app-menu-btn" role="menuitem" title="Копіювати посилання до всіх знайдених віршів">Копіювати посилання</button>
                     <div id="fontSizeItem" class="app-menu-item-range" title="Розмір шрифту">
                         <div class="app-menu-range-row">
-                            <input type="range" id="fontSizeRange" min="14" max="40" value="19">
-                            <span id="fontSizeVal" class="app-menu-range-val">19</span>
+                            <input type="range" id="fontSizeRange" min="14" max="40" value="22">
+                            <span id="fontSizeVal" class="app-menu-range-val">22</span>
                         </div>
                     </div>
                     <button type="button" id="uiLangBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вибрати мову інтерфейсу">Мова інтерфейсу</button>
@@ -503,15 +756,23 @@ body::after {
                         <button type="button" class="app-menu-subbtn" data-uilang="es" role="menuitem">Español</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="pl" role="menuitem">Polski</button>
                     </div>
+                    <label id="syncParallelLabel" class="app-menu-item-check" for="syncParallelCheckbox" title="Синхронізувати тексти для паралельного читання">
+                        <span id="syncParallelText">Синхронізувати тексти</span>
+                        <input type="checkbox" id="syncParallelCheckbox" checked>
+                    </label>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
             </div>
-            <div id="resultCount" class="btn-ui" title="Очистити результати пошуку">0</div>
-            
-            <input type="text" id="searchInput" placeholder="Введи слово чи посилання..." autocomplete="off" autofocus>
+
+            <button type="button" id="prevBtn" class="btn-ui" title="Попередній розділ" aria-label="Попередній розділ">◄</button>
+            <button type="button" id="searchBackBtn" class="btn-ui" title="Пошук" aria-label="Пошук">🔍</button>
+
+            <div id="refHeader" class="btn-ui ref-header" title="Вибрати книгу, розділ і вірш"></div>
+
+            <button type="button" id="nextBtn" class="btn-ui" title="Наступний розділ" aria-label="Наступний розділ">►</button>
 
             <div class="lang-dropdown">
-                <button type="button" id="langToggle" class="lang-button" title="Змінити мову пошуку" aria-haspopup="true" aria-expanded="false">UA</button>
+                <button type="button" id="langBtn" class="lang-button" title="Змінити мову тексту" aria-haspopup="true" aria-expanded="false">UA</button>
                 <div id="langMenu" class="lang-menu" role="menu">
                     <button type="button" class="lang-option" data-lang="ukr" role="menuitem">Українська</button>
                     <button type="button" class="lang-option" data-lang="ru" role="menuitem">Русский</button>
@@ -520,53 +781,50 @@ body::after {
                     <button type="button" class="lang-option" data-lang="pl" role="menuitem">Polski</button>
                 </div>
             </div>
-            
-            <label style="display: flex;">
-                <input type="checkbox" id="exactMatch">
-                <span class="toggle-label" title="Точний пошук">📚</span>
-            </label>
 
-            <button type="button" id="openReaderBtn" class="btn-ui" title="Перейти до текстів Біблії" aria-label="Перейти до текстів Біблії">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M2 5.5C2 5.5 6 4 12 6.8C18 4 22 5.5 22 5.5V19C22 19 18 17.5 12 20.2C6 17.5 2 19 2 19V5.5Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M12 6.8V20.2" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M4.8 9.2C6.8 8.6 8.6 8.9 9.7 9.5M4.8 12.2C6.8 11.6 8.6 11.9 9.7 12.5M4.8 15.2C6.8 14.6 8.6 14.9 9.7 15.5" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>
-                    <path d="M19.2 9.2C17.2 8.6 15.4 8.9 14.3 9.5M19.2 12.2C17.2 11.6 15.4 11.9 14.3 12.5M19.2 15.2C17.2 14.6 15.4 14.9 14.3 15.5" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>
-                </svg>
-            </button>
+            <button type="button" id="parallelBtn" class="btn-ui" title="Паралельне читання" aria-label="Паралельне читання" aria-pressed="false">⇄</button>
+
+            <div class="lang-dropdown">
+                <button type="button" id="lang2Btn" class="lang-button" title="Змінити мову тексту" aria-haspopup="true" aria-expanded="false" aria-disabled="true" disabled>EN</button>
+                <div id="lang2Menu" class="lang-menu" role="menu">
+                    <button type="button" class="lang-option" data-lang="ukr" role="menuitem">Українська</button>
+                    <button type="button" class="lang-option" data-lang="ru" role="menuitem">Русский</button>
+                    <button type="button" class="lang-option" data-lang="en" role="menuitem">English</button>
+                    <button type="button" class="lang-option" data-lang="es" role="menuitem">Español</button>
+                    <button type="button" class="lang-option" data-lang="pl" role="menuitem">Polski</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="main-container">
-        <h1></h1>
-        <div id="results"></div>
+    <div class="book-container">
+        <div id="reader-layout"></div>
     </div>
 
-    <div id="installFooter" style="text-align: center; padding: 20px; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-        <button type="button" id="installAppBtn" style="display: none;">Встановити додаток</button>
-    </div>
-
-    <div id="installGuideModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 3000; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #ffffff; border-radius: 12px; max-width: 340px; width: 100%; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); font-family: Arial, sans-serif; color: #1a1a1a;">
-            <div id="installGuideTitle" style="font-size: 16px; font-weight: 600; margin-bottom: 10px;">Встановлення додатка</div>
-            <div id="installGuideBody" style="font-size: 14px; line-height: 1.45; margin-bottom: 14px;"></div>
-            <button type="button" id="closeInstallModalBtn" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
+    <div id="bibleNavModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <button type="button" id="navBackBtn" class="nav-modal-icon-btn hidden" aria-label="Назад">←</button>
+                <div id="navModalTitle" class="nav-modal-title"></div>
+                <button type="button" id="navCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="navModalBody" class="nav-modal-body"></div>
         </div>
     </div>
 
-    <div id="aboutModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 3000; align-items: center; justify-content: center; padding: 16px;">
-        <div style="background: #ffffff; border-radius: 12px; max-width: 360px; width: 100%; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); font-family: Arial, sans-serif; color: #1a1a1a;">
+    <div id="aboutModal" class="modal-overlay">
+        <div class="modal-card">
             <div id="aboutModalTitle" style="font-size: 16px; font-weight: 600; margin-bottom: 10px; text-align: center;">Про програму</div>
             <div id="aboutModalDesc" style="font-size: 14px; line-height: 1.45; margin-bottom: 12px; white-space: pre-line;"></div>
             <div id="aboutModalVersion" style="font-size: 13px; color: #555; margin-bottom: 16px; text-align: center;">Версія: <span id="aboutVersionVal">...</span></div>
             <div style="display: flex; gap: 8px;">
-                <button type="button" id="aboutUpdateBtn" style="flex: 1; padding: 8px 12px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Оновити</button>
+                <button type="button" id="aboutUpdateBtn" style="flex: 1; padding: 8px 12px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Оновити програму</button>
                 <button type="button" id="closeAboutModalBtn" style="flex: 1; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="reader.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
@@ -722,129 +980,9 @@ body::after {
               window.updateAboutUI(getActiveUILang());
             }
           }
-        } catch (e) {
-          if (!window.__appVersionText) {
-            console.log("Помилка отримання версії");
-          }
-        }
+        } catch (e) {}
       }
       displayVersion();
-
-      (function initPWAInstall() {
-        const installBtn = document.getElementById('installAppBtn');
-        const guideModal = document.getElementById('installGuideModal');
-        const guideTitle = document.getElementById('installGuideTitle');
-        const guideBody = document.getElementById('installGuideBody');
-        const closeBtn = document.getElementById('closeInstallModalBtn');
-        if (!installBtn) return;
-
-        const isStandalone =
-          window.matchMedia('(display-mode: standalone)').matches ||
-          window.navigator.standalone === true;
-        if (isStandalone) return;
-
-        const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-        const isInIframe = window.self !== window.top;
-
-        const INSTALL_I18N = {
-          ukr: {
-            btn: 'Встановити додаток',
-            close: 'Закрити',
-            iosTitle: 'Встановлення на iPhone / iPad',
-            iosBody: '1. Натисніть кнопку <strong>Поділитися</strong> на панелі Safari.<br>2. Прокрутіть вниз і оберіть <strong>На початковий екран</strong>.',
-            otherTitle: 'Встановлення додатка',
-            otherBody: isInIframe
-              ? '1. Відкрийте сторінку в окремій вкладці браузера.<br>2. Натисніть меню браузера (⋮) і оберіть <strong>Встановити додаток</strong> або <strong>Додати на головний екран</strong>.'
-              : '1. Відкрийте меню браузера (⋮).<br>2. Оберіть <strong>Встановити додаток</strong> або <strong>Додати на головний екран</strong>.'
-          },
-          ru: {
-            btn: 'Установить приложение',
-            close: 'Закрыть',
-            iosTitle: 'Установка на iPhone / iPad',
-            iosBody: '1. Нажмите кнопку <strong>Поделиться</strong> на панели Safari.<br>2. Прокрутите вниз и выберите <strong>На экран «Домой»</strong>.',
-            otherTitle: 'Установка приложения',
-            otherBody: isInIframe
-              ? '1. Откройте страницу в отдельной вкладке браузера.<br>2. Нажмите меню браузера (⋮) и выберите <strong>Установить приложение</strong> или <strong>Добавить на главный экран</strong>.'
-              : '1. Откройте меню браузера (⋮).<br>2. Выберите <strong>Установить приложение</strong> или <strong>Добавить на главный экран</strong>.'
-          },
-          en: {
-            btn: 'Install App',
-            close: 'Close',
-            iosTitle: 'Install on iPhone / iPad',
-            iosBody: '1. Tap the <strong>Share</strong> button in Safari toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.',
-            otherTitle: 'Install App',
-            otherBody: isInIframe
-              ? '1. Open this page in a standalone browser tab.<br>2. Open the browser menu (⋮) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.'
-              : '1. Open the browser menu (⋮).<br>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.'
-          },
-          es: {
-            btn: 'Instalar aplicación',
-            close: 'Cerrar',
-            iosTitle: 'Instalar en iPhone / iPad',
-            iosBody: '1. Pulsa el botón <strong>Compartir</strong> en la barra de Safari.<br>2. Desplázate y elige <strong>Añadir a pantalla de inicio</strong>.',
-            otherTitle: 'Instalar aplicación',
-            otherBody: isInIframe
-              ? '1. Abre esta página en una pestaña independiente del navegador.<br>2. Abre el menú del navegador (⋮) y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.'
-              : '1. Abre el menú del navegador (⋮).<br>2. Elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.'
-          },
-          pl: {
-            btn: 'Zainstaluj aplikację',
-            close: 'Zamknij',
-            iosTitle: 'Instalacja na iPhone / iPad',
-            iosBody: '1. Naciśnij przycisk <strong>Udostępnij</strong> w Safari.<br>2. Przewiń w dół i wybierz <strong>Do ekranu początkowego</strong>.',
-            otherTitle: 'Instalacja aplikacji',
-            otherBody: isInIframe
-              ? '1. Otwórz tę stronę w osobnej karcie przeglądarki.<br>2. Otwórz menu przeglądarki (⋮) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.'
-              : '1. Otwórz menu przeglądarki (⋮).<br>2. Wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.'
-          }
-        };
-
-        window.updateInstallUI = function(langCode) {
-          const t = INSTALL_I18N[langCode] || INSTALL_I18N.ukr;
-          installBtn.innerText = t.btn;
-          if (closeBtn) closeBtn.innerText = t.close;
-          if (guideTitle) guideTitle.innerText = isIOS ? t.iosTitle : t.otherTitle;
-          if (guideBody) guideBody.innerHTML = isIOS ? t.iosBody : t.otherBody;
-        };
-
-        window.updateInstallUI(getActiveUILang());
-
-        // Показуємо кнопку на початковому екрані (поки додаток не встановлено)
-        installBtn.style.display = 'inline-flex';
-
-        window.addEventListener('pwa-prompt-ready', () => {
-          installBtn.style.display = 'inline-flex';
-        });
-
-        window.addEventListener('appinstalled', () => {
-          window.__deferredInstallPrompt = null;
-          installBtn.style.display = 'none';
-        });
-
-        installBtn.addEventListener('click', async () => {
-          const deferredPrompt = window.__deferredInstallPrompt;
-          if (deferredPrompt) {
-            await deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-              installBtn.style.display = 'none';
-            }
-            window.__deferredInstallPrompt = null;
-          } else if (guideModal) {
-            window.updateInstallUI(getActiveUILang());
-            guideModal.style.display = 'flex';
-          }
-        });
-
-        if (closeBtn && guideModal) {
-          closeBtn.addEventListener('click', () => {
-            guideModal.style.display = 'none';
-          });
-          guideModal.addEventListener('click', (e) => {
-            if (e.target === guideModal) guideModal.style.display = 'none';
-          });
-        }
-      })();
     </script>
 </body>
 </html>

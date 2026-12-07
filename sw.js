@@ -1,10 +1,10 @@
-const CACHE_NAME = 'bible-searcher-v1.0205'; // версія
+const CACHE_NAME = 'bible-searcher-v1.0208';
 
 const CORE_ASSETS = [
   './',
   'index.html',
-  'reader.html',
   'reader.js',
+  'search.html',
   'script.js',
   'app.webmanifest.json',
   'icon192.png',
@@ -51,7 +51,6 @@ function ensureDataAssetsCached() {
   return dataCachingPromise;
 }
 
-// 1. Встановлення — кешуємо оболонку, щоб SW швидко встановився й одразу активувався
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -69,7 +68,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// 2. Активація (очищення старих версій, захоплення клієнтів і послідовне кешування всіх текстів у межах waitUntil)
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -87,14 +85,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 3. Стратегія кешування
 self.addEventListener('fetch', (event) => {
   if (!event.request.url.startsWith('http') || event.request.method !== 'GET') {
     return;
   }
 
   const url = new URL(event.request.url);
-  // Ніколи не перехоплюємо сам sw.js, щоб версія завжди перевірялась напряму
   if (url.pathname.endsWith('/sw.js')) {
     return;
   }
@@ -105,7 +101,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.js');
 
   if (isCodeOrPage) {
-    // Network-First із миттєвим fallback без мережі та таймаутом 3с для повільної мережі
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request, MATCH_OPTIONS);
@@ -148,23 +143,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First для великих JSON-файлів перекладів (оновлюються при зміні CACHE_NAME)
   if (isDataAsset(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cachedResponse = await cache.match(event.request, MATCH_OPTIONS);
       if (cachedResponse) return cachedResponse;
 
-      const networkResponse = await fetch(event.request);
-      if (networkResponse && networkResponse.ok) {
-        cache.put(url.origin + url.pathname, networkResponse.clone());
-      }
-      return networkResponse;
+      try {
+        const networkResponse = await fetch(event.request);
+        if (networkResponse && networkResponse.ok) {
+          cache.put(url.origin + url.pathname, networkResponse.clone());
+          return networkResponse;
+        }
+      } catch (e) {}
+      
+      return cachedResponse || new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
     })());
     return;
   }
 
-  // Stale-While-Revalidate для легких статичних ресурсів (іконки, фон, маніфест)
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.match(event.request, MATCH_OPTIONS).then((cachedResponse) => {
@@ -181,7 +178,6 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// 4. Події повідомлень (отримання версії та докешування текстів у фоні)
 self.addEventListener('message', (event) => {
   if (!event.data) return;
   if (event.data.action === 'getVersion' && event.source) {

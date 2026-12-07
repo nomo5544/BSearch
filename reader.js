@@ -1,13 +1,11 @@
-// 1. ОГОЛОШЕННЯ ЗМІННИХ ТА ЗБЕРЕЖЕННЯ ОСТАННЬОГО МІСЦЯ
-const urlParams = new URLSearchParams(window.location.search);
-let fullRef = decodeURIComponent(urlParams.get('ref') || "").replace(/\+/g, ' ');
-
+// 1. КОНФІГУРАЦІЯ МОВ ТА ЛОКАЛІЗАЦІЇ
 const LANG_CONFIG = {
     ukr: {
         label: 'UA',
         htmlLang: 'uk',
         readerTitle: '🕇 Біблія говорить',
         file: 'bibleTextUA.json',
+        firstChapterRef: 'Буття 1',
         notFound: 'Розділ не знайдено.',
         emptyFile: 'Файл перекладу порожній або відсутній.',
         loadError: 'Помилка завантаження тексту.',
@@ -17,6 +15,14 @@ const LANG_CONFIG = {
         nextTitle: 'Наступний розділ',
         searchTitle: 'Пошук',
         bibleLangTitle: 'Змінити мову тексту',
+        parallelTitle: 'Паралельне читання',
+        menuTitle: 'Меню',
+        fontSizeLabel: 'Розмір шрифту',
+        uiLangBtnText: 'Мова інтерфейсу',
+        uiLangTitle: 'Вибрати мову інтерфейсу',
+        syncParallelText: 'Синхронізувати тексти',
+        syncParallelTitle: 'Синхронізувати тексти для паралельного читання',
+        aboutBtnText: 'Про програму',
         backLabel: 'Назад',
         closeLabel: 'Закрити',
         navHint: 'Вибрати книгу, розділ і вірш',
@@ -29,6 +35,7 @@ const LANG_CONFIG = {
         htmlLang: 'ru',
         readerTitle: '🕇 Библия говорит',
         file: 'bibleTextRU.json',
+        firstChapterRef: 'Бытие 1',
         notFound: 'Глава не найдена.',
         emptyFile: 'Файл перевода пуст или отсутствует.',
         loadError: 'Ошибка загрузки текста.',
@@ -38,6 +45,14 @@ const LANG_CONFIG = {
         nextTitle: 'Следующая глава',
         searchTitle: 'Поиск',
         bibleLangTitle: 'Сменить язык текста',
+        parallelTitle: 'Параллельное чтение',
+        menuTitle: 'Меню',
+        fontSizeLabel: 'Размер шрифта',
+        uiLangBtnText: 'Язык интерфейса',
+        uiLangTitle: 'Выбрать язык интерфейса',
+        syncParallelText: 'Синхронизировать тексты',
+        syncParallelTitle: 'Синхронизировать тексты для параллельного чтения',
+        aboutBtnText: 'О программе',
         backLabel: 'Назад',
         closeLabel: 'Закрыть',
         navHint: 'Выбрать книгу, главу и стих',
@@ -50,6 +65,7 @@ const LANG_CONFIG = {
         htmlLang: 'en',
         readerTitle: '🕇 The Bible Speaks',
         file: 'bibleTextEN.json',
+        firstChapterRef: 'Genesis 1',
         notFound: 'Chapter not found.',
         emptyFile: 'Translation file is empty.',
         loadError: 'Error loading text.',
@@ -59,6 +75,14 @@ const LANG_CONFIG = {
         nextTitle: 'Next chapter',
         searchTitle: 'Search',
         bibleLangTitle: 'Change Bible language',
+        parallelTitle: 'Parallel reading',
+        menuTitle: 'Menu',
+        fontSizeLabel: 'Font size',
+        uiLangBtnText: 'Interface language',
+        uiLangTitle: 'Select interface language',
+        syncParallelText: 'Sync parallel texts',
+        syncParallelTitle: 'Synchronize texts for parallel reading',
+        aboutBtnText: 'About',
         backLabel: 'Back',
         closeLabel: 'Close',
         navHint: 'Select book, chapter, and verse',
@@ -71,6 +95,7 @@ const LANG_CONFIG = {
         htmlLang: 'es',
         readerTitle: '🕇 La Biblia habla',
         file: 'bibleTextES.json',
+        firstChapterRef: 'Génesis 1',
         notFound: 'Capítulo no encontrado.',
         emptyFile: 'El archivo de traducción está vacío.',
         loadError: 'Error al cargar el texto.',
@@ -80,6 +105,14 @@ const LANG_CONFIG = {
         nextTitle: 'Capítulo siguiente',
         searchTitle: 'Buscar',
         bibleLangTitle: 'Cambiar idioma del texto',
+        parallelTitle: 'Lectura paralela',
+        menuTitle: 'Menú',
+        fontSizeLabel: 'Tamaño de fuente',
+        uiLangBtnText: 'Idioma de interfaz',
+        uiLangTitle: 'Seleccionar idioma de interfaz',
+        syncParallelText: 'Sincronizar textos',
+        syncParallelTitle: 'Sincronizar textos para lectura paralela',
+        aboutBtnText: 'Acerca de',
         backLabel: 'Atrás',
         closeLabel: 'Cerrar',
         navHint: 'Elegir libro, capítulo y versículo',
@@ -92,6 +125,7 @@ const LANG_CONFIG = {
         htmlLang: 'pl',
         readerTitle: '🕇 Biblia mówi',
         file: 'bibleTextPL.json',
+        firstChapterRef: '1 Mojżeszowa – Rodzaju 1',
         notFound: 'Nie znaleziono rozdziału.',
         emptyFile: 'Plik tłumaczenia jest pusty.',
         loadError: 'Błąd ładowania tekstu.',
@@ -101,6 +135,14 @@ const LANG_CONFIG = {
         nextTitle: 'Następny rozdział',
         searchTitle: 'Szukaj',
         bibleLangTitle: 'Zmień język tekstu',
+        parallelTitle: 'Czytanie równoległe',
+        menuTitle: 'Menu',
+        fontSizeLabel: 'Rozmiar czcionki',
+        uiLangBtnText: 'Język interfejsu',
+        uiLangTitle: 'Wybierz język interfejsu',
+        syncParallelText: 'Synchronizuj teksty',
+        syncParallelTitle: 'Synchronizuj teksty do czytania równoległego',
+        aboutBtnText: 'O programie',
         backLabel: 'Wstecz',
         closeLabel: 'Zamknij',
         navHint: 'Wybierz księgę, rozdział i werset',
@@ -114,18 +156,6 @@ function normalizeLang(lang) {
     if (lang === 'rus') return 'ru';
     if (LANG_CONFIG[lang]) return lang;
     return 'ukr';
-}
-
-let currentLang = normalizeLang(urlParams.get('lang') || localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || 'ukr');
-const uiLang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
-let bibleData = null;
-const bibleDataCache = {};
-const bibleIndexCache = {};
-
-// Запам'ятовуємо розділ
-if (fullRef) {
-    localStorage.setItem('lastBibleRef', fullRef);
-    localStorage.setItem('lastBibleLang', currentLang);
 }
 
 const BOOKS = [
@@ -276,94 +306,128 @@ function getTranslatedBookName(name, toLang) {
     return (entry && entry[toLang]) ? entry[toLang] : name;
 }
 
-let bookName = "", chapterNum = "1", vStart = null, vEnd = null;
-function parseRef(refStr) {
-    fullRef = (refStr || '').trim();
-    bookName = "";
-    chapterNum = "1";
-    vStart = null;
-    vEnd = null;
-    const match = fullRef.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
-    if (match) {
-        bookName = match[1];
-        chapterNum = match[2];
-        vStart = match[3] ? parseInt(match[3], 10) : null;
-        vEnd = match[4] ? parseInt(match[4], 10) : vStart;
+function parseRefString(refStr) {
+    const clean = (refStr || '').trim();
+    const match = clean.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
+    if (!match) {
+        return { fullRef: clean, bookName: '', chapterNum: '1', vStart: null, vEnd: null };
+    }
+    const vStart = match[3] ? parseInt(match[3], 10) : null;
+    const vEnd = match[4] ? parseInt(match[4], 10) : vStart;
+    return {
+        fullRef: clean,
+        bookName: match[1],
+        chapterNum: match[2],
+        vStart,
+        vEnd
+    };
+}
+
+// 2. СТАН ДОДАТКА ТА ЗБЕРЕЖЕННЯ ПОЗИЦІЇ
+const urlParams = new URLSearchParams(window.location.search);
+const hasUrlRef = urlParams.has('ref') && urlParams.get('ref').trim() !== '';
+const rawUrlRef = hasUrlRef ? decodeURIComponent(urlParams.get('ref')).replace(/\+/g, ' ').trim() : '';
+
+let currentLang = normalizeLang(
+    (hasUrlRef && urlParams.get('lang')) ||
+    localStorage.getItem('lastBibleLang') ||
+    localStorage.getItem('selectedLang') ||
+    'ukr'
+);
+window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+
+let parallelMode = localStorage.getItem('parallelMode') === '1';
+let syncParallel = localStorage.getItem('syncParallel') !== '0';
+let parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+
+let fullRef = rawUrlRef || localStorage.getItem('lastBibleRef') || LANG_CONFIG[currentLang].firstChapterRef;
+let parsedMain = parseRefString(fullRef);
+if (!parsedMain.bookName) {
+    fullRef = LANG_CONFIG[currentLang].firstChapterRef;
+    parsedMain = parseRefString(fullRef);
+}
+
+// Переконуємося, що книга відповідає мові перекладу
+const alignedBook1 = getTranslatedBookName(parsedMain.bookName, currentLang);
+if (alignedBook1 && alignedBook1 !== parsedMain.bookName) {
+    const vPart = parsedMain.vStart !== null
+        ? `:${parsedMain.vStart}${parsedMain.vEnd !== parsedMain.vStart ? '-' + parsedMain.vEnd : ''}`
+        : '';
+    fullRef = `${alignedBook1} ${parsedMain.chapterNum}${vPart}`;
+    parsedMain = parseRefString(fullRef);
+}
+
+let bookName = parsedMain.bookName;
+let chapterNum = parsedMain.chapterNum;
+let vStart = parsedMain.vStart;
+let vEnd = parsedMain.vEnd;
+
+if (hasUrlRef) {
+    localStorage.setItem('lastBibleRef', fullRef);
+    localStorage.setItem('lastBibleLang', currentLang);
+    localStorage.setItem('lastBibleScroll', '0');
+} else {
+    localStorage.setItem('lastBibleRef', fullRef);
+    localStorage.setItem('lastBibleLang', currentLang);
+}
+
+let parallelRef = localStorage.getItem('parallelRef') || '';
+if (!parallelRef || !parseRefString(parallelRef).bookName) {
+    parallelRef = `${getTranslatedBookName(bookName, parallelLang)} ${chapterNum}`;
+    localStorage.setItem('parallelRef', parallelRef);
+} else {
+    const p2Parsed = parseRefString(parallelRef);
+    const p2Aligned = getTranslatedBookName(p2Parsed.bookName, parallelLang);
+    if (p2Aligned && p2Aligned !== p2Parsed.bookName) {
+        parallelRef = `${p2Aligned} ${p2Parsed.chapterNum}`;
+        localStorage.setItem('parallelRef', parallelRef);
     }
 }
-parseRef(fullRef);
 
-let copiedNoticeTimer = null;
-function showCopiedNotice(message) {
-    const header = document.getElementById('refHeader');
-    if (!header) return;
-    clearTimeout(copiedNoticeTimer);
-    header.innerText = message;
-    copiedNoticeTimer = setTimeout(() => {
-        copiedNoticeTimer = null;
-        header.innerText = bookName ? `${bookName} ${chapterNum}` : '';
-    }, 1500);
-}
+const bibleDataCache = {};
+const bibleIndexCache = {};
+const bibleLoadPromises = {};
 
-async function shareVerse(text, ref) {
-    const uiCfg = LANG_CONFIG[uiLang];
-    const shareText = `«${text}» (${ref})\n\n`;
-    if (navigator.share) {
-        try { await navigator.share({ title: uiCfg.shareTitle, text: shareText }); }
-        catch (err) { console.log("Скасовано"); }
-    } else {
-        try {
-            await navigator.clipboard.writeText(shareText);
-            showCopiedNotice(uiCfg.copied);
-        } catch (err) { console.error("Помилка копіювання"); }
+// 3. ЕЛЕМЕНТИ DOM
+const readerLayoutEl = document.getElementById('reader-layout');
+const refHeaderEl = document.getElementById('refHeader');
+const menuBtn = document.getElementById('menuBtn');
+const appMenu = document.getElementById('appMenu');
+const fontSizeItem = document.getElementById('fontSizeItem');
+const fontSizeRange = document.getElementById('fontSizeRange');
+const fontSizeVal = document.getElementById('fontSizeVal');
+const uiLangBtn = document.getElementById('uiLangBtn');
+const uiLangList = document.getElementById('uiLangList');
+const syncParallelLabel = document.getElementById('syncParallelLabel');
+const syncParallelText = document.getElementById('syncParallelText');
+const syncParallelCheckbox = document.getElementById('syncParallelCheckbox');
+const aboutBtn = document.getElementById('aboutBtn');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const searchBackBtn = document.getElementById('searchBackBtn');
+const langBtn = document.getElementById('langBtn');
+const langMenu = document.getElementById('langMenu');
+const parallelBtn = document.getElementById('parallelBtn');
+const lang2Btn = document.getElementById('lang2Btn');
+const lang2Menu = document.getElementById('lang2Menu');
+
+const navModal = document.getElementById('bibleNavModal');
+const navBackBtn = document.getElementById('navBackBtn');
+const navCloseBtn = document.getElementById('navCloseBtn');
+const navModalTitle = document.getElementById('navModalTitle');
+const navModalBody = document.getElementById('navModalBody');
+
+// 4. КЕШУВАННЯ ТА ІНДЕКСАЦІЯ ПЕРЕКЛАДІВ
+function ensureBibleData(langCode) {
+    const lang = normalizeLang(langCode);
+    if (bibleDataCache[lang]) {
+        return Promise.resolve(bibleDataCache[lang]);
     }
-}
-
-function applyReaderUILanguage() {
-    const uiCfg = LANG_CONFIG[uiLang];
-    document.documentElement.lang = uiCfg.htmlLang;
-    document.title = uiCfg.readerTitle;
-    const prevEl = document.getElementById('prevBtn');
-    const nextEl = document.getElementById('nextBtn');
-    const searchEl = document.getElementById('searchBackBtn');
-    const langEl = document.getElementById('langBtn');
-    const backEl = document.getElementById('navBackBtn');
-    const closeEl = document.getElementById('navCloseBtn');
-    if (prevEl) { prevEl.title = uiCfg.prevTitle; prevEl.setAttribute('aria-label', uiCfg.prevTitle); }
-    if (nextEl) { nextEl.title = uiCfg.nextTitle; nextEl.setAttribute('aria-label', uiCfg.nextTitle); }
-    if (searchEl) { searchEl.title = uiCfg.searchTitle; searchEl.setAttribute('aria-label', uiCfg.searchTitle); }
-    if (langEl) langEl.title = uiCfg.bibleLangTitle;
-    if (backEl) { backEl.title = uiCfg.backLabel; backEl.setAttribute('aria-label', uiCfg.backLabel); }
-    if (closeEl) { closeEl.title = uiCfg.closeLabel; closeEl.setAttribute('aria-label', uiCfg.closeLabel); }
-}
-
-function syncLangControls() {
-    const cfg = LANG_CONFIG[currentLang];
-    const btn = document.getElementById('langBtn');
-    const menu = document.getElementById('langMenu');
-    if (btn) btn.innerText = cfg.label;
-    if (menu) {
-        menu.querySelectorAll('.lang-option').forEach(opt => {
-            opt.classList.toggle('active', opt.dataset.lang === currentLang);
-        });
+    if (bibleLoadPromises[lang]) {
+        return bibleLoadPromises[lang];
     }
-}
-
-function loadBible() {
-    const targetLang = currentLang;
-    const cfg = LANG_CONFIG[targetLang];
-    const uiCfg = LANG_CONFIG[uiLang];
-    applyReaderUILanguage();
-    syncLangControls();
-
-    if (bibleDataCache[targetLang]) {
-        bibleData = bibleDataCache[targetLang];
-        cachedBibleIndex = bibleIndexCache[targetLang] || null;
-        renderContent();
-        return;
-    }
-
-    fetch(cfg.file)
+    const cfg = LANG_CONFIG[lang];
+    bibleLoadPromises[lang] = fetch(cfg.file)
         .then(r => {
             if (r.status === 404) return '';
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -372,245 +436,24 @@ function loadBible() {
         .then(raw => {
             const trimmed = (raw || '').trim();
             const parsed = trimmed ? JSON.parse(trimmed) : {};
-            bibleDataCache[targetLang] = parsed;
-            if (currentLang !== targetLang) return;
-            bibleData = parsed;
-            cachedBibleIndex = bibleIndexCache[targetLang] || null;
-            renderContent();
+            bibleDataCache[lang] = parsed;
+            delete bibleLoadPromises[lang];
+            return parsed;
         })
         .catch(err => {
-            console.error("Помилка:", err);
-            const layout = document.getElementById('reader-layout');
-            if (layout) layout.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.6;">${uiCfg.loadError}</div>`;
+            delete bibleLoadPromises[lang];
+            throw err;
         });
+    return bibleLoadPromises[lang];
 }
 
-function openRefInPlace(nextRef, nextLang, pushHistory) {
-    const targetLang = normalizeLang(nextLang || currentLang);
-    parseRef(nextRef);
-    currentLang = targetLang;
-    if (fullRef) {
-        localStorage.setItem('lastBibleRef', fullRef);
-        localStorage.setItem('lastBibleLang', currentLang);
-    }
-    if (pushHistory) {
-        const nextUrl = `reader.html?ref=${encodeURIComponent(fullRef)}&lang=${currentLang}`;
-        history.pushState({ ref: fullRef, lang: currentLang }, '', nextUrl);
-    }
-    if (vStart === null) {
-        window.scrollTo(0, 0);
-    }
-    loadBible();
-}
-
-window.addEventListener('popstate', () => {
-    const params = new URLSearchParams(window.location.search);
-    const refParam = decodeURIComponent(params.get('ref') || "").replace(/\+/g, ' ');
-    const langParam = params.get('lang') || currentLang;
-    if (isNavModalOpen()) closeNavModal();
-    closeLangMenu();
-    openRefInPlace(refParam, langParam, false);
-});
-
-const readerLayoutEl = document.getElementById('reader-layout');
-if (readerLayoutEl) {
-    let pressTimer = null;
-    let activePressEl = null;
-    let pressStartX = 0;
-    let pressStartY = 0;
-
-    const cancelVersePress = () => {
-        if (pressTimer) {
-            clearTimeout(pressTimer);
-            pressTimer = null;
-        }
-        if (activePressEl) {
-            activePressEl.classList.remove('pressing');
-            activePressEl = null;
-        }
-    };
-
-    const startVersePress = (e) => {
-        const item = e.target.closest('.verse-item');
-        if (!item || !readerLayoutEl.contains(item)) return;
-        cancelVersePress();
-        activePressEl = item;
-        if (e.touches && e.touches[0]) {
-            pressStartX = e.touches[0].clientX;
-            pressStartY = e.touches[0].clientY;
-        }
-        item.classList.add('pressing');
-        pressTimer = setTimeout(() => {
-            pressTimer = null;
-            const key = item.dataset.key;
-            const vNum = item.dataset.vnum;
-            if (navigator.vibrate) navigator.vibrate(40);
-            item.classList.replace('pressing', 'shared-flash');
-            activePressEl = null;
-            if (key && bibleData && bibleData[key]) {
-                shareVerse(bibleData[key], `${bookName} ${chapterNum}:${vNum}`);
-            }
-            setTimeout(() => item.classList.remove('shared-flash'), 1000);
-        }, 800);
-    };
-
-    readerLayoutEl.addEventListener('touchstart', startVersePress, { passive: true });
-    readerLayoutEl.addEventListener('touchmove', (e) => {
-        if (!activePressEl || !e.touches || !e.touches[0]) return;
-        if (Math.abs(e.touches[0].clientX - pressStartX) > 10 || Math.abs(e.touches[0].clientY - pressStartY) > 10) {
-            cancelVersePress();
-        }
-    }, { passive: true });
-    readerLayoutEl.addEventListener('touchend', cancelVersePress, { passive: true });
-    readerLayoutEl.addEventListener('touchcancel', cancelVersePress, { passive: true });
-    readerLayoutEl.addEventListener('mousedown', startVersePress);
-    readerLayoutEl.addEventListener('mouseup', cancelVersePress);
-    readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
-}
-
-function renderContent() {
-    const uiCfg = LANG_CONFIG[uiLang];
-    const layout = document.getElementById('reader-layout');
-    const refHeader = document.getElementById('refHeader');
-    if (!layout || !bibleData) return;
-
-    clearTimeout(copiedNoticeTimer);
-    copiedNoticeTimer = null;
-
-    layout.style.transform = "none";
-    layout.style.opacity = "1";
-    layout.classList.remove('no-transition');
-
-    layout.textContent = "";
-    if (refHeader) {
-        refHeader.innerText = bookName ? `${bookName} ${chapterNum}` : '';
-        refHeader.title = uiCfg.navHint;
-    }
-
-    if (Object.keys(bibleData).length === 0) {
-        layout.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.6;">${uiCfg.emptyFile}</div>`;
-        return;
-    }
-
-    const index = getBibleIndex();
-    const chapMap = bookName ? index.get(bookName) : null;
-    const chapInt = parseInt(chapterNum, 10);
-    const verses = chapMap ? chapMap.get(chapInt) : null;
-
-    if (!verses || verses.length === 0) {
-        layout.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.5;">${uiCfg.notFound}</div>`;
-        return;
-    }
-
-    if (vStart !== null) {
-        layout.style.visibility = "hidden";
-    }
-
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < verses.length; i++) {
-        const vNum = verses[i];
-        const key = `${bookName} ${chapterNum}:${vNum}`;
-        const text = bibleData[key];
-        if (text === undefined) continue;
-
-        const isHighlighted = vStart !== null && (vNum >= vStart && vNum <= vEnd);
-
-        const div = document.createElement('div');
-        div.className = isHighlighted ? 'verse-item highlight' : 'verse-item';
-        div.dataset.key = key;
-        div.dataset.vnum = vNum;
-        if (vStart !== null && vNum === vStart) div.id = "target";
-
-        const spanNum = document.createElement('span');
-        spanNum.className = 'verse-num';
-        spanNum.textContent = vNum;
-
-        div.appendChild(spanNum);
-        div.appendChild(document.createTextNode(" " + text));
-        fragment.appendChild(div);
-    }
-    layout.appendChild(fragment);
-
-    if (vStart !== null) {
-        const el = document.getElementById('target');
-        if (el) {
-            const rect = el.getBoundingClientRect();
-            const headerOffset = 57;
-            const availableHeight = window.innerHeight - headerOffset;
-            const targetY = rect.top + window.scrollY - headerOffset - Math.max(12, (availableHeight - rect.height) / 2);
-            window.scrollTo(0, Math.max(0, targetY));
-        }
-        layout.style.visibility = "visible";
-    }
-}
-
-// --- НАВІГАЦІЯ ТА КНОПКИ ---
-function navigate(step) {
-    if (!bookName) return;
-    const nextChap = parseInt(chapterNum, 10) + step;
-    if (nextChap < 1) return;
-    openRefInPlace(`${bookName} ${nextChap}`, currentLang, true);
-}
-
-const langBtn = document.getElementById('langBtn');
-const langMenu = document.getElementById('langMenu');
-
-function closeLangMenu() {
-    if (langMenu) langMenu.classList.remove('open');
-    if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
-}
-
-if (langBtn && langMenu) {
-    langBtn.onclick = (e) => {
-        e.stopPropagation();
-        const isOpen = langMenu.classList.toggle('open');
-        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    };
-
-    langMenu.querySelectorAll('.lang-option').forEach(opt => {
-        opt.onclick = (e) => {
-            e.stopPropagation();
-            const nextLang = normalizeLang(opt.dataset.lang);
-            closeLangMenu();
-            if (nextLang === currentLang) return;
-            const translatedBook = getTranslatedBookName(bookName, nextLang);
-            const versePart = vStart ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : "";
-            openRefInPlace(`${translatedBook} ${chapterNum}${versePart}`, nextLang, true);
-        };
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!langMenu.contains(e.target) && e.target !== langBtn) {
-            closeLangMenu();
-        }
-    });
-}
-
-// --- ДІАЛОГОВЕ ВІКНО ПЕРЕХОДУ ПО КНИГАХ, РОЗДІЛАХ І ВІРШАХ ---
-const refHeaderEl = document.getElementById('refHeader');
-const navModal = document.getElementById('bibleNavModal');
-const navBackBtn = document.getElementById('navBackBtn');
-const navCloseBtn = document.getElementById('navCloseBtn');
-const navModalTitle = document.getElementById('navModalTitle');
-const navModalBody = document.getElementById('navModalBody');
-
-let cachedBibleIndex = null;
-const navState = {
-    step: 'books',
-    book: null,
-    bookLabel: null,
-    chapter: null
-};
-
-function getBibleIndex() {
-    if (bibleIndexCache[currentLang]) {
-        cachedBibleIndex = bibleIndexCache[currentLang];
-        return cachedBibleIndex;
-    }
+function getBibleIndexFor(langCode, data) {
+    const lang = normalizeLang(langCode);
+    if (bibleIndexCache[lang]) return bibleIndexCache[lang];
     const index = new Map();
-    if (!bibleData) return index;
+    if (!data) return index;
 
-    const keys = Object.keys(bibleData);
+    const keys = Object.keys(data);
     for (let i = 0; i < keys.length; i++) {
         const key = keys[i];
         const colonIdx = key.lastIndexOf(':');
@@ -642,10 +485,679 @@ function getBibleIndex() {
         }
     }
 
-    bibleIndexCache[currentLang] = index;
-    cachedBibleIndex = index;
+    bibleIndexCache[lang] = index;
     return index;
 }
+
+// 5. РОЗМІР ШРИФТУ
+function applyReaderFontSize(size) {
+    const clamped = Math.min(40, Math.max(14, parseInt(size, 10) || 22));
+    document.documentElement.style.setProperty('--verse-font-size', clamped + 'px');
+    if (fontSizeRange) fontSizeRange.value = String(clamped);
+    if (fontSizeVal) fontSizeVal.textContent = String(clamped);
+}
+
+if (fontSizeRange) {
+    const defaultSize = window.innerWidth <= 768 ? '19' : '22';
+    const savedSize = localStorage.getItem('readerFontSize') || defaultSize;
+    applyReaderFontSize(savedSize);
+    fontSizeRange.oninput = () => {
+        applyReaderFontSize(fontSizeRange.value);
+    };
+    fontSizeRange.onchange = () => {
+        localStorage.setItem('readerFontSize', fontSizeRange.value);
+    };
+}
+
+// 6. ЛОКАЛІЗАЦІЯ ІНТЕРФЕЙСУ
+function applyReaderUILanguage(uiCode) {
+    const normalizedUI = normalizeLang(uiCode);
+    window.currentUILang = normalizedUI;
+    const uiCfg = LANG_CONFIG[normalizedUI] || LANG_CONFIG.ukr;
+
+    document.documentElement.lang = uiCfg.htmlLang;
+    document.title = uiCfg.readerTitle;
+
+    if (menuBtn) menuBtn.title = uiCfg.menuTitle;
+    if (prevBtn) { prevBtn.title = uiCfg.prevTitle; prevBtn.setAttribute('aria-label', uiCfg.prevTitle); }
+    if (nextBtn) { nextBtn.title = uiCfg.nextTitle; nextBtn.setAttribute('aria-label', uiCfg.nextTitle); }
+    if (searchBackBtn) { searchBackBtn.title = uiCfg.searchTitle; searchBackBtn.setAttribute('aria-label', uiCfg.searchTitle); }
+    if (langBtn) langBtn.title = uiCfg.bibleLangTitle;
+    if (lang2Btn) lang2Btn.title = uiCfg.bibleLangTitle;
+    if (parallelBtn) {
+        parallelBtn.title = uiCfg.parallelTitle;
+        parallelBtn.setAttribute('aria-label', uiCfg.parallelTitle);
+    }
+    if (refHeaderEl) refHeaderEl.title = uiCfg.navHint;
+    if (fontSizeItem) fontSizeItem.title = uiCfg.fontSizeLabel;
+    if (uiLangBtn) {
+        uiLangBtn.innerText = uiCfg.uiLangBtnText;
+        uiLangBtn.title = uiCfg.uiLangTitle;
+    }
+    if (uiLangList) {
+        uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.uilang === normalizedUI);
+        });
+    }
+    if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
+    if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
+    if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
+    if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
+    if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+
+    if (typeof window.updateAboutUI === 'function') {
+        window.updateAboutUI(normalizedUI);
+    }
+}
+
+function syncLangControls() {
+    const cfg1 = LANG_CONFIG[currentLang];
+    const cfg2 = LANG_CONFIG[parallelLang];
+    if (langBtn) langBtn.innerText = cfg1.label;
+    if (lang2Btn) lang2Btn.innerText = cfg2.label;
+
+    if (langMenu) {
+        langMenu.querySelectorAll('.lang-option').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.lang === currentLang);
+        });
+    }
+    if (lang2Menu) {
+        lang2Menu.querySelectorAll('.lang-option').forEach(opt => {
+            opt.classList.toggle('active', opt.dataset.lang === parallelLang);
+        });
+    }
+}
+
+function syncParallelUIState() {
+    document.body.classList.toggle('parallel-mode', parallelMode);
+    if (parallelBtn) {
+        parallelBtn.classList.toggle('active', parallelMode);
+        parallelBtn.setAttribute('aria-pressed', parallelMode ? 'true' : 'false');
+    }
+    if (lang2Btn) {
+        lang2Btn.disabled = !parallelMode;
+        lang2Btn.setAttribute('aria-disabled', parallelMode ? 'false' : 'true');
+        if (!parallelMode) {
+            lang2Btn.setAttribute('aria-expanded', 'false');
+        }
+    }
+    if (!parallelMode && lang2Menu) {
+        lang2Menu.classList.remove('open');
+    }
+    if (syncParallelCheckbox) {
+        syncParallelCheckbox.checked = syncParallel;
+    }
+}
+
+// 7. ПОДІЛИТИСЯ / СКОПІЮВАТИ ВІРШ ПО ДОВГОМУ НАТИСКАННЮ
+let copiedNoticeTimer = null;
+function showCopiedNotice(message) {
+    if (!refHeaderEl) return;
+    clearTimeout(copiedNoticeTimer);
+    refHeaderEl.innerText = message;
+    copiedNoticeTimer = setTimeout(() => {
+        copiedNoticeTimer = null;
+        refHeaderEl.innerText = bookName ? `${bookName} ${chapterNum}` : '';
+    }, 1500);
+}
+
+async function shareVerse(text, ref) {
+    const uiCfg = LANG_CONFIG[window.currentUILang];
+    const shareText = `«${text}» (${ref})\n\n`;
+    if (navigator.share) {
+        try { await navigator.share({ title: uiCfg.shareTitle, text: shareText }); }
+        catch (err) {}
+    } else {
+        try {
+            await navigator.clipboard.writeText(shareText);
+            showCopiedNotice(uiCfg.copied);
+        } catch (err) {}
+    }
+}
+
+if (readerLayoutEl) {
+    let pressTimer = null;
+    let activePressEl = null;
+    let pressStartX = 0;
+    let pressStartY = 0;
+
+    const cancelVersePress = () => {
+        if (pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+        }
+        if (activePressEl) {
+            activePressEl.classList.remove('pressing');
+            activePressEl = null;
+        }
+    };
+
+    const startVersePress = (e) => {
+        const item = e.target.closest('.verse-item');
+        if (!item || !readerLayoutEl.contains(item)) return;
+        cancelVersePress();
+        activePressEl = item;
+        if (e.touches && e.touches[0]) {
+            pressStartX = e.touches[0].clientX;
+            pressStartY = e.touches[0].clientY;
+        }
+        item.classList.add('pressing');
+        pressTimer = setTimeout(() => {
+            pressTimer = null;
+            const key = item.dataset.key;
+            const vNum = item.dataset.vnum;
+            const itemLang = item.dataset.lang || currentLang;
+            const itemBook = item.dataset.book || bookName;
+            const itemChap = item.dataset.chap || chapterNum;
+            const data = bibleDataCache[itemLang];
+            if (navigator.vibrate) navigator.vibrate(40);
+            item.classList.replace('pressing', 'shared-flash');
+            activePressEl = null;
+            if (key && data && data[key]) {
+                shareVerse(data[key], `${itemBook} ${itemChap}:${vNum}`);
+            }
+            setTimeout(() => item.classList.remove('shared-flash'), 1000);
+        }, 800);
+    };
+
+    readerLayoutEl.addEventListener('touchstart', startVersePress, { passive: true });
+    readerLayoutEl.addEventListener('touchmove', (e) => {
+        if (!activePressEl || !e.touches || !e.touches[0]) return;
+        if (Math.abs(e.touches[0].clientX - pressStartX) > 10 || Math.abs(e.touches[0].clientY - pressStartY) > 10) {
+            cancelVersePress();
+        }
+    }, { passive: true });
+    readerLayoutEl.addEventListener('touchend', cancelVersePress, { passive: true });
+    readerLayoutEl.addEventListener('touchcancel', cancelVersePress, { passive: true });
+    readerLayoutEl.addEventListener('mousedown', startVersePress);
+    readerLayoutEl.addEventListener('mouseup', cancelVersePress);
+    readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
+}
+
+// 8. ПОБУДОВА ЕЛЕМЕНТІВ ВІРШІВ ТА РЕНДЕР
+function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted, isTarget) {
+    const div = document.createElement('div');
+    div.className = isHighlighted ? 'verse-item highlight' : 'verse-item';
+    div.dataset.key = `${bName} ${chapStr}:${vNum}`;
+    div.dataset.vnum = String(vNum);
+    div.dataset.lang = langCode;
+    div.dataset.book = bName;
+    div.dataset.chap = chapStr;
+    if (isTarget) div.id = 'target';
+
+    const spanNum = document.createElement('span');
+    spanNum.className = 'verse-num';
+    spanNum.textContent = vNum;
+
+    div.appendChild(spanNum);
+    div.appendChild(document.createTextNode(' ' + text));
+    return div;
+}
+
+function buildSinglePaneContent(container, langCode, bName, chapStr, highlightStart, highlightEnd, markTarget) {
+    const uiCfg = LANG_CONFIG[window.currentUILang];
+    const data = bibleDataCache[langCode];
+    if (!data || Object.keys(data).length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.6;">${uiCfg.emptyFile}</div>`;
+        return;
+    }
+    const index = getBibleIndexFor(langCode, data);
+    const chapMap = bName ? index.get(bName) : null;
+    const chapInt = parseInt(chapStr, 10);
+    const verses = chapMap ? chapMap.get(chapInt) : null;
+
+    if (!verses || verses.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.5;">${uiCfg.notFound}</div>`;
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < verses.length; i++) {
+        const vNum = verses[i];
+        const key = `${bName} ${chapStr}:${vNum}`;
+        const text = data[key];
+        if (text === undefined) continue;
+        const isHighlighted = highlightStart !== null && vNum >= highlightStart && vNum <= highlightEnd;
+        const isTarget = markTarget && highlightStart !== null && vNum === highlightStart;
+        fragment.appendChild(createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted, isTarget));
+    }
+    container.appendChild(fragment);
+}
+
+let renderRequestToken = 0;
+let scrollSaveTimer = null;
+
+function saveCurrentScroll() {
+    if (vStart !== null) return;
+    if (parallelMode && !syncParallel) {
+        const p1 = document.getElementById('parallelPane1');
+        if (p1) localStorage.setItem('lastBibleScroll', String(Math.round(p1.scrollTop)));
+        return;
+    }
+    const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
+    localStorage.setItem('lastBibleScroll', String(y));
+}
+
+window.addEventListener('scroll', () => {
+    if (parallelMode && !syncParallel) return;
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
+}, { passive: true });
+
+window.addEventListener('pagehide', saveCurrentScroll);
+
+function renderAll() {
+    const token = ++renderRequestToken;
+    const uiCfg = LANG_CONFIG[window.currentUILang];
+
+    applyReaderUILanguage(window.currentUILang);
+    syncLangControls();
+    syncParallelUIState();
+
+    clearTimeout(copiedNoticeTimer);
+    copiedNoticeTimer = null;
+    if (refHeaderEl) {
+        refHeaderEl.innerText = bookName ? `${bookName} ${chapterNum}` : '';
+    }
+
+    const tasks = [ensureBibleData(currentLang)];
+    if (parallelMode) {
+        tasks.push(ensureBibleData(parallelLang));
+    }
+
+    Promise.all(tasks)
+        .then(() => {
+            if (token !== renderRequestToken || !readerLayoutEl) return;
+
+            readerLayoutEl.textContent = '';
+
+            if (!parallelMode) {
+                if (vStart !== null) {
+                    readerLayoutEl.style.visibility = 'hidden';
+                }
+                buildSinglePaneContent(readerLayoutEl, currentLang, bookName, chapterNum, vStart, vEnd, true);
+
+                if (vStart !== null) {
+                    const el = document.getElementById('target');
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        const headerOffset = 57;
+                        const availableHeight = window.innerHeight - headerOffset;
+                        const targetY = rect.top + window.scrollY - headerOffset - Math.max(12, (availableHeight - rect.height) / 2);
+                        window.scrollTo(0, Math.max(0, targetY));
+                    }
+                    readerLayoutEl.style.visibility = 'visible';
+                } else {
+                    const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                    if (savedScroll > 0) {
+                        window.scrollTo(0, savedScroll);
+                        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+                    }
+                }
+                return;
+            }
+
+            // Паралельний режим
+            const data1 = bibleDataCache[currentLang] || {};
+            const data2 = bibleDataCache[parallelLang] || {};
+
+            if (syncParallel) {
+                const book2 = getTranslatedBookName(bookName, parallelLang);
+
+                const index1 = getBibleIndexFor(currentLang, data1);
+                const index2 = getBibleIndexFor(parallelLang, data2);
+                const chapInt = parseInt(chapterNum, 10);
+                const verses1 = (bookName && index1.get(bookName)?.get(chapInt)) || [];
+                const verses2 = (book2 && index2.get(book2)?.get(chapInt)) || [];
+
+                if (verses1.length === 0 && verses2.length === 0) {
+                    readerLayoutEl.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.5;">${uiCfg.notFound}</div>`;
+                    return;
+                }
+
+                const verseSet = new Set();
+                for (let i = 0; i < verses1.length; i++) verseSet.add(verses1[i]);
+                for (let i = 0; i < verses2.length; i++) verseSet.add(verses2[i]);
+                const allVerses = Array.from(verseSet).sort((a, b) => a - b);
+
+                if (vStart !== null) readerLayoutEl.style.visibility = 'hidden';
+
+                const syncGrid = document.createElement('div');
+                syncGrid.className = 'parallel-sync-grid';
+
+                for (let i = 0; i < allVerses.length; i++) {
+                    const vNum = allVerses[i];
+                    const row = document.createElement('div');
+                    row.className = 'parallel-row';
+
+                    const key1 = `${bookName} ${chapterNum}:${vNum}`;
+                    const text1 = data1[key1];
+                    const isHighlighted = vStart !== null && vNum >= vStart && vNum <= vEnd;
+                    const isTarget = vStart !== null && vNum === vStart;
+
+                    if (text1 !== undefined) {
+                        row.appendChild(createVerseElement(currentLang, bookName, chapterNum, vNum, text1, isHighlighted, isTarget));
+                    } else {
+                        const emptyLeft = document.createElement('div');
+                        emptyLeft.className = 'verse-item';
+                        row.appendChild(emptyLeft);
+                    }
+
+                    const key2 = `${book2} ${chapterNum}:${vNum}`;
+                    const text2 = data2[key2];
+                    if (text2 !== undefined) {
+                        row.appendChild(createVerseElement(parallelLang, book2, chapterNum, vNum, text2, isHighlighted, false));
+                    } else {
+                        const emptyRight = document.createElement('div');
+                        emptyRight.className = 'verse-item';
+                        row.appendChild(emptyRight);
+                    }
+
+                    syncGrid.appendChild(row);
+                }
+
+                readerLayoutEl.appendChild(syncGrid);
+
+                if (vStart !== null) {
+                    const el = document.getElementById('target');
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        const headerOffset = 57;
+                        const availableHeight = window.innerHeight - headerOffset;
+                        const targetY = rect.top + window.scrollY - headerOffset - Math.max(12, (availableHeight - rect.height) / 2);
+                        window.scrollTo(0, Math.max(0, targetY));
+                    }
+                    readerLayoutEl.style.visibility = 'visible';
+                } else {
+                    const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                    if (savedScroll > 0) {
+                        window.scrollTo(0, savedScroll);
+                        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+                    }
+                }
+            } else {
+                // Незалежний паралельний режим (без синхронізації)
+                const p2Parsed = parseRefString(parallelRef);
+                const book2 = p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang);
+                const chap2 = p2Parsed.chapterNum || '1';
+
+                const asyncGrid = document.createElement('div');
+                asyncGrid.className = 'parallel-async-grid';
+
+                const pane1 = document.createElement('div');
+                pane1.id = 'parallelPane1';
+                pane1.className = 'parallel-pane';
+                buildSinglePaneContent(pane1, currentLang, bookName, chapterNum, vStart, vEnd, true);
+
+                const pane2 = document.createElement('div');
+                pane2.id = 'parallelPane2';
+                pane2.className = 'parallel-pane';
+                buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2Parsed.vStart, p2Parsed.vEnd, false);
+
+                asyncGrid.appendChild(pane1);
+                asyncGrid.appendChild(pane2);
+                readerLayoutEl.appendChild(asyncGrid);
+
+                pane1.addEventListener('scroll', () => {
+                    clearTimeout(scrollSaveTimer);
+                    scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
+                }, { passive: true });
+
+                if (vStart !== null) {
+                    const el = pane1.querySelector('#target');
+                    if (el) {
+                        pane1.scrollTop = Math.max(0, el.offsetTop - pane1.clientHeight / 2 + el.clientHeight / 2);
+                    }
+                } else {
+                    const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                    if (savedScroll > 0) pane1.scrollTop = savedScroll;
+                }
+
+                if (p2Parsed.vStart !== null) {
+                    const p2V = pane2.querySelector(`[data-vnum="${p2Parsed.vStart}"]`);
+                    if (p2V) {
+                        pane2.scrollTop = Math.max(0, p2V.offsetTop - pane2.clientHeight / 2 + p2V.clientHeight / 2);
+                    }
+                }
+            }
+        })
+        .catch(() => {
+            if (token !== renderRequestToken || !readerLayoutEl) return;
+            readerLayoutEl.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.6;">${uiCfg.loadError}</div>`;
+        });
+}
+
+// 9. ОНОВЛЕННЯ ПОЗИЦІЇ ЧИТАННЯ
+function openRefInPlace(nextRef, nextLang, pushHistory) {
+    const targetLang = normalizeLang(nextLang || currentLang);
+    const parsed = parseRefString(nextRef);
+    if (!parsed.bookName) return;
+
+    fullRef = parsed.fullRef;
+    bookName = parsed.bookName;
+    chapterNum = parsed.chapterNum;
+    vStart = parsed.vStart;
+    vEnd = parsed.vEnd;
+    currentLang = targetLang;
+
+    localStorage.setItem('lastBibleRef', fullRef);
+    localStorage.setItem('lastBibleLang', currentLang);
+    localStorage.setItem('lastBibleScroll', '0');
+
+    if (pushHistory) {
+        const nextUrl = `?ref=${encodeURIComponent(fullRef)}&lang=${currentLang}`;
+        history.pushState({ ref: fullRef, lang: currentLang }, '', nextUrl);
+    }
+
+    if (vStart === null) {
+        window.scrollTo(0, 0);
+    }
+    renderAll();
+}
+
+function openPane2Ref(nextRef, nextLang) {
+    const targetLang = normalizeLang(nextLang || parallelLang);
+    const parsed = parseRefString(nextRef);
+    if (!parsed.bookName) return;
+    parallelLang = targetLang;
+    parallelRef = parsed.fullRef;
+    localStorage.setItem('parallelLang', parallelLang);
+    localStorage.setItem('parallelRef', parallelRef);
+    renderAll();
+}
+
+window.addEventListener('popstate', () => {
+    const params = new URLSearchParams(window.location.search);
+    const refParam = params.get('ref');
+    const langParam = params.get('lang') || currentLang;
+    if (isNavModalOpen()) closeNavModal();
+    closeAllMenus();
+    if (refParam) {
+        openRefInPlace(decodeURIComponent(refParam).replace(/\+/g, ' '), langParam, false);
+    }
+});
+
+// 10. КЕРУВАННЯ МЕНЮ ТА ДРОПДАУНАМИ
+function closeAppMenu() {
+    if (uiLangList) uiLangList.classList.remove('open');
+    if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+    if (appMenu) appMenu.classList.remove('open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+function closeLangMenus() {
+    [
+        [langMenu, langBtn],
+        [lang2Menu, lang2Btn]
+    ].forEach(([menu, btn]) => {
+        if (menu) menu.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function closeAllMenus() {
+    closeAppMenu();
+    closeLangMenus();
+}
+
+if (menuBtn && appMenu) {
+    menuBtn.onclick = (e) => {
+        e.stopPropagation();
+        closeLangMenus();
+        const isOpen = appMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (!isOpen && uiLangList) {
+            uiLangList.classList.remove('open');
+            if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+        }
+    };
+    appMenu.addEventListener('click', (e) => e.stopPropagation());
+}
+
+if (uiLangBtn && uiLangList) {
+    uiLangBtn.onclick = () => {
+        const isOpen = uiLangList.classList.toggle('open');
+        uiLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
+    uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.onclick = () => {
+            const nextUILang = normalizeLang(btn.dataset.uilang);
+            localStorage.setItem('uiLang', nextUILang);
+            applyReaderUILanguage(nextUILang);
+            if (uiLangList) uiLangList.classList.remove('open');
+            uiLangBtn.setAttribute('aria-expanded', 'false');
+        };
+    });
+}
+
+if (syncParallelCheckbox) {
+    syncParallelCheckbox.checked = syncParallel;
+    syncParallelCheckbox.onchange = () => {
+        syncParallel = syncParallelCheckbox.checked;
+        localStorage.setItem('syncParallel', syncParallel ? '1' : '0');
+        if (syncParallel) {
+            const translatedBook2 = getTranslatedBookName(bookName, parallelLang);
+            parallelRef = `${translatedBook2} ${chapterNum}`;
+            localStorage.setItem('parallelRef', parallelRef);
+        } else {
+            const translatedBook2 = getTranslatedBookName(bookName, parallelLang);
+            if (!parallelRef || !parseRefString(parallelRef).bookName) {
+                parallelRef = `${translatedBook2} ${chapterNum}`;
+                localStorage.setItem('parallelRef', parallelRef);
+            }
+        }
+        renderAll();
+    };
+}
+
+if (aboutBtn) {
+    aboutBtn.onclick = () => {
+        closeAppMenu();
+        if (typeof window.openAboutModal === 'function') {
+            window.openAboutModal();
+        }
+    };
+}
+
+function bindPrimaryLangDropdown(btnEl, menuEl) {
+    if (!btnEl || !menuEl) return;
+    btnEl.onclick = (e) => {
+        e.stopPropagation();
+        const wasOpen = menuEl.classList.contains('open');
+        closeAllMenus();
+        if (!wasOpen) {
+            menuEl.classList.add('open');
+            btnEl.setAttribute('aria-expanded', 'true');
+        }
+    };
+    menuEl.querySelectorAll('.lang-option').forEach(opt => {
+        opt.onclick = (e) => {
+            e.stopPropagation();
+            const nextLang = normalizeLang(opt.dataset.lang);
+            closeAllMenus();
+            if (nextLang === currentLang) return;
+            const translatedBook = getTranslatedBookName(bookName, nextLang);
+            const versePart = vStart !== null ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : '';
+            openRefInPlace(`${translatedBook} ${chapterNum}${versePart}`, nextLang, true);
+        };
+    });
+}
+
+bindPrimaryLangDropdown(langBtn, langMenu);
+
+if (lang2Btn && lang2Menu) {
+    lang2Btn.onclick = (e) => {
+        e.stopPropagation();
+        if (!parallelMode || lang2Btn.disabled) return;
+        const wasOpen = lang2Menu.classList.contains('open');
+        closeAllMenus();
+        if (!wasOpen) {
+            lang2Menu.classList.add('open');
+            lang2Btn.setAttribute('aria-expanded', 'true');
+        }
+    };
+    lang2Menu.querySelectorAll('.lang-option').forEach(opt => {
+        opt.onclick = (e) => {
+            e.stopPropagation();
+            if (!parallelMode) return;
+            const nextLang = normalizeLang(opt.dataset.lang);
+            closeAllMenus();
+            if (nextLang === parallelLang) return;
+            parallelLang = nextLang;
+            localStorage.setItem('parallelLang', parallelLang);
+            if (!syncParallel) {
+                const p2Parsed = parseRefString(parallelRef);
+                const translated = getTranslatedBookName(p2Parsed.bookName || bookName, parallelLang);
+                const vPart = p2Parsed.vStart !== null ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}` : '';
+                parallelRef = `${translated} ${p2Parsed.chapterNum}${vPart}`;
+                localStorage.setItem('parallelRef', parallelRef);
+            }
+            renderAll();
+        };
+    });
+}
+
+if (parallelBtn) {
+    parallelBtn.onclick = (e) => {
+        e.stopPropagation();
+        closeAllMenus();
+        parallelMode = !parallelMode;
+        localStorage.setItem('parallelMode', parallelMode ? '1' : '0');
+        if (parallelMode && syncParallel) {
+            const book2 = getTranslatedBookName(bookName, parallelLang);
+            parallelRef = `${book2} ${chapterNum}`;
+            localStorage.setItem('parallelRef', parallelRef);
+        }
+        renderAll();
+    };
+}
+
+if (searchBackBtn) {
+    searchBackBtn.onclick = () => {
+        saveCurrentScroll();
+        window.location.href = 'search.html';
+    };
+}
+
+document.addEventListener('click', (e) => {
+    if (appMenu && !appMenu.contains(e.target) && menuBtn && !menuBtn.contains(e.target)) {
+        closeAppMenu();
+    }
+    const clickedInsideLang = [langMenu, langBtn, lang2Menu, lang2Btn]
+        .some(el => el && el.contains(e.target));
+    if (!clickedInsideLang) {
+        closeLangMenus();
+    }
+});
+
+// 11. НАВІГАЦІЙНЕ ВІКНО ВИБОРУ КНИГИ, РОЗДІЛУ І ВІРША
+const navState = {
+    target: 'pane1',
+    step: 'books',
+    book: null,
+    bookLabel: null,
+    chapter: null
+};
 
 function isNavModalOpen() {
     return Boolean(navModal && navModal.classList.contains('open'));
@@ -666,8 +1178,16 @@ function createSectionLabel(text, extraClass) {
 
 function renderNavModal() {
     if (!navModal || !navModalBody || !navModalTitle || !navBackBtn) return;
-    const uiCfg = LANG_CONFIG[uiLang];
-    const index = getBibleIndex();
+    const uiCfg = LANG_CONFIG[window.currentUILang];
+    const targetLang = navState.target === 'pane2' ? parallelLang : currentLang;
+    const targetData = bibleDataCache[targetLang];
+    if (!targetData) return;
+
+    const index = getBibleIndexFor(targetLang, targetData);
+    const activeRefParsed = navState.target === 'pane2'
+        ? parseRefString(parallelRef)
+        : { bookName, chapterNum, vStart, vEnd };
+
     navModalBody.innerHTML = '';
 
     if (navState.step === 'books') {
@@ -678,15 +1198,15 @@ function renderNavModal() {
             const grid = document.createElement('div');
             grid.className = 'nav-books-grid';
             for (let i = startIdx; i < endIdx; i++) {
-                const fullBook = BOOKS[i][currentLang];
+                const fullBook = BOOKS[i][targetLang];
                 if (!index.has(fullBook)) continue;
 
-                const uiBookName = BOOKS[i][uiLang] || fullBook;
-                const abbr = (BOOK_ABBR[i] && BOOK_ABBR[i][uiLang]) || uiBookName;
+                const uiBookName = BOOKS[i][window.currentUILang] || fullBook;
+                const abbr = (BOOK_ABBR[i] && BOOK_ABBR[i][window.currentUILang]) || uiBookName;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'nav-grid-btn';
-                if (bookName && fullBook.toLowerCase() === bookName.toLowerCase()) {
+                if (activeRefParsed.bookName && fullBook.toLowerCase() === activeRefParsed.bookName.toLowerCase()) {
                     btn.classList.add('active');
                 }
                 btn.innerText = abbr;
@@ -723,8 +1243,8 @@ function renderNavModal() {
         const grid = document.createElement('div');
         grid.className = 'nav-num-grid';
 
-        const currentChapInt = parseInt(chapterNum, 10);
-        const isCurrentBook = bookName && navState.book.toLowerCase() === bookName.toLowerCase();
+        const currentChapInt = parseInt(activeRefParsed.chapterNum, 10);
+        const isCurrentBook = activeRefParsed.bookName && navState.book.toLowerCase() === activeRefParsed.bookName.toLowerCase();
 
         chapters.forEach(ch => {
             const btn = document.createElement('button');
@@ -753,23 +1273,27 @@ function renderNavModal() {
         const grid = document.createElement('div');
         grid.className = 'nav-num-grid';
 
-        const currentChapInt = parseInt(chapterNum, 10);
-        const isCurrentChapter = bookName &&
-            navState.book.toLowerCase() === bookName.toLowerCase() &&
+        const currentChapInt = parseInt(activeRefParsed.chapterNum, 10);
+        const isCurrentChapter = activeRefParsed.bookName &&
+            navState.book.toLowerCase() === activeRefParsed.bookName.toLowerCase() &&
             navState.chapter === currentChapInt;
 
         verses.forEach(v => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'nav-grid-btn';
-            if (isCurrentChapter && vStart !== null && v >= vStart && v <= vEnd) {
+            if (isCurrentChapter && activeRefParsed.vStart !== null && v >= activeRefParsed.vStart && v <= activeRefParsed.vEnd) {
                 btn.classList.add('active');
             }
             btn.innerText = v;
             btn.onclick = () => {
                 const targetRef = `${navState.book} ${navState.chapter}:${v}`;
                 closeNavModal();
-                openRefInPlace(targetRef, currentLang, true);
+                if (navState.target === 'pane2') {
+                    openPane2Ref(targetRef, parallelLang);
+                } else {
+                    openRefInPlace(targetRef, currentLang, true);
+                }
             };
             grid.appendChild(btn);
         });
@@ -778,9 +1302,12 @@ function renderNavModal() {
     }
 }
 
-function openNavModal() {
-    if (!navModal || !bibleData || Object.keys(bibleData).length === 0) return;
-    closeLangMenu();
+function openNavModal(targetPane) {
+    const targetLang = targetPane === 'pane2' ? parallelLang : currentLang;
+    const data = bibleDataCache[targetLang];
+    if (!navModal || !data || Object.keys(data).length === 0) return;
+    closeAllMenus();
+    navState.target = targetPane || 'pane1';
     navState.step = 'books';
     navState.book = null;
     navState.bookLabel = null;
@@ -792,7 +1319,7 @@ function openNavModal() {
 }
 
 if (refHeaderEl) {
-    refHeaderEl.onclick = openNavModal;
+    refHeaderEl.onclick = () => openNavModal('pane1');
 }
 
 if (navBackBtn) {
@@ -819,51 +1346,69 @@ if (navModal) {
     });
 }
 
-document.getElementById('prevBtn').onclick = () => navigate(-1);
-document.getElementById('nextBtn').onclick = () => navigate(1);
+// 12. ПЕРЕМИКАННЯ РОЗДІЛІВ (КНОПКИ, КЛАВІАТУРА, СВАЙПИ)
+function navigate(step) {
+    if (!bookName) return;
+    const nextChap = parseInt(chapterNum, 10) + step;
+    if (nextChap < 1) return;
+    openRefInPlace(`${bookName} ${nextChap}`, currentLang, true);
+}
 
-// --- ОБРОБКА КЛАВІАТУРИ ---
+function navigatePane2(step) {
+    const p2Parsed = parseRefString(parallelRef);
+    const b2 = p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang);
+    const nextChap = parseInt(p2Parsed.chapterNum || '1', 10) + step;
+    if (nextChap < 1) return;
+    openPane2Ref(`${b2} ${nextChap}`, parallelLang);
+}
+
+if (prevBtn) prevBtn.onclick = () => navigate(-1);
+if (nextBtn) nextBtn.onclick = () => navigate(1);
+
 document.addEventListener('keydown', (e) => {
     if (isNavModalOpen()) {
-        if (e.key === "Escape") {
-            closeNavModal();
-        }
+        if (e.key === 'Escape') closeNavModal();
         return;
     }
-    if (e.key === "ArrowLeft") {
+    if (e.key === 'ArrowLeft') {
         navigate(-1);
-    } else if (e.key === "ArrowRight") {
+    } else if (e.key === 'ArrowRight') {
         navigate(1);
-    } else if (e.key === "Escape") {
-        if (langMenu && langMenu.classList.contains('open')) {
-            closeLangMenu();
-            return;
-        }
-        if (typeof clearLastRead === "function") {
-            clearLastRead();
-        } else {
-            window.location.href = 'index.html?fromSearch=true';
-        }
+    } else if (e.key === 'Escape') {
+        closeAllMenus();
     }
 });
 
-// --- ОБРОБКА СВАЙПІВ ---
 let xDown = null;
+let yDown = null;
+let swipeTargetPane2 = false;
 document.addEventListener('touchstart', (e) => {
-    if (isNavModalOpen()) return;
+    if (isNavModalOpen() || !e.touches || !e.touches[0]) return;
     xDown = e.touches[0].clientX;
-}, { passive: true });
-document.addEventListener('touchend', (e) => {
-    if (!xDown || isNavModalOpen()) {
-        xDown = null;
-        return;
-    }
-    let xDiff = xDown - e.changedTouches[0].clientX;
-    if (Math.abs(xDiff) > 100) {
-        xDiff > 0 ? navigate(1) : navigate(-1);
-    }
-    xDown = null;
+    yDown = e.touches[0].clientY;
+    swipeTargetPane2 = Boolean(parallelMode && !syncParallel && e.target && typeof e.target.closest === 'function' && e.target.closest('#parallelPane2'));
 }, { passive: true });
 
-// Єдиний виклик запуску
-loadBible();
+document.addEventListener('touchend', (e) => {
+    if (xDown === null || yDown === null || isNavModalOpen() || !e.changedTouches || !e.changedTouches[0]) {
+        xDown = null;
+        yDown = null;
+        swipeTargetPane2 = false;
+        return;
+    }
+    const xDiff = xDown - e.changedTouches[0].clientX;
+    const yDiff = yDown - e.changedTouches[0].clientY;
+    if (Math.abs(xDiff) > 100 && Math.abs(xDiff) > Math.abs(yDiff) * 1.4) {
+        if (swipeTargetPane2) {
+            xDiff > 0 ? navigatePane2(1) : navigatePane2(-1);
+        } else {
+            xDiff > 0 ? navigate(1) : navigate(-1);
+        }
+    }
+    xDown = null;
+    yDown = null;
+    swipeTargetPane2 = false;
+}, { passive: true });
+
+// Початковий запуск
+renderAll();
