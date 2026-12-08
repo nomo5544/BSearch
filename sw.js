@@ -1,4 +1,5 @@
-const CACHE_NAME = 'bible-searcher-v1.0214';
+const CACHE_NAME = 'bible-searcher-v1.0215';
+const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
   './',
@@ -6,6 +7,7 @@ const CORE_ASSETS = [
   'reader.js',
   'search.html',
   'script.js',
+  'state-store.js',
   'app.webmanifest.json',
   'icon192.png',
   'icon512.png',
@@ -74,7 +76,7 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) =>
         Promise.all(
           cacheNames.map((cache) => {
-            if (cache !== CACHE_NAME) {
+            if (cache !== CACHE_NAME && cache !== STATE_CACHE_NAME) {
               return caches.delete(cache);
             }
           })

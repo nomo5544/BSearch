@@ -158,11 +158,19 @@
         localStorage.removeItem('lastSearchLang');
         localStorage.removeItem('lastSearchExact');
         localStorage.removeItem('lastSearchScroll');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
     }
 
-    function saveScrollPosition() {
+    function saveScrollPosition(flushAll) {
         const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
         localStorage.setItem('lastSearchScroll', String(y));
+        if (window.AppStateStore) {
+            if (flushAll) {
+                window.AppStateStore.persistNow();
+            } else {
+                window.AppStateStore.schedulePersist(200);
+            }
+        }
     }
 
     function restoreScrollPosition(scrollY) {
@@ -749,12 +757,13 @@
         } catch (e) {}
         return new Set(BOOKS.map((_, idx) => idx));
     }
-    const selectedRangeBooks = loadSelectedRange();
+    let selectedRangeBooks = loadSelectedRange();
 
     function saveSelectedRange() {
         try {
             localStorage.setItem('searchRangeBooks', JSON.stringify(Array.from(selectedRangeBooks).sort((a, b) => a - b)));
         } catch (e) {}
+        if (window.AppStateStore) window.AppStateStore.persistNow();
     }
 
     function updateRangeBtnState() {
@@ -930,7 +939,7 @@
             localStorage.setItem('clickedRefs', JSON.stringify(clickedRefs));
         }
         el.classList.add('clicked');
-        saveScrollPosition();
+        saveScrollPosition(false);
         flushSaveState();
         window.location.href = `index.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
     }
@@ -1079,9 +1088,16 @@
         localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
         localStorage.setItem('lastSearchLang', window.currentLang);
         localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
     }
 
     function scheduleSaveState() {
+        // Одразу фіксуємо метадані пошуку в cookie + localStorage, а повний HTML — з невеликою затримкою
+        localStorage.setItem('lastSearchQuery', searchInput.value);
+        localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
+        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+        if (window.AppStateStore) window.AppStateStore.schedulePersist(250);
         clearTimeout(saveStateTimer);
         saveStateTimer = setTimeout(() => {
             saveStateTimer = null;
@@ -1098,6 +1114,8 @@
         }
         if (searchInput && searchInput.value.trim().length >= 2) {
             saveState();
+        } else if (window.AppStateStore) {
+            window.AppStateStore.persistNow();
         }
     }
 
@@ -1279,6 +1297,7 @@
                 if (nextLang !== window.currentLang) {
                     window.currentLang = nextLang;
                     localStorage.setItem('selectedLang', nextLang);
+                    if (window.AppStateStore) window.AppStateStore.persistNow();
                     window.loadLanguage(nextLang);
                 }
             };
@@ -1287,7 +1306,9 @@
 
     if (openReaderBtn) {
         openReaderBtn.onclick = () => {
-            saveScrollPosition();
+            if (resultsDiv && resultsDiv.innerHTML !== '') {
+                saveScrollPosition(false);
+            }
             flushSaveState();
             window.location.href = 'index.html';
         };
@@ -1333,7 +1354,7 @@
                     if (book) {
                         let r = `${book} ${match[2]}:${match[3] || '1'}`;
                         if (match[4]) r += `-${match[4]}`;
-                        saveScrollPosition();
+                        saveScrollPosition(false);
                         flushSaveState();
                         window.location.href = `index.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`;
                         return;
@@ -1382,14 +1403,22 @@
     window.addEventListener('scroll', () => {
         if (!resultsDiv || resultsDiv.innerHTML === '') return;
         clearTimeout(scrollSaveTimer);
-        scrollSaveTimer = setTimeout(saveScrollPosition, 200);
+        scrollSaveTimer = setTimeout(() => saveScrollPosition(false), 200);
     }, { passive: true });
 
-    window.addEventListener('pagehide', () => {
+    const flushSearchOnLifecycle = () => {
         if (resultsDiv && resultsDiv.innerHTML !== '') {
-            saveScrollPosition();
+            saveScrollPosition(false);
         }
         flushSaveState();
+    };
+    window.addEventListener('pagehide', flushSearchOnLifecycle);
+    window.addEventListener('beforeunload', flushSearchOnLifecycle);
+    document.addEventListener('freeze', flushSearchOnLifecycle);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+            flushSearchOnLifecycle();
+        }
     });
 
     window.addEventListener('pageshow', (e) => {
@@ -1406,4 +1435,52 @@
 
     window.applyUILanguage(window.currentUILang);
     window.loadLanguage(window.currentLang);
+
+    if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
+        window.AppStateStore.hydrate().then((res) => {
+            if (!res || !res.restored) return;
+            const keys = new Set(res.changedKeys || []);
+
+            if (keys.has('readerFontSize') && resultsDiv) {
+                const restoredSize = localStorage.getItem('readerFontSize') || '19';
+                resultsDiv.style.fontSize = restoredSize + 'px';
+            }
+            if (keys.has('searchRangeBooks')) {
+                selectedRangeBooks = loadSelectedRange();
+                updateRangeBtnState();
+                if (isRangeModalOpen()) renderRangeModal();
+            }
+            if (keys.has('uiLang')) {
+                window.applyUILanguage(localStorage.getItem('uiLang') || 'ukr');
+            }
+            if (keys.has('clickedRefs')) {
+                syncResultRefLinks();
+            }
+
+            if (keys.has('lastSearchQuery') || keys.has('lastSearchResults') || keys.has('lastSearchLang') || keys.has('lastSearchExact')) {
+                const recoveredQuery = localStorage.getItem('lastSearchQuery') || '';
+                const recoveredLang = normalizeLang(
+                    localStorage.getItem('lastSearchLang') ||
+                    localStorage.getItem('selectedLang') ||
+                    localStorage.getItem('lastBibleLang') ||
+                    window.currentLang
+                );
+                const recoveredExact = localStorage.getItem('lastSearchExact') === '1';
+                if (exactMatch) exactMatch.checked = recoveredExact;
+                if (searchInput && recoveredQuery.trim().length >= 2) {
+                    searchInput.value = recoveredQuery;
+                    if (resultsDiv) resultsDiv.textContent = '';
+                    window.loadLanguage(recoveredLang);
+                } else if (keys.has('lastSearchQuery') && recoveredQuery.trim().length < 2) {
+                    if (searchInput) searchInput.value = '';
+                    if (resultsDiv) resultsDiv.textContent = '';
+                    document.body.classList.remove('has-results');
+                    if (countDisplay) window.updateCounterUI(0);
+                }
+            } else if (keys.has('lastSearchScroll') && resultsDiv && resultsDiv.innerHTML !== '') {
+                const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
+                if (savedScroll > 0) restoreScrollPosition(savedScroll);
+            }
+        });
+    }
 })();

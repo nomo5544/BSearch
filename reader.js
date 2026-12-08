@@ -340,6 +340,7 @@ let parallelMode = localStorage.getItem('parallelMode') === '1';
 let syncParallel = localStorage.getItem('syncParallel') !== '0';
 let parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
 
+const hadSavedBibleRefAtStart = Boolean(localStorage.getItem('lastBibleRef'));
 let fullRef = rawUrlRef || localStorage.getItem('lastBibleRef') || LANG_CONFIG[currentLang].firstChapterRef;
 let parsedMain = parseRefString(fullRef);
 if (!parsedMain.bookName) {
@@ -366,7 +367,8 @@ if (hasUrlRef) {
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
     localStorage.setItem('lastBibleScroll', '0');
-} else {
+    if (window.AppStateStore) window.AppStateStore.persistNow();
+} else if (hadSavedBibleRefAtStart) {
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
 }
@@ -374,7 +376,9 @@ if (hasUrlRef) {
 let parallelRef = localStorage.getItem('parallelRef') || '';
 if (!parallelRef || !parseRefString(parallelRef).bookName) {
     parallelRef = `${getTranslatedBookName(bookName, parallelLang)} ${chapterNum}`;
-    localStorage.setItem('parallelRef', parallelRef);
+    if (hadSavedBibleRefAtStart || localStorage.getItem('parallelRef')) {
+        localStorage.setItem('parallelRef', parallelRef);
+    }
 } else {
     const p2Parsed = parseRefString(parallelRef);
     const p2Aligned = getTranslatedBookName(p2Parsed.bookName, parallelLang);
@@ -506,6 +510,7 @@ if (fontSizeRange) {
     };
     fontSizeRange.onchange = () => {
         localStorage.setItem('readerFontSize', fontSizeRange.value);
+        if (window.AppStateStore) window.AppStateStore.persistNow();
     };
 }
 
@@ -768,24 +773,42 @@ function getWindowTopVisibleVerseInfo() {
     return null;
 }
 
-function saveCurrentScroll() {
-    if (vStart !== null) return;
+function saveCurrentScroll(flushAll) {
+    if (vStart !== null) {
+        if (flushAll && window.AppStateStore) window.AppStateStore.persistNow();
+        return;
+    }
     if (parallelMode && (!syncParallel || isMobilePortraitParallel())) {
         const p1 = document.getElementById('parallelPane1');
         if (p1) localStorage.setItem('lastBibleScroll', String(Math.round(p1.scrollTop)));
-        return;
+    } else {
+        const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
+        localStorage.setItem('lastBibleScroll', String(y));
     }
-    const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
-    localStorage.setItem('lastBibleScroll', String(y));
+    if (window.AppStateStore) {
+        if (flushAll) {
+            window.AppStateStore.persistNow();
+        } else {
+            window.AppStateStore.schedulePersist(200);
+        }
+    }
 }
 
 window.addEventListener('scroll', () => {
     if (parallelMode && (!syncParallel || isMobilePortraitParallel())) return;
     clearTimeout(scrollSaveTimer);
-    scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
+    scrollSaveTimer = setTimeout(() => saveCurrentScroll(false), 200);
 }, { passive: true });
 
-window.addEventListener('pagehide', saveCurrentScroll);
+const flushReaderOnLifecycle = () => saveCurrentScroll(true);
+window.addEventListener('pagehide', flushReaderOnLifecycle);
+window.addEventListener('beforeunload', flushReaderOnLifecycle);
+document.addEventListener('freeze', flushReaderOnLifecycle);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+        flushReaderOnLifecycle();
+    }
+});
 
 function renderAll() {
     const token = ++renderRequestToken;
@@ -1089,6 +1112,7 @@ function openRefInPlace(nextRef, nextLang, pushHistory) {
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
     localStorage.setItem('lastBibleScroll', '0');
+    if (window.AppStateStore) window.AppStateStore.persistNow();
 
     if (pushHistory) {
         const nextUrl = `?ref=${encodeURIComponent(fullRef)}&lang=${currentLang}`;
@@ -1109,6 +1133,7 @@ function openPane2Ref(nextRef, nextLang) {
     parallelRef = parsed.fullRef;
     localStorage.setItem('parallelLang', parallelLang);
     localStorage.setItem('parallelRef', parallelRef);
+    if (window.AppStateStore) window.AppStateStore.persistNow();
     renderAll();
 }
 
@@ -1170,6 +1195,7 @@ if (uiLangBtn && uiLangList) {
         btn.onclick = () => {
             const nextUILang = normalizeLang(btn.dataset.uilang);
             localStorage.setItem('uiLang', nextUILang);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
             applyReaderUILanguage(nextUILang);
             if (uiLangList) uiLangList.classList.remove('open');
             uiLangBtn.setAttribute('aria-expanded', 'false');
@@ -1193,6 +1219,7 @@ if (syncParallelCheckbox) {
                 localStorage.setItem('parallelRef', parallelRef);
             }
         }
+        if (window.AppStateStore) window.AppStateStore.persistNow();
         renderAll();
     };
 }
@@ -1259,6 +1286,7 @@ if (lang2Btn && lang2Menu) {
                 parallelRef = `${translated} ${p2Parsed.chapterNum}${vPart}`;
                 localStorage.setItem('parallelRef', parallelRef);
             }
+            if (window.AppStateStore) window.AppStateStore.persistNow();
             renderAll();
         };
     });
@@ -1275,13 +1303,14 @@ if (parallelBtn) {
             parallelRef = `${book2} ${chapterNum}`;
             localStorage.setItem('parallelRef', parallelRef);
         }
+        if (window.AppStateStore) window.AppStateStore.persistNow();
         renderAll();
     };
 }
 
 if (searchBackBtn) {
     searchBackBtn.onclick = () => {
-        saveCurrentScroll();
+        saveCurrentScroll(true);
         window.location.href = 'search.html';
     };
 }
@@ -1590,3 +1619,69 @@ window.addEventListener('orientationchange', () => {
 
 // Початковий запуск
 renderAll();
+
+if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
+    window.AppStateStore.hydrate().then((res) => {
+        if (!res || !res.restored) {
+            if (!hasUrlRef && !localStorage.getItem('lastBibleRef')) {
+                localStorage.setItem('lastBibleRef', fullRef);
+                localStorage.setItem('lastBibleLang', currentLang);
+                window.AppStateStore.persistNow();
+            }
+            return;
+        }
+        let needsRerender = false;
+        const keys = new Set(res.changedKeys || []);
+
+        if (keys.has('readerFontSize') && fontSizeRange) {
+            const restoredSize = localStorage.getItem('readerFontSize');
+            if (restoredSize) applyReaderFontSize(restoredSize);
+        }
+        if (keys.has('uiLang')) {
+            window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+            needsRerender = true;
+        }
+        if (keys.has('parallelMode')) {
+            parallelMode = localStorage.getItem('parallelMode') === '1';
+            needsRerender = true;
+        }
+        if (keys.has('syncParallel')) {
+            syncParallel = localStorage.getItem('syncParallel') !== '0';
+            needsRerender = true;
+        }
+        if (keys.has('parallelLang')) {
+            parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+            needsRerender = true;
+        }
+        if (keys.has('parallelRef')) {
+            const nextPR = localStorage.getItem('parallelRef');
+            if (nextPR && parseRefString(nextPR).bookName) {
+                parallelRef = nextPR;
+                needsRerender = true;
+            }
+        }
+        if (!hasUrlRef && (keys.has('lastBibleRef') || keys.has('lastBibleLang') || keys.has('lastBibleScroll'))) {
+            const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
+            const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
+            const parsedNext = parseRefString(nextRef);
+            if (parsedNext.bookName) {
+                currentLang = nextLang;
+                const aligned = getTranslatedBookName(parsedNext.bookName, currentLang);
+                const vPart = parsedNext.vStart !== null
+                    ? `:${parsedNext.vStart}${parsedNext.vEnd !== parsedNext.vStart ? '-' + parsedNext.vEnd : ''}`
+                    : '';
+                fullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
+                const finalParsed = parseRefString(fullRef);
+                bookName = finalParsed.bookName;
+                chapterNum = finalParsed.chapterNum;
+                vStart = finalParsed.vStart;
+                vEnd = finalParsed.vEnd;
+                needsRerender = true;
+            }
+        }
+        if (needsRerender) {
+            renderAll();
+        }
+    });
+}
+
