@@ -644,6 +644,61 @@
             border-color: #187bcd !important;
         }
 
+        #installBanner {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1500;
+            display: none;
+            align-items: stretch;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #installAppBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: Arial, sans-serif;
+            background: transparent;
+            color: #1a1a1a;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease;
+        }
+        #installAppBtn:hover {
+            background: #e8e8e8;
+        }
+        #installAppBtn:active {
+            background: #dcdcdc;
+        }
+        #dismissInstallBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            padding: 0;
+            font-size: 14px;
+            background: transparent;
+            color: #666;
+            border: none;
+            border-left: 1px solid #ddd;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        #dismissInstallBtn:hover {
+            background: #e8e8e8;
+            color: #1a1a1a;
+        }
+
         @media (max-width: 768px) {
             body {
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -775,7 +830,6 @@
                         <button type="button" class="app-menu-subbtn" data-uilang="es" role="menuitem">Español</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="pl" role="menuitem">Polski</button>
                     </div>
-                    <button type="button" id="installAppBtn" class="app-menu-btn" role="menuitem" style="display: none;">Встановити додаток</button>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
             </div>
@@ -846,6 +900,11 @@
             <div id="installGuideBody" style="font-size: 14px; line-height: 1.45; margin-bottom: 14px;"></div>
             <button type="button" id="closeInstallModalBtn" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
         </div>
+    </div>
+
+    <div id="installBanner" style="display: none;">
+        <button type="button" id="installAppBtn">Встановити додаток</button>
+        <button type="button" id="dismissInstallBtn" aria-label="Закрити">✕</button>
     </div>
 
     <script src="reader.js"></script>
@@ -1009,12 +1068,14 @@
       displayVersion();
 
       (function initPWAInstall() {
+        const installBanner = document.getElementById('installBanner');
         const installBtn = document.getElementById('installAppBtn');
+        const dismissBtn = document.getElementById('dismissInstallBtn');
         const guideModal = document.getElementById('installGuideModal');
         const guideTitle = document.getElementById('installGuideTitle');
         const guideBody = document.getElementById('installGuideBody');
         const closeBtn = document.getElementById('closeInstallModalBtn');
-        if (!installBtn) return;
+        if (!installBanner || !installBtn) return;
 
         const isStandalone =
           window.matchMedia('(display-mode: standalone)').matches ||
@@ -1080,33 +1141,42 @@
         window.updateInstallUI = function(langCode) {
           const t = INSTALL_I18N[langCode] || INSTALL_I18N.ukr;
           installBtn.innerText = t.btn;
+          if (dismissBtn) dismissBtn.setAttribute('aria-label', t.close);
           if (closeBtn) closeBtn.innerText = t.close;
           if (guideTitle) guideTitle.innerText = isIOS ? t.iosTitle : t.otherTitle;
           if (guideBody) guideBody.innerHTML = isIOS ? t.iosBody : t.otherBody;
         };
 
         window.updateInstallUI(getActiveUILang());
-        installBtn.style.display = 'flex';
+        if (sessionStorage.getItem('installBannerDismissed') !== '1') {
+          installBanner.style.display = 'inline-flex';
+        }
 
         window.addEventListener('pwa-prompt-ready', () => {
-          installBtn.style.display = 'flex';
+          if (sessionStorage.getItem('installBannerDismissed') !== '1') {
+            installBanner.style.display = 'inline-flex';
+          }
         });
 
         window.addEventListener('appinstalled', () => {
           window.__deferredInstallPrompt = null;
-          installBtn.style.display = 'none';
+          installBanner.style.display = 'none';
         });
 
+        if (dismissBtn) {
+          dismissBtn.addEventListener('click', () => {
+            installBanner.style.display = 'none';
+            try { sessionStorage.setItem('installBannerDismissed', '1'); } catch (e) {}
+          });
+        }
+
         installBtn.addEventListener('click', async () => {
-          if (typeof window.closeAppMenu === 'function') {
-            window.closeAppMenu();
-          }
           const deferredPrompt = window.__deferredInstallPrompt;
           if (deferredPrompt) {
             await deferredPrompt.prompt();
             const { outcome } = await deferredPrompt.userChoice;
             if (outcome === 'accepted') {
-              installBtn.style.display = 'none';
+              installBanner.style.display = 'none';
             }
             window.__deferredInstallPrompt = null;
           } else if (guideModal) {

@@ -152,17 +152,17 @@
     function clearSavedSearch() {
         clearTimeout(saveStateTimer);
         saveStateTimer = null;
-        sessionStorage.removeItem('lastSearchResults');
-        sessionStorage.removeItem('lastSearchQuery');
-        sessionStorage.removeItem('lastResultCount');
-        sessionStorage.removeItem('lastSearchLang');
-        sessionStorage.removeItem('lastSearchExact');
-        sessionStorage.removeItem('lastSearchScroll');
+        localStorage.removeItem('lastSearchResults');
+        localStorage.removeItem('lastSearchQuery');
+        localStorage.removeItem('lastResultCount');
+        localStorage.removeItem('lastSearchLang');
+        localStorage.removeItem('lastSearchExact');
+        localStorage.removeItem('lastSearchScroll');
     }
 
     function saveScrollPosition() {
         const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
-        sessionStorage.setItem('lastSearchScroll', String(y));
+        localStorage.setItem('lastSearchScroll', String(y));
     }
 
     function restoreScrollPosition(scrollY) {
@@ -203,9 +203,9 @@
         }
     };
 
-    const savedSearchLang = sessionStorage.getItem('lastSearchLang');
-    const savedSearchQuery = sessionStorage.getItem('lastSearchQuery') || '';
-    const hasSavedSearch = Boolean(sessionStorage.getItem('lastSearchResults') || savedSearchQuery.trim().length >= 2);
+    const savedSearchLang = localStorage.getItem('lastSearchLang');
+    const savedSearchQuery = localStorage.getItem('lastSearchQuery') || '';
+    const hasSavedSearch = Boolean(localStorage.getItem('lastSearchResults') || savedSearchQuery.trim().length >= 2);
     window.currentLang = normalizeLang(
         (hasSavedSearch && savedSearchLang)
             ? savedSearchLang
@@ -909,11 +909,11 @@
 
     function getClickedRefs() {
         try {
-            const parsed = JSON.parse(sessionStorage.getItem('clickedRefs') || '[]');
+            const parsed = JSON.parse(localStorage.getItem('clickedRefs') || '[]');
             if (!Array.isArray(parsed)) return [];
             const cleaned = parsed.filter(r => typeof r === 'string' && r.trim() !== '');
             if (cleaned.length !== parsed.length) {
-                sessionStorage.setItem('clickedRefs', JSON.stringify(cleaned));
+                localStorage.setItem('clickedRefs', JSON.stringify(cleaned));
             }
             return cleaned;
         } catch (e) {
@@ -927,7 +927,7 @@
         const clickedRefs = getClickedRefs();
         if (!clickedRefs.includes(cleanRef)) {
             clickedRefs.push(cleanRef);
-            sessionStorage.setItem('clickedRefs', JSON.stringify(clickedRefs));
+            localStorage.setItem('clickedRefs', JSON.stringify(clickedRefs));
         }
         el.classList.add('clicked');
         saveScrollPosition();
@@ -957,7 +957,7 @@
         const query = searchInput.value.trim();
         if (!resultsDiv) return;
         if (!isRestoring) {
-            sessionStorage.setItem('lastSearchScroll', '0');
+            localStorage.setItem('lastSearchScroll', '0');
             if (window.scrollY > 0) window.scrollTo(0, 0);
         }
         if (query.length < 2) {
@@ -1071,14 +1071,14 @@
 
     function saveState() {
         try {
-            sessionStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
+            localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
         } catch (e) {
-            sessionStorage.removeItem('lastSearchResults');
+            localStorage.removeItem('lastSearchResults');
         }
-        sessionStorage.setItem('lastSearchQuery', searchInput.value);
-        sessionStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
-        sessionStorage.setItem('lastSearchLang', window.currentLang);
-        sessionStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+        localStorage.setItem('lastSearchQuery', searchInput.value);
+        localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
+        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
     }
 
     function scheduleSaveState() {
@@ -1179,11 +1179,11 @@
         const cfg = LANG_CONFIG[normalized];
         applySearchLangIndicator(normalized);
 
-        const preSavedHTML = sessionStorage.getItem('lastSearchResults');
-        const preSavedLang = sessionStorage.getItem('lastSearchLang');
-        const preSavedQuery = sessionStorage.getItem('lastSearchQuery') || '';
-        const preSavedExact = sessionStorage.getItem('lastSearchExact') === '1';
-        const preSavedScroll = parseInt(sessionStorage.getItem('lastSearchScroll') || '0', 10);
+        const preSavedHTML = localStorage.getItem('lastSearchResults');
+        const preSavedLang = localStorage.getItem('lastSearchLang');
+        const preSavedQuery = localStorage.getItem('lastSearchQuery') || '';
+        const preSavedExact = localStorage.getItem('lastSearchExact') === '1';
+        const preSavedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
 
         let restoredSynchronously = false;
         if (preSavedHTML && preSavedLang === normalized && resultsDiv && resultsDiv.innerHTML === '') {
@@ -1192,7 +1192,7 @@
             document.body.classList.add('has-results');
             if (searchInput) searchInput.value = preSavedQuery;
             if (exactMatch) exactMatch.checked = preSavedExact;
-            const restoredCount = parseInt(sessionStorage.getItem('lastResultCount') || '0', 10);
+            const restoredCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
             window.updateCounterUI(restoredCount);
             restoreScrollPosition(preSavedScroll);
             resultsDiv.style.visibility = 'visible';
@@ -1211,11 +1211,11 @@
                 return;
             }
 
-            const savedHTML = sessionStorage.getItem('lastSearchResults');
-            const savedLang = sessionStorage.getItem('lastSearchLang');
-            const savedQuery = sessionStorage.getItem('lastSearchQuery') || '';
-            const savedExact = sessionStorage.getItem('lastSearchExact') === '1';
-            const savedScroll = parseInt(sessionStorage.getItem('lastSearchScroll') || '0', 10);
+            const savedHTML = localStorage.getItem('lastSearchResults');
+            const savedLang = localStorage.getItem('lastSearchLang');
+            const savedQuery = localStorage.getItem('lastSearchQuery') || '';
+            const savedExact = localStorage.getItem('lastSearchExact') === '1';
+            const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
 
             if (savedHTML && savedLang === normalized && resultsDiv.innerHTML === '') {
                 if (savedScroll > 0) resultsDiv.style.visibility = 'hidden';
@@ -1223,7 +1223,7 @@
                 document.body.classList.add('has-results');
                 searchInput.value = savedQuery;
                 if (exactMatch) exactMatch.checked = savedExact;
-                const savedCount = parseInt(sessionStorage.getItem('lastResultCount') || '0', 10);
+                const savedCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
                 window.updateCounterUI(savedCount);
                 restoreScrollPosition(savedScroll);
                 resultsDiv.style.visibility = 'visible';
@@ -1378,7 +1378,17 @@
         };
     }
 
+    let scrollSaveTimer = null;
+    window.addEventListener('scroll', () => {
+        if (!resultsDiv || resultsDiv.innerHTML === '') return;
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(saveScrollPosition, 200);
+    }, { passive: true });
+
     window.addEventListener('pagehide', () => {
+        if (resultsDiv && resultsDiv.innerHTML !== '') {
+            saveScrollPosition();
+        }
         flushSaveState();
     });
 
@@ -1386,7 +1396,7 @@
         if (e.persisted) {
             syncResultRefLinks();
             if (resultsDiv && resultsDiv.innerHTML !== '') {
-                const savedScroll = parseInt(sessionStorage.getItem('lastSearchScroll') || '0', 10);
+                const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
                 if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 5) {
                     restoreScrollPosition(savedScroll);
                 }
