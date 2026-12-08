@@ -813,39 +813,27 @@ if (readerLayoutEl) {
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
 
-    // Подвійний тап / клік для додавання закладки
-    let tapCount = 0;
-    let lastTapTime = 0;
-    let lastTapKey = '';
-    let lastTapX = 0;
-    let lastTapY = 0;
-    let tapDownX = 0;
-    let tapDownY = 0;
-    let tapDownTime = 0;
-    let tapDownKey = '';
-    let tapDownPointerId = null;
+    // Подвійний тап для додавання закладки
+    let lastTouchTime = 0;
+    let lastTouchKey = '';
+    let lastTouchX = 0;
+    let lastTouchY = 0;
 
-    const handleDoubleTapCandidate = (item, clientX, clientY) => {
+    readerLayoutEl.addEventListener('touchend', (e) => {
+        const item = e.target.closest('.verse-item');
+        if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
+        if (isNavModalOpen() || isBookmarkModalOpen()) return;
+
         const now = Date.now();
         const key = item.dataset.key || '';
-        if (!key || isNavModalOpen() || isBookmarkModalOpen()) {
-            tapCount = 0;
-            return;
-        }
-        if (now - lastTapTime <= 450 && lastTapKey === key && Math.hypot(clientX - lastTapX, clientY - lastTapY) < 56) {
-            tapCount += 1;
-        } else {
-            tapCount = 1;
-        }
-        lastTapTime = now;
-        lastTapKey = key;
-        lastTapX = clientX;
-        lastTapY = clientY;
+        const touch = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+        const clientX = touch ? touch.clientX : 0;
+        const clientY = touch ? touch.clientY : 0;
 
-        if (tapCount >= 2) {
-            tapCount = 0;
-            lastTapTime = 0;
-            lastTapKey = '';
+        if (now - lastTouchTime <= 450 && lastTouchKey === key && Math.hypot(clientX - lastTouchX, clientY - lastTouchY) < 64) {
+            lastTouchTime = 0;
+            lastTouchKey = '';
+            e.preventDefault();
             cancelVersePress();
             try {
                 const sel = window.getSelection();
@@ -856,53 +844,58 @@ if (readerLayoutEl) {
             const itemBook = item.dataset.book || bookName;
             const itemChap = item.dataset.chap || chapterNum;
             if (itemBook && itemChap && vNum) {
-                openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+                setTimeout(() => {
+                    openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+                }, 40);
             }
+        } else {
+            lastTouchTime = now;
+            lastTouchKey = key;
+            lastTouchX = clientX;
+            lastTouchY = clientY;
         }
-    };
+    }, { passive: false });
 
     if ('PointerEvent' in window) {
-        readerLayoutEl.addEventListener('pointerdown', (e) => {
-            if (e.pointerType === 'mouse' && e.button !== 0) return;
-            const item = e.target.closest('.verse-item');
-            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) {
-                tapDownKey = '';
-                tapCount = 0;
-                return;
-            }
-            tapDownX = e.clientX;
-            tapDownY = e.clientY;
-            tapDownTime = Date.now();
-            tapDownKey = item.dataset.key || '';
-            tapDownPointerId = e.pointerId;
-        }, { passive: true });
+        let lastPointerTime = 0;
+        let lastPointerKey = '';
+        let lastPointerX = 0;
+        let lastPointerY = 0;
 
         readerLayoutEl.addEventListener('pointerup', (e) => {
-            if (e.pointerId !== tapDownPointerId || !tapDownKey) return;
+            if (e.pointerType === 'touch') return; // вже оброблено в touchend
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
             const item = e.target.closest('.verse-item');
-            const duration = Date.now() - tapDownTime;
-            const dist = Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY);
-            const expectedKey = tapDownKey;
-            tapDownKey = '';
-            if (!item || !readerLayoutEl.contains(item) || item.dataset.key !== expectedKey || duration > 420 || dist > 14) {
-                tapCount = 0;
-                return;
-            }
-            handleDoubleTapCandidate(item, e.clientX, e.clientY);
-        }, { passive: true });
+            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
+            if (isNavModalOpen() || isBookmarkModalOpen()) return;
 
-        readerLayoutEl.addEventListener('pointercancel', () => {
-            tapDownKey = '';
-        }, { passive: true });
-    } else {
-        readerLayoutEl.addEventListener('click', (e) => {
-            const item = e.target.closest('.verse-item');
-            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) {
-                tapCount = 0;
-                return;
+            const now = Date.now();
+            const key = item.dataset.key || '';
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+
+            if (now - lastPointerTime <= 450 && lastPointerKey === key && Math.hypot(clientX - lastPointerX, clientY - lastPointerY) < 56) {
+                lastPointerTime = 0;
+                lastPointerKey = '';
+                cancelVersePress();
+                try {
+                    const sel = window.getSelection();
+                    if (sel) sel.removeAllRanges();
+                } catch (err) {}
+                const vNum = item.dataset.vnum;
+                const itemLang = item.dataset.lang || currentLang;
+                const itemBook = item.dataset.book || bookName;
+                const itemChap = item.dataset.chap || chapterNum;
+                if (itemBook && itemChap && vNum) {
+                    openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+                }
+            } else {
+                lastPointerTime = now;
+                lastPointerKey = key;
+                lastPointerX = clientX;
+                lastPointerY = clientY;
             }
-            handleDoubleTapCandidate(item, e.clientX, e.clientY);
-        });
+        }, { passive: true });
     }
 }
 
