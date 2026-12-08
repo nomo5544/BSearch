@@ -256,9 +256,9 @@
                 }
             }
         }
-        // Якщо запис новіший і в ньому пошук очищено (відсутній lastSearchQuery), видаляємо старий пошук
+        // Якщо запис новіший і в ньому пошук або закладку очищено, видаляємо старі значення
         if (overwriteExisting) {
-            ['lastSearchResults', 'lastSearchQuery', 'lastResultCount', 'lastSearchLang', 'lastSearchExact', 'lastSearchScroll'].forEach(sk => {
+            ['lastSearchResults', 'lastSearchQuery', 'lastResultCount', 'lastSearchLang', 'lastSearchExact', 'lastSearchScroll', 'bibleBookmarkRef', 'bibleBookmarkLang'].forEach(sk => {
                 if (!(sk in data) && safeLSGet(sk) !== null) {
                     safeLSSet(sk, null);
                     changed.push(sk);

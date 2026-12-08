@@ -32,7 +32,8 @@ const LANG_CONFIG = {
         bookmarkTitle: 'Закладка',
         bookmarkQuestion: 'Додати закладку?',
         bookmarkYes: 'Так',
-        bookmarkNo: 'Ні'
+        bookmarkNo: 'Ні',
+        bookmarkReset: 'Скинути'
     },
     ru: {
         label: 'RU',
@@ -66,7 +67,8 @@ const LANG_CONFIG = {
         bookmarkTitle: 'Закладка',
         bookmarkQuestion: 'Добавить закладку?',
         bookmarkYes: 'Да',
-        bookmarkNo: 'Нет'
+        bookmarkNo: 'Нет',
+        bookmarkReset: 'Сбросить'
     },
     en: {
         label: 'EN',
@@ -100,7 +102,8 @@ const LANG_CONFIG = {
         bookmarkTitle: 'Bookmark',
         bookmarkQuestion: 'Add bookmark?',
         bookmarkYes: 'Yes',
-        bookmarkNo: 'No'
+        bookmarkNo: 'No',
+        bookmarkReset: 'Reset'
     },
     es: {
         label: 'ES',
@@ -134,7 +137,8 @@ const LANG_CONFIG = {
         bookmarkTitle: 'Marcador',
         bookmarkQuestion: '¿Añadir marcador?',
         bookmarkYes: 'Sí',
-        bookmarkNo: 'No'
+        bookmarkNo: 'No',
+        bookmarkReset: 'Borrar'
     },
     pl: {
         label: 'PL',
@@ -168,7 +172,8 @@ const LANG_CONFIG = {
         bookmarkTitle: 'Zakładka',
         bookmarkQuestion: 'Dodać zakładkę?',
         bookmarkYes: 'Tak',
-        bookmarkNo: 'Nie'
+        bookmarkNo: 'Nie',
+        bookmarkReset: 'Resetuj'
     }
 };
 
@@ -441,6 +446,7 @@ const bookmarkModalQuestion = document.getElementById('bookmarkModalQuestion');
 const bookmarkModalRef = document.getElementById('bookmarkModalRef');
 const bookmarkYesBtn = document.getElementById('bookmarkYesBtn');
 const bookmarkNoBtn = document.getElementById('bookmarkNoBtn');
+const bookmarkResetBtn = document.getElementById('bookmarkResetBtn');
 
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
@@ -584,6 +590,7 @@ function applyReaderUILanguage(uiCode) {
     if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
     if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
+    if (bookmarkResetBtn) bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
     syncBookmarkUI();
 
     if (typeof window.updateAboutUI === 'function') {
@@ -636,6 +643,12 @@ function openBookmarkModal(refStr, langCode) {
     if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
     if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
+    if (bookmarkResetBtn) {
+        bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
+        const hasExisting = Boolean(bookmarkRef && parseRefString(bookmarkRef).bookName);
+        bookmarkResetBtn.disabled = !hasExisting;
+        bookmarkResetBtn.setAttribute('aria-disabled', hasExisting ? 'false' : 'true');
+    }
     if (bookmarkModalRef) {
         const uiBook = getTranslatedBookName(parsed.bookName, window.currentUILang);
         const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
@@ -659,6 +672,17 @@ if (bookmarkYesBtn) {
 }
 if (bookmarkNoBtn) {
     bookmarkNoBtn.onclick = closeBookmarkModal;
+}
+if (bookmarkResetBtn) {
+    bookmarkResetBtn.onclick = () => {
+        bookmarkRef = '';
+        bookmarkLang = currentLang;
+        localStorage.removeItem('bibleBookmarkRef');
+        localStorage.removeItem('bibleBookmarkLang');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        syncBookmarkUI();
+        closeBookmarkModal();
+    };
 }
 if (bookmarkModal) {
     bookmarkModal.addEventListener('click', (e) => {

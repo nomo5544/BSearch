@@ -108,7 +108,7 @@
         #prevBtn, #nextBtn { font-size: 24px; }
         #searchBackBtn { font-size: 20px; }
         #bookmarkBtn { padding: 0; }
-        #bookmarkBtn svg { display: block; width: 20px; height: 20px; pointer-events: none; }
+        #bookmarkBtn svg { display: block; width: 23px; height: 23px; pointer-events: none; }
         #bookmarkBtn:disabled {
             opacity: 0.42;
             cursor: default;
@@ -650,15 +650,20 @@
             font-family: Arial, sans-serif;
             color: #1a1a1a;
         }
-        #closeAboutModalBtn, #aboutUpdateBtn, #closeInstallModalBtn, #bookmarkYesBtn, #bookmarkNoBtn {
+        #closeAboutModalBtn, #aboutUpdateBtn, #closeInstallModalBtn, #bookmarkYesBtn, #bookmarkNoBtn, #bookmarkResetBtn {
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        #closeAboutModalBtn:hover, #closeInstallModalBtn:hover, #bookmarkNoBtn:hover {
+        #closeAboutModalBtn:hover, #closeInstallModalBtn:hover, #bookmarkNoBtn:hover, #bookmarkResetBtn:hover {
             background-color: #e2e2e2 !important;
             border-color: #b8b8b8 !important;
         }
-        #closeAboutModalBtn:active, #closeInstallModalBtn:active, #bookmarkNoBtn:active {
+        #closeAboutModalBtn:active, #closeInstallModalBtn:active, #bookmarkNoBtn:active, #bookmarkResetBtn:active {
             background-color: #dcdcdc !important;
+        }
+        #bookmarkResetBtn:disabled {
+            opacity: 0.42;
+            cursor: default !important;
+            pointer-events: none;
         }
         #aboutUpdateBtn:hover, #bookmarkYesBtn:hover {
             background-color: #187bcd !important;
@@ -931,12 +936,13 @@
     </div>
 
     <div id="bookmarkModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bookmarkModalQuestion">
-        <div class="modal-card" style="max-width: 320px;">
+        <div class="modal-card" style="max-width: 300px; padding: 16px;">
             <div id="bookmarkModalQuestion" style="font-size: 16px; font-weight: 600; margin-bottom: 6px; text-align: center;">Додати закладку?</div>
-            <div id="bookmarkModalRef" style="font-size: 14px; color: #555; margin-bottom: 16px; text-align: center;"></div>
-            <div style="display: flex; gap: 8px;">
-                <button type="button" id="bookmarkYesBtn" style="flex: 1; padding: 8px 12px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Так</button>
-                <button type="button" id="bookmarkNoBtn" style="flex: 1; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer;">Ні</button>
+            <div id="bookmarkModalRef" style="font-size: 14px; color: #555; margin-bottom: 14px; text-align: center;"></div>
+            <div style="display: flex; gap: 6px;">
+                <button type="button" id="bookmarkYesBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;">Так</button>
+                <button type="button" id="bookmarkNoBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap;">Ні</button>
+                <button type="button" id="bookmarkResetBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap;">Скинути</button>
             </div>
         </div>
     </div>
