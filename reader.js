@@ -813,7 +813,7 @@ if (readerLayoutEl) {
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
 
-    // Потрійний тап / клік для додавання закладки
+    // Подвійний тап / клік для додавання закладки
     let tapCount = 0;
     let lastTapTime = 0;
     let lastTapKey = '';
@@ -825,14 +825,14 @@ if (readerLayoutEl) {
     let tapDownKey = '';
     let tapDownPointerId = null;
 
-    const handleTripleTapCandidate = (item, clientX, clientY) => {
+    const handleDoubleTapCandidate = (item, clientX, clientY) => {
         const now = Date.now();
         const key = item.dataset.key || '';
         if (!key || isNavModalOpen() || isBookmarkModalOpen()) {
             tapCount = 0;
             return;
         }
-        if (now - lastTapTime <= 500 && lastTapKey === key && Math.hypot(clientX - lastTapX, clientY - lastTapY) < 56) {
+        if (now - lastTapTime <= 450 && lastTapKey === key && Math.hypot(clientX - lastTapX, clientY - lastTapY) < 56) {
             tapCount += 1;
         } else {
             tapCount = 1;
@@ -842,7 +842,7 @@ if (readerLayoutEl) {
         lastTapX = clientX;
         lastTapY = clientY;
 
-        if (tapCount >= 3) {
+        if (tapCount >= 2) {
             tapCount = 0;
             lastTapTime = 0;
             lastTapKey = '';
@@ -888,7 +888,7 @@ if (readerLayoutEl) {
                 tapCount = 0;
                 return;
             }
-            handleTripleTapCandidate(item, e.clientX, e.clientY);
+            handleDoubleTapCandidate(item, e.clientX, e.clientY);
         }, { passive: true });
 
         readerLayoutEl.addEventListener('pointercancel', () => {
@@ -901,7 +901,7 @@ if (readerLayoutEl) {
                 tapCount = 0;
                 return;
             }
-            handleTripleTapCandidate(item, e.clientX, e.clientY);
+            handleDoubleTapCandidate(item, e.clientX, e.clientY);
         });
     }
 }
