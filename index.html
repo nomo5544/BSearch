@@ -107,6 +107,25 @@
         #menuBtn { font-size: 36px; font-weight: 400; line-height: 1; overflow: hidden; }
         #prevBtn, #nextBtn { font-size: 24px; }
         #searchBackBtn { font-size: 20px; }
+        #bookmarkBtn { padding: 0; }
+        #bookmarkBtn svg { display: block; width: 20px; height: 20px; pointer-events: none; }
+        #bookmarkBtn:disabled {
+            opacity: 0.42;
+            cursor: default;
+            pointer-events: none;
+        }
+        #bookmarkBtn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        #bookmarkBtn.active:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        #bookmarkBtn.active svg path {
+            fill: currentColor;
+        }
         #langBtn, #lang2Btn { font-size: 17px; font-weight: 400; text-transform: uppercase; }
         .lang-button:disabled {
             opacity: 0.42;
@@ -393,6 +412,7 @@
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
+            touch-action: manipulation;
         }
 
         .verse-num {
@@ -630,17 +650,17 @@
             font-family: Arial, sans-serif;
             color: #1a1a1a;
         }
-        #closeAboutModalBtn, #aboutUpdateBtn, #closeInstallModalBtn {
+        #closeAboutModalBtn, #aboutUpdateBtn, #closeInstallModalBtn, #bookmarkYesBtn, #bookmarkNoBtn {
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        #closeAboutModalBtn:hover, #closeInstallModalBtn:hover {
+        #closeAboutModalBtn:hover, #closeInstallModalBtn:hover, #bookmarkNoBtn:hover {
             background-color: #e2e2e2 !important;
             border-color: #b8b8b8 !important;
         }
-        #closeAboutModalBtn:active, #closeInstallModalBtn:active {
+        #closeAboutModalBtn:active, #closeInstallModalBtn:active, #bookmarkNoBtn:active {
             background-color: #dcdcdc !important;
         }
-        #aboutUpdateBtn:hover {
+        #aboutUpdateBtn:hover, #bookmarkYesBtn:hover {
             background-color: #187bcd !important;
             border-color: #187bcd !important;
         }
@@ -749,16 +769,17 @@
         @media (max-width: 440px) {
             .top-bar { gap: 3px; padding: 0 4px; }
             .btn-ui, .lang-button {
-                width: 34px;
-                height: 34px;
+                width: 32px;
+                height: 32px;
             }
-            #menuBtn { font-size: 28px; }
-            #prevBtn, #nextBtn { font-size: 18px; }
-            #searchBackBtn, #parallelBtn { font-size: 17px; }
-            #langBtn, #lang2Btn { font-size: 14px; }
+            #menuBtn { font-size: 26px; }
+            #prevBtn, #nextBtn { font-size: 17px; }
+            #searchBackBtn, #parallelBtn { font-size: 16px; }
+            #bookmarkBtn svg { width: 17px; height: 17px; }
+            #langBtn, #lang2Btn { font-size: 13.5px; }
             .ref-header {
-                height: 34px;
-                line-height: 32px;
+                height: 32px;
+                line-height: 30px;
                 font-size: 12.5px;
                 padding: 0 4px;
             }
@@ -767,17 +788,18 @@
         @media (max-width: 360px) {
             .top-bar { gap: 2px; padding: 0 3px; }
             .btn-ui, .lang-button {
-                width: 30px;
+                width: 29px;
                 height: 32px;
             }
-            #menuBtn { font-size: 25px; }
-            #prevBtn, #nextBtn { font-size: 16px; }
-            #searchBackBtn, #parallelBtn { font-size: 15px; }
-            #langBtn, #lang2Btn { font-size: 12.5px; }
+            #menuBtn { font-size: 24px; }
+            #prevBtn, #nextBtn { font-size: 15px; }
+            #searchBackBtn, #parallelBtn { font-size: 14px; }
+            #bookmarkBtn svg { width: 15px; height: 15px; }
+            #langBtn, #lang2Btn { font-size: 12px; }
             .ref-header {
                 height: 32px;
                 line-height: 30px;
-                font-size: 12px;
+                font-size: 11.5px;
                 padding: 0 3px;
             }
         }
@@ -837,6 +859,11 @@
 
             <button type="button" id="prevBtn" class="btn-ui" title="Попередній розділ" aria-label="Попередній розділ">◄</button>
             <button type="button" id="searchBackBtn" class="btn-ui" title="Пошук" aria-label="Пошук">🔍</button>
+            <button type="button" id="bookmarkBtn" class="btn-ui" title="Закладка" aria-label="Закладка" aria-disabled="true" disabled>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6.5 4.5H17.5V20L12 15.2L6.5 20V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+                </svg>
+            </button>
 
             <div id="refHeader" class="btn-ui ref-header" title="Вибрати книгу, розділ і вірш"></div>
 
@@ -900,6 +927,17 @@
             <div id="installGuideTitle" style="font-size: 16px; font-weight: 600; margin-bottom: 10px; text-align: center;">Встановлення додатка</div>
             <div id="installGuideBody" style="font-size: 14px; line-height: 1.45; margin-bottom: 14px;"></div>
             <button type="button" id="closeInstallModalBtn" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); border-radius: 8px; font-size: 14px; cursor: pointer;">Закрити</button>
+        </div>
+    </div>
+
+    <div id="bookmarkModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bookmarkModalQuestion">
+        <div class="modal-card" style="max-width: 320px;">
+            <div id="bookmarkModalQuestion" style="font-size: 16px; font-weight: 600; margin-bottom: 6px; text-align: center;">Додати закладку?</div>
+            <div id="bookmarkModalRef" style="font-size: 14px; color: #555; margin-bottom: 16px; text-align: center;"></div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="bookmarkYesBtn" style="flex: 1; padding: 8px 12px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Так</button>
+                <button type="button" id="bookmarkNoBtn" style="flex: 1; padding: 8px 12px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer;">Ні</button>
+            </div>
         </div>
     </div>
 

@@ -26,7 +26,9 @@
         'searchRangeBooks',
         'uiLang',
         'readerFontSize',
-        'selectedLang'
+        'selectedLang',
+        'bibleBookmarkRef',
+        'bibleBookmarkLang'
     ];
 
     const ALL_KEYS = SMALL_KEYS.concat([
@@ -172,6 +174,8 @@
         if (typeof c.ui === 'string' && c.ui) data.uiLang = c.ui;
         if (c.fs !== undefined && c.fs !== null) data.readerFontSize = String(c.fs);
         if (typeof c.xl === 'string' && c.xl) data.selectedLang = c.xl;
+        if (typeof c.bm === 'string' && c.bm) data.bibleBookmarkRef = c.bm;
+        if (typeof c.bl === 'string' && c.bl) data.bibleBookmarkLang = c.bl;
         return {
             ts: Number(c.ts) || 0,
             data
@@ -196,6 +200,8 @@
         const ui = safeLSGet('uiLang');
         const fs = safeLSGet('readerFontSize');
         const xl = safeLSGet('selectedLang');
+        const bm = safeLSGet('bibleBookmarkRef');
+        const bl = safeLSGet('bibleBookmarkLang');
 
         if (r) obj.r = r;
         if (l) obj.l = l;
@@ -213,6 +219,8 @@
         if (ui) obj.ui = ui;
         if (fs) obj.fs = fs;
         if (xl) obj.xl = xl;
+        if (bm) obj.bm = bm;
+        if (bl) obj.bl = bl;
         return obj;
     }
 

@@ -28,7 +28,11 @@ const LANG_CONFIG = {
         navHint: 'Вибрати книгу, розділ і вірш',
         navTitle: 'Книги Біблії',
         otLabel: 'Старий Завіт',
-        ntLabel: 'Новий Завіт'
+        ntLabel: 'Новий Завіт',
+        bookmarkTitle: 'Закладка',
+        bookmarkQuestion: 'Додати закладку?',
+        bookmarkYes: 'Так',
+        bookmarkNo: 'Ні'
     },
     ru: {
         label: 'RU',
@@ -58,7 +62,11 @@ const LANG_CONFIG = {
         navHint: 'Выбрать книгу, главу и стих',
         navTitle: 'Книги Библии',
         otLabel: 'Ветхий Завет',
-        ntLabel: 'Новый Завет'
+        ntLabel: 'Новый Завет',
+        bookmarkTitle: 'Закладка',
+        bookmarkQuestion: 'Добавить закладку?',
+        bookmarkYes: 'Да',
+        bookmarkNo: 'Нет'
     },
     en: {
         label: 'EN',
@@ -88,7 +96,11 @@ const LANG_CONFIG = {
         navHint: 'Select book, chapter, and verse',
         navTitle: 'Bible Books',
         otLabel: 'Old Testament',
-        ntLabel: 'New Testament'
+        ntLabel: 'New Testament',
+        bookmarkTitle: 'Bookmark',
+        bookmarkQuestion: 'Add bookmark?',
+        bookmarkYes: 'Yes',
+        bookmarkNo: 'No'
     },
     es: {
         label: 'ES',
@@ -118,7 +130,11 @@ const LANG_CONFIG = {
         navHint: 'Elegir libro, capítulo y versículo',
         navTitle: 'Libros de la Biblia',
         otLabel: 'Antiguo Testamento',
-        ntLabel: 'Nuevo Testamento'
+        ntLabel: 'Nuevo Testamento',
+        bookmarkTitle: 'Marcador',
+        bookmarkQuestion: '¿Añadir marcador?',
+        bookmarkYes: 'Sí',
+        bookmarkNo: 'No'
     },
     pl: {
         label: 'PL',
@@ -148,7 +164,11 @@ const LANG_CONFIG = {
         navHint: 'Wybierz księgę, rozdział i werset',
         navTitle: 'Księgi Biblii',
         otLabel: 'Stary Testament',
-        ntLabel: 'Nowy Testament'
+        ntLabel: 'Nowy Testament',
+        bookmarkTitle: 'Zakładka',
+        bookmarkQuestion: 'Dodać zakładkę?',
+        bookmarkYes: 'Tak',
+        bookmarkNo: 'Nie'
     }
 };
 
@@ -409,17 +429,29 @@ const aboutBtn = document.getElementById('aboutBtn');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const searchBackBtn = document.getElementById('searchBackBtn');
+const bookmarkBtn = document.getElementById('bookmarkBtn');
 const langBtn = document.getElementById('langBtn');
 const langMenu = document.getElementById('langMenu');
 const parallelBtn = document.getElementById('parallelBtn');
 const lang2Btn = document.getElementById('lang2Btn');
 const lang2Menu = document.getElementById('lang2Menu');
 
+const bookmarkModal = document.getElementById('bookmarkModal');
+const bookmarkModalQuestion = document.getElementById('bookmarkModalQuestion');
+const bookmarkModalRef = document.getElementById('bookmarkModalRef');
+const bookmarkYesBtn = document.getElementById('bookmarkYesBtn');
+const bookmarkNoBtn = document.getElementById('bookmarkNoBtn');
+
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
 const navCloseBtn = document.getElementById('navCloseBtn');
 const navModalTitle = document.getElementById('navModalTitle');
 const navModalBody = document.getElementById('navModalBody');
+
+let bookmarkRef = localStorage.getItem('bibleBookmarkRef') || '';
+let bookmarkLang = localStorage.getItem('bibleBookmarkLang') ? normalizeLang(localStorage.getItem('bibleBookmarkLang')) : currentLang;
+let pendingBookmarkRef = '';
+let pendingBookmarkLang = currentLang;
 
 // 4. КЕШУВАННЯ ТА ІНДЕКСАЦІЯ ПЕРЕКЛАДІВ
 function ensureBibleData(langCode) {
@@ -549,6 +581,10 @@ function applyReaderUILanguage(uiCode) {
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+    if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
+    if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
+    if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
+    syncBookmarkUI();
 
     if (typeof window.updateAboutUI === 'function') {
         window.updateAboutUI(normalizedUI);
@@ -556,6 +592,78 @@ function applyReaderUILanguage(uiCode) {
     if (typeof window.updateInstallUI === 'function') {
         window.updateInstallUI(normalizedUI);
     }
+}
+
+function syncBookmarkUI() {
+    if (!bookmarkBtn) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const parsed = parseRefString(bookmarkRef);
+    const hasBookmark = Boolean(bookmarkRef && parsed.bookName);
+    bookmarkBtn.disabled = !hasBookmark;
+    bookmarkBtn.setAttribute('aria-disabled', hasBookmark ? 'false' : 'true');
+    bookmarkBtn.classList.toggle('active', hasBookmark);
+    if (hasBookmark) {
+        const uiBook = getTranslatedBookName(parsed.bookName, window.currentUILang);
+        const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
+        const label = `${uiCfg.bookmarkTitle}: ${uiBook} ${parsed.chapterNum}${vPart}`;
+        bookmarkBtn.title = label;
+        bookmarkBtn.setAttribute('aria-label', label);
+    } else {
+        bookmarkBtn.title = uiCfg.bookmarkTitle;
+        bookmarkBtn.setAttribute('aria-label', uiCfg.bookmarkTitle);
+    }
+}
+
+function isBookmarkModalOpen() {
+    return Boolean(bookmarkModal && bookmarkModal.style.display === 'flex');
+}
+
+function closeBookmarkModal() {
+    if (!bookmarkModal) return;
+    bookmarkModal.style.display = 'none';
+    pendingBookmarkRef = '';
+}
+
+function openBookmarkModal(refStr, langCode) {
+    if (!bookmarkModal || !refStr) return;
+    const parsed = parseRefString(refStr);
+    if (!parsed.bookName) return;
+    closeAllMenus();
+    pendingBookmarkRef = refStr;
+    pendingBookmarkLang = normalizeLang(langCode || currentLang);
+
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
+    if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
+    if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
+    if (bookmarkModalRef) {
+        const uiBook = getTranslatedBookName(parsed.bookName, window.currentUILang);
+        const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
+        bookmarkModalRef.innerText = `${uiBook} ${parsed.chapterNum}${vPart}`;
+    }
+    bookmarkModal.style.display = 'flex';
+}
+
+if (bookmarkYesBtn) {
+    bookmarkYesBtn.onclick = () => {
+        if (pendingBookmarkRef) {
+            bookmarkRef = pendingBookmarkRef;
+            bookmarkLang = normalizeLang(pendingBookmarkLang || currentLang);
+            localStorage.setItem('bibleBookmarkRef', bookmarkRef);
+            localStorage.setItem('bibleBookmarkLang', bookmarkLang);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            syncBookmarkUI();
+        }
+        closeBookmarkModal();
+    };
+}
+if (bookmarkNoBtn) {
+    bookmarkNoBtn.onclick = closeBookmarkModal;
+}
+if (bookmarkModal) {
+    bookmarkModal.addEventListener('click', (e) => {
+        if (e.target === bookmarkModal) closeBookmarkModal();
+    });
 }
 
 function syncLangControls() {
@@ -680,6 +788,98 @@ if (readerLayoutEl) {
     readerLayoutEl.addEventListener('mousedown', startVersePress);
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
+
+    // Потрійний тап / клік для додавання закладки
+    let tapCount = 0;
+    let lastTapTime = 0;
+    let lastTapKey = '';
+    let lastTapX = 0;
+    let lastTapY = 0;
+    let tapDownX = 0;
+    let tapDownY = 0;
+    let tapDownTime = 0;
+    let tapDownKey = '';
+    let tapDownPointerId = null;
+
+    const handleTripleTapCandidate = (item, clientX, clientY) => {
+        const now = Date.now();
+        const key = item.dataset.key || '';
+        if (!key || isNavModalOpen() || isBookmarkModalOpen()) {
+            tapCount = 0;
+            return;
+        }
+        if (now - lastTapTime <= 500 && lastTapKey === key && Math.hypot(clientX - lastTapX, clientY - lastTapY) < 56) {
+            tapCount += 1;
+        } else {
+            tapCount = 1;
+        }
+        lastTapTime = now;
+        lastTapKey = key;
+        lastTapX = clientX;
+        lastTapY = clientY;
+
+        if (tapCount >= 3) {
+            tapCount = 0;
+            lastTapTime = 0;
+            lastTapKey = '';
+            cancelVersePress();
+            try {
+                const sel = window.getSelection();
+                if (sel) sel.removeAllRanges();
+            } catch (err) {}
+            const vNum = item.dataset.vnum;
+            const itemLang = item.dataset.lang || currentLang;
+            const itemBook = item.dataset.book || bookName;
+            const itemChap = item.dataset.chap || chapterNum;
+            if (itemBook && itemChap && vNum) {
+                openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+            }
+        }
+    };
+
+    if ('PointerEvent' in window) {
+        readerLayoutEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const item = e.target.closest('.verse-item');
+            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) {
+                tapDownKey = '';
+                tapCount = 0;
+                return;
+            }
+            tapDownX = e.clientX;
+            tapDownY = e.clientY;
+            tapDownTime = Date.now();
+            tapDownKey = item.dataset.key || '';
+            tapDownPointerId = e.pointerId;
+        }, { passive: true });
+
+        readerLayoutEl.addEventListener('pointerup', (e) => {
+            if (e.pointerId !== tapDownPointerId || !tapDownKey) return;
+            const item = e.target.closest('.verse-item');
+            const duration = Date.now() - tapDownTime;
+            const dist = Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY);
+            const expectedKey = tapDownKey;
+            tapDownKey = '';
+            if (!item || !readerLayoutEl.contains(item) || item.dataset.key !== expectedKey || duration > 420 || dist > 14) {
+                tapCount = 0;
+                return;
+            }
+            handleTripleTapCandidate(item, e.clientX, e.clientY);
+        }, { passive: true });
+
+        readerLayoutEl.addEventListener('pointercancel', () => {
+            tapDownKey = '';
+        }, { passive: true });
+    } else {
+        readerLayoutEl.addEventListener('click', (e) => {
+            const item = e.target.closest('.verse-item');
+            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) {
+                tapCount = 0;
+                return;
+            }
+            handleTripleTapCandidate(item, e.clientX, e.clientY);
+        });
+    }
 }
 
 // 8. ПОБУДОВА ЕЛЕМЕНТІВ ВІРШІВ ТА РЕНДЕР
@@ -1315,6 +1515,23 @@ if (searchBackBtn) {
     };
 }
 
+if (bookmarkBtn) {
+    bookmarkBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (!bookmarkRef) return;
+        const parsed = parseRefString(bookmarkRef);
+        if (!parsed.bookName) return;
+        closeAllMenus();
+        const curData = bibleDataCache[currentLang];
+        const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
+            ? normalizeLang(bookmarkLang)
+            : normalizeLang(currentLang);
+        const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
+        const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
+        openRefInPlace(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang, true);
+    };
+}
+
 document.addEventListener('click', (e) => {
     if (appMenu && !appMenu.contains(e.target) && menuBtn && !menuBtn.contains(e.target)) {
         closeAppMenu();
@@ -1542,6 +1759,10 @@ if (prevBtn) prevBtn.onclick = () => navigate(-1);
 if (nextBtn) nextBtn.onclick = () => navigate(1);
 
 document.addEventListener('keydown', (e) => {
+    if (isBookmarkModalOpen()) {
+        if (e.key === 'Escape') closeBookmarkModal();
+        return;
+    }
     if (isNavModalOpen()) {
         if (e.key === 'Escape') closeNavModal();
         return;
@@ -1678,6 +1899,11 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
                 vEnd = finalParsed.vEnd;
                 needsRerender = true;
             }
+        }
+        if (keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+            bookmarkRef = localStorage.getItem('bibleBookmarkRef') || '';
+            bookmarkLang = localStorage.getItem('bibleBookmarkLang') ? normalizeLang(localStorage.getItem('bibleBookmarkLang')) : currentLang;
+            syncBookmarkUI();
         }
         if (needsRerender) {
             renderAll();
