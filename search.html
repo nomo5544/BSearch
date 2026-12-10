@@ -484,6 +484,148 @@
             #openReaderBtn { font-size: 18px; }
             #rangeBtn svg { width: 20px; height: 20px; }
         }
+
+        /* Нічний режим */
+        html.dark-theme {
+            --bg-color: #121417;
+            --header-bg: #1a1d22;
+            --border-color: #2e333b;
+            --accent-color: #3b9eff;
+            --btn-bg: #252930;
+        }
+        html.dark-theme body {
+            color: #e4e6eb;
+        }
+        html.dark-theme body::before {
+            background-color: rgba(14, 17, 21, 0.72);
+        }
+        html.dark-theme body.has-results::before {
+            background-color: rgba(18, 20, 23, 0.93);
+        }
+        html.dark-theme .header {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        html.dark-theme .btn-ui,
+        html.dark-theme .lang-button,
+        html.dark-theme .toggle-label {
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme #rangeBtn {
+            color: #e4e6eb;
+        }
+        html.dark-theme .btn-ui:not(#resultCount):hover,
+        html.dark-theme #resultCount.active:hover,
+        html.dark-theme .lang-button:hover,
+        html.dark-theme .toggle-label:hover {
+            background-color: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .btn-ui:not(#resultCount):active,
+        html.dark-theme #resultCount.active:active,
+        html.dark-theme .lang-button:active,
+        html.dark-theme .toggle-label:active {
+            background-color: #39404b;
+        }
+        html.dark-theme #rangeBtn.active,
+        html.dark-theme #exactMatch:checked + .toggle-label {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme #rangeBtn.active:hover,
+        html.dark-theme #exactMatch:checked + .toggle-label:hover {
+            background-color: #2b8be8 !important;
+            border-color: #2b8be8 !important;
+        }
+        html.dark-theme #copyRefsBtn.copied {
+            background: #1d354f;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .lang-menu {
+            background: #1d2026;
+            border-color: #383e48;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+        }
+        html.dark-theme .lang-option {
+            color: #e4e6eb;
+        }
+        html.dark-theme .lang-option:hover {
+            background: #2d323b;
+        }
+        html.dark-theme input#searchInput {
+            background: #171a1f;
+            color: #e4e6eb;
+            border-color: #3e4550;
+            color-scheme: dark;
+        }
+        html.dark-theme input#searchInput::placeholder {
+            color: #8c95a4;
+        }
+        html.dark-theme input#searchInput:focus {
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .ref,
+        html.dark-theme #results a,
+        html.dark-theme #results a:visited {
+            color: #6cb6ff !important;
+        }
+        html.dark-theme .ref:hover,
+        html.dark-theme .ref.clicked,
+        html.dark-theme #results a:hover {
+            color: #96ccff !important;
+        }
+        html.dark-theme mark {
+            background-color: #665214;
+            color: #fff6cc;
+        }
+        html.dark-theme .nav-modal-backdrop {
+            background: rgba(0, 0, 0, 0.65);
+        }
+        html.dark-theme .nav-modal {
+            background: #1b1e24;
+            color: #e4e6eb;
+            border: 1px solid #2e333b;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+        html.dark-theme .nav-modal-header {
+            background: #22262e;
+            border-bottom-color: #2e333b;
+        }
+        html.dark-theme .nav-modal-icon-btn {
+            border-color: #3e4550;
+            color: #e4e6eb;
+        }
+        html.dark-theme .nav-modal-icon-btn:hover {
+            background-color: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .nav-section-row.all-bible-row {
+            border-bottom-color: #2e333b;
+        }
+        html.dark-theme .nav-section-label {
+            color: #9aa3b2;
+        }
+        html.dark-theme .nav-range-toggle-btn,
+        html.dark-theme .nav-grid-btn {
+            background: #252930;
+            border-color: #383e48;
+            color: #e4e6eb;
+        }
+        html.dark-theme .nav-range-toggle-btn:hover,
+        html.dark-theme .nav-grid-btn:hover {
+            background: #313742;
+            border-color: #4b5362;
+        }
+        html.dark-theme .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .nav-grid-btn.active:hover {
+            background: #2b8be8;
+            border-color: #2b8be8;
+        }
     </style>
 </head>
 <body>

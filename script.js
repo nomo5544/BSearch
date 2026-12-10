@@ -1453,6 +1453,9 @@
             if (keys.has('uiLang')) {
                 window.applyUILanguage(localStorage.getItem('uiLang') || 'ukr');
             }
+            if (keys.has('nightMode') && window.BibleTheme) {
+                window.BibleTheme.refresh();
+            }
             if (keys.has('clickedRefs')) {
                 syncResultRefLinks();
             }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-searcher-v1.0240';
+const CACHE_NAME = 'bible-searcher-v1.0242';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [

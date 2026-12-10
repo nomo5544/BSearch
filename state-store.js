@@ -28,7 +28,8 @@
         'readerFontSize',
         'selectedLang',
         'bibleBookmarkRef',
-        'bibleBookmarkLang'
+        'bibleBookmarkLang',
+        'nightMode'
     ];
 
     const ALL_KEYS = SMALL_KEYS.concat([
@@ -178,6 +179,7 @@
         if (typeof c.xl === 'string' && c.xl) data.selectedLang = c.xl;
         if (typeof c.bm === 'string' && c.bm) data.bibleBookmarkRef = c.bm;
         if (typeof c.bl === 'string' && c.bl) data.bibleBookmarkLang = c.bl;
+        if (typeof c.nm === 'string' && c.nm) data.nightMode = c.nm;
         return {
             ts: Number(c.ts) || 0,
             data
@@ -204,6 +206,7 @@
         const xl = safeLSGet('selectedLang');
         const bm = safeLSGet('bibleBookmarkRef');
         const bl = safeLSGet('bibleBookmarkLang');
+        const nm = safeLSGet('nightMode');
 
         if (r) obj.r = r;
         if (l) obj.l = l;
@@ -223,6 +226,7 @@
         if (xl) obj.xl = xl;
         if (bm) obj.bm = bm;
         if (bl) obj.bl = bl;
+        if (nm) obj.nm = nm;
         return obj;
     }
 
@@ -502,5 +506,104 @@
         isHydrated: () => hydrationDone,
         persistNow,
         schedulePersist
+    };
+
+    // Менеджер нічного режиму (light | dark | auto | system)
+    const VALID_NIGHT_MODES = { light: true, dark: true, auto: true, system: true };
+
+    function normalizeNightMode(mode) {
+        return VALID_NIGHT_MODES[mode] ? mode : 'light';
+    }
+
+    function isAutoNightHours() {
+        const h = new Date().getHours();
+        return h >= 20 || h < 7;
+    }
+
+    function isSystemDark() {
+        try {
+            return Boolean(global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function resolveIsDark(mode) {
+        const m = normalizeNightMode(mode);
+        if (m === 'dark') return true;
+        if (m === 'auto') return isAutoNightHours();
+        if (m === 'system') return isSystemDark();
+        return false;
+    }
+
+    function applyNightTheme() {
+        const mode = normalizeNightMode(safeLSGet('nightMode'));
+        const isDark = resolveIsDark(mode);
+        const root = document.documentElement;
+        if (root) {
+            root.classList.toggle('dark-theme', isDark);
+            root.style.colorScheme = isDark ? 'dark' : 'light';
+        }
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', isDark ? '#1a1d22' : '#696969');
+        }
+        const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (metaApple) {
+            metaApple.setAttribute('content', isDark ? 'black' : 'default');
+        }
+        try {
+            global.dispatchEvent(new CustomEvent('bible-theme-change', { detail: { mode, isDark } }));
+        } catch (e) {}
+        return { mode, isDark };
+    }
+
+    let autoCheckTimer = null;
+    function ensureThemeWatchers() {
+        if (autoCheckTimer === null) {
+            autoCheckTimer = global.setInterval(() => {
+                if (normalizeNightMode(safeLSGet('nightMode')) === 'auto') {
+                    applyNightTheme();
+                }
+            }, 60000);
+        }
+    }
+
+    try {
+        if (global.matchMedia) {
+            const mq = global.matchMedia('(prefers-color-scheme: dark)');
+            const onSystemChange = () => {
+                if (normalizeNightMode(safeLSGet('nightMode')) === 'system') {
+                    applyNightTheme();
+                }
+            };
+            if (typeof mq.addEventListener === 'function') {
+                mq.addEventListener('change', onSystemChange);
+            } else if (typeof mq.addListener === 'function') {
+                mq.addListener(onSystemChange);
+            }
+        }
+    } catch (e) {}
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            applyNightTheme();
+        }
+    });
+    global.addEventListener('focus', applyNightTheme);
+
+    applyNightTheme();
+    ensureThemeWatchers();
+
+    global.BibleTheme = {
+        getMode: () => normalizeNightMode(safeLSGet('nightMode')),
+        isDark: () => resolveIsDark(safeLSGet('nightMode')),
+        setMode: (nextMode) => {
+            const normalized = normalizeNightMode(nextMode);
+            safeLSSet('nightMode', normalized);
+            persistNow();
+            return applyNightTheme();
+        },
+        refresh: applyNightTheme
     };
 })(window);

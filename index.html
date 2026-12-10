@@ -1295,20 +1295,80 @@
         }
         .plan-form-row {
             display: grid;
-            grid-template-columns: minmax(78px, 1fr) minmax(112px, 2fr) auto;
+            grid-template-columns: minmax(90px, 1fr) minmax(130px, 2fr);
             gap: 8px;
-            padding-left: 10px;
             margin-bottom: 10px;
             align-items: end;
             box-sizing: border-box;
         }
+        .plan-form-row .plan-form-label {
+            padding-left: 10px;
+        }
         .plan-form-col {
             min-width: 0;
+        }
+        .plan-options-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .plan-opt-btn {
+            height: 36px;
+            min-height: 36px;
+            padding: 0 9px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        .plan-opt-btn:hover {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .plan-opt-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .plan-date-btn-wrap {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+        }
+        .plan-date-btn-wrap .plan-opt-btn {
+            width: 100%;
+        }
+        .plan-date-native {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            margin: 0;
+            border: 0;
         }
         .plan-days-col {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
+            flex: 0 0 auto;
         }
         #planDaysInput {
             width: 58px;
@@ -1445,8 +1505,18 @@
         }
         @media (max-width: 480px) {
             .plan-form-row {
-                grid-template-columns: minmax(72px, 1fr) minmax(104px, 1.75fr) 64px;
+                grid-template-columns: minmax(82px, 1fr) minmax(120px, 1.85fr);
                 gap: 6px;
+            }
+            .plan-options-row {
+                gap: 5px;
+            }
+            .plan-opt-btn {
+                padding: 0 6px;
+                font-size: 12.5px;
+            }
+            #planDaysInput {
+                width: 52px;
             }
             .plan-books-picker {
                 grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1642,6 +1712,386 @@
             .nav-num-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
             .nav-num-grid .nav-grid-btn { min-height: 38px; font-size: 14px; padding: 4px 2px; }
         }
+
+        /* Нічний режим */
+        html.dark-theme {
+            --bg-color: #121417;
+            --header-bg: #1a1d22;
+            --border-color: #2e333b;
+            --accent-color: #3b9eff;
+            --text-color: #e4e6eb;
+            --btn-bg: #252930;
+        }
+        html.dark-theme .header {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        html.dark-theme .btn-ui,
+        html.dark-theme .lang-button {
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme .btn-ui:hover,
+        html.dark-theme .lang-button:hover {
+            background-color: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .btn-ui:active,
+        html.dark-theme .lang-button:active {
+            background-color: #39404b;
+        }
+        html.dark-theme #prevBtn:disabled,
+        html.dark-theme #nextBtn:disabled {
+            color: rgba(228, 230, 235, 0.28);
+        }
+        html.dark-theme #bookmarkBtn.active,
+        html.dark-theme #parallelBtn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme #bookmarkBtn.active:hover,
+        html.dark-theme #parallelBtn.active:hover {
+            background: #2b8be8;
+            border-color: #2b8be8;
+        }
+        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            html.dark-theme #prevBtn,
+            html.dark-theme #nextBtn {
+                background: var(--btn-bg);
+                border-color: #3a404a;
+                box-shadow: 0 0 9px 3px rgba(18, 20, 23, 0.94), 0 0 4px 1px #121417;
+            }
+        }
+        html.dark-theme .app-menu,
+        html.dark-theme .lang-menu {
+            background: #1d2026;
+            border-color: #383e48;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+        }
+        html.dark-theme .app-menu-btn,
+        html.dark-theme .app-menu-item-range,
+        html.dark-theme .app-menu-item-check,
+        html.dark-theme .app-menu-subbtn {
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme .app-menu-btn:hover,
+        html.dark-theme .app-menu-item-check:hover,
+        html.dark-theme .app-menu-subbtn:hover {
+            background-color: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .app-menu-btn:active,
+        html.dark-theme .app-menu-subbtn:active {
+            background-color: #39404b;
+        }
+        html.dark-theme .app-menu-btn:disabled {
+            color: rgba(228, 230, 235, 0.34);
+        }
+        html.dark-theme .app-menu-range-val {
+            color: #b8bec8;
+        }
+        html.dark-theme .app-menu-sublist {
+            background: #16191e;
+            border-color: #2e333b;
+        }
+        html.dark-theme .app-menu-subbtn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme .lang-option {
+            color: #e4e6eb;
+        }
+        html.dark-theme .lang-option:hover {
+            background: #2d323b;
+        }
+        html.dark-theme .verse-num {
+            color: #9aa3b2;
+            opacity: 0.65;
+        }
+        html.dark-theme .highlight {
+            background-color: #3d3417;
+        }
+        html.dark-theme .verse-item.plan-today-verse {
+            background-color: rgba(59, 158, 255, 0.14);
+        }
+        html.dark-theme .verse-item.pressing {
+            background-color: rgba(255, 215, 0, 0.22) !important;
+        }
+        html.dark-theme .verse-item.shared-flash {
+            background-color: rgba(255, 215, 0, 0.36) !important;
+        }
+        @media (max-width: 768px) and (orientation: portrait) {
+            html.dark-theme #parallelPane1 {
+                border-bottom-color: #2e333b;
+            }
+        }
+        html.dark-theme .today-reading-popup {
+            background: rgba(29, 32, 38, 0.97);
+            border-color: #344c69;
+            color: #e4e6eb;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        }
+        html.dark-theme .today-reading-popup:hover {
+            background: #232a35;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .today-reading-meta {
+            color: #6cb6ff;
+        }
+        html.dark-theme .today-reading-text {
+            color: #e4e6eb;
+        }
+        html.dark-theme .nav-modal-backdrop,
+        html.dark-theme .modal-overlay {
+            background: rgba(0, 0, 0, 0.65);
+        }
+        html.dark-theme .nav-modal,
+        html.dark-theme .modal-card {
+            background: #1b1e24;
+            color: #e4e6eb;
+            border: 1px solid #2e333b;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+        html.dark-theme .nav-modal-header {
+            background: #22262e;
+            border-bottom-color: #2e333b;
+        }
+        html.dark-theme #openPlanModal .nav-modal-header,
+        html.dark-theme #createPlanModal .nav-modal-header {
+            background: transparent;
+        }
+        html.dark-theme .nav-modal-icon-btn {
+            border-color: #3e4550;
+            color: #e4e6eb;
+        }
+        html.dark-theme .nav-modal-icon-btn:hover {
+            background-color: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .nav-section-label {
+            color: #9aa3b2;
+        }
+        html.dark-theme .nav-grid-btn {
+            background: #252930;
+            border-color: #383e48;
+            color: #e4e6eb;
+        }
+        html.dark-theme .nav-grid-btn:hover {
+            background: #313742;
+            border-color: #4b5362;
+        }
+        html.dark-theme .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme #closeAboutModalBtn,
+        html.dark-theme .plan-modal-close,
+        html.dark-theme .export-plan-close {
+            color: #9aa3b2;
+        }
+        html.dark-theme #closeAboutModalBtn:hover,
+        html.dark-theme .plan-modal-close:hover,
+        html.dark-theme .export-plan-close:hover {
+            color: #e4e6eb;
+        }
+        html.dark-theme .about-desc-block,
+        html.dark-theme .about-plan-block {
+            background: #21262e;
+            border-color: #2f3b4d;
+        }
+        html.dark-theme .about-desc-text,
+        html.dark-theme .about-plan-text {
+            color: #e4e6eb;
+        }
+        html.dark-theme .about-plan-title {
+            color: #6cb6ff;
+        }
+        html.dark-theme .about-author-text,
+        html.dark-theme .about-version-text {
+            color: #9aa3b2;
+        }
+        html.dark-theme #aboutUpdateBtn {
+            border-color: #3e4550;
+            color: #e4e6eb;
+        }
+        html.dark-theme #aboutUpdateBtn:hover {
+            background-color: #2a2f38 !important;
+            border-color: #4f5765 !important;
+        }
+        html.dark-theme #aboutUpdateBtn:active {
+            background-color: #333944 !important;
+        }
+        html.dark-theme #bookmarkModalRef,
+        html.dark-theme #exportPlanModalName,
+        html.dark-theme #deletePlanModalName {
+            color: #aeb6c2 !important;
+        }
+        html.dark-theme #closeInstallModalBtn,
+        html.dark-theme #bookmarkNoBtn,
+        html.dark-theme #bookmarkResetBtn {
+            border-color: #3e4550 !important;
+            color: #e4e6eb !important;
+        }
+        html.dark-theme #closeInstallModalBtn:hover,
+        html.dark-theme #bookmarkNoBtn:hover,
+        html.dark-theme #bookmarkResetBtn:hover {
+            background-color: #30353f !important;
+            border-color: #4f5765 !important;
+        }
+        html.dark-theme #bookmarkYesBtn:hover {
+            background-color: #2b8be8 !important;
+            border-color: #2b8be8 !important;
+        }
+        html.dark-theme .plan-preview-box {
+            background: #202731;
+            border-color: #30455e;
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-section-heading {
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-section-empty {
+            color: #9aa3b2;
+        }
+        html.dark-theme .plan-card {
+            background: #22262e;
+            border-color: #353b45;
+        }
+        html.dark-theme .plan-card:hover {
+            background: #28303d;
+            border-color: #486382;
+        }
+        html.dark-theme .plan-card.selected {
+            background: #1d2e42;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .plan-short-badge {
+            background: #303641;
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-card.selected .plan-short-badge {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme .plan-active-tag {
+            background: #1d3c28;
+            color: #7ee29a;
+        }
+        html.dark-theme .plan-card-title {
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-card-sub {
+            color: #9aa3b2;
+        }
+        html.dark-theme .plan-export-btn,
+        html.dark-theme .plan-delete-btn {
+            background: #282d36;
+            border-color: #3e4550;
+            color: #b8bec8;
+        }
+        html.dark-theme .plan-export-btn:hover {
+            background: #24354a;
+            border-color: #4a78a8;
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-delete-btn:hover {
+            background: #3d2022;
+            border-color: #7c3538;
+            color: #f98080;
+        }
+        html.dark-theme .plan-import-box {
+            border-color: #3a404a;
+        }
+        html.dark-theme .plan-import-label {
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-import-btn {
+            background: #1c222b;
+            border-color: #3e4550;
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-import-btn:hover {
+            background: #24354a;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .plan-divider {
+            color: #9aa3b2;
+        }
+        html.dark-theme .plan-divider::before,
+        html.dark-theme .plan-divider::after {
+            background: #343a44;
+        }
+        html.dark-theme .plan-form-label {
+            color: #aeb6c2;
+        }
+        html.dark-theme .plan-input {
+            background: #171a1f;
+            border-color: #3e4550;
+            color: #e4e6eb;
+            color-scheme: dark;
+        }
+        html.dark-theme .plan-input::placeholder {
+            color: #788190;
+        }
+        html.dark-theme .plan-opt-btn,
+        html.dark-theme .plan-preset-btn,
+        html.dark-theme .plan-book-chip,
+        html.dark-theme .plan-parallel-toggle,
+        html.dark-theme .plan-btn-secondary,
+        html.dark-theme .export-choice-btn {
+            background: #252930;
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-opt-btn:hover,
+        html.dark-theme .plan-preset-btn:hover,
+        html.dark-theme .plan-book-chip:hover,
+        html.dark-theme .plan-btn-secondary:hover {
+            background: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .export-choice-btn:hover {
+            background: #24354a;
+            border-color: var(--accent-color);
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-opt-btn.active,
+        html.dark-theme .plan-preset-btn.active,
+        html.dark-theme .plan-book-chip.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme .plan-btn-primary:hover {
+            background: #2b8be8;
+            border-color: #2b8be8;
+        }
+        html.dark-theme .plan-btn-secondary:disabled {
+            color: rgba(228, 230, 235, 0.34);
+        }
+        html.dark-theme .plan-form-error {
+            color: #f98080;
+        }
+        html.dark-theme #installBanner {
+            background: rgba(29, 32, 38, 0.96);
+            border-color: #383e48;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+        }
+        html.dark-theme #installAppBtn {
+            color: #e4e6eb;
+        }
+        html.dark-theme #installAppBtn:hover,
+        html.dark-theme #dismissInstallBtn:hover {
+            background: #2a2f38;
+            color: #e4e6eb;
+        }
+        html.dark-theme #dismissInstallBtn {
+            color: #9aa3b2;
+            border-left-color: #2e333b;
+        }
     </style>
 </head>
 <body>
@@ -1673,6 +2123,13 @@
                         <button type="button" class="app-menu-subbtn" data-uilang="en" role="menuitem">English</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="es" role="menuitem">Español</button>
                         <button type="button" class="app-menu-subbtn" data-uilang="pl" role="menuitem">Polski</button>
+                    </div>
+                    <button type="button" id="nightModeBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Нічний режим">Нічний режим</button>
+                    <div id="nightModeSublist" class="app-menu-sublist" role="menu">
+                        <button type="button" class="app-menu-subbtn" data-nightmode="dark" role="menuitem">Увімкнено</button>
+                        <button type="button" class="app-menu-subbtn" data-nightmode="light" role="menuitem">Вимкнено</button>
+                        <button type="button" class="app-menu-subbtn" data-nightmode="auto" role="menuitem">Автоматично</button>
+                        <button type="button" class="app-menu-subbtn" data-nightmode="system" role="menuitem">Як у пристрої</button>
                     </div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
@@ -1834,7 +2291,15 @@
                         <label id="planFullNameLabel" class="plan-form-label" for="planFullNameInput">Повна назва плану</label>
                         <input type="text" id="planFullNameInput" class="plan-input" maxlength="80" placeholder="Напр. Новий Завіт за 90 днів">
                     </div>
-                    <div class="plan-form-col plan-days-col">
+                </div>
+                <div class="plan-options-row">
+                    <button type="button" id="planAnnualBtn" class="plan-opt-btn">Річний план</button>
+                    <div class="plan-date-btn-wrap">
+                        <button type="button" id="planStartDateBtn" class="plan-opt-btn">Дата початку</button>
+                        <input type="date" id="planStartDateInput" class="plan-date-native" aria-label="Дата початку">
+                    </div>
+                    <button type="button" id="planNoDateBtn" class="plan-opt-btn active">Без дати</button>
+                    <div class="plan-days-col">
                         <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Дні</label>
                         <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" placeholder="90">
                     </div>

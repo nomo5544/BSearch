@@ -20,6 +20,12 @@ const LANG_CONFIG = {
         fontSizeLabel: 'Розмір шрифту',
         uiLangBtnText: 'Мова інтерфейсу',
         uiLangTitle: 'Вибрати мову інтерфейсу',
+        nightModeBtnText: 'Нічний режим',
+        nightModeTitle: 'Налаштувати нічний режим',
+        nightModeDark: 'Увімкнено',
+        nightModeLight: 'Вимкнено',
+        nightModeAuto: 'Автоматично',
+        nightModeSystem: 'Як у пристрої',
         syncParallelText: 'Синхронізувати тексти',
         syncParallelTitle: 'Синхронізувати тексти для паралельного читання',
         aboutBtnText: 'Про програму',
@@ -56,6 +62,9 @@ const LANG_CONFIG = {
         planFullNameLabel: 'Повна назва плану',
         planFullNamePh: 'Напр. Новий Завіт за 90 днів',
         planDaysLabel: 'Дні',
+        planAnnualBtn: 'Річний план',
+        planStartDateBtn: 'Дата початку',
+        planNoDateBtn: 'Без дати',
         planTrack1Label: 'Книги для читання',
         planTrack2Label: 'Книги для паралельного читання',
         planParallelLabel: 'Паралельне читання (окремі книги або НЗ + Псалми)',
@@ -84,6 +93,7 @@ const LANG_CONFIG = {
         pdfDayCol: 'День',
         pdfPassageCol: 'Уривок',
         pdfYearLabel: 'Рік {y}',
+        pdfMonthNumLabel: 'Місяць {m}',
         monthNames: ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'],
         presetPlans: {
             bible_365: { shortName: 'Біблія 365', fullName: 'Вся Біблія за 1 рік (365 днів)' },
@@ -113,6 +123,12 @@ const LANG_CONFIG = {
         fontSizeLabel: 'Размер шрифта',
         uiLangBtnText: 'Язык интерфейса',
         uiLangTitle: 'Выбрать язык интерфейса',
+        nightModeBtnText: 'Ночной режим',
+        nightModeTitle: 'Настроить ночной режим',
+        nightModeDark: 'Включён',
+        nightModeLight: 'Выключен',
+        nightModeAuto: 'Автоматически',
+        nightModeSystem: 'Как в устройстве',
         syncParallelText: 'Синхронизировать тексты',
         syncParallelTitle: 'Синхронизировать тексты для параллельного чтения',
         aboutBtnText: 'О программе',
@@ -149,6 +165,9 @@ const LANG_CONFIG = {
         planFullNameLabel: 'Полное название плана',
         planFullNamePh: 'Напр. Новый Завет за 90 дней',
         planDaysLabel: 'Дни',
+        planAnnualBtn: 'Годовой план',
+        planStartDateBtn: 'Дата начала',
+        planNoDateBtn: 'Без даты',
         planTrack1Label: 'Книги для чтения',
         planTrack2Label: 'Книги для параллельного чтения',
         planParallelLabel: 'Параллельное чтение (отдельные книги или НЗ + Псалтирь)',
@@ -177,6 +196,7 @@ const LANG_CONFIG = {
         pdfDayCol: 'День',
         pdfPassageCol: 'Отрывок',
         pdfYearLabel: 'Год {y}',
+        pdfMonthNumLabel: 'Месяц {m}',
         monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
         presetPlans: {
             bible_365: { shortName: 'Библия 365', fullName: 'Вся Библия за 1 год (365 дней)' },
@@ -206,6 +226,12 @@ const LANG_CONFIG = {
         fontSizeLabel: 'Font size',
         uiLangBtnText: 'Interface language',
         uiLangTitle: 'Select interface language',
+        nightModeBtnText: 'Night mode',
+        nightModeTitle: 'Configure night mode',
+        nightModeDark: 'On',
+        nightModeLight: 'Off',
+        nightModeAuto: 'Automatic',
+        nightModeSystem: 'Device setting',
         syncParallelText: 'Sync parallel texts',
         syncParallelTitle: 'Synchronize texts for parallel reading',
         aboutBtnText: 'About',
@@ -242,6 +268,9 @@ const LANG_CONFIG = {
         planFullNameLabel: 'Full plan name',
         planFullNamePh: 'e.g. New Testament in 90 days',
         planDaysLabel: 'Days',
+        planAnnualBtn: 'Yearly plan',
+        planStartDateBtn: 'Start date',
+        planNoDateBtn: 'No date',
         planTrack1Label: 'Books to read',
         planTrack2Label: 'Books for parallel reading',
         planParallelLabel: 'Parallel reading (selected books or NT + Psalms)',
@@ -270,6 +299,7 @@ const LANG_CONFIG = {
         pdfDayCol: 'Day',
         pdfPassageCol: 'Passage',
         pdfYearLabel: 'Year {y}',
+        pdfMonthNumLabel: 'Month {m}',
         monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
         presetPlans: {
             bible_365: { shortName: 'Bible 365', fullName: 'Whole Bible in 1 Year (365 days)' },
@@ -299,6 +329,12 @@ const LANG_CONFIG = {
         fontSizeLabel: 'Tamaño de fuente',
         uiLangBtnText: 'Idioma de interfaz',
         uiLangTitle: 'Seleccionar idioma de interfaz',
+        nightModeBtnText: 'Modo nocturno',
+        nightModeTitle: 'Configurar modo nocturno',
+        nightModeDark: 'Activado',
+        nightModeLight: 'Desactivado',
+        nightModeAuto: 'Automático',
+        nightModeSystem: 'Como el dispositivo',
         syncParallelText: 'Sincronizar textos',
         syncParallelTitle: 'Sincronizar textos para lectura paralela',
         aboutBtnText: 'Acerca de',
@@ -335,6 +371,9 @@ const LANG_CONFIG = {
         planFullNameLabel: 'Nombre completo del plan',
         planFullNamePh: 'Ej. Nuevo Testamento en 90 días',
         planDaysLabel: 'Días',
+        planAnnualBtn: 'Plan anual',
+        planStartDateBtn: 'Fecha de inicio',
+        planNoDateBtn: 'Sin fecha',
         planTrack1Label: 'Libros para leer',
         planTrack2Label: 'Libros para lectura paralela',
         planParallelLabel: 'Lectura paralela (libros o NT + Salmos)',
@@ -363,6 +402,7 @@ const LANG_CONFIG = {
         pdfDayCol: 'Día',
         pdfPassageCol: 'Pasaje',
         pdfYearLabel: 'Año {y}',
+        pdfMonthNumLabel: 'Mes {m}',
         monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
         presetPlans: {
             bible_365: { shortName: 'Biblia 365', fullName: 'Toda la Biblia en 1 año (365 días)' },
@@ -392,6 +432,12 @@ const LANG_CONFIG = {
         fontSizeLabel: 'Rozmiar czcionki',
         uiLangBtnText: 'Język interfejsu',
         uiLangTitle: 'Wybierz język interfejsu',
+        nightModeBtnText: 'Tryb nocny',
+        nightModeTitle: 'Skonfiguruj tryb nocny',
+        nightModeDark: 'Włączony',
+        nightModeLight: 'Wyłączony',
+        nightModeAuto: 'Automatycznie',
+        nightModeSystem: 'Jak w urządzeniu',
         syncParallelText: 'Synchronizuj teksty',
         syncParallelTitle: 'Synchronizuj teksty do czytania równoległego',
         aboutBtnText: 'O programie',
@@ -428,6 +474,9 @@ const LANG_CONFIG = {
         planFullNameLabel: 'Pełna nazwa planu',
         planFullNamePh: 'Np. Nowy Testament w 90 dni',
         planDaysLabel: 'Dni',
+        planAnnualBtn: 'Plan roczny',
+        planStartDateBtn: 'Data rozpoczęcia',
+        planNoDateBtn: 'Bez daty',
         planTrack1Label: 'Księgi do czytania',
         planTrack2Label: 'Księgi do czytania równoległego',
         planParallelLabel: 'Czytanie równoległe (wybrane księgi lub NT + Psalmy)',
@@ -456,6 +505,7 @@ const LANG_CONFIG = {
         pdfDayCol: 'Dzień',
         pdfPassageCol: 'Fragment',
         pdfYearLabel: 'Rok {y}',
+        pdfMonthNumLabel: 'Miesiąc {m}',
         monthNames: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'],
         presetPlans: {
             bible_365: { shortName: 'Biblia 365', fullName: 'Cała Biblia w 1 rok (365 dni)' },
@@ -722,6 +772,8 @@ const openPlanBtn = document.getElementById('openPlanBtn');
 const createPlanBtn = document.getElementById('createPlanBtn');
 const uiLangBtn = document.getElementById('uiLangBtn');
 const uiLangList = document.getElementById('uiLangList');
+const nightModeBtn = document.getElementById('nightModeBtn');
+const nightModeSublist = document.getElementById('nightModeSublist');
 const syncParallelLabel = document.getElementById('syncParallelLabel');
 const syncParallelText = document.getElementById('syncParallelText');
 const syncParallelCheckbox = document.getElementById('syncParallelCheckbox');
@@ -760,6 +812,10 @@ const createPlanModalTitle = document.getElementById('createPlanModalTitle');
 const createPlanCloseBtn = document.getElementById('createPlanCloseBtn');
 const planShortNameLabel = document.getElementById('planShortNameLabel');
 const planShortNameInput = document.getElementById('planShortNameInput');
+const planAnnualBtn = document.getElementById('planAnnualBtn');
+const planStartDateBtn = document.getElementById('planStartDateBtn');
+const planStartDateInput = document.getElementById('planStartDateInput');
+const planNoDateBtn = document.getElementById('planNoDateBtn');
 const planDaysLabel = document.getElementById('planDaysLabel');
 const planDaysInput = document.getElementById('planDaysInput');
 const planFullNameLabel = document.getElementById('planFullNameLabel');
@@ -945,6 +1001,24 @@ function applyReaderUILanguage(uiCode) {
             btn.classList.toggle('active', btn.dataset.uilang === normalizedUI);
         });
     }
+    if (nightModeBtn) {
+        nightModeBtn.innerText = uiCfg.nightModeBtnText;
+        nightModeBtn.title = uiCfg.nightModeTitle;
+    }
+    if (nightModeSublist) {
+        const modeLabels = {
+            dark: uiCfg.nightModeDark,
+            light: uiCfg.nightModeLight,
+            auto: uiCfg.nightModeAuto,
+            system: uiCfg.nightModeSystem
+        };
+        const activeNightMode = window.BibleTheme ? window.BibleTheme.getMode() : (localStorage.getItem('nightMode') || 'light');
+        nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            const m = btn.dataset.nightmode;
+            if (modeLabels[m]) btn.innerText = modeLabels[m];
+            btn.classList.toggle('active', m === activeNightMode);
+        });
+    }
     if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
     if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
     if (readTodayBtn) readTodayBtn.innerText = uiCfg.readTodayText;
@@ -964,7 +1038,12 @@ function applyReaderUILanguage(uiCode) {
     if (planShortNameInput) planShortNameInput.placeholder = uiCfg.planShortNamePh;
     if (planFullNameLabel) planFullNameLabel.innerText = uiCfg.planFullNameLabel;
     if (planFullNameInput) planFullNameInput.placeholder = uiCfg.planFullNamePh;
+    if (planAnnualBtn) planAnnualBtn.innerText = uiCfg.planAnnualBtn;
+    if (planNoDateBtn) planNoDateBtn.innerText = uiCfg.planNoDateBtn;
+    if (planStartDateInput) planStartDateInput.setAttribute('aria-label', uiCfg.planStartDateBtn);
     if (planDaysLabel) planDaysLabel.innerText = uiCfg.planDaysLabel;
+    syncAnnualBtnState();
+    syncCreatePlanDateUI();
     if (planTrack1Label) planTrack1Label.innerText = uiCfg.planTrack1Label;
     if (planTrack2Label) planTrack2Label.innerText = uiCfg.planTrack2Label;
     if (planParallelLabelText) renderParallelLabelText(planParallelLabelText, uiCfg.planParallelLabel);
@@ -1786,6 +1865,8 @@ function closeAppMenu() {
     if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
     if (uiLangList) uiLangList.classList.remove('open');
     if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+    if (nightModeSublist) nightModeSublist.classList.remove('open');
+    if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -1806,6 +1887,14 @@ function closeAllMenus() {
     closeLangMenus();
 }
 
+function syncNightModeMenuUI() {
+    if (!nightModeSublist) return;
+    const activeMode = window.BibleTheme ? window.BibleTheme.getMode() : (localStorage.getItem('nightMode') || 'light');
+    nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nightmode === activeMode);
+    });
+}
+
 if (menuBtn && appMenu) {
     menuBtn.onclick = (e) => {
         e.stopPropagation();
@@ -1821,6 +1910,10 @@ if (menuBtn && appMenu) {
                 uiLangList.classList.remove('open');
                 if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
             }
+            if (nightModeSublist) {
+                nightModeSublist.classList.remove('open');
+                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     appMenu.addEventListener('click', (e) => e.stopPropagation());
@@ -1830,9 +1923,15 @@ if (readingPlanBtn && readingPlanSublist) {
     readingPlanBtn.onclick = () => {
         const isOpen = readingPlanSublist.classList.toggle('open');
         readingPlanBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen && uiLangList) {
-            uiLangList.classList.remove('open');
-            if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+        if (isOpen) {
+            if (uiLangList) {
+                uiLangList.classList.remove('open');
+                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (nightModeSublist) {
+                nightModeSublist.classList.remove('open');
+                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
 }
@@ -1863,9 +1962,15 @@ if (uiLangBtn && uiLangList) {
     uiLangBtn.onclick = () => {
         const isOpen = uiLangList.classList.toggle('open');
         uiLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen && readingPlanSublist) {
-            readingPlanSublist.classList.remove('open');
-            if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+        if (isOpen) {
+            if (readingPlanSublist) {
+                readingPlanSublist.classList.remove('open');
+                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (nightModeSublist) {
+                nightModeSublist.classList.remove('open');
+                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -1878,6 +1983,38 @@ if (uiLangBtn && uiLangList) {
             uiLangBtn.setAttribute('aria-expanded', 'false');
         };
     });
+}
+
+if (nightModeBtn && nightModeSublist) {
+    nightModeBtn.onclick = () => {
+        const isOpen = nightModeSublist.classList.toggle('open');
+        nightModeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+            if (readingPlanSublist) {
+                readingPlanSublist.classList.remove('open');
+                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (uiLangList) {
+                uiLangList.classList.remove('open');
+                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    };
+    nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.onclick = () => {
+            const mode = btn.dataset.nightmode || 'light';
+            if (window.BibleTheme) {
+                window.BibleTheme.setMode(mode);
+            } else {
+                localStorage.setItem('nightMode', mode);
+                if (window.AppStateStore) window.AppStateStore.persistNow();
+            }
+            syncNightModeMenuUI();
+            if (nightModeSublist) nightModeSublist.classList.remove('open');
+            nightModeBtn.setAttribute('aria-expanded', 'false');
+        };
+    });
+    syncNightModeMenuUI();
 }
 
 if (syncParallelCheckbox) {
@@ -2382,6 +2519,10 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
             needsRerender = true;
         }
+        if (keys.has('nightMode')) {
+            if (window.BibleTheme) window.BibleTheme.refresh();
+            syncNightModeMenuUI();
+        }
         if (keys.has('parallelMode')) {
             parallelMode = localStorage.getItem('parallelMode') === '1';
             needsRerender = true;
@@ -2520,7 +2661,8 @@ let pendingDeletePlanId = null;
 const createPlanDraft = {
     track1: new Set(NT_INDICES),
     track2: new Set(PSALMS_INDICES),
-    parallel: false
+    parallel: false,
+    startDate: null
 };
 
 let todayChapterHighlightSet = new Set();
@@ -2532,6 +2674,25 @@ function getLocalDateKey(d) {
     const m = String(dt.getMonth() + 1).padStart(2, '0');
     const day = String(dt.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
+}
+
+function parseYmdDate(str) {
+    if (!str || typeof str !== 'string') return null;
+    const m = str.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const year = parseInt(m[1], 10);
+    const month = parseInt(m[2], 10);
+    const day = parseInt(m[3], 10);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    const dt = new Date(year, month - 1, day);
+    if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return null;
+    return { year, month, day };
+}
+
+function formatDisplayDate(str) {
+    const p = parseYmdDate(str);
+    if (!p) return '';
+    return `${String(p.day).padStart(2, '0')}.${String(p.month).padStart(2, '0')}.${p.year}`;
 }
 
 function getPlanDayNumber(startDateStr, totalDays) {
@@ -3205,7 +3366,7 @@ if (startPlanBtn) {
         if (!plan) return;
         activeReadingPlanState = {
             planId: plan.id,
-            startDate: getLocalDateKey(),
+            startDate: parseYmdDate(plan.startDate) ? plan.startDate : getLocalDateKey(),
             bannerVisible: true
         };
         saveActivePlanState();
@@ -3357,6 +3518,7 @@ function base64ToUtf8(b64) {
 function buildPortablePlanPayload(plan, uiLangOverride) {
     const uiLang = normalizeLang(uiLangOverride || window.currentUILang);
     const names = getLocalizedPlanNames(plan, uiLang);
+    const validStart = parseYmdDate(plan.startDate) ? plan.startDate : null;
     const payload = {
         format: 'bible-searcher-plan',
         version: 1,
@@ -3364,7 +3526,9 @@ function buildPortablePlanPayload(plan, uiLangOverride) {
         fullName: names.fullName,
         days: plan.days,
         track1: Array.isArray(plan.track1) ? plan.track1.slice() : [],
-        track2: Array.isArray(plan.track2) && plan.track2.length > 0 ? plan.track2.slice() : null
+        track2: Array.isArray(plan.track2) && plan.track2.length > 0 ? plan.track2.slice() : null,
+        startDate: validStart,
+        noDate: validStart ? false : (plan.noDate === true || !plan.builtin)
     };
     if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
         payload.customSchedule = plan.customSchedule;
@@ -3486,29 +3650,60 @@ async function exportPlanToPdf(plan) {
         allDays.push({ globalDay: d, passageText });
     }
 
-    // Ділимо весь список на місяці (лютий = 28 днів)
+    // Ділимо список на місяці залежно від дати початку або режиму без дати
     const months = [];
-    let cursor = 0;
-    let mIdx = 0;
-    while (cursor < allDays.length) {
-        const len = MONTH_DAYS_28_FEB[mIdx % 12];
-        const count = Math.min(len, allDays.length - cursor);
-        const yearNum = Math.floor(mIdx / 12) + 1;
-        const baseMonthName = (uiCfg.monthNames && uiCfg.monthNames[mIdx % 12]) || `Month ${(mIdx % 12) + 1}`;
-        const monthTitle = allDays.length > 365
-            ? `${baseMonthName} (${uiCfg.pdfYearLabel.replace('{y}', String(yearNum))})`
-            : baseMonthName;
-        const items = [];
-        for (let k = 0; k < count; k++) {
-            items.push({
-                dayInMonth: k + 1,
-                globalDay: allDays[cursor + k].globalDay,
-                passageText: allDays[cursor + k].passageText
+    const parsedStart = parseYmdDate(plan.startDate);
+    if (parsedStart) {
+        let currentGroup = null;
+        for (let i = 0; i < allDays.length; i++) {
+            const dt = new Date(parsedStart.year, parsedStart.month - 1, parsedStart.day + i);
+            const yr = dt.getFullYear();
+            const mo = dt.getMonth();
+            const key = `${yr}-${mo}`;
+            if (!currentGroup || currentGroup.key !== key) {
+                const monthName = (uiCfg.monthNames && uiCfg.monthNames[mo]) || `Month ${mo + 1}`;
+                currentGroup = {
+                    key,
+                    title: `${monthName} ${yr}`,
+                    items: []
+                };
+                months.push(currentGroup);
+            }
+            currentGroup.items.push({
+                dayInMonth: dt.getDate(),
+                globalDay: allDays[i].globalDay,
+                passageText: allDays[i].passageText
             });
         }
-        months.push({ title: monthTitle, items });
-        cursor += count;
-        mIdx++;
+    } else {
+        const useNumberedMonths = !plan.builtin;
+        let cursor = 0;
+        let mIdx = 0;
+        while (cursor < allDays.length) {
+            const len = MONTH_DAYS_28_FEB[mIdx % 12];
+            const count = Math.min(len, allDays.length - cursor);
+            let monthTitle;
+            if (useNumberedMonths) {
+                monthTitle = (uiCfg.pdfMonthNumLabel || 'Month {m}').replace('{m}', String(mIdx + 1));
+            } else {
+                const yearNum = Math.floor(mIdx / 12) + 1;
+                const baseMonthName = (uiCfg.monthNames && uiCfg.monthNames[mIdx % 12]) || `Month ${(mIdx % 12) + 1}`;
+                monthTitle = allDays.length > 365
+                    ? `${baseMonthName} (${uiCfg.pdfYearLabel.replace('{y}', String(yearNum))})`
+                    : baseMonthName;
+            }
+            const items = [];
+            for (let k = 0; k < count; k++) {
+                items.push({
+                    dayInMonth: k + 1,
+                    globalDay: allDays[cursor + k].globalDay,
+                    passageText: allDays[cursor + k].passageText
+                });
+            }
+            months.push({ title: monthTitle, items });
+            cursor += count;
+            mIdx++;
+        }
     }
 
     const PAGE_W = 595.28;
@@ -3550,7 +3745,8 @@ async function exportPlanToPdf(plan) {
     });
     const scope1 = formatBooksSummary(plan.track1, uiCfg);
     const scope2 = (plan.track2 && plan.track2.length > 0) ? ` + ${formatBooksSummary(plan.track2, uiCfg)}` : '';
-    const rawSubMeta = `${names.shortName} • ${plan.days} ${uiCfg.planDaysWord}${scope1 ? ' • ' + scope1 + scope2 : ''}`;
+    const startMeta = parsedStart ? ` • ${formatDisplayDate(plan.startDate)}` : '';
+    const rawSubMeta = `${names.shortName} • ${plan.days} ${uiCfg.planDaysWord}${startMeta}${scope1 ? ' • ' + scope1 + scope2 : ''}`;
     const subMeta = fitPdfTextWidth(regularFont, rawSubMeta, CONTENT_W, 8.2, 6.0);
     page.drawText(subMeta.text, {
         x: MARGIN_X,
@@ -3890,6 +4086,7 @@ function finalizeImportedPlan(rawObj, fallbackTitle) {
 
         const rawShort = String(candidate.shortName || '').trim();
         const rawFull = String(candidate.fullName || candidate.name || candidate.title || '').trim();
+        const validStart = parseYmdDate(candidate.startDate) ? String(candidate.startDate).trim() : null;
         return {
             id: `imported_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
             shortName: rawShort || (rawFull || baseName).slice(0, 20),
@@ -3898,6 +4095,8 @@ function finalizeImportedPlan(rawObj, fallbackTitle) {
             track1: t1Arr,
             track2: t2Arr.length > 0 ? t2Arr : null,
             customSchedule,
+            startDate: validStart,
+            noDate: validStart ? false : true,
             builtin: false,
             source: 'imported'
         };
@@ -3908,6 +4107,7 @@ function finalizeImportedPlan(rawObj, fallbackTitle) {
     const rawShort = String(candidate.shortName || '').trim();
     const rawFull = String(candidate.fullName || candidate.name || candidate.title || '').trim();
     const autoSummary = formatBooksSummary(track1, uiCfg) + (track2.length > 0 ? ` + ${formatBooksSummary(track2, uiCfg)}` : '');
+    const validStart = parseYmdDate(candidate.startDate) ? String(candidate.startDate).trim() : null;
 
     return {
         id: `imported_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
@@ -3917,6 +4117,8 @@ function finalizeImportedPlan(rawObj, fallbackTitle) {
         track1: Array.from(new Set(track1)).sort((a, b) => a - b),
         track2: track2.length > 0 ? Array.from(new Set(track2)).sort((a, b) => a - b) : null,
         customSchedule: Array.isArray(candidate.customSchedule) ? candidate.customSchedule : null,
+        startDate: validStart,
+        noDate: validStart ? false : true,
         builtin: false,
         source: 'imported'
     };
@@ -4024,6 +4226,29 @@ function renderBookPickerTrack(presetsEl, gridEl, targetSet, includeAllBible) {
     });
 }
 
+function syncAnnualBtnState() {
+    if (!planAnnualBtn) return;
+    const isAnnual = Boolean(planDaysInput && planDaysInput.value.trim() === '365');
+    planAnnualBtn.classList.toggle('active', isAnnual);
+    planAnnualBtn.setAttribute('aria-pressed', isAnnual ? 'true' : 'false');
+}
+
+function syncCreatePlanDateUI() {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const hasStart = Boolean(parseYmdDate(createPlanDraft.startDate));
+    if (planStartDateBtn) {
+        planStartDateBtn.innerText = hasStart ? formatDisplayDate(createPlanDraft.startDate) : uiCfg.planStartDateBtn;
+        planStartDateBtn.classList.toggle('active', hasStart);
+    }
+    if (planNoDateBtn) {
+        planNoDateBtn.classList.toggle('active', !hasStart);
+        planNoDateBtn.setAttribute('aria-pressed', !hasStart ? 'true' : 'false');
+    }
+    if (planStartDateInput && planStartDateInput.value !== (hasStart ? createPlanDraft.startDate : '')) {
+        planStartDateInput.value = hasStart ? createPlanDraft.startDate : '';
+    }
+}
+
 function syncSavePlanButtonState() {
     if (!savePlanBtn) return;
     const hasShort = Boolean(planShortNameInput && planShortNameInput.value.trim().length > 0);
@@ -4045,6 +4270,8 @@ function renderCreatePlanControls() {
     if (planTrack2Section) {
         planTrack2Section.classList.toggle('hidden', !createPlanDraft.parallel);
     }
+    syncAnnualBtnState();
+    syncCreatePlanDateUI();
     syncSavePlanButtonState();
 }
 
@@ -4054,10 +4281,12 @@ function openCreatePlanModal() {
     if (planShortNameInput) planShortNameInput.value = '';
     if (planFullNameInput) planFullNameInput.value = '';
     if (planDaysInput) planDaysInput.value = '';
+    if (planStartDateInput) planStartDateInput.value = '';
     if (createPlanError) createPlanError.innerText = '';
     setBooksSetFromArray(createPlanDraft.track1, NT_INDICES);
     setBooksSetFromArray(createPlanDraft.track2, PSALMS_INDICES);
     createPlanDraft.parallel = false;
+    createPlanDraft.startDate = null;
     renderCreatePlanControls();
     if (document.getElementById('createPlanModalBody')) {
         document.getElementById('createPlanModalBody').scrollTop = 0;
@@ -4070,7 +4299,40 @@ if (planShortNameInput) {
     planShortNameInput.addEventListener('input', syncSavePlanButtonState);
 }
 if (planDaysInput) {
-    planDaysInput.addEventListener('input', syncSavePlanButtonState);
+    planDaysInput.addEventListener('input', () => {
+        syncAnnualBtnState();
+        syncSavePlanButtonState();
+    });
+}
+if (planAnnualBtn) {
+    planAnnualBtn.onclick = () => {
+        if (!planDaysInput) return;
+        const isAnnual = planDaysInput.value.trim() === '365';
+        planDaysInput.value = isAnnual ? '' : '365';
+        syncAnnualBtnState();
+        syncSavePlanButtonState();
+    };
+}
+if (planStartDateInput) {
+    planStartDateInput.addEventListener('click', () => {
+        try {
+            if (typeof planStartDateInput.showPicker === 'function') {
+                planStartDateInput.showPicker();
+            }
+        } catch (_) {}
+    });
+    planStartDateInput.addEventListener('change', () => {
+        const val = planStartDateInput.value ? planStartDateInput.value.trim() : '';
+        createPlanDraft.startDate = parseYmdDate(val) ? val : null;
+        syncCreatePlanDateUI();
+    });
+}
+if (planNoDateBtn) {
+    planNoDateBtn.onclick = () => {
+        createPlanDraft.startDate = null;
+        if (planStartDateInput) planStartDateInput.value = '';
+        syncCreatePlanDateUI();
+    };
 }
 
 if (planParallelCheckbox) {
@@ -4118,6 +4380,7 @@ if (savePlanBtn) {
         const autoSummary = formatBooksSummary(t1, uiCfg) + (t2 ? ` + ${formatBooksSummary(t2, uiCfg)}` : '');
         const shortName = rawShort || rawFull.slice(0, 20) || `${autoSummary.slice(0, 14)} ${daysVal}`;
         const fullName = rawFull || rawShort || `${autoSummary} (${daysVal} ${uiCfg.planDaysWord})`;
+        const validStart = parseYmdDate(createPlanDraft.startDate) ? createPlanDraft.startDate : null;
 
         const newPlan = {
             id: `custom_${Date.now()}`,
@@ -4127,6 +4390,8 @@ if (savePlanBtn) {
             days: daysVal,
             track1: t1,
             track2: t2,
+            startDate: validStart,
+            noDate: !validStart,
             builtin: false,
             source: 'custom'
         };
