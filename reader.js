@@ -46,6 +46,9 @@ const LANG_CONFIG = {
         createPlanText: 'Створити план',
         startPlanText: 'Почати план',
         resetPlanText: 'Скинути',
+        deletePlanText: 'Видалити план',
+        deletePlanQuestion: 'Видалити цей план?',
+        deletePlanConfirm: 'Видалити',
         savePlanText: 'Зберегти',
         cancelPlanText: 'Скасувати',
         planShortNameLabel: 'Коротка назва',
@@ -136,6 +139,9 @@ const LANG_CONFIG = {
         createPlanText: 'Создать план',
         startPlanText: 'Начать план',
         resetPlanText: 'Сбросить',
+        deletePlanText: 'Удалить план',
+        deletePlanQuestion: 'Удалить этот план?',
+        deletePlanConfirm: 'Удалить',
         savePlanText: 'Сохранить',
         cancelPlanText: 'Отмена',
         planShortNameLabel: 'Короткое название',
@@ -226,6 +232,9 @@ const LANG_CONFIG = {
         createPlanText: 'Create plan',
         startPlanText: 'Start plan',
         resetPlanText: 'Reset',
+        deletePlanText: 'Delete plan',
+        deletePlanQuestion: 'Delete this plan?',
+        deletePlanConfirm: 'Delete',
         savePlanText: 'Save',
         cancelPlanText: 'Cancel',
         planShortNameLabel: 'Short name',
@@ -316,6 +325,9 @@ const LANG_CONFIG = {
         createPlanText: 'Crear plan',
         startPlanText: 'Iniciar plan',
         resetPlanText: 'Restablecer',
+        deletePlanText: 'Eliminar plan',
+        deletePlanQuestion: '¿Eliminar este plan?',
+        deletePlanConfirm: 'Eliminar',
         savePlanText: 'Guardar',
         cancelPlanText: 'Cancelar',
         planShortNameLabel: 'Nombre corto',
@@ -406,6 +418,9 @@ const LANG_CONFIG = {
         createPlanText: 'Utwórz plan',
         startPlanText: 'Rozpocznij plan',
         resetPlanText: 'Resetuj',
+        deletePlanText: 'Usuń plan',
+        deletePlanQuestion: 'Usunąć ten plan?',
+        deletePlanConfirm: 'Usuń',
         savePlanText: 'Zapisz',
         cancelPlanText: 'Anuluj',
         planShortNameLabel: 'Krótka nazwa',
@@ -735,6 +750,7 @@ const bookmarkResetBtn = document.getElementById('bookmarkResetBtn');
 const openPlanModal = document.getElementById('openPlanModal');
 const openPlanModalTitle = document.getElementById('openPlanModalTitle');
 const openPlanCloseBtn = document.getElementById('openPlanCloseBtn');
+const openPlanPreviewBox = document.getElementById('openPlanPreviewBox');
 const openPlanModalBody = document.getElementById('openPlanModalBody');
 const startPlanBtn = document.getElementById('startPlanBtn');
 const resetPlanBtn = document.getElementById('resetPlanBtn');
@@ -773,6 +789,12 @@ const exportPlanModalName = document.getElementById('exportPlanModalName');
 const exportPlanJsonBtn = document.getElementById('exportPlanJsonBtn');
 const exportPlanPdfBtn = document.getElementById('exportPlanPdfBtn');
 const exportPlanError = document.getElementById('exportPlanError');
+
+const deletePlanModal = document.getElementById('deletePlanModal');
+const deletePlanModalQuestion = document.getElementById('deletePlanModalQuestion');
+const deletePlanModalName = document.getElementById('deletePlanModalName');
+const confirmDeletePlanBtn = document.getElementById('confirmDeletePlanBtn');
+const cancelDeletePlanBtn = document.getElementById('cancelDeletePlanBtn');
 
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
@@ -952,6 +974,9 @@ function applyReaderUILanguage(uiCode) {
     if (closeExportPlanBtn) { closeExportPlanBtn.title = uiCfg.closeLabel; closeExportPlanBtn.setAttribute('aria-label', uiCfg.closeLabel); }
     if (exportPlanJsonBtn) exportPlanJsonBtn.innerText = uiCfg.exportJsonBtn;
     if (exportPlanPdfBtn) exportPlanPdfBtn.innerText = uiCfg.exportPdfBtn;
+    if (deletePlanModalQuestion) deletePlanModalQuestion.innerText = uiCfg.deletePlanQuestion;
+    if (confirmDeletePlanBtn) confirmDeletePlanBtn.innerText = uiCfg.deletePlanConfirm;
+    if (cancelDeletePlanBtn) cancelDeletePlanBtn.innerText = uiCfg.cancelPlanText;
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
@@ -968,6 +993,13 @@ function applyReaderUILanguage(uiCode) {
         if (exportPlan && exportPlanModalName) {
             const exportNames = getLocalizedPlanNames(exportPlan, normalizedUI);
             exportPlanModalName.innerText = `${exportNames.shortName} — ${exportNames.fullName}`;
+        }
+    }
+    if (isDeletePlanModalOpen() && pendingDeletePlanId) {
+        const delPlan = findReadingPlanById(pendingDeletePlanId);
+        if (delPlan && deletePlanModalName) {
+            const delNames = getLocalizedPlanNames(delPlan, normalizedUI);
+            deletePlanModalName.innerText = `${delNames.shortName} — ${delNames.fullName}`;
         }
     }
 
@@ -2234,6 +2266,10 @@ if (prevBtn) prevBtn.onclick = () => navigate(-1);
 if (nextBtn) nextBtn.onclick = () => navigate(1);
 
 document.addEventListener('keydown', (e) => {
+    if (isDeletePlanModalOpen()) {
+        if (e.key === 'Escape') closeDeletePlanModal();
+        return;
+    }
     if (isExportPlanModalOpen()) {
         if (e.key === 'Escape') closeExportPlanModal();
         return;
@@ -2479,6 +2515,7 @@ let customReadingPlans = [];
 let activeReadingPlanState = null; // { planId, startDate, bannerVisible }
 let selectedModalPlanId = 'bible_365';
 let pendingExportPlanId = null;
+let pendingDeletePlanId = null;
 
 const createPlanDraft = {
     track1: new Set(NT_INDICES),
@@ -3029,23 +3066,20 @@ function buildPlanCardElement(plan, uiLang, uiCfg) {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'plan-delete-btn';
-        delBtn.innerText = '✕';
-        delBtn.title = uiCfg.resetPlanText;
-        delBtn.setAttribute('aria-label', uiCfg.resetPlanText);
+        const delLabel = document.createElement('span');
+        delLabel.className = 'plan-delete-label';
+        delLabel.innerText = uiCfg.deletePlanText;
+        const delX = document.createElement('span');
+        delX.className = 'plan-delete-x';
+        delX.setAttribute('aria-hidden', 'true');
+        delX.innerText = '✕';
+        delBtn.appendChild(delLabel);
+        delBtn.appendChild(delX);
+        delBtn.title = uiCfg.deletePlanText;
+        delBtn.setAttribute('aria-label', uiCfg.deletePlanText);
         delBtn.onclick = (e) => {
             e.stopPropagation();
-            customReadingPlans = customReadingPlans.filter(p => p.id !== plan.id);
-            saveCustomPlansState();
-            if (activeReadingPlanState && activeReadingPlanState.planId === plan.id) {
-                activeReadingPlanState = null;
-                saveActivePlanState();
-                clearTodayHighlightDom();
-                syncReadingPlanUI();
-            }
-            if (selectedModalPlanId === plan.id) {
-                selectedModalPlanId = PRESET_READING_PLANS[0].id;
-            }
-            renderOpenPlanModal();
+            openDeletePlanModal(plan.id);
         };
         actions.appendChild(delBtn);
     }
@@ -3076,6 +3110,30 @@ function renderOpenPlanModal() {
         selectedModalPlanId = (activeReadingPlanState && findReadingPlanById(activeReadingPlanState.planId))
             ? activeReadingPlanState.planId
             : plans[0].id;
+    }
+
+    const selectedPlan = findReadingPlanById(selectedModalPlanId);
+    if (openPlanPreviewBox) {
+        let previewText = '';
+        if (selectedPlan) {
+            const previewDay = (activeReadingPlanState && activeReadingPlanState.planId === selectedPlan.id)
+                ? getPlanDayNumber(activeReadingPlanState.startDate, selectedPlan.days)
+                : 1;
+            const info = getTodayPlanPortions(selectedPlan, previewDay, uiLang);
+            if (info) {
+                const p1Text = formatPortionRange(info.track1, uiLang, false);
+                const p2Text = info.track2 ? formatPortionRange(info.track2, uiLang, false) : '';
+                const dayHeader = uiCfg.planDayOf.replace('{d}', String(previewDay)).replace('{n}', String(selectedPlan.days));
+                previewText = `${dayHeader} (${uiCfg.planTodayLabel} ${p2Text ? `${p1Text}  |  ${p2Text}` : p1Text})`;
+            }
+        }
+        if (previewText) {
+            openPlanPreviewBox.innerText = previewText;
+            openPlanPreviewBox.style.display = 'block';
+        } else {
+            openPlanPreviewBox.textContent = '';
+            openPlanPreviewBox.style.display = 'none';
+        }
     }
 
     openPlanModalBody.textContent = '';
@@ -3111,23 +3169,6 @@ function renderOpenPlanModal() {
         });
         openPlanModalBody.appendChild(listEl);
     });
-
-    const selectedPlan = findReadingPlanById(selectedModalPlanId);
-    if (selectedPlan) {
-        const previewDay = (activeReadingPlanState && activeReadingPlanState.planId === selectedPlan.id)
-            ? getPlanDayNumber(activeReadingPlanState.startDate, selectedPlan.days)
-            : 1;
-        const info = getTodayPlanPortions(selectedPlan, previewDay, uiLang);
-        if (info) {
-            const p1Text = formatPortionRange(info.track1, uiLang, false);
-            const p2Text = info.track2 ? formatPortionRange(info.track2, uiLang, false) : '';
-            const previewBox = document.createElement('div');
-            previewBox.className = 'plan-preview-box';
-            const dayHeader = uiCfg.planDayOf.replace('{d}', String(previewDay)).replace('{n}', String(selectedPlan.days));
-            previewBox.innerText = `${dayHeader} (${uiCfg.planTodayLabel} ${p2Text ? `${p1Text}  |  ${p2Text}` : p1Text})`;
-            openPlanModalBody.appendChild(previewBox);
-        }
-    }
 
     if (resetPlanBtn) {
         const hasActive = Boolean(activeReadingPlanState && findReadingPlanById(activeReadingPlanState.planId));
@@ -3179,6 +3220,62 @@ if (resetPlanBtn) {
         saveActivePlanState();
         clearTodayHighlightDom();
         syncReadingPlanUI();
+        renderOpenPlanModal();
+    };
+}
+
+// Діалогове вікно підтвердження видалення плану
+function isDeletePlanModalOpen() {
+    return Boolean(deletePlanModal && (deletePlanModal.style.display === 'flex' || deletePlanModal.classList.contains('open')));
+}
+
+function closeDeletePlanModal() {
+    if (!deletePlanModal) return;
+    deletePlanModal.classList.remove('open');
+    deletePlanModal.style.display = 'none';
+    pendingDeletePlanId = null;
+    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen()) {
+        document.body.style.overflow = '';
+    }
+}
+
+function openDeletePlanModal(planId) {
+    const plan = findReadingPlanById(planId);
+    if (!plan || plan.builtin || !deletePlanModal) return;
+    pendingDeletePlanId = plan.id;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const names = getLocalizedPlanNames(plan, window.currentUILang);
+    if (deletePlanModalQuestion) deletePlanModalQuestion.innerText = uiCfg.deletePlanQuestion;
+    if (deletePlanModalName) deletePlanModalName.innerText = `${names.shortName} — ${names.fullName}`;
+    if (confirmDeletePlanBtn) confirmDeletePlanBtn.innerText = uiCfg.deletePlanConfirm;
+    if (cancelDeletePlanBtn) cancelDeletePlanBtn.innerText = uiCfg.cancelPlanText;
+    deletePlanModal.classList.add('open');
+    deletePlanModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+if (cancelDeletePlanBtn) cancelDeletePlanBtn.onclick = closeDeletePlanModal;
+if (deletePlanModal) {
+    deletePlanModal.addEventListener('click', (e) => {
+        if (e.target === deletePlanModal) closeDeletePlanModal();
+    });
+}
+if (confirmDeletePlanBtn) {
+    confirmDeletePlanBtn.onclick = () => {
+        const targetId = pendingDeletePlanId;
+        closeDeletePlanModal();
+        if (!targetId) return;
+        customReadingPlans = customReadingPlans.filter(p => p.id !== targetId);
+        saveCustomPlansState();
+        if (activeReadingPlanState && activeReadingPlanState.planId === targetId) {
+            activeReadingPlanState = null;
+            saveActivePlanState();
+            clearTodayHighlightDom();
+            syncReadingPlanUI();
+        }
+        if (selectedModalPlanId === targetId) {
+            selectedModalPlanId = PRESET_READING_PLANS[0].id;
+        }
         renderOpenPlanModal();
     };
 }
@@ -3927,6 +4024,18 @@ function renderBookPickerTrack(presetsEl, gridEl, targetSet, includeAllBible) {
     });
 }
 
+function syncSavePlanButtonState() {
+    if (!savePlanBtn) return;
+    const hasShort = Boolean(planShortNameInput && planShortNameInput.value.trim().length > 0);
+    const rawDays = planDaysInput ? planDaysInput.value.trim() : '';
+    const daysVal = parseInt(rawDays, 10);
+    const hasDays = rawDays.length > 0 && !isNaN(daysVal) && daysVal >= 1 && daysVal <= 1095;
+    const hasBooks = createPlanDraft.track1.size > 0;
+    const canSave = hasShort && hasDays && hasBooks;
+    savePlanBtn.disabled = !canSave;
+    savePlanBtn.setAttribute('aria-disabled', canSave ? 'false' : 'true');
+}
+
 function renderCreatePlanControls() {
     renderBookPickerTrack(planTrack1Presets, planTrack1Books, createPlanDraft.track1, true);
     renderBookPickerTrack(planTrack2Presets, planTrack2Books, createPlanDraft.track2, false);
@@ -3936,6 +4045,7 @@ function renderCreatePlanControls() {
     if (planTrack2Section) {
         planTrack2Section.classList.toggle('hidden', !createPlanDraft.parallel);
     }
+    syncSavePlanButtonState();
 }
 
 function openCreatePlanModal() {
@@ -3943,7 +4053,7 @@ function openCreatePlanModal() {
     closeAllMenus();
     if (planShortNameInput) planShortNameInput.value = '';
     if (planFullNameInput) planFullNameInput.value = '';
-    if (planDaysInput) planDaysInput.value = '90';
+    if (planDaysInput) planDaysInput.value = '';
     if (createPlanError) createPlanError.innerText = '';
     setBooksSetFromArray(createPlanDraft.track1, NT_INDICES);
     setBooksSetFromArray(createPlanDraft.track2, PSALMS_INDICES);
@@ -3954,6 +4064,13 @@ function openCreatePlanModal() {
     }
     createPlanModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+}
+
+if (planShortNameInput) {
+    planShortNameInput.addEventListener('input', syncSavePlanButtonState);
+}
+if (planDaysInput) {
+    planDaysInput.addEventListener('input', syncSavePlanButtonState);
 }
 
 if (planParallelCheckbox) {

@@ -618,6 +618,8 @@
         }
 
         .nav-modal-body {
+            flex: 1;
+            min-height: 0;
             padding: 12px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -701,7 +703,8 @@
         .modal-overlay.open {
             display: flex;
         }
-        #exportPlanModal {
+        #exportPlanModal,
+        #deletePlanModal {
             z-index: 3200;
         }
         .modal-card {
@@ -965,6 +968,30 @@
             cursor: default;
             pointer-events: none;
         }
+        .plan-btn-danger {
+            flex: 1;
+            height: 38px;
+            min-height: 38px;
+            padding: 0 10px;
+            border: 1px solid #b42318;
+            border-radius: 8px;
+            background: #b42318;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .plan-btn-danger:hover {
+            background: #991b1b;
+            border-color: #991b1b;
+        }
         .plan-section-heading {
             font-size: 13px;
             font-weight: 700;
@@ -1070,8 +1097,7 @@
             gap: 4px;
             flex-shrink: 0;
         }
-        .plan-export-btn,
-        .plan-delete-btn {
+        .plan-export-btn {
             width: 26px;
             height: 26px;
             flex-shrink: 0;
@@ -1085,6 +1111,28 @@
             align-items: center;
             justify-content: center;
             padding: 0;
+        }
+        .plan-delete-btn {
+            height: 26px;
+            flex-shrink: 0;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 12.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 7px;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+        .plan-delete-x {
+            font-size: 14px;
+            line-height: 1;
         }
         .plan-export-btn svg {
             width: 15px;
@@ -1232,7 +1280,7 @@
             cursor: default;
         }
         .plan-preview-box {
-            margin-top: 10px;
+            margin: 0 12px 6px;
             padding: 8px 10px;
             border: 1px solid #d4e3f5;
             border-radius: 8px;
@@ -1240,6 +1288,7 @@
             font-size: 14.5px;
             line-height: 1.38;
             color: #1a1a1a;
+            flex-shrink: 0;
         }
         .plan-form-group {
             margin-bottom: 10px;
@@ -1746,6 +1795,7 @@
                 <div id="openPlanModalTitle" class="nav-modal-title">Плани доступні для читання</div>
                 <button type="button" id="openPlanCloseBtn" class="plan-modal-close" aria-label="Закрити">✕</button>
             </div>
+            <div id="openPlanPreviewBox" class="plan-preview-box" style="display: none;"></div>
             <div id="openPlanModalBody" class="nav-modal-body"></div>
             <div class="plan-modal-footer">
                 <button type="button" id="startPlanBtn" class="plan-btn-primary">Почати план</button>
@@ -1786,7 +1836,7 @@
                     </div>
                     <div class="plan-form-col plan-days-col">
                         <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Дні</label>
-                        <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" value="90">
+                        <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" placeholder="90">
                     </div>
                 </div>
                 <div class="plan-form-group">
@@ -1825,6 +1875,17 @@
                 <button type="button" id="exportPlanPdfBtn" class="export-choice-btn">PDF-розклад (.pdf)</button>
             </div>
             <div id="exportPlanError" class="plan-form-error" style="text-align: center; margin-top: 8px;"></div>
+        </div>
+    </div>
+
+    <div id="deletePlanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deletePlanModalQuestion">
+        <div class="modal-card" style="max-width: 320px; padding: 16px;">
+            <div id="deletePlanModalQuestion" style="font-size: 16px; font-weight: 600; margin-bottom: 6px; text-align: center;">Видалити цей план?</div>
+            <div id="deletePlanModalName" style="font-size: 14px; color: #555; margin-bottom: 14px; text-align: center; line-height: 1.35;"></div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="confirmDeletePlanBtn" class="plan-btn-danger">Видалити</button>
+                <button type="button" id="cancelDeletePlanBtn" class="plan-btn-secondary">Скасувати</button>
+            </div>
         </div>
     </div>
 
