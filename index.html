@@ -320,7 +320,8 @@
         }
 
         .app-menu-subbtn {
-            width: 100%;
+            width: calc(100% - 10px);
+            align-self: center;
             height: 34px;
             border: 1px solid #ccc;
             background: var(--btn-bg);
@@ -872,6 +873,10 @@
         }
 
         /* Вікна плану читання */
+        #openPlanModal .nav-modal-title,
+        #createPlanModal .nav-modal-title {
+            font-size: 18px;
+        }
         .plan-modal-footer {
             display: flex;
             gap: 8px;
@@ -883,12 +888,17 @@
         .plan-btn-primary,
         .plan-btn-secondary {
             flex: 1;
+            height: 38px;
             min-height: 38px;
-            padding: 7px 10px;
+            padding: 0 10px;
             border-radius: 8px;
             font-family: Arial, sans-serif;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             box-sizing: border-box;
             transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -923,7 +933,7 @@
             pointer-events: none;
         }
         .plan-section-heading {
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -934,7 +944,7 @@
             margin-top: 0;
         }
         .plan-section-empty {
-            font-size: 12px;
+            font-size: 14px;
             color: #777;
             padding: 3px 2px 4px;
         }
@@ -982,9 +992,9 @@
             border-radius: 5px;
             background: #e2e6eb;
             color: #1a1a1a;
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 600;
-            line-height: 1.3;
+            line-height: 1.25;
         }
         .plan-card.selected .plan-short-badge {
             background: var(--accent-color);
@@ -997,14 +1007,14 @@
             border-radius: 5px;
             background: #dff4e4;
             color: #1d6b34;
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 600;
-            line-height: 1.3;
+            line-height: 1.25;
         }
         .plan-card-title {
             flex: 1;
             min-width: 0;
-            font-size: 13.5px;
+            font-size: 15.5px;
             font-weight: 600;
             line-height: 1.25;
             color: #1a1a1a;
@@ -1013,7 +1023,7 @@
             text-overflow: ellipsis;
         }
         .plan-card-sub {
-            font-size: 11.5px;
+            font-size: 13.5px;
             color: #555;
             margin-top: 0;
             line-height: 1.25;
@@ -1036,7 +1046,7 @@
             border-radius: 6px;
             background: #ffffff;
             color: #555;
-            font-size: 13px;
+            font-size: 15px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1044,8 +1054,8 @@
             padding: 0;
         }
         .plan-export-btn svg {
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
             display: block;
         }
         .plan-export-btn:hover {
@@ -1070,21 +1080,25 @@
             margin-bottom: 10px;
         }
         .plan-import-label {
-            font-size: 12.5px;
+            flex: 1;
+            min-width: 0;
+            font-size: 14.5px;
             font-weight: 600;
             color: #444;
             line-height: 1.3;
         }
         .plan-import-btn {
+            height: 32px;
             min-height: 32px;
-            padding: 5px 12px;
+            padding: 0 12px;
             border: 1px solid #b8cde8;
             border-radius: 7px;
             background: #ffffff;
             color: #187bcd;
             font-family: Arial, sans-serif;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 600;
+            line-height: 1;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1092,14 +1106,15 @@
             gap: 6px;
             flex-shrink: 0;
             white-space: nowrap;
+            box-sizing: border-box;
         }
         .plan-import-btn:hover {
             background: #e8f2ff;
             border-color: var(--accent-color);
         }
         .plan-import-btn svg {
-            width: 14px;
-            height: 14px;
+            width: 15px;
+            height: 15px;
             flex-shrink: 0;
         }
         .plan-divider {
@@ -1107,7 +1122,7 @@
             align-items: center;
             gap: 8px;
             margin: 8px 0 10px;
-            font-size: 11.5px;
+            font-size: 13px;
             color: #777;
         }
         .plan-divider::before,
@@ -1160,7 +1175,7 @@
             background: var(--btn-bg);
             color: #1a1a1a;
             font-family: Arial, sans-serif;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -1183,7 +1198,7 @@
             border: 1px solid #d4e3f5;
             border-radius: 8px;
             background: #f4f9ff;
-            font-size: 12.5px;
+            font-size: 14.5px;
             line-height: 1.38;
             color: #1a1a1a;
         }
@@ -1192,16 +1207,37 @@
         }
         .plan-form-row {
             display: grid;
-            grid-template-columns: 1fr 110px;
+            grid-template-columns: minmax(78px, 1fr) minmax(112px, 2fr) auto;
             gap: 8px;
             margin-bottom: 10px;
+            align-items: end;
+        }
+        .plan-form-col {
+            min-width: 0;
+        }
+        .plan-days-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #planDaysInput {
+            width: 58px;
+            padding: 0 6px;
+            text-align: center;
+            -moz-appearance: textfield;
+        }
+        #planDaysInput::-webkit-outer-spin-button,
+        #planDaysInput::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
         .plan-form-label {
             display: block;
-            font-size: 12px;
+            font-size: 13.5px;
             font-weight: 600;
             color: #555;
             margin-bottom: 4px;
+            line-height: 1.2;
         }
         .plan-input {
             width: 100%;
@@ -1210,10 +1246,14 @@
             border: 1px solid #ccc;
             border-radius: 8px;
             font-family: Arial, sans-serif;
-            font-size: 14px;
+            font-size: 16px;
             color: #1a1a1a;
             box-sizing: border-box;
             background: #ffffff;
+        }
+        .plan-input::placeholder {
+            font-style: italic;
+            color: #888;
         }
         .plan-input:focus {
             outline: none;
@@ -1226,15 +1266,21 @@
             margin-bottom: 8px;
         }
         .plan-preset-btn {
+            height: 28px;
             min-height: 28px;
-            padding: 4px 9px;
+            padding: 0 9px;
             border: 1px solid #ccc;
             border-radius: 6px;
             background: var(--btn-bg);
             color: #1a1a1a;
             font-family: Arial, sans-serif;
-            font-size: 12px;
+            font-size: 14px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            box-sizing: border-box;
         }
         .plan-preset-btn:hover {
             background: #e2e2e2;
@@ -1252,14 +1298,19 @@
             margin-bottom: 8px;
         }
         .plan-book-chip {
+            height: 30px;
             min-height: 30px;
-            padding: 3px 2px;
+            padding: 0 2px;
             border: 1px solid #d4d4d4;
             border-radius: 6px;
             background: #f5f5f5;
             color: #1a1a1a;
             font-family: Arial, sans-serif;
-            font-size: 12.5px;
+            font-size: 14.5px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             text-align: center;
             white-space: nowrap;
@@ -1276,31 +1327,36 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 10px;
+            min-height: 36px;
+            padding: 6px 10px;
             border: 1px solid #ccc;
             border-radius: 8px;
             background: var(--btn-bg);
-            font-size: 13.5px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.2;
             cursor: pointer;
             user-select: none;
             margin: 8px 0;
+            box-sizing: border-box;
         }
         .plan-parallel-toggle input {
             width: 17px;
             height: 17px;
             margin: 0;
+            flex-shrink: 0;
             accent-color: var(--accent-color);
         }
         .plan-form-error {
-            font-size: 12.5px;
+            font-size: 14px;
             color: #b42318;
             margin-top: 4px;
             min-height: 16px;
         }
         @media (max-width: 480px) {
             .plan-form-row {
-                grid-template-columns: 1fr 96px;
+                grid-template-columns: minmax(72px, 1fr) minmax(104px, 1.75fr) 64px;
+                gap: 6px;
             }
             .plan-books-picker {
                 grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1677,18 +1733,18 @@
                 </div>
                 <div id="planManualDivider" class="plan-divider">або створити вручну</div>
                 <div class="plan-form-row">
-                    <div>
+                    <div class="plan-form-col">
                         <label id="planShortNameLabel" class="plan-form-label" for="planShortNameInput">Коротка назва</label>
                         <input type="text" id="planShortNameInput" class="plan-input" maxlength="20" placeholder="Напр. НЗ 90">
                     </div>
-                    <div>
-                        <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Кількість днів</label>
+                    <div class="plan-form-col">
+                        <label id="planFullNameLabel" class="plan-form-label" for="planFullNameInput">Повна назва плану</label>
+                        <input type="text" id="planFullNameInput" class="plan-input" maxlength="80" placeholder="Напр. Новий Завіт за 90 днів">
+                    </div>
+                    <div class="plan-form-col plan-days-col">
+                        <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Дні</label>
                         <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" value="90">
                     </div>
-                </div>
-                <div class="plan-form-group">
-                    <label id="planFullNameLabel" class="plan-form-label" for="planFullNameInput">Повна назва плану</label>
-                    <input type="text" id="planFullNameInput" class="plan-input" maxlength="80" placeholder="Напр. Новий Завіт за 90 днів">
                 </div>
                 <div class="plan-form-group">
                     <span id="planTrack1Label" class="plan-form-label">Книги для читання</span>
@@ -1697,10 +1753,10 @@
                 </div>
                 <label class="plan-parallel-toggle" for="planParallelCheckbox">
                     <input type="checkbox" id="planParallelCheckbox">
-                    <span id="planParallelLabelText">Паралельне читання (окремі книги або НЗ + Псалми)</span>
+                    <span id="planParallelLabelText">Паралельне читання <em>(окремі книги або НЗ + Псалми)</em></span>
                 </label>
                 <div id="planTrack2Section" class="plan-form-group hidden">
-                    <span id="planTrack2Label" class="plan-form-label">Паралельний список книг</span>
+                    <span id="planTrack2Label" class="plan-form-label">Книги для паралельного читання</span>
                     <div id="planTrack2Presets" class="plan-presets-row"></div>
                     <div id="planTrack2Books" class="plan-books-picker"></div>
                 </div>

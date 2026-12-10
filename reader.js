@@ -52,9 +52,9 @@ const LANG_CONFIG = {
         planShortNamePh: 'Напр. НЗ 90',
         planFullNameLabel: 'Повна назва плану',
         planFullNamePh: 'Напр. Новий Завіт за 90 днів',
-        planDaysLabel: 'Кількість днів',
+        planDaysLabel: 'Дні',
         planTrack1Label: 'Книги для читання',
-        planTrack2Label: 'Паралельний список книг',
+        planTrack2Label: 'Книги для паралельного читання',
         planParallelLabel: 'Паралельне читання (окремі книги або НЗ + Псалми)',
         planAllBible: 'Вся Біблія',
         planPsalms: 'Псалми',
@@ -66,7 +66,7 @@ const LANG_CONFIG = {
         planBooksWord: 'кн.',
         planParallelTag: 'паралельно',
         planErrorNoBooks: 'Оберіть хоча б одну книгу для читання.',
-        planErrorNoBooks2: 'Оберіть книги для паралельного списку.',
+        planErrorNoBooks2: 'Оберіть книги для паралельного читання.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
         planPopupHint: 'Натисніть, щоб приховати вікно та підсвітку',
         exportPlanTitle: 'Вивантажити план',
@@ -142,9 +142,9 @@ const LANG_CONFIG = {
         planShortNamePh: 'Напр. НЗ 90',
         planFullNameLabel: 'Полное название плана',
         planFullNamePh: 'Напр. Новый Завет за 90 дней',
-        planDaysLabel: 'Количество дней',
+        planDaysLabel: 'Дни',
         planTrack1Label: 'Книги для чтения',
-        planTrack2Label: 'Параллельный список книг',
+        planTrack2Label: 'Книги для параллельного чтения',
         planParallelLabel: 'Параллельное чтение (отдельные книги или НЗ + Псалтирь)',
         planAllBible: 'Вся Библия',
         planPsalms: 'Псалтирь',
@@ -156,7 +156,7 @@ const LANG_CONFIG = {
         planBooksWord: 'кн.',
         planParallelTag: 'параллельно',
         planErrorNoBooks: 'Выберите хотя бы одну книгу для чтения.',
-        planErrorNoBooks2: 'Выберите книги для параллельного списка.',
+        planErrorNoBooks2: 'Выберите книги для параллельного чтения.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
         planPopupHint: 'Нажмите, чтобы скрыть окно и подсветку',
         exportPlanTitle: 'Выгрузить план',
@@ -234,7 +234,7 @@ const LANG_CONFIG = {
         planFullNamePh: 'e.g. New Testament in 90 days',
         planDaysLabel: 'Days',
         planTrack1Label: 'Books to read',
-        planTrack2Label: 'Parallel books',
+        planTrack2Label: 'Books for parallel reading',
         planParallelLabel: 'Parallel reading (selected books or NT + Psalms)',
         planAllBible: 'All Bible',
         planPsalms: 'Psalms',
@@ -246,7 +246,7 @@ const LANG_CONFIG = {
         planBooksWord: 'bks',
         planParallelTag: 'parallel',
         planErrorNoBooks: 'Select at least one book to read.',
-        planErrorNoBooks2: 'Select books for the parallel track.',
+        planErrorNoBooks2: 'Select books for parallel reading.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
         planPopupHint: 'Tap to hide window and highlight',
         exportPlanTitle: 'Export plan',
@@ -324,7 +324,7 @@ const LANG_CONFIG = {
         planFullNamePh: 'Ej. Nuevo Testamento en 90 días',
         planDaysLabel: 'Días',
         planTrack1Label: 'Libros para leer',
-        planTrack2Label: 'Libros paralelos',
+        planTrack2Label: 'Libros para lectura paralela',
         planParallelLabel: 'Lectura paralela (libros o NT + Salmos)',
         planAllBible: 'Toda la Biblia',
         planPsalms: 'Salmos',
@@ -336,7 +336,7 @@ const LANG_CONFIG = {
         planBooksWord: 'lib.',
         planParallelTag: 'paralelo',
         planErrorNoBooks: 'Selecciona al menos un libro.',
-        planErrorNoBooks2: 'Selecciona libros para la lectura paralela.',
+        planErrorNoBooks2: 'Selecciona libros para lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
         planPopupHint: 'Toca para ocultar ventana y resaltado',
         exportPlanTitle: 'Exportar plan',
@@ -412,9 +412,9 @@ const LANG_CONFIG = {
         planShortNamePh: 'Np. NT 90',
         planFullNameLabel: 'Pełna nazwa planu',
         planFullNamePh: 'Np. Nowy Testament w 90 dni',
-        planDaysLabel: 'Liczba dni',
+        planDaysLabel: 'Dni',
         planTrack1Label: 'Księgi do czytania',
-        planTrack2Label: 'Księgi równoległe',
+        planTrack2Label: 'Księgi do czytania równoległego',
         planParallelLabel: 'Czytanie równoległe (wybrane księgi lub NT + Psalmy)',
         planAllBible: 'Cała Biblia',
         planPsalms: 'Psalmy',
@@ -879,6 +879,21 @@ if (fontSizeRange) {
 }
 
 // 6. ЛОКАЛІЗАЦІЯ ІНТЕРФЕЙСУ
+function renderParallelLabelText(el, str) {
+    if (!el) return;
+    el.textContent = '';
+    const match = String(str || '').match(/^(.*?)(\([^)]+\))(.*)$/);
+    if (!match) {
+        el.textContent = str || '';
+        return;
+    }
+    if (match[1]) el.appendChild(document.createTextNode(match[1]));
+    const em = document.createElement('em');
+    em.textContent = match[2];
+    el.appendChild(em);
+    if (match[3]) el.appendChild(document.createTextNode(match[3]));
+}
+
 function applyReaderUILanguage(uiCode) {
     const normalizedUI = normalizeLang(uiCode);
     window.currentUILang = normalizedUI;
@@ -930,7 +945,7 @@ function applyReaderUILanguage(uiCode) {
     if (planDaysLabel) planDaysLabel.innerText = uiCfg.planDaysLabel;
     if (planTrack1Label) planTrack1Label.innerText = uiCfg.planTrack1Label;
     if (planTrack2Label) planTrack2Label.innerText = uiCfg.planTrack2Label;
-    if (planParallelLabelText) planParallelLabelText.innerText = uiCfg.planParallelLabel;
+    if (planParallelLabelText) renderParallelLabelText(planParallelLabelText, uiCfg.planParallelLabel);
     if (savePlanBtn) savePlanBtn.innerText = uiCfg.savePlanText;
     if (cancelCreatePlanBtn) cancelCreatePlanBtn.innerText = uiCfg.cancelPlanText;
     if (exportPlanModalTitle) exportPlanModalTitle.innerText = uiCfg.exportPlanTitle;
