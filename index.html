@@ -193,6 +193,9 @@
             display: none;
             flex-direction: column;
             gap: 6px;
+            max-height: calc(100vh - 70px);
+            max-height: calc(100dvh - 70px);
+            overflow-y: auto;
             box-sizing: border-box;
         }
 
@@ -214,6 +217,7 @@
             box-sizing: border-box;
             display: flex;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .app-menu-btn {
@@ -234,6 +238,12 @@
 
         .app-menu-btn:active {
             background-color: #dcdcdc;
+        }
+
+        .app-menu-btn:disabled {
+            color: rgba(26, 26, 26, 0.36);
+            cursor: default;
+            pointer-events: none;
         }
 
         .app-menu-item-range {
@@ -441,9 +451,49 @@
             transition: background-color 0.1s;
         }
 
+        .verse-item.plan-today-verse {
+            background-color: rgba(30, 144, 255, 0.08);
+        }
+
         .highlight {
             background-color: #FFFACD;
             border-radius: 4px;
+        }
+
+        .today-reading-popup {
+            position: fixed;
+            top: 62px;
+            left: 14px;
+            z-index: 950;
+            max-width: min(320px, calc(100vw - 16px));
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #bfd7f2;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+            padding: 7px 11px;
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+            cursor: pointer;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .today-reading-popup:hover {
+            background: #f5f9ff;
+            border-color: var(--accent-color);
+        }
+        .today-reading-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: #187bcd;
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+        .today-reading-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            line-height: 1.3;
         }
 
         /* Паралельне читання */
@@ -677,6 +727,276 @@
             border-color: #187bcd !important;
         }
 
+        /* Вікна плану читання */
+        .plan-modal-footer {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            border-top: 1px solid var(--border-color);
+            background: var(--header-bg);
+            flex-shrink: 0;
+        }
+        .plan-btn-primary,
+        .plan-btn-secondary {
+            flex: 1;
+            min-height: 38px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .plan-btn-primary {
+            border: 1px solid var(--accent-color);
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+        .plan-btn-primary:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        .plan-btn-primary:disabled {
+            opacity: 0.45;
+            cursor: default;
+            pointer-events: none;
+        }
+        .plan-btn-secondary {
+            border: 1px solid #ccc;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            font-weight: 400;
+        }
+        .plan-btn-secondary:hover {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .plan-btn-secondary:disabled {
+            color: rgba(26, 26, 26, 0.36);
+            cursor: default;
+            pointer-events: none;
+        }
+        .plan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .plan-card {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid #d4d4d4;
+            border-radius: 10px;
+            background: #f8f8f8;
+            cursor: pointer;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+        }
+        .plan-card:hover {
+            background: #eef4fc;
+            border-color: #b8cde8;
+        }
+        .plan-card.selected {
+            background: #e8f2ff;
+            border-color: var(--accent-color);
+        }
+        .plan-card-main {
+            flex: 1;
+            min-width: 0;
+        }
+        .plan-card-top {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 3px;
+        }
+        .plan-short-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #e2e6eb;
+            color: #1a1a1a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .plan-card.selected .plan-short-badge {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+        .plan-active-tag {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: #dff4e4;
+            color: #1d6b34;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .plan-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .plan-card-sub {
+            font-size: 12.5px;
+            color: #555;
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+        .plan-delete-btn {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #666;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .plan-delete-btn:hover {
+            background: #fdecec;
+            border-color: #e4a1a1;
+            color: #b42318;
+        }
+        .plan-preview-box {
+            margin-top: 10px;
+            padding: 9px 11px;
+            border: 1px solid #d4e3f5;
+            border-radius: 8px;
+            background: #f4f9ff;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #1a1a1a;
+        }
+        .plan-form-group {
+            margin-bottom: 10px;
+        }
+        .plan-form-row {
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .plan-form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        .plan-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #1a1a1a;
+            box-sizing: border-box;
+            background: #ffffff;
+        }
+        .plan-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        .plan-presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .plan-preset-btn {
+            min-height: 28px;
+            padding: 4px 9px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .plan-preset-btn:hover {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .plan-preset-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .plan-books-picker {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        .plan-book-chip {
+            min-height: 30px;
+            padding: 3px 2px;
+            border: 1px solid #d4d4d4;
+            border-radius: 6px;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 12.5px;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+        }
+        .plan-book-chip.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .plan-parallel-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            margin: 8px 0;
+        }
+        .plan-parallel-toggle input {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            accent-color: var(--accent-color);
+        }
+        .plan-form-error {
+            font-size: 12.5px;
+            color: #b42318;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+        @media (max-width: 480px) {
+            .plan-form-row {
+                grid-template-columns: 1fr 96px;
+            }
+            .plan-books-picker {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
         #installBanner {
             position: fixed;
             bottom: 14px;
@@ -874,6 +1194,7 @@
             <div class="app-menu-dropdown">
                 <button type="button" id="menuBtn" class="btn-ui" title="Меню" aria-haspopup="true" aria-expanded="false">&#8801;</button>
                 <div id="appMenu" class="app-menu" role="menu">
+                    <button type="button" id="readTodayBtn" class="app-menu-btn" role="menuitem" aria-disabled="true" disabled>Читати сьогодні</button>
                     <label id="syncParallelLabel" class="app-menu-item-check" for="syncParallelCheckbox" title="Синхронізувати тексти для паралельного читання">
                         <span id="syncParallelText">Синхронізувати тексти</span>
                         <input type="checkbox" id="syncParallelCheckbox" checked>
@@ -883,6 +1204,11 @@
                             <input type="range" id="fontSizeRange" min="14" max="40" value="22">
                             <span id="fontSizeVal" class="app-menu-range-val">22</span>
                         </div>
+                    </div>
+                    <button type="button" id="readingPlanBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">План читання</button>
+                    <div id="readingPlanSublist" class="app-menu-sublist" role="menu">
+                        <button type="button" id="openPlanBtn" class="app-menu-subbtn" role="menuitem">Відкрити план</button>
+                        <button type="button" id="createPlanBtn" class="app-menu-subbtn" role="menuitem">Створити план</button>
                     </div>
                     <button type="button" id="uiLangBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вибрати мову інтерфейсу">Мова інтерфейсу</button>
                     <div id="uiLangList" class="app-menu-sublist" role="menu">
@@ -934,6 +1260,11 @@
         </div>
     </div>
 
+    <div id="todayReadingPopup" class="today-reading-popup" role="button" tabindex="0" style="display: none;">
+        <div id="todayReadingMeta" class="today-reading-meta"></div>
+        <div id="todayReadingText" class="today-reading-text"></div>
+    </div>
+
     <div class="book-container">
         <div id="reader-layout"></div>
     </div>
@@ -977,6 +1308,64 @@
                 <button type="button" id="bookmarkYesBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;">Так</button>
                 <button type="button" id="bookmarkNoBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap;">Ні</button>
                 <button type="button" id="bookmarkResetBtn" style="flex: 1 1 0; min-width: 0; padding: 7px 6px; border: 1px solid #ccc; background: var(--btn-bg); color: #1a1a1a; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap;">Скинути</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="openPlanModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="openPlanModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div id="openPlanModalTitle" class="nav-modal-title">Відкрити план</div>
+                <button type="button" id="openPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="openPlanModalBody" class="nav-modal-body"></div>
+            <div class="plan-modal-footer">
+                <button type="button" id="startPlanBtn" class="plan-btn-primary">Почати план</button>
+                <button type="button" id="resetPlanBtn" class="plan-btn-secondary">Скинути</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="createPlanModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createPlanModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div id="createPlanModalTitle" class="nav-modal-title">Створити план</div>
+                <button type="button" id="createPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="createPlanModalBody" class="nav-modal-body">
+                <div class="plan-form-row">
+                    <div>
+                        <label id="planShortNameLabel" class="plan-form-label" for="planShortNameInput">Коротка назва</label>
+                        <input type="text" id="planShortNameInput" class="plan-input" maxlength="20" placeholder="Напр. НЗ 90">
+                    </div>
+                    <div>
+                        <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Кількість днів</label>
+                        <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" value="90">
+                    </div>
+                </div>
+                <div class="plan-form-group">
+                    <label id="planFullNameLabel" class="plan-form-label" for="planFullNameInput">Повна назва плану</label>
+                    <input type="text" id="planFullNameInput" class="plan-input" maxlength="80" placeholder="Напр. Новий Завіт за 90 днів">
+                </div>
+                <div class="plan-form-group">
+                    <span id="planTrack1Label" class="plan-form-label">Книги для читання</span>
+                    <div id="planTrack1Presets" class="plan-presets-row"></div>
+                    <div id="planTrack1Books" class="plan-books-picker"></div>
+                </div>
+                <label class="plan-parallel-toggle" for="planParallelCheckbox">
+                    <input type="checkbox" id="planParallelCheckbox">
+                    <span id="planParallelLabelText">Паралельне читання (окремі книги або НЗ + Псалми)</span>
+                </label>
+                <div id="planTrack2Section" class="plan-form-group hidden">
+                    <span id="planTrack2Label" class="plan-form-label">Паралельний список книг</span>
+                    <div id="planTrack2Presets" class="plan-presets-row"></div>
+                    <div id="planTrack2Books" class="plan-books-picker"></div>
+                </div>
+                <div id="createPlanError" class="plan-form-error"></div>
+            </div>
+            <div class="plan-modal-footer">
+                <button type="button" id="savePlanBtn" class="plan-btn-primary">Зберегти</button>
+                <button type="button" id="cancelCreatePlanBtn" class="plan-btn-secondary">Скасувати</button>
             </div>
         </div>
     </div>

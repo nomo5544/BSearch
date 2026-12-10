@@ -34,7 +34,9 @@
     const ALL_KEYS = SMALL_KEYS.concat([
         'lastSearchResults',
         'clickedRefs',
-        'appVersionText'
+        'appVersionText',
+        'bibleReadingPlans',
+        'activeReadingPlan'
     ]);
 
     function safeLSGet(key) {
@@ -256,9 +258,9 @@
                 }
             }
         }
-        // Якщо запис новіший і в ньому пошук або закладку очищено, видаляємо старі значення
+        // Якщо запис новіший і в ньому пошук, закладку або план очищено, видаляємо старі значення
         if (overwriteExisting) {
-            ['lastSearchResults', 'lastSearchQuery', 'lastResultCount', 'lastSearchLang', 'lastSearchExact', 'lastSearchScroll', 'bibleBookmarkRef', 'bibleBookmarkLang'].forEach(sk => {
+            ['lastSearchResults', 'lastSearchQuery', 'lastResultCount', 'lastSearchLang', 'lastSearchExact', 'lastSearchScroll', 'bibleBookmarkRef', 'bibleBookmarkLang', 'activeReadingPlan'].forEach(sk => {
                 if (!(sk in data) && safeLSGet(sk) !== null) {
                     safeLSSet(sk, null);
                     changed.push(sk);

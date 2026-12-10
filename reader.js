@@ -33,7 +33,43 @@ const LANG_CONFIG = {
         bookmarkQuestion: 'Додати закладку?',
         bookmarkYes: 'Так',
         bookmarkNo: 'Ні',
-        bookmarkReset: 'Скинути'
+        bookmarkReset: 'Скинути',
+        readTodayText: 'Читати сьогодні',
+        readingPlanText: 'План читання',
+        openPlanText: 'Відкрити план',
+        createPlanText: 'Створити план',
+        startPlanText: 'Почати план',
+        resetPlanText: 'Скинути',
+        savePlanText: 'Зберегти',
+        cancelPlanText: 'Скасувати',
+        planShortNameLabel: 'Коротка назва',
+        planShortNamePh: 'Напр. НЗ 90',
+        planFullNameLabel: 'Повна назва плану',
+        planFullNamePh: 'Напр. Новий Завіт за 90 днів',
+        planDaysLabel: 'Кількість днів',
+        planTrack1Label: 'Книги для читання',
+        planTrack2Label: 'Паралельний список книг',
+        planParallelLabel: 'Паралельне читання (окремі книги або НЗ + Псалми)',
+        planAllBible: 'Вся Біблія',
+        planPsalms: 'Псалми',
+        planClear: 'Очистити',
+        planDayOf: 'День {d}/{n}',
+        planActiveTag: 'Активний',
+        planTodayLabel: 'Сьогодні:',
+        planDaysWord: 'дн.',
+        planBooksWord: 'кн.',
+        planParallelTag: 'паралельно',
+        planErrorNoBooks: 'Оберіть хоча б одну книгу для читання.',
+        planErrorNoBooks2: 'Оберіть книги для паралельного списку.',
+        planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
+        planPopupHint: 'Натисніть, щоб приховати вікно та підсвітку',
+        presetPlans: {
+            bible_365: { shortName: 'Біблія 365', fullName: 'Вся Біблія за 1 рік (365 днів)' },
+            nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новий Завіт і Псалми (90 днів)' },
+            nt_90: { shortName: 'НЗ 90', fullName: 'Новий Завіт за 90 днів' },
+            ps_30: { shortName: 'Псалми 30', fullName: 'Книга Псалмів за 30 днів' },
+            ot_nt_365: { shortName: 'СЗ + НЗ 365', fullName: 'Старий і Новий Завіт паралельно (365 днів)' }
+        }
     },
     ru: {
         label: 'RU',
@@ -68,7 +104,43 @@ const LANG_CONFIG = {
         bookmarkQuestion: 'Добавить закладку?',
         bookmarkYes: 'Да',
         bookmarkNo: 'Нет',
-        bookmarkReset: 'Сбросить'
+        bookmarkReset: 'Сбросить',
+        readTodayText: 'Читать сегодня',
+        readingPlanText: 'План чтения',
+        openPlanText: 'Открыть план',
+        createPlanText: 'Создать план',
+        startPlanText: 'Начать план',
+        resetPlanText: 'Сбросить',
+        savePlanText: 'Сохранить',
+        cancelPlanText: 'Отмена',
+        planShortNameLabel: 'Короткое название',
+        planShortNamePh: 'Напр. НЗ 90',
+        planFullNameLabel: 'Полное название плана',
+        planFullNamePh: 'Напр. Новый Завет за 90 дней',
+        planDaysLabel: 'Количество дней',
+        planTrack1Label: 'Книги для чтения',
+        planTrack2Label: 'Параллельный список книг',
+        planParallelLabel: 'Параллельное чтение (отдельные книги или НЗ + Псалтирь)',
+        planAllBible: 'Вся Библия',
+        planPsalms: 'Псалтирь',
+        planClear: 'Очистить',
+        planDayOf: 'День {d}/{n}',
+        planActiveTag: 'Активен',
+        planTodayLabel: 'Сегодня:',
+        planDaysWord: 'дн.',
+        planBooksWord: 'кн.',
+        planParallelTag: 'параллельно',
+        planErrorNoBooks: 'Выберите хотя бы одну книгу для чтения.',
+        planErrorNoBooks2: 'Выберите книги для параллельного списка.',
+        planErrorDays: 'Укажите количество дней от 1 до 1095.',
+        planPopupHint: 'Нажмите, чтобы скрыть окно и подсветку',
+        presetPlans: {
+            bible_365: { shortName: 'Библия 365', fullName: 'Вся Библия за 1 год (365 дней)' },
+            nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новый Завет и Псалтирь (90 дней)' },
+            nt_90: { shortName: 'НЗ 90', fullName: 'Новый Завет за 90 дней' },
+            ps_30: { shortName: 'Псалтирь 30', fullName: 'Псалтирь за 30 дней' },
+            ot_nt_365: { shortName: 'ВЗ + НЗ 365', fullName: 'Ветхий и Новый Завет параллельно (365 дней)' }
+        }
     },
     en: {
         label: 'EN',
@@ -103,7 +175,43 @@ const LANG_CONFIG = {
         bookmarkQuestion: 'Add bookmark?',
         bookmarkYes: 'Yes',
         bookmarkNo: 'No',
-        bookmarkReset: 'Reset'
+        bookmarkReset: 'Reset',
+        readTodayText: 'Read today',
+        readingPlanText: 'Reading plan',
+        openPlanText: 'Open plan',
+        createPlanText: 'Create plan',
+        startPlanText: 'Start plan',
+        resetPlanText: 'Reset',
+        savePlanText: 'Save',
+        cancelPlanText: 'Cancel',
+        planShortNameLabel: 'Short name',
+        planShortNamePh: 'e.g. NT 90',
+        planFullNameLabel: 'Full plan name',
+        planFullNamePh: 'e.g. New Testament in 90 days',
+        planDaysLabel: 'Days',
+        planTrack1Label: 'Books to read',
+        planTrack2Label: 'Parallel books',
+        planParallelLabel: 'Parallel reading (selected books or NT + Psalms)',
+        planAllBible: 'All Bible',
+        planPsalms: 'Psalms',
+        planClear: 'Clear',
+        planDayOf: 'Day {d}/{n}',
+        planActiveTag: 'Active',
+        planTodayLabel: 'Today:',
+        planDaysWord: 'd.',
+        planBooksWord: 'bks',
+        planParallelTag: 'parallel',
+        planErrorNoBooks: 'Select at least one book to read.',
+        planErrorNoBooks2: 'Select books for the parallel track.',
+        planErrorDays: 'Enter a number of days between 1 and 1095.',
+        planPopupHint: 'Tap to hide window and highlight',
+        presetPlans: {
+            bible_365: { shortName: 'Bible 365', fullName: 'Whole Bible in 1 Year (365 days)' },
+            nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'New Testament & Psalms (90 days)' },
+            nt_90: { shortName: 'NT 90', fullName: 'New Testament in 90 days' },
+            ps_30: { shortName: 'Psalms 30', fullName: 'Psalms in 30 days' },
+            ot_nt_365: { shortName: 'OT + NT 365', fullName: 'Old & New Testament Parallel (365 days)' }
+        }
     },
     es: {
         label: 'ES',
@@ -138,7 +246,43 @@ const LANG_CONFIG = {
         bookmarkQuestion: '¿Añadir marcador?',
         bookmarkYes: 'Sí',
         bookmarkNo: 'No',
-        bookmarkReset: 'Borrar'
+        bookmarkReset: 'Borrar',
+        readTodayText: 'Leer hoy',
+        readingPlanText: 'Plan de lectura',
+        openPlanText: 'Abrir plan',
+        createPlanText: 'Crear plan',
+        startPlanText: 'Iniciar plan',
+        resetPlanText: 'Restablecer',
+        savePlanText: 'Guardar',
+        cancelPlanText: 'Cancelar',
+        planShortNameLabel: 'Nombre corto',
+        planShortNamePh: 'Ej. NT 90',
+        planFullNameLabel: 'Nombre completo del plan',
+        planFullNamePh: 'Ej. Nuevo Testamento en 90 días',
+        planDaysLabel: 'Días',
+        planTrack1Label: 'Libros para leer',
+        planTrack2Label: 'Libros paralelos',
+        planParallelLabel: 'Lectura paralela (libros o NT + Salmos)',
+        planAllBible: 'Toda la Biblia',
+        planPsalms: 'Salmos',
+        planClear: 'Limpiar',
+        planDayOf: 'Día {d}/{n}',
+        planActiveTag: 'Activo',
+        planTodayLabel: 'Hoy:',
+        planDaysWord: 'd.',
+        planBooksWord: 'lib.',
+        planParallelTag: 'paralelo',
+        planErrorNoBooks: 'Selecciona al menos un libro.',
+        planErrorNoBooks2: 'Selecciona libros para la lectura paralela.',
+        planErrorDays: 'Indica entre 1 y 1095 días.',
+        planPopupHint: 'Toca para ocultar ventana y resaltado',
+        presetPlans: {
+            bible_365: { shortName: 'Biblia 365', fullName: 'Toda la Biblia en 1 año (365 días)' },
+            nt_ps_90: { shortName: 'NT + Sal 90', fullName: 'Nuevo Testamento y Salmos (90 días)' },
+            nt_90: { shortName: 'NT 90', fullName: 'Nuevo Testamento en 90 días' },
+            ps_30: { shortName: 'Salmos 30', fullName: 'Salmos en 30 días' },
+            ot_nt_365: { shortName: 'AT + NT 365', fullName: 'AT y NT en paralelo (365 días)' }
+        }
     },
     pl: {
         label: 'PL',
@@ -173,7 +317,43 @@ const LANG_CONFIG = {
         bookmarkQuestion: 'Dodać zakładkę?',
         bookmarkYes: 'Tak',
         bookmarkNo: 'Nie',
-        bookmarkReset: 'Resetuj'
+        bookmarkReset: 'Resetuj',
+        readTodayText: 'Czytaj dzisiaj',
+        readingPlanText: 'Plan czytania',
+        openPlanText: 'Otwórz plan',
+        createPlanText: 'Utwórz plan',
+        startPlanText: 'Rozpocznij plan',
+        resetPlanText: 'Resetuj',
+        savePlanText: 'Zapisz',
+        cancelPlanText: 'Anuluj',
+        planShortNameLabel: 'Krótka nazwa',
+        planShortNamePh: 'Np. NT 90',
+        planFullNameLabel: 'Pełna nazwa planu',
+        planFullNamePh: 'Np. Nowy Testament w 90 dni',
+        planDaysLabel: 'Liczba dni',
+        planTrack1Label: 'Księgi do czytania',
+        planTrack2Label: 'Księgi równoległe',
+        planParallelLabel: 'Czytanie równoległe (wybrane księgi lub NT + Psalmy)',
+        planAllBible: 'Cała Biblia',
+        planPsalms: 'Psalmy',
+        planClear: 'Wyczyść',
+        planDayOf: 'Dzień {d}/{n}',
+        planActiveTag: 'Aktywny',
+        planTodayLabel: 'Dzisiaj:',
+        planDaysWord: 'dni',
+        planBooksWord: 'ks.',
+        planParallelTag: 'równolegle',
+        planErrorNoBooks: 'Wybierz co najmniej jedną księgę.',
+        planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
+        planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
+        planPopupHint: 'Dotknij, aby ukryć okno i podświetlenie',
+        presetPlans: {
+            bible_365: { shortName: 'Biblia 365', fullName: 'Cała Biblia w 1 rok (365 dni)' },
+            nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'Nowy Testament i Psalmy (90 dni)' },
+            nt_90: { shortName: 'NT 90', fullName: 'Nowy Testament w 90 dni' },
+            ps_30: { shortName: 'Psalmy 30', fullName: 'Psalmy w 30 dni' },
+            ot_nt_365: { shortName: 'ST + NT 365', fullName: 'Stary i Nowy Testament równolegle (365 dni)' }
+        }
     }
 };
 
@@ -422,9 +602,14 @@ const readerLayoutEl = document.getElementById('reader-layout');
 const refHeaderEl = document.getElementById('refHeader');
 const menuBtn = document.getElementById('menuBtn');
 const appMenu = document.getElementById('appMenu');
+const readTodayBtn = document.getElementById('readTodayBtn');
 const fontSizeItem = document.getElementById('fontSizeItem');
 const fontSizeRange = document.getElementById('fontSizeRange');
 const fontSizeVal = document.getElementById('fontSizeVal');
+const readingPlanBtn = document.getElementById('readingPlanBtn');
+const readingPlanSublist = document.getElementById('readingPlanSublist');
+const openPlanBtn = document.getElementById('openPlanBtn');
+const createPlanBtn = document.getElementById('createPlanBtn');
 const uiLangBtn = document.getElementById('uiLangBtn');
 const uiLangList = document.getElementById('uiLangList');
 const syncParallelLabel = document.getElementById('syncParallelLabel');
@@ -441,12 +626,45 @@ const parallelBtn = document.getElementById('parallelBtn');
 const lang2Btn = document.getElementById('lang2Btn');
 const lang2Menu = document.getElementById('lang2Menu');
 
+const todayReadingPopup = document.getElementById('todayReadingPopup');
+const todayReadingMeta = document.getElementById('todayReadingMeta');
+const todayReadingText = document.getElementById('todayReadingText');
+
 const bookmarkModal = document.getElementById('bookmarkModal');
 const bookmarkModalQuestion = document.getElementById('bookmarkModalQuestion');
 const bookmarkModalRef = document.getElementById('bookmarkModalRef');
 const bookmarkYesBtn = document.getElementById('bookmarkYesBtn');
 const bookmarkNoBtn = document.getElementById('bookmarkNoBtn');
 const bookmarkResetBtn = document.getElementById('bookmarkResetBtn');
+
+const openPlanModal = document.getElementById('openPlanModal');
+const openPlanModalTitle = document.getElementById('openPlanModalTitle');
+const openPlanCloseBtn = document.getElementById('openPlanCloseBtn');
+const openPlanModalBody = document.getElementById('openPlanModalBody');
+const startPlanBtn = document.getElementById('startPlanBtn');
+const resetPlanBtn = document.getElementById('resetPlanBtn');
+
+const createPlanModal = document.getElementById('createPlanModal');
+const createPlanModalTitle = document.getElementById('createPlanModalTitle');
+const createPlanCloseBtn = document.getElementById('createPlanCloseBtn');
+const planShortNameLabel = document.getElementById('planShortNameLabel');
+const planShortNameInput = document.getElementById('planShortNameInput');
+const planDaysLabel = document.getElementById('planDaysLabel');
+const planDaysInput = document.getElementById('planDaysInput');
+const planFullNameLabel = document.getElementById('planFullNameLabel');
+const planFullNameInput = document.getElementById('planFullNameInput');
+const planTrack1Label = document.getElementById('planTrack1Label');
+const planTrack1Presets = document.getElementById('planTrack1Presets');
+const planTrack1Books = document.getElementById('planTrack1Books');
+const planParallelCheckbox = document.getElementById('planParallelCheckbox');
+const planParallelLabelText = document.getElementById('planParallelLabelText');
+const planTrack2Section = document.getElementById('planTrack2Section');
+const planTrack2Label = document.getElementById('planTrack2Label');
+const planTrack2Presets = document.getElementById('planTrack2Presets');
+const planTrack2Books = document.getElementById('planTrack2Books');
+const createPlanError = document.getElementById('createPlanError');
+const savePlanBtn = document.getElementById('savePlanBtn');
+const cancelCreatePlanBtn = document.getElementById('cancelCreatePlanBtn');
 
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
@@ -584,6 +802,26 @@ function applyReaderUILanguage(uiCode) {
     }
     if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
     if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
+    if (readTodayBtn) readTodayBtn.innerText = uiCfg.readTodayText;
+    if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
+    if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
+    if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
+    if (openPlanModalTitle) openPlanModalTitle.innerText = uiCfg.openPlanText;
+    if (openPlanCloseBtn) { openPlanCloseBtn.title = uiCfg.closeLabel; openPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+    if (startPlanBtn) startPlanBtn.innerText = uiCfg.startPlanText;
+    if (resetPlanBtn) resetPlanBtn.innerText = uiCfg.resetPlanText;
+    if (createPlanModalTitle) createPlanModalTitle.innerText = uiCfg.createPlanText;
+    if (createPlanCloseBtn) { createPlanCloseBtn.title = uiCfg.closeLabel; createPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+    if (planShortNameLabel) planShortNameLabel.innerText = uiCfg.planShortNameLabel;
+    if (planShortNameInput) planShortNameInput.placeholder = uiCfg.planShortNamePh;
+    if (planFullNameLabel) planFullNameLabel.innerText = uiCfg.planFullNameLabel;
+    if (planFullNameInput) planFullNameInput.placeholder = uiCfg.planFullNamePh;
+    if (planDaysLabel) planDaysLabel.innerText = uiCfg.planDaysLabel;
+    if (planTrack1Label) planTrack1Label.innerText = uiCfg.planTrack1Label;
+    if (planTrack2Label) planTrack2Label.innerText = uiCfg.planTrack2Label;
+    if (planParallelLabelText) planParallelLabelText.innerText = uiCfg.planParallelLabel;
+    if (savePlanBtn) savePlanBtn.innerText = uiCfg.savePlanText;
+    if (cancelCreatePlanBtn) cancelCreatePlanBtn.innerText = uiCfg.cancelPlanText;
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
@@ -592,6 +830,9 @@ function applyReaderUILanguage(uiCode) {
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
     if (bookmarkResetBtn) bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
     syncBookmarkUI();
+    syncReadingPlanUI();
+    if (isOpenPlanModalOpen()) renderOpenPlanModal();
+    if (isCreatePlanModalOpen()) renderCreatePlanControls();
 
     if (typeof window.updateAboutUI === 'function') {
         window.updateAboutUI(normalizedUI);
@@ -902,7 +1143,8 @@ if (readerLayoutEl) {
 // 8. ПОБУДОВА ЕЛЕМЕНТІВ ВІРШІВ ТА РЕНДЕР
 function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted, isTarget) {
     const div = document.createElement('div');
-    div.className = isHighlighted ? 'verse-item highlight' : 'verse-item';
+    const isPlanToday = isVerseInTodayPlan(bName, chapStr, vNum);
+    div.className = 'verse-item' + (isPlanToday ? ' plan-today-verse' : '') + (isHighlighted ? ' highlight' : '');
     div.dataset.key = `${bName} ${chapStr}:${vNum}`;
     div.dataset.vnum = String(vNum);
     div.dataset.lang = langCode;
@@ -1051,6 +1293,8 @@ function renderAll() {
         .then(() => {
             if (token !== renderRequestToken || !readerLayoutEl) return;
             syncNavButtonsState();
+            rebuildTodayPlanHighlightCache();
+            syncReadingPlanUI();
 
             readerLayoutEl.textContent = '';
 
@@ -1369,6 +1613,8 @@ window.addEventListener('popstate', () => {
 
 // 10. КЕРУВАННЯ МЕНЮ ТА ДРОПДАУНАМИ
 function closeAppMenu() {
+    if (readingPlanSublist) readingPlanSublist.classList.remove('open');
+    if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
     if (uiLangList) uiLangList.classList.remove('open');
     if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
@@ -1397,18 +1643,61 @@ if (menuBtn && appMenu) {
         closeLangMenus();
         const isOpen = appMenu.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (!isOpen && uiLangList) {
+        if (!isOpen) {
+            if (readingPlanSublist) {
+                readingPlanSublist.classList.remove('open');
+                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (uiLangList) {
+                uiLangList.classList.remove('open');
+                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    };
+    appMenu.addEventListener('click', (e) => e.stopPropagation());
+}
+
+if (readingPlanBtn && readingPlanSublist) {
+    readingPlanBtn.onclick = () => {
+        const isOpen = readingPlanSublist.classList.toggle('open');
+        readingPlanBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen && uiLangList) {
             uiLangList.classList.remove('open');
             if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
         }
     };
-    appMenu.addEventListener('click', (e) => e.stopPropagation());
+}
+
+if (openPlanBtn) {
+    openPlanBtn.onclick = () => {
+        closeAppMenu();
+        openOpenPlanModal();
+    };
+}
+
+if (createPlanBtn) {
+    createPlanBtn.onclick = () => {
+        closeAppMenu();
+        openCreatePlanModal();
+    };
+}
+
+if (readTodayBtn) {
+    readTodayBtn.onclick = () => {
+        if (readTodayBtn.disabled) return;
+        closeAppMenu();
+        openTodayReading();
+    };
 }
 
 if (uiLangBtn && uiLangList) {
     uiLangBtn.onclick = () => {
         const isOpen = uiLangList.classList.toggle('open');
         uiLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen && readingPlanSublist) {
+            readingPlanSublist.classList.remove('open');
+            if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+        }
     };
     uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
         btn.onclick = () => {
@@ -1812,6 +2101,14 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeBookmarkModal();
         return;
     }
+    if (isOpenPlanModalOpen()) {
+        if (e.key === 'Escape') closeOpenPlanModal();
+        return;
+    }
+    if (isCreatePlanModalOpen()) {
+        if (e.key === 'Escape') closeCreatePlanModal();
+        return;
+    }
     if (isNavModalOpen()) {
         if (e.key === 'Escape') closeNavModal();
         return;
@@ -1887,9 +2184,6 @@ window.addEventListener('orientationchange', () => {
     setTimeout(handleViewportOrientationChange, 220);
 });
 
-// Початковий запуск
-renderAll();
-
 if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
     window.AppStateStore.hydrate().then((res) => {
         if (!res || !res.restored) {
@@ -1954,9 +2248,771 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             bookmarkLang = localStorage.getItem('bibleBookmarkLang') ? normalizeLang(localStorage.getItem('bibleBookmarkLang')) : currentLang;
             syncBookmarkUI();
         }
+        if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
+            loadReadingPlansState();
+            rebuildTodayPlanHighlightCache();
+            syncReadingPlanUI();
+            needsRerender = true;
+        }
         if (needsRerender) {
             renderAll();
         }
     });
 }
 
+// 13. ПЛАНИ ЧИТАННЯ БІБЛІЇ
+const BOOK_CHAPTER_COUNTS = [
+    50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,
+    66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,
+    28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22
+];
+
+function makeRangeArray(start, end) {
+    const arr = [];
+    for (let i = start; i <= end; i++) arr.push(i);
+    return arr;
+}
+
+const OT_INDICES = makeRangeArray(0, 38);
+const NT_INDICES = makeRangeArray(39, 65);
+const ALL_INDICES = makeRangeArray(0, 65);
+const PSALMS_INDICES = [18];
+
+const PRESET_READING_PLANS = [
+    { id: 'bible_365', days: 365, track1: ALL_INDICES, track2: null, builtin: true },
+    { id: 'nt_ps_90', days: 90, track1: NT_INDICES, track2: PSALMS_INDICES, builtin: true },
+    { id: 'nt_90', days: 90, track1: NT_INDICES, track2: null, builtin: true },
+    { id: 'ps_30', days: 30, track1: PSALMS_INDICES, track2: null, builtin: true },
+    { id: 'ot_nt_365', days: 365, track1: OT_INDICES, track2: NT_INDICES, builtin: true }
+];
+
+const BOOK_NAME_TO_INDEX = (() => {
+    const map = new Map();
+    BOOKS.forEach((b, idx) => {
+        Object.values(b).forEach((name) => {
+            if (name) map.set(name.toLowerCase(), idx);
+        });
+    });
+    map.set('1 до тімофія', 53);
+    map.set('2 до тімофія', 54);
+    return map;
+})();
+
+function getBookIndexByName(name) {
+    if (!name) return -1;
+    const idx = BOOK_NAME_TO_INDEX.get(String(name).trim().toLowerCase());
+    return idx !== undefined ? idx : -1;
+}
+
+let customReadingPlans = [];
+let activeReadingPlanState = null; // { planId, startDate, bannerVisible }
+let selectedModalPlanId = 'bible_365';
+
+const createPlanDraft = {
+    track1: new Set(NT_INDICES),
+    track2: new Set(PSALMS_INDICES),
+    parallel: false
+};
+
+let todayChapterHighlightSet = new Set();
+let todayVerseHighlightSet = new Set();
+
+function getLocalDateKey(d) {
+    const dt = d || new Date();
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+function getPlanDayNumber(startDateStr, totalDays) {
+    if (!startDateStr) return 1;
+    const p1 = startDateStr.split('-').map(n => parseInt(n, 10));
+    const p2 = getLocalDateKey().split('-').map(n => parseInt(n, 10));
+    if (p1.length !== 3 || p2.length !== 3) return 1;
+    const utc1 = Date.UTC(p1[0], p1[1] - 1, p1[2]);
+    const utc2 = Date.UTC(p2[0], p2[1] - 1, p2[2]);
+    const diff = Math.floor((utc2 - utc1) / 86400000);
+    return Math.min(Math.max(1, totalDays || 1), Math.max(1, diff + 1));
+}
+
+function loadReadingPlansState() {
+    try {
+        const rawPlans = localStorage.getItem('bibleReadingPlans');
+        const parsedPlans = rawPlans ? JSON.parse(rawPlans) : [];
+        customReadingPlans = Array.isArray(parsedPlans) ? parsedPlans.filter(p => p && p.id && Array.isArray(p.track1) && p.track1.length > 0) : [];
+    } catch (e) {
+        customReadingPlans = [];
+    }
+    try {
+        const rawActive = localStorage.getItem('activeReadingPlan');
+        const parsedActive = rawActive ? JSON.parse(rawActive) : null;
+        if (parsedActive && parsedActive.planId) {
+            activeReadingPlanState = {
+                planId: String(parsedActive.planId),
+                startDate: String(parsedActive.startDate || getLocalDateKey()),
+                bannerVisible: parsedActive.bannerVisible !== false
+            };
+        } else {
+            activeReadingPlanState = null;
+        }
+    } catch (e) {
+        activeReadingPlanState = null;
+    }
+}
+
+function saveCustomPlansState() {
+    localStorage.setItem('bibleReadingPlans', JSON.stringify(customReadingPlans));
+    if (window.AppStateStore) window.AppStateStore.persistNow();
+}
+
+function saveActivePlanState() {
+    if (activeReadingPlanState) {
+        localStorage.setItem('activeReadingPlan', JSON.stringify(activeReadingPlanState));
+    } else {
+        localStorage.removeItem('activeReadingPlan');
+    }
+    if (window.AppStateStore) window.AppStateStore.persistNow();
+}
+
+function getAllReadingPlans() {
+    return PRESET_READING_PLANS.concat(customReadingPlans);
+}
+
+function findReadingPlanById(planId) {
+    if (!planId) return null;
+    return getAllReadingPlans().find(p => p.id === planId) || null;
+}
+
+function getLocalizedPlanNames(plan, uiLang) {
+    const cfg = LANG_CONFIG[normalizeLang(uiLang || window.currentUILang)] || LANG_CONFIG.ukr;
+    if (plan.builtin && cfg.presetPlans && cfg.presetPlans[plan.id]) {
+        return cfg.presetPlans[plan.id];
+    }
+    return {
+        shortName: plan.shortName || plan.fullName || 'Plan',
+        fullName: plan.fullName || plan.shortName || 'Reading plan'
+    };
+}
+
+function buildTrackChapters(bookIndices) {
+    const uniqueSorted = Array.from(new Set(bookIndices || []))
+        .filter(idx => Number.isInteger(idx) && idx >= 0 && idx < BOOKS.length)
+        .sort((a, b) => a - b);
+    const list = [];
+    for (let i = 0; i < uniqueSorted.length; i++) {
+        const bIdx = uniqueSorted[i];
+        const count = BOOK_CHAPTER_COUNTS[bIdx] || 1;
+        for (let ch = 1; ch <= count; ch++) {
+            list.push({ bookIdx: bIdx, chap: ch });
+        }
+    }
+    return list;
+}
+
+function computeTrackPortion(bookIndices, dayNum, totalDays) {
+    const chapters = buildTrackChapters(bookIndices);
+    if (chapters.length === 0) return null;
+    const dTotal = Math.max(1, parseInt(totalDays, 10) || 1);
+    const day = Math.min(dTotal, Math.max(1, parseInt(dayNum, 10) || 1));
+
+    if (chapters.length >= dTotal) {
+        const startIdx = Math.floor(((day - 1) * chapters.length) / dTotal);
+        const endIdx = Math.max(startIdx, Math.floor((day * chapters.length) / dTotal) - 1);
+        return {
+            mode: 'chapters',
+            chapters: chapters.slice(startIdx, endIdx + 1),
+            verses: null
+        };
+    }
+
+    const data = bibleDataCache[currentLang];
+    if (data && Object.keys(data).length > 0) {
+        const index = getBibleIndexFor(currentLang, data);
+        const allVerses = [];
+        for (let i = 0; i < chapters.length; i++) {
+            const { bookIdx, chap } = chapters[i];
+            const bName = BOOKS[bookIdx][currentLang];
+            const chapMap = index.get(bName);
+            const vList = chapMap ? chapMap.get(chap) : null;
+            if (vList && vList.length > 0) {
+                for (let j = 0; j < vList.length; j++) {
+                    allVerses.push({ bookIdx, chap, verse: vList[j] });
+                }
+            }
+        }
+        if (allVerses.length > 0) {
+            const vStartIdx = Math.floor(((day - 1) * allVerses.length) / dTotal);
+            const vEndIdx = Math.max(vStartIdx, Math.floor((day * allVerses.length) / dTotal) - 1);
+            return {
+                mode: 'verses',
+                chapters: null,
+                verses: allVerses.slice(vStartIdx, vEndIdx + 1)
+            };
+        }
+    }
+
+    const fallbackIdx = Math.min(chapters.length - 1, Math.floor(((day - 1) * chapters.length) / dTotal));
+    return {
+        mode: 'chapters',
+        chapters: [chapters[fallbackIdx]],
+        verses: null
+    };
+}
+
+function formatPortionRange(portion, langCode, compact) {
+    if (!portion) return '';
+    const lang = normalizeLang(langCode || currentLang);
+    const getName = (bIdx) => (compact ? BOOK_ABBR[bIdx][lang] : BOOKS[bIdx][lang]) || BOOKS[bIdx].ukr;
+
+    if (portion.mode === 'chapters' && portion.chapters && portion.chapters.length > 0) {
+        const first = portion.chapters[0];
+        const last = portion.chapters[portion.chapters.length - 1];
+        if (first.bookIdx === last.bookIdx) {
+            if (first.chap === last.chap) {
+                return `${getName(first.bookIdx)} ${first.chap}`;
+            }
+            return `${getName(first.bookIdx)} ${first.chap}–${last.chap}`;
+        }
+        return `${getName(first.bookIdx)} ${first.chap} – ${getName(last.bookIdx)} ${last.chap}`;
+    }
+
+    if (portion.mode === 'verses' && portion.verses && portion.verses.length > 0) {
+        const first = portion.verses[0];
+        const last = portion.verses[portion.verses.length - 1];
+        if (first.bookIdx === last.bookIdx && first.chap === last.chap) {
+            if (first.verse === last.verse) {
+                return `${getName(first.bookIdx)} ${first.chap}:${first.verse}`;
+            }
+            return `${getName(first.bookIdx)} ${first.chap}:${first.verse}–${last.verse}`;
+        }
+        return `${getName(first.bookIdx)} ${first.chap}:${first.verse} – ${getName(last.bookIdx)} ${last.chap}:${last.verse}`;
+    }
+
+    return '';
+}
+
+function getTodayPlanPortions(plan, dayOverride) {
+    if (!plan) return null;
+    const dayNum = dayOverride || (activeReadingPlanState ? getPlanDayNumber(activeReadingPlanState.startDate, plan.days) : 1);
+    const track1 = computeTrackPortion(plan.track1, dayNum, plan.days);
+    const track2 = (plan.track2 && plan.track2.length > 0)
+        ? computeTrackPortion(plan.track2, dayNum, plan.days)
+        : null;
+    return { plan, dayNum, totalDays: plan.days, track1, track2 };
+}
+
+function rebuildTodayPlanHighlightCache() {
+    todayChapterHighlightSet = new Set();
+    todayVerseHighlightSet = new Set();
+    if (!activeReadingPlanState || !activeReadingPlanState.bannerVisible) return;
+    const plan = findReadingPlanById(activeReadingPlanState.planId);
+    if (!plan) return;
+    const info = getTodayPlanPortions(plan);
+    if (!info) return;
+
+    const addPortion = (portion) => {
+        if (!portion) return;
+        if (portion.mode === 'chapters' && portion.chapters) {
+            for (let i = 0; i < portion.chapters.length; i++) {
+                const c = portion.chapters[i];
+                todayChapterHighlightSet.add(`${c.bookIdx}:${c.chap}`);
+            }
+        } else if (portion.mode === 'verses' && portion.verses) {
+            for (let i = 0; i < portion.verses.length; i++) {
+                const v = portion.verses[i];
+                todayVerseHighlightSet.add(`${v.bookIdx}:${v.chap}:${v.verse}`);
+            }
+        }
+    };
+
+    addPortion(info.track1);
+    addPortion(info.track2);
+}
+
+function isVerseInTodayPlan(bName, chapStr, vNum) {
+    if (todayChapterHighlightSet.size === 0 && todayVerseHighlightSet.size === 0) return false;
+    const bookIdx = getBookIndexByName(bName);
+    if (bookIdx < 0) return false;
+    const chapInt = parseInt(chapStr, 10);
+    if (todayChapterHighlightSet.has(`${bookIdx}:${chapInt}`)) return true;
+    return todayVerseHighlightSet.has(`${bookIdx}:${chapInt}:${vNum}`);
+}
+
+function clearTodayHighlightDom() {
+    todayChapterHighlightSet.clear();
+    todayVerseHighlightSet.clear();
+    if (readerLayoutEl) {
+        readerLayoutEl.querySelectorAll('.verse-item.plan-today-verse').forEach(el => {
+            el.classList.remove('plan-today-verse');
+        });
+    }
+}
+
+function positionTodayReadingPopup() {
+    if (!todayReadingPopup || todayReadingPopup.style.display === 'none') return;
+    if (!bookmarkBtn) return;
+    const rect = bookmarkBtn.getBoundingClientRect();
+    const topPos = Math.round(rect.bottom + 6);
+    todayReadingPopup.style.top = `${topPos}px`;
+
+    const popupWidth = todayReadingPopup.offsetWidth || 200;
+    const maxLeft = Math.max(8, window.innerWidth - popupWidth - 8);
+    const desiredLeft = Math.round(rect.left);
+    const clampedLeft = Math.min(maxLeft, Math.max(8, desiredLeft));
+    todayReadingPopup.style.left = `${clampedLeft}px`;
+}
+
+function syncReadingPlanUI() {
+    const activePlan = activeReadingPlanState ? findReadingPlanById(activeReadingPlanState.planId) : null;
+    if (activeReadingPlanState && !activePlan) {
+        activeReadingPlanState = null;
+        saveActivePlanState();
+    }
+
+    const hasActive = Boolean(activePlan && activeReadingPlanState);
+    if (readTodayBtn) {
+        readTodayBtn.disabled = !hasActive;
+        readTodayBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
+    }
+
+    if (!todayReadingPopup) return;
+    if (!hasActive || !activeReadingPlanState.bannerVisible) {
+        todayReadingPopup.style.display = 'none';
+        return;
+    }
+
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const names = getLocalizedPlanNames(activePlan, window.currentUILang);
+    const info = getTodayPlanPortions(activePlan);
+    if (!info) {
+        todayReadingPopup.style.display = 'none';
+        return;
+    }
+
+    const dayText = uiCfg.planDayOf
+        .replace('{d}', String(info.dayNum))
+        .replace('{n}', String(info.totalDays));
+    if (todayReadingMeta) {
+        todayReadingMeta.innerText = `${names.shortName} • ${dayText}`;
+    }
+
+    const p1Str = formatPortionRange(info.track1, currentLang, false);
+    const p2Str = info.track2 ? formatPortionRange(info.track2, currentLang, false) : '';
+    if (todayReadingText) {
+        todayReadingText.innerText = p2Str ? `${p1Str}  |  ${p2Str}` : p1Str;
+    }
+    todayReadingPopup.title = uiCfg.planPopupHint;
+    todayReadingPopup.style.display = 'block';
+    positionTodayReadingPopup();
+}
+
+function dismissTodayReadingBanner() {
+    if (!activeReadingPlanState) return;
+    activeReadingPlanState.bannerVisible = false;
+    saveActivePlanState();
+    clearTodayHighlightDom();
+    if (todayReadingPopup) todayReadingPopup.style.display = 'none';
+}
+
+if (todayReadingPopup) {
+    todayReadingPopup.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissTodayReadingBanner();
+    });
+    todayReadingPopup.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dismissTodayReadingBanner();
+        }
+    });
+}
+
+window.addEventListener('resize', positionTodayReadingPopup);
+
+function openTodayReading() {
+    if (!activeReadingPlanState) return;
+    const plan = findReadingPlanById(activeReadingPlanState.planId);
+    if (!plan) return;
+
+    ensureBibleData(currentLang).then(() => {
+        activeReadingPlanState.bannerVisible = true;
+        saveActivePlanState();
+
+        const info = getTodayPlanPortions(plan);
+        if (!info || !info.track1) return;
+
+        let targetRef = '';
+        if (info.track1.mode === 'chapters' && info.track1.chapters && info.track1.chapters.length > 0) {
+            const first = info.track1.chapters[0];
+            targetRef = `${BOOKS[first.bookIdx][currentLang]} ${first.chap}`;
+        } else if (info.track1.mode === 'verses' && info.track1.verses && info.track1.verses.length > 0) {
+            const first = info.track1.verses[0];
+            targetRef = `${BOOKS[first.bookIdx][currentLang]} ${first.chap}:${first.verse}`;
+        }
+
+        if (parallelMode && !syncParallel && info.track2) {
+            let p2Ref = '';
+            if (info.track2.mode === 'chapters' && info.track2.chapters && info.track2.chapters.length > 0) {
+                const first2 = info.track2.chapters[0];
+                p2Ref = `${BOOKS[first2.bookIdx][parallelLang]} ${first2.chap}`;
+            } else if (info.track2.mode === 'verses' && info.track2.verses && info.track2.verses.length > 0) {
+                const first2 = info.track2.verses[0];
+                p2Ref = `${BOOKS[first2.bookIdx][parallelLang]} ${first2.chap}:${first2.verse}`;
+            }
+            if (p2Ref) {
+                parallelRef = p2Ref;
+                localStorage.setItem('parallelRef', parallelRef);
+            }
+        }
+
+        if (targetRef) {
+            openRefInPlace(targetRef, currentLang, true);
+        } else {
+            rebuildTodayPlanHighlightCache();
+            syncReadingPlanUI();
+        }
+    }).catch(() => {});
+}
+
+// Модальне вікно "Відкрити план"
+function isOpenPlanModalOpen() {
+    return Boolean(openPlanModal && openPlanModal.classList.contains('open'));
+}
+
+function closeOpenPlanModal() {
+    if (!openPlanModal) return;
+    openPlanModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function formatBooksSummary(bookIndices, uiCfg) {
+    const count = Array.isArray(bookIndices) ? bookIndices.length : 0;
+    if (count === 66) return uiCfg.planAllBible;
+    if (count === 39 && OT_INDICES.every(i => bookIndices.includes(i))) return uiCfg.otLabel;
+    if (count === 27 && NT_INDICES.every(i => bookIndices.includes(i))) return uiCfg.ntLabel;
+    if (count === 1 && bookIndices[0] === 18) return uiCfg.planPsalms;
+    return `${count} ${uiCfg.planBooksWord}`;
+}
+
+function renderOpenPlanModal() {
+    if (!openPlanModalBody) return;
+    const uiLang = window.currentUILang;
+    const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+    const plans = getAllReadingPlans();
+    if (!findReadingPlanById(selectedModalPlanId)) {
+        selectedModalPlanId = (activeReadingPlanState && findReadingPlanById(activeReadingPlanState.planId))
+            ? activeReadingPlanState.planId
+            : plans[0].id;
+    }
+
+    openPlanModalBody.textContent = '';
+    const listEl = document.createElement('div');
+    listEl.className = 'plan-list';
+
+    plans.forEach((plan) => {
+        const names = getLocalizedPlanNames(plan, uiLang);
+        const isSelected = plan.id === selectedModalPlanId;
+        const isActive = Boolean(activeReadingPlanState && activeReadingPlanState.planId === plan.id);
+
+        const card = document.createElement('div');
+        card.className = 'plan-card' + (isSelected ? ' selected' : '');
+        card.onclick = () => {
+            selectedModalPlanId = plan.id;
+            renderOpenPlanModal();
+        };
+
+        const main = document.createElement('div');
+        main.className = 'plan-card-main';
+
+        const top = document.createElement('div');
+        top.className = 'plan-card-top';
+
+        const badge = document.createElement('span');
+        badge.className = 'plan-short-badge';
+        badge.innerText = names.shortName;
+        top.appendChild(badge);
+
+        if (isActive) {
+            const activeTag = document.createElement('span');
+            activeTag.className = 'plan-active-tag';
+            const dayNum = getPlanDayNumber(activeReadingPlanState.startDate, plan.days);
+            const dayLabel = uiCfg.planDayOf.replace('{d}', String(dayNum)).replace('{n}', String(plan.days));
+            activeTag.innerText = `${uiCfg.planActiveTag} • ${dayLabel}`;
+            top.appendChild(activeTag);
+        }
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'plan-card-title';
+        titleEl.innerText = names.fullName;
+
+        const subEl = document.createElement('div');
+        subEl.className = 'plan-card-sub';
+        const scope1 = formatBooksSummary(plan.track1, uiCfg);
+        const scope2 = (plan.track2 && plan.track2.length > 0) ? ` + ${formatBooksSummary(plan.track2, uiCfg)} (${uiCfg.planParallelTag})` : '';
+        subEl.innerText = `${plan.days} ${uiCfg.planDaysWord} • ${scope1}${scope2}`;
+
+        main.appendChild(top);
+        main.appendChild(titleEl);
+        main.appendChild(subEl);
+        card.appendChild(main);
+
+        if (!plan.builtin) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'plan-delete-btn';
+            delBtn.innerText = '✕';
+            delBtn.title = uiCfg.resetPlanText;
+            delBtn.onclick = (e) => {
+                e.stopPropagation();
+                customReadingPlans = customReadingPlans.filter(p => p.id !== plan.id);
+                saveCustomPlansState();
+                if (activeReadingPlanState && activeReadingPlanState.planId === plan.id) {
+                    activeReadingPlanState = null;
+                    saveActivePlanState();
+                    clearTodayHighlightDom();
+                    syncReadingPlanUI();
+                }
+                if (selectedModalPlanId === plan.id) {
+                    selectedModalPlanId = PRESET_READING_PLANS[0].id;
+                }
+                renderOpenPlanModal();
+            };
+            card.appendChild(delBtn);
+        }
+
+        listEl.appendChild(card);
+    });
+
+    openPlanModalBody.appendChild(listEl);
+
+    const selectedPlan = findReadingPlanById(selectedModalPlanId);
+    if (selectedPlan) {
+        const previewDay = (activeReadingPlanState && activeReadingPlanState.planId === selectedPlan.id)
+            ? getPlanDayNumber(activeReadingPlanState.startDate, selectedPlan.days)
+            : 1;
+        const info = getTodayPlanPortions(selectedPlan, previewDay);
+        if (info) {
+            const p1Text = formatPortionRange(info.track1, currentLang, false);
+            const p2Text = info.track2 ? formatPortionRange(info.track2, currentLang, false) : '';
+            const previewBox = document.createElement('div');
+            previewBox.className = 'plan-preview-box';
+            const dayHeader = uiCfg.planDayOf.replace('{d}', String(previewDay)).replace('{n}', String(selectedPlan.days));
+            previewBox.innerText = `${dayHeader} (${uiCfg.planTodayLabel} ${p2Text ? `${p1Text}  |  ${p2Text}` : p1Text})`;
+            openPlanModalBody.appendChild(previewBox);
+        }
+    }
+
+    if (resetPlanBtn) {
+        const hasActive = Boolean(activeReadingPlanState && findReadingPlanById(activeReadingPlanState.planId));
+        resetPlanBtn.disabled = !hasActive;
+        resetPlanBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
+    }
+}
+
+function openOpenPlanModal() {
+    if (!openPlanModal) return;
+    closeAllMenus();
+    if (activeReadingPlanState && findReadingPlanById(activeReadingPlanState.planId)) {
+        selectedModalPlanId = activeReadingPlanState.planId;
+    }
+    ensureBibleData(currentLang).catch(() => {}).finally(() => {
+        renderOpenPlanModal();
+        if (openPlanModalBody) openPlanModalBody.scrollTop = 0;
+        openPlanModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    });
+}
+
+if (openPlanCloseBtn) openPlanCloseBtn.onclick = closeOpenPlanModal;
+if (openPlanModal) {
+    openPlanModal.addEventListener('click', (e) => {
+        if (e.target === openPlanModal) closeOpenPlanModal();
+    });
+}
+
+if (startPlanBtn) {
+    startPlanBtn.onclick = () => {
+        const plan = findReadingPlanById(selectedModalPlanId);
+        if (!plan) return;
+        activeReadingPlanState = {
+            planId: plan.id,
+            startDate: getLocalDateKey(),
+            bannerVisible: true
+        };
+        saveActivePlanState();
+        closeOpenPlanModal();
+        openTodayReading();
+    };
+}
+
+if (resetPlanBtn) {
+    resetPlanBtn.onclick = () => {
+        activeReadingPlanState = null;
+        saveActivePlanState();
+        clearTodayHighlightDom();
+        syncReadingPlanUI();
+        renderOpenPlanModal();
+    };
+}
+
+// Модальне вікно "Створити план"
+function isCreatePlanModalOpen() {
+    return Boolean(createPlanModal && createPlanModal.classList.contains('open'));
+}
+
+function closeCreatePlanModal() {
+    if (!createPlanModal) return;
+    createPlanModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function setBooksSetFromArray(targetSet, arr) {
+    targetSet.clear();
+    arr.forEach(i => targetSet.add(i));
+}
+
+function renderBookPickerTrack(presetsEl, gridEl, targetSet, includeAllBible) {
+    if (!presetsEl || !gridEl) return;
+    const uiLang = window.currentUILang;
+    const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+
+    const presets = [];
+    if (includeAllBible) {
+        presets.push({ label: uiCfg.planAllBible, indices: ALL_INDICES });
+    }
+    presets.push({ label: uiCfg.otLabel, indices: OT_INDICES });
+    presets.push({ label: uiCfg.ntLabel, indices: NT_INDICES });
+    presets.push({ label: uiCfg.planPsalms, indices: PSALMS_INDICES });
+    presets.push({ label: uiCfg.planClear, indices: [] });
+
+    presetsEl.textContent = '';
+    presets.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plan-preset-btn';
+        if (p.indices.length > 0 && targetSet.size === p.indices.length && p.indices.every(i => targetSet.has(i))) {
+            btn.classList.add('active');
+        }
+        btn.innerText = p.label;
+        btn.onclick = () => {
+            setBooksSetFromArray(targetSet, p.indices);
+            renderCreatePlanControls();
+        };
+        presetsEl.appendChild(btn);
+    });
+
+    gridEl.textContent = '';
+    BOOKS.forEach((b, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'plan-book-chip' + (targetSet.has(idx) ? ' active' : '');
+        chip.innerText = BOOK_ABBR[idx][uiLang] || BOOK_ABBR[idx].ukr;
+        chip.title = b[uiLang] || b.ukr;
+        chip.onclick = () => {
+            if (targetSet.has(idx)) {
+                targetSet.delete(idx);
+            } else {
+                targetSet.add(idx);
+            }
+            renderCreatePlanControls();
+        };
+        gridEl.appendChild(chip);
+    });
+}
+
+function renderCreatePlanControls() {
+    renderBookPickerTrack(planTrack1Presets, planTrack1Books, createPlanDraft.track1, true);
+    renderBookPickerTrack(planTrack2Presets, planTrack2Books, createPlanDraft.track2, false);
+    if (planParallelCheckbox) {
+        planParallelCheckbox.checked = createPlanDraft.parallel;
+    }
+    if (planTrack2Section) {
+        planTrack2Section.classList.toggle('hidden', !createPlanDraft.parallel);
+    }
+}
+
+function openCreatePlanModal() {
+    if (!createPlanModal) return;
+    closeAllMenus();
+    if (planShortNameInput) planShortNameInput.value = '';
+    if (planFullNameInput) planFullNameInput.value = '';
+    if (planDaysInput) planDaysInput.value = '90';
+    if (createPlanError) createPlanError.innerText = '';
+    setBooksSetFromArray(createPlanDraft.track1, NT_INDICES);
+    setBooksSetFromArray(createPlanDraft.track2, PSALMS_INDICES);
+    createPlanDraft.parallel = false;
+    renderCreatePlanControls();
+    if (document.getElementById('createPlanModalBody')) {
+        document.getElementById('createPlanModalBody').scrollTop = 0;
+    }
+    createPlanModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+if (planParallelCheckbox) {
+    planParallelCheckbox.onchange = () => {
+        createPlanDraft.parallel = planParallelCheckbox.checked;
+        if (planTrack2Section) {
+            planTrack2Section.classList.toggle('hidden', !createPlanDraft.parallel);
+        }
+    };
+}
+
+if (createPlanCloseBtn) createPlanCloseBtn.onclick = closeCreatePlanModal;
+if (cancelCreatePlanBtn) cancelCreatePlanBtn.onclick = closeCreatePlanModal;
+if (createPlanModal) {
+    createPlanModal.addEventListener('click', (e) => {
+        if (e.target === createPlanModal) closeCreatePlanModal();
+    });
+}
+
+if (savePlanBtn) {
+    savePlanBtn.onclick = () => {
+        const uiLang = window.currentUILang;
+        const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+        const daysVal = parseInt(planDaysInput ? planDaysInput.value : '0', 10);
+        if (isNaN(daysVal) || daysVal < 1 || daysVal > 1095) {
+            if (createPlanError) createPlanError.innerText = uiCfg.planErrorDays;
+            return;
+        }
+        const t1 = Array.from(createPlanDraft.track1).sort((a, b) => a - b);
+        if (t1.length === 0) {
+            if (createPlanError) createPlanError.innerText = uiCfg.planErrorNoBooks;
+            return;
+        }
+        let t2 = null;
+        if (createPlanDraft.parallel) {
+            t2 = Array.from(createPlanDraft.track2).sort((a, b) => a - b);
+            if (t2.length === 0) {
+                if (createPlanError) createPlanError.innerText = uiCfg.planErrorNoBooks2;
+                return;
+            }
+        }
+
+        const rawShort = planShortNameInput ? planShortNameInput.value.trim() : '';
+        const rawFull = planFullNameInput ? planFullNameInput.value.trim() : '';
+        const autoSummary = formatBooksSummary(t1, uiCfg) + (t2 ? ` + ${formatBooksSummary(t2, uiCfg)}` : '');
+        const shortName = rawShort || rawFull.slice(0, 20) || `${autoSummary.slice(0, 14)} ${daysVal}`;
+        const fullName = rawFull || rawShort || `${autoSummary} (${daysVal} ${uiCfg.planDaysWord})`;
+
+        const newPlan = {
+            id: `custom_${Date.now()}`,
+            shortName,
+            fullName,
+            days: daysVal,
+            track1: t1,
+            track2: t2,
+            builtin: false
+        };
+        customReadingPlans.push(newPlan);
+        saveCustomPlansState();
+        selectedModalPlanId = newPlan.id;
+        closeCreatePlanModal();
+        openOpenPlanModal();
+    };
+}
+
+loadReadingPlansState();
+rebuildTodayPlanHighlightCache();
+renderAll();
