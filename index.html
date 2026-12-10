@@ -873,6 +873,39 @@
         }
 
         /* Вікна плану читання */
+        #openPlanModal .nav-modal-header,
+        #createPlanModal .nav-modal-header {
+            background: transparent;
+            border-bottom: none;
+            padding: 14px 16px 8px;
+        }
+        #openPlanModal .nav-modal-body,
+        #createPlanModal .nav-modal-body {
+            padding: 4px 12px 8px;
+        }
+        .plan-header-spacer {
+            width: 28px;
+            flex-shrink: 0;
+        }
+        .plan-modal-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 18px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+            transition: color 0.15s ease;
+        }
+        .plan-modal-close:hover {
+            color: #1a1a1a;
+        }
         #openPlanModal .nav-modal-title,
         #createPlanModal .nav-modal-title {
             font-size: 18px;
@@ -880,9 +913,9 @@
         .plan-modal-footer {
             display: flex;
             gap: 8px;
-            padding: 10px 12px;
-            border-top: 1px solid var(--border-color);
-            background: var(--header-bg);
+            padding: 6px 12px 14px;
+            border-top: none;
+            background: transparent;
             flex-shrink: 0;
         }
         .plan-btn-primary,
@@ -1073,30 +1106,36 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 8px 10px;
-            border: 1px solid #d4e3f5;
+            height: 36px;
+            min-height: 36px;
+            padding: 0 10px;
+            border: 1px solid #ccc;
             border-radius: 8px;
-            background: #f5f9ff;
+            background: var(--btn-bg);
             margin-bottom: 10px;
+            box-sizing: border-box;
         }
         .plan-import-label {
             flex: 1;
             min-width: 0;
-            font-size: 14.5px;
-            font-weight: 600;
-            color: #444;
-            line-height: 1.3;
+            font-size: 15px;
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .plan-import-btn {
-            height: 32px;
-            min-height: 32px;
-            padding: 0 12px;
-            border: 1px solid #b8cde8;
-            border-radius: 7px;
+            height: 28px;
+            min-height: 28px;
+            padding: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
             background: #ffffff;
             color: #187bcd;
             font-family: Arial, sans-serif;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 600;
             line-height: 1;
             cursor: pointer;
@@ -1113,8 +1152,8 @@
             border-color: var(--accent-color);
         }
         .plan-import-btn svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             flex-shrink: 0;
         }
         .plan-divider {
@@ -1209,8 +1248,10 @@
             display: grid;
             grid-template-columns: minmax(78px, 1fr) minmax(112px, 2fr) auto;
             gap: 8px;
+            padding-left: 10px;
             margin-bottom: 10px;
             align-items: end;
+            box-sizing: border-box;
         }
         .plan-form-col {
             min-width: 0;
@@ -1701,8 +1742,9 @@
     <div id="openPlanModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="openPlanModalTitle">
         <div class="nav-modal">
             <div class="nav-modal-header">
+                <div class="plan-header-spacer" aria-hidden="true"></div>
                 <div id="openPlanModalTitle" class="nav-modal-title">Плани доступні для читання</div>
-                <button type="button" id="openPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+                <button type="button" id="openPlanCloseBtn" class="plan-modal-close" aria-label="Закрити">✕</button>
             </div>
             <div id="openPlanModalBody" class="nav-modal-body"></div>
             <div class="plan-modal-footer">
@@ -1715,8 +1757,9 @@
     <div id="createPlanModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createPlanModalTitle">
         <div class="nav-modal">
             <div class="nav-modal-header">
+                <div class="plan-header-spacer" aria-hidden="true"></div>
                 <div id="createPlanModalTitle" class="nav-modal-title">Створити план</div>
-                <button type="button" id="createPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+                <button type="button" id="createPlanCloseBtn" class="plan-modal-close" aria-label="Закрити">✕</button>
             </div>
             <div id="createPlanModalBody" class="nav-modal-body">
                 <div class="plan-import-box">
