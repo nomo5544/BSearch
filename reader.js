@@ -1034,6 +1034,7 @@ function renderAll() {
     applyReaderUILanguage(window.currentUILang);
     syncLangControls();
     syncParallelUIState();
+    syncNavButtonsState();
 
     clearTimeout(copiedNoticeTimer);
     copiedNoticeTimer = null;
@@ -1049,6 +1050,7 @@ function renderAll() {
     Promise.all(tasks)
         .then(() => {
             if (token !== renderRequestToken || !readerLayoutEl) return;
+            syncNavButtonsState();
 
             readerLayoutEl.textContent = '';
 
@@ -1757,18 +1759,48 @@ if (navModal) {
 }
 
 // 12. ПЕРЕМИКАННЯ РОЗДІЛІВ (КНОПКИ, КЛАВІАТУРА, СВАЙПИ)
+function getAdjacentChapter(langCode, bName, chapStr, step) {
+    if (!bName || !step) return null;
+    const curChap = parseInt(chapStr, 10);
+    if (isNaN(curChap)) return null;
+    const nextChap = curChap + step;
+    if (nextChap < 1) return null;
+    const lang = normalizeLang(langCode);
+    const data = bibleDataCache[lang];
+    if (!data || Object.keys(data).length === 0) return null;
+    const index = getBibleIndexFor(lang, data);
+    const chapMap = index.get(bName);
+    if (!chapMap) return null;
+    const verses = chapMap.get(nextChap);
+    return (verses && verses.length > 0) ? nextChap : null;
+}
+
+function syncNavButtonsState() {
+    const hasPrev = getAdjacentChapter(currentLang, bookName, chapterNum, -1) !== null;
+    const hasNext = getAdjacentChapter(currentLang, bookName, chapterNum, 1) !== null;
+    if (prevBtn) {
+        prevBtn.disabled = !hasPrev;
+        prevBtn.setAttribute('aria-disabled', hasPrev ? 'false' : 'true');
+    }
+    if (nextBtn) {
+        nextBtn.disabled = !hasNext;
+        nextBtn.setAttribute('aria-disabled', hasNext ? 'false' : 'true');
+    }
+}
+
 function navigate(step) {
     if (!bookName) return;
-    const nextChap = parseInt(chapterNum, 10) + step;
-    if (nextChap < 1) return;
+    const nextChap = getAdjacentChapter(currentLang, bookName, chapterNum, step);
+    if (nextChap === null) return;
     openRefInPlace(`${bookName} ${nextChap}`, currentLang, true);
 }
 
 function navigatePane2(step) {
     const p2Parsed = parseRefString(parallelRef);
     const b2 = p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang);
-    const nextChap = parseInt(p2Parsed.chapterNum || '1', 10) + step;
-    if (nextChap < 1) return;
+    const c2 = p2Parsed.chapterNum || '1';
+    const nextChap = getAdjacentChapter(parallelLang, b2, c2, step);
+    if (nextChap === null) return;
     openPane2Ref(`${b2} ${nextChap}`, parallelLang);
 }
 
