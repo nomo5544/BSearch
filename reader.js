@@ -76,10 +76,8 @@ const LANG_CONFIG = {
         exportErrorText: 'Не вдалося сформувати файл плану.',
         importSectionLabel: 'Завантажити план з файлу',
         importManualDivider: 'або створити вручну',
-        importJsonBtn: 'Завантажити JSON',
-        importPdfBtn: 'Завантажити PDF',
-        importErrorFormat: 'Не вдалося розпізнати формат плану у файлі.',
-        importErrorPdf: 'Не вдалося розпізнати уривки плану у PDF.',
+        importJsonBtn: 'Завантажити',
+        importErrorFormat: 'Не вдалося розпізнати формат плану у файлі (.json).',
         pdfDayCol: 'День',
         pdfPassageCol: 'Уривок',
         pdfYearLabel: 'Рік {y}',
@@ -168,10 +166,8 @@ const LANG_CONFIG = {
         exportErrorText: 'Не удалось сформировать файл плана.',
         importSectionLabel: 'Загрузить план из файла',
         importManualDivider: 'или создать вручную',
-        importJsonBtn: 'Загрузить JSON',
-        importPdfBtn: 'Загрузить PDF',
-        importErrorFormat: 'Не удалось распознать формат плана в файле.',
-        importErrorPdf: 'Не удалось распознать отрывки плана в PDF.',
+        importJsonBtn: 'Загрузить',
+        importErrorFormat: 'Не удалось распознать формат плана в файле (.json).',
         pdfDayCol: 'День',
         pdfPassageCol: 'Отрывок',
         pdfYearLabel: 'Год {y}',
@@ -260,10 +256,8 @@ const LANG_CONFIG = {
         exportErrorText: 'Could not generate the plan file.',
         importSectionLabel: 'Load plan from file',
         importManualDivider: 'or create manually',
-        importJsonBtn: 'Load JSON',
-        importPdfBtn: 'Load PDF',
-        importErrorFormat: 'Could not recognize a valid reading plan in this file.',
-        importErrorPdf: 'Could not parse reading passages from this PDF.',
+        importJsonBtn: 'Upload',
+        importErrorFormat: 'Could not recognize a valid reading plan in this file (.json).',
         pdfDayCol: 'Day',
         pdfPassageCol: 'Passage',
         pdfYearLabel: 'Year {y}',
@@ -352,10 +346,8 @@ const LANG_CONFIG = {
         exportErrorText: 'No se pudo generar el archivo del plan.',
         importSectionLabel: 'Cargar plan desde archivo',
         importManualDivider: 'o crear manualmente',
-        importJsonBtn: 'Cargar JSON',
-        importPdfBtn: 'Cargar PDF',
-        importErrorFormat: 'No se pudo reconocer un plan válido en el archivo.',
-        importErrorPdf: 'No se pudieron leer los pasajes del PDF.',
+        importJsonBtn: 'Cargar',
+        importErrorFormat: 'No se pudo reconocer un plan válido en el archivo (.json).',
         pdfDayCol: 'Día',
         pdfPassageCol: 'Pasaje',
         pdfYearLabel: 'Año {y}',
@@ -444,10 +436,8 @@ const LANG_CONFIG = {
         exportErrorText: 'Nie udało się utworzyć pliku planu.',
         importSectionLabel: 'Wczytaj plan z pliku',
         importManualDivider: 'lub utwórz ręcznie',
-        importJsonBtn: 'Wczytaj JSON',
-        importPdfBtn: 'Wczytaj PDF',
-        importErrorFormat: 'Nie udało się rozpoznać formatu planu w pliku.',
-        importErrorPdf: 'Nie udało się odczytać fragmentów z pliku PDF.',
+        importJsonBtn: 'Wczytaj',
+        importErrorFormat: 'Nie udało się rozpoznać formatu planu w pliku (.json).',
         pdfDayCol: 'Dzień',
         pdfPassageCol: 'Fragment',
         pdfYearLabel: 'Rok {y}',
@@ -773,10 +763,7 @@ const cancelCreatePlanBtn = document.getElementById('cancelCreatePlanBtn');
 const planImportSectionLabel = document.getElementById('planImportSectionLabel');
 const importPlanJsonBtn = document.getElementById('importPlanJsonBtn');
 const importPlanJsonLabel = document.getElementById('importPlanJsonLabel');
-const importPlanPdfBtn = document.getElementById('importPlanPdfBtn');
-const importPlanPdfLabel = document.getElementById('importPlanPdfLabel');
 const importPlanJsonInput = document.getElementById('importPlanJsonInput');
-const importPlanPdfInput = document.getElementById('importPlanPdfInput');
 const planManualDivider = document.getElementById('planManualDivider');
 
 const exportPlanModal = document.getElementById('exportPlanModal');
@@ -935,7 +922,6 @@ function applyReaderUILanguage(uiCode) {
     if (createPlanCloseBtn) { createPlanCloseBtn.title = uiCfg.closeLabel; createPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
     if (planImportSectionLabel) planImportSectionLabel.innerText = uiCfg.importSectionLabel;
     if (importPlanJsonLabel) importPlanJsonLabel.innerText = uiCfg.importJsonBtn;
-    if (importPlanPdfLabel) importPlanPdfLabel.innerText = uiCfg.importPdfBtn;
     if (planManualDivider) planManualDivider.innerText = uiCfg.importManualDivider;
     if (planShortNameLabel) planShortNameLabel.innerText = uiCfg.planShortNameLabel;
     if (planShortNameInput) planShortNameInput.placeholder = uiCfg.planShortNamePh;
@@ -3161,12 +3147,13 @@ if (resetPlanBtn) {
 
 // Модальне вікно вивантаження плану (JSON / PDF)
 function isExportPlanModalOpen() {
-    return Boolean(exportPlanModal && exportPlanModal.classList.contains('open'));
+    return Boolean(exportPlanModal && (exportPlanModal.style.display === 'flex' || exportPlanModal.classList.contains('open')));
 }
 
 function closeExportPlanModal() {
     if (!exportPlanModal) return;
     exportPlanModal.classList.remove('open');
+    exportPlanModal.style.display = 'none';
     if (exportPlanError) exportPlanError.innerText = '';
     if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen()) {
         document.body.style.overflow = '';
@@ -3188,6 +3175,7 @@ function openExportPlanModal(planId) {
         exportPlanPdfBtn.innerText = uiCfg.exportPdfBtn;
     }
     exportPlanModal.classList.add('open');
+    exportPlanModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
 
@@ -3207,9 +3195,9 @@ function triggerBlobDownload(blob, filename) {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => {
-        document.body.removeChild(a);
+        if (a.parentNode) a.parentNode.removeChild(a);
         URL.revokeObjectURL(url);
-    }, 800);
+    }, 2500);
 }
 
 function utf8ToBase64(str) {
@@ -3804,100 +3792,7 @@ function saveImportedPlanAndOpenList(plan) {
     openOpenPlanModal();
 }
 
-async function decompressFlateBytes(uint8) {
-    if (typeof DecompressionStream !== 'function') return null;
-    for (const fmt of ['deflate', 'deflate-raw']) {
-        try {
-            const ds = new DecompressionStream(fmt);
-            const writer = ds.writable.getWriter();
-            writer.write(uint8);
-            writer.close();
-            const out = await new Response(ds.readable).arrayBuffer();
-            return new Uint8Array(out);
-        } catch (e) {}
-    }
-    return null;
-}
-
-function decodePdfLiteralStrings(contentText) {
-    const out = [];
-    let i = 0;
-    while (i < contentText.length) {
-        if (contentText[i] === '(') {
-            i++;
-            let str = '';
-            let depth = 1;
-            while (i < contentText.length && depth > 0) {
-                const ch = contentText[i];
-                if (ch === '\\') {
-                    i++;
-                    if (i >= contentText.length) break;
-                    const esc = contentText[i];
-                    if (esc === 'n') str += '\n';
-                    else if (esc === 'r') str += '\r';
-                    else if (esc === 't') str += '\t';
-                    else str += esc;
-                } else if (ch === '(') {
-                    depth++;
-                    str += ch;
-                } else if (ch === ')') {
-                    depth--;
-                    if (depth > 0) str += ch;
-                } else {
-                    str += ch;
-                }
-                i++;
-            }
-            if (str.trim()) out.push(str.trim());
-        } else {
-            i++;
-        }
-    }
-    return out;
-}
-
-async function parseExternalPdfToPlan(pdfDoc, filename) {
-    const rawLines = [];
-    try {
-        const objects = pdfDoc.context.enumerateIndirectObjects();
-        for (let i = 0; i < objects.length; i++) {
-            const obj = objects[i][1];
-            if (!obj || !obj.contents || !obj.dict) continue;
-            let bytes = obj.contents;
-            const filter = obj.dict.get(window.PDFLib.PDFName.of('Filter'));
-            if (filter && String(filter).includes('FlateDecode')) {
-                const inflated = await decompressFlateBytes(bytes);
-                if (inflated) bytes = inflated;
-            }
-            const decoded = new TextDecoder('latin1').decode(bytes);
-            if (decoded.includes('BT') && (decoded.includes('Tj') || decoded.includes('TJ'))) {
-                const strs = decodePdfLiteralStrings(decoded);
-                strs.forEach(s => rawLines.push(s));
-            }
-        }
-    } catch (e) {}
-
-    const entries = [];
-    for (let i = 0; i < rawLines.length; i++) {
-        const line = rawLines[i].trim();
-        if (!line) continue;
-        const segments = line.split(/\s*\|\s*/);
-        const refs1 = parsePassageStringToRefs(segments[0]);
-        if (refs1.length === 0) continue;
-        const refs2 = segments[1] ? parsePassageStringToRefs(segments[1]) : [];
-        entries.push({
-            day: entries.length + 1,
-            text1: segments[0],
-            text2: segments[1] || '',
-            refs1,
-            refs2
-        });
-    }
-    if (entries.length === 0) return null;
-    const title = (pdfDoc.getTitle && pdfDoc.getTitle()) || filename;
-    return finalizeImportedPlan({ title, customSchedule: entries }, filename);
-}
-
+// Імпорт планів (JSON)
 async function handleImportJsonFile(file) {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
     if (createPlanError) createPlanError.innerText = '';
@@ -3915,35 +3810,6 @@ async function handleImportJsonFile(file) {
     }
 }
 
-async function handleImportPdfFile(file) {
-    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    if (createPlanError) createPlanError.innerText = '';
-    try {
-        await ensurePdfLibsLoaded(false);
-        const buf = await file.arrayBuffer();
-        const pdfDoc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-        const subject = pdfDoc.getSubject ? (pdfDoc.getSubject() || '') : '';
-        if (subject.startsWith('BSPLAN1:')) {
-            const b64 = subject.slice('BSPLAN1:'.length).trim();
-            const jsonStr = base64ToUtf8(b64);
-            const parsed = JSON.parse(jsonStr);
-            const imported = finalizeImportedPlan(parsed, file.name);
-            if (imported) {
-                saveImportedPlanAndOpenList(imported);
-                return;
-            }
-        }
-        const fallbackPlan = await parseExternalPdfToPlan(pdfDoc, file.name);
-        if (fallbackPlan) {
-            saveImportedPlanAndOpenList(fallbackPlan);
-            return;
-        }
-        if (createPlanError) createPlanError.innerText = uiCfg.importErrorPdf;
-    } catch (err) {
-        if (createPlanError) createPlanError.innerText = uiCfg.importErrorPdf;
-    }
-}
-
 if (importPlanJsonBtn && importPlanJsonInput) {
     importPlanJsonBtn.onclick = () => {
         importPlanJsonInput.value = '';
@@ -3952,16 +3818,6 @@ if (importPlanJsonBtn && importPlanJsonInput) {
     importPlanJsonInput.onchange = (e) => {
         const f = e.target && e.target.files && e.target.files[0];
         if (f) handleImportJsonFile(f);
-    };
-}
-if (importPlanPdfBtn && importPlanPdfInput) {
-    importPlanPdfBtn.onclick = () => {
-        importPlanPdfInput.value = '';
-        importPlanPdfInput.click();
-    };
-    importPlanPdfInput.onchange = (e) => {
-        const f = e.target && e.target.files && e.target.files[0];
-        if (f) handleImportPdfFile(f);
     };
 }
 
