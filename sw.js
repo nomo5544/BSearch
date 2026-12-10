@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-searcher-v1.0232';
+const CACHE_NAME = 'bible-searcher-v1.0233';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -19,7 +19,11 @@ const DATA_ASSETS = [
   'bibleTextRU.json',
   'bibleTextEN.json',
   'bibleTextES.json',
-  'bibleTextPL.json'
+  'bibleTextPL.json',
+  'vendor/pdf-lib.min.js',
+  'vendor/fontkit.umd.min.js',
+  'fonts/DejaVuSans.ttf',
+  'fonts/DejaVuSans-Bold.ttf'
 ];
 
 const MATCH_OPTIONS = { ignoreSearch: true, ignoreVary: true };

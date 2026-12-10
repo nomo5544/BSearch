@@ -37,6 +37,12 @@ const LANG_CONFIG = {
         readTodayText: 'Читати сьогодні',
         readingPlanText: 'План читання',
         openPlanText: 'Відкрити план',
+        openPlanModalTitleText: 'Плани доступні для читання',
+        planSectionGeneral: 'Загальні',
+        planSectionMine: 'Мої плани',
+        planSectionUploaded: 'Завантажені',
+        planSectionEmptyMine: 'Поки немає створених планів',
+        planSectionEmptyUploaded: 'Поки немає завантажених планів',
         createPlanText: 'Створити план',
         startPlanText: 'Почати план',
         resetPlanText: 'Скинути',
@@ -63,6 +69,21 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Оберіть книги для паралельного списку.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
         planPopupHint: 'Натисніть, щоб приховати вікно та підсвітку',
+        exportPlanTitle: 'Вивантажити план',
+        exportJsonBtn: 'Формат програми (JSON)',
+        exportPdfBtn: 'PDF-розклад (.pdf)',
+        exportGenerating: 'Формування PDF...',
+        exportErrorText: 'Не вдалося сформувати файл плану.',
+        importSectionLabel: 'Завантажити план з файлу',
+        importManualDivider: 'або створити вручну',
+        importJsonBtn: 'Завантажити JSON',
+        importPdfBtn: 'Завантажити PDF',
+        importErrorFormat: 'Не вдалося розпізнати формат плану у файлі.',
+        importErrorPdf: 'Не вдалося розпізнати уривки плану у PDF.',
+        pdfDayCol: 'День',
+        pdfPassageCol: 'Уривок',
+        pdfYearLabel: 'Рік {y}',
+        monthNames: ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'],
         presetPlans: {
             bible_365: { shortName: 'Біблія 365', fullName: 'Вся Біблія за 1 рік (365 днів)' },
             nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новий Завіт і Псалми (90 днів)' },
@@ -108,6 +129,12 @@ const LANG_CONFIG = {
         readTodayText: 'Читать сегодня',
         readingPlanText: 'План чтения',
         openPlanText: 'Открыть план',
+        openPlanModalTitleText: 'Планы, доступные для чтения',
+        planSectionGeneral: 'Общие',
+        planSectionMine: 'Мои планы',
+        planSectionUploaded: 'Загруженные',
+        planSectionEmptyMine: 'Пока нет созданных планов',
+        planSectionEmptyUploaded: 'Пока нет загруженных планов',
         createPlanText: 'Создать план',
         startPlanText: 'Начать план',
         resetPlanText: 'Сбросить',
@@ -134,6 +161,21 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Выберите книги для параллельного списка.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
         planPopupHint: 'Нажмите, чтобы скрыть окно и подсветку',
+        exportPlanTitle: 'Выгрузить план',
+        exportJsonBtn: 'Формат программы (JSON)',
+        exportPdfBtn: 'PDF-расписание (.pdf)',
+        exportGenerating: 'Создание PDF...',
+        exportErrorText: 'Не удалось сформировать файл плана.',
+        importSectionLabel: 'Загрузить план из файла',
+        importManualDivider: 'или создать вручную',
+        importJsonBtn: 'Загрузить JSON',
+        importPdfBtn: 'Загрузить PDF',
+        importErrorFormat: 'Не удалось распознать формат плана в файле.',
+        importErrorPdf: 'Не удалось распознать отрывки плана в PDF.',
+        pdfDayCol: 'День',
+        pdfPassageCol: 'Отрывок',
+        pdfYearLabel: 'Год {y}',
+        monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
         presetPlans: {
             bible_365: { shortName: 'Библия 365', fullName: 'Вся Библия за 1 год (365 дней)' },
             nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новый Завет и Псалтирь (90 дней)' },
@@ -179,6 +221,12 @@ const LANG_CONFIG = {
         readTodayText: 'Read today',
         readingPlanText: 'Reading plan',
         openPlanText: 'Open plan',
+        openPlanModalTitleText: 'Available Reading Plans',
+        planSectionGeneral: 'General',
+        planSectionMine: 'My Plans',
+        planSectionUploaded: 'Imported',
+        planSectionEmptyMine: 'No custom plans yet',
+        planSectionEmptyUploaded: 'No imported plans yet',
         createPlanText: 'Create plan',
         startPlanText: 'Start plan',
         resetPlanText: 'Reset',
@@ -205,6 +253,21 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Select books for the parallel track.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
         planPopupHint: 'Tap to hide window and highlight',
+        exportPlanTitle: 'Export plan',
+        exportJsonBtn: 'App format (JSON)',
+        exportPdfBtn: 'PDF schedule (.pdf)',
+        exportGenerating: 'Generating PDF...',
+        exportErrorText: 'Could not generate the plan file.',
+        importSectionLabel: 'Load plan from file',
+        importManualDivider: 'or create manually',
+        importJsonBtn: 'Load JSON',
+        importPdfBtn: 'Load PDF',
+        importErrorFormat: 'Could not recognize a valid reading plan in this file.',
+        importErrorPdf: 'Could not parse reading passages from this PDF.',
+        pdfDayCol: 'Day',
+        pdfPassageCol: 'Passage',
+        pdfYearLabel: 'Year {y}',
+        monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
         presetPlans: {
             bible_365: { shortName: 'Bible 365', fullName: 'Whole Bible in 1 Year (365 days)' },
             nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'New Testament & Psalms (90 days)' },
@@ -250,6 +313,12 @@ const LANG_CONFIG = {
         readTodayText: 'Leer hoy',
         readingPlanText: 'Plan de lectura',
         openPlanText: 'Abrir plan',
+        openPlanModalTitleText: 'Planes de lectura disponibles',
+        planSectionGeneral: 'Generales',
+        planSectionMine: 'Mis planes',
+        planSectionUploaded: 'Importados',
+        planSectionEmptyMine: 'Aún no hay planes propios',
+        planSectionEmptyUploaded: 'Aún no hay planes importados',
         createPlanText: 'Crear plan',
         startPlanText: 'Iniciar plan',
         resetPlanText: 'Restablecer',
@@ -276,6 +345,21 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Selecciona libros para la lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
         planPopupHint: 'Toca para ocultar ventana y resaltado',
+        exportPlanTitle: 'Exportar plan',
+        exportJsonBtn: 'Formato de la app (JSON)',
+        exportPdfBtn: 'Horario en PDF (.pdf)',
+        exportGenerating: 'Generando PDF...',
+        exportErrorText: 'No se pudo generar el archivo del plan.',
+        importSectionLabel: 'Cargar plan desde archivo',
+        importManualDivider: 'o crear manualmente',
+        importJsonBtn: 'Cargar JSON',
+        importPdfBtn: 'Cargar PDF',
+        importErrorFormat: 'No se pudo reconocer un plan válido en el archivo.',
+        importErrorPdf: 'No se pudieron leer los pasajes del PDF.',
+        pdfDayCol: 'Día',
+        pdfPassageCol: 'Pasaje',
+        pdfYearLabel: 'Año {y}',
+        monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
         presetPlans: {
             bible_365: { shortName: 'Biblia 365', fullName: 'Toda la Biblia en 1 año (365 días)' },
             nt_ps_90: { shortName: 'NT + Sal 90', fullName: 'Nuevo Testamento y Salmos (90 días)' },
@@ -321,6 +405,12 @@ const LANG_CONFIG = {
         readTodayText: 'Czytaj dzisiaj',
         readingPlanText: 'Plan czytania',
         openPlanText: 'Otwórz plan',
+        openPlanModalTitleText: 'Dostępne plany czytania',
+        planSectionGeneral: 'Ogólne',
+        planSectionMine: 'Moje plany',
+        planSectionUploaded: 'Wczytane',
+        planSectionEmptyMine: 'Brak własnych planów',
+        planSectionEmptyUploaded: 'Brak wczytanych planów',
         createPlanText: 'Utwórz plan',
         startPlanText: 'Rozpocznij plan',
         resetPlanText: 'Resetuj',
@@ -347,6 +437,21 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
         planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
         planPopupHint: 'Dotknij, aby ukryć okno i podświetlenie',
+        exportPlanTitle: 'Eksportuj plan',
+        exportJsonBtn: 'Format aplikacji (JSON)',
+        exportPdfBtn: 'Harmonogram PDF (.pdf)',
+        exportGenerating: 'Tworzenie PDF...',
+        exportErrorText: 'Nie udało się utworzyć pliku planu.',
+        importSectionLabel: 'Wczytaj plan z pliku',
+        importManualDivider: 'lub utwórz ręcznie',
+        importJsonBtn: 'Wczytaj JSON',
+        importPdfBtn: 'Wczytaj PDF',
+        importErrorFormat: 'Nie udało się rozpoznać formatu planu w pliku.',
+        importErrorPdf: 'Nie udało się odczytać fragmentów z pliku PDF.',
+        pdfDayCol: 'Dzień',
+        pdfPassageCol: 'Fragment',
+        pdfYearLabel: 'Rok {y}',
+        monthNames: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'],
         presetPlans: {
             bible_365: { shortName: 'Biblia 365', fullName: 'Cała Biblia w 1 rok (365 dni)' },
             nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'Nowy Testament i Psalmy (90 dni)' },
@@ -665,6 +770,22 @@ const planTrack2Books = document.getElementById('planTrack2Books');
 const createPlanError = document.getElementById('createPlanError');
 const savePlanBtn = document.getElementById('savePlanBtn');
 const cancelCreatePlanBtn = document.getElementById('cancelCreatePlanBtn');
+const planImportSectionLabel = document.getElementById('planImportSectionLabel');
+const importPlanJsonBtn = document.getElementById('importPlanJsonBtn');
+const importPlanJsonLabel = document.getElementById('importPlanJsonLabel');
+const importPlanPdfBtn = document.getElementById('importPlanPdfBtn');
+const importPlanPdfLabel = document.getElementById('importPlanPdfLabel');
+const importPlanJsonInput = document.getElementById('importPlanJsonInput');
+const importPlanPdfInput = document.getElementById('importPlanPdfInput');
+const planManualDivider = document.getElementById('planManualDivider');
+
+const exportPlanModal = document.getElementById('exportPlanModal');
+const exportPlanModalTitle = document.getElementById('exportPlanModalTitle');
+const closeExportPlanBtn = document.getElementById('closeExportPlanBtn');
+const exportPlanModalName = document.getElementById('exportPlanModalName');
+const exportPlanJsonBtn = document.getElementById('exportPlanJsonBtn');
+const exportPlanPdfBtn = document.getElementById('exportPlanPdfBtn');
+const exportPlanError = document.getElementById('exportPlanError');
 
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
@@ -806,12 +927,16 @@ function applyReaderUILanguage(uiCode) {
     if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
     if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
     if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
-    if (openPlanModalTitle) openPlanModalTitle.innerText = uiCfg.openPlanText;
+    if (openPlanModalTitle) openPlanModalTitle.innerText = uiCfg.openPlanModalTitleText;
     if (openPlanCloseBtn) { openPlanCloseBtn.title = uiCfg.closeLabel; openPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
     if (startPlanBtn) startPlanBtn.innerText = uiCfg.startPlanText;
     if (resetPlanBtn) resetPlanBtn.innerText = uiCfg.resetPlanText;
     if (createPlanModalTitle) createPlanModalTitle.innerText = uiCfg.createPlanText;
     if (createPlanCloseBtn) { createPlanCloseBtn.title = uiCfg.closeLabel; createPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+    if (planImportSectionLabel) planImportSectionLabel.innerText = uiCfg.importSectionLabel;
+    if (importPlanJsonLabel) importPlanJsonLabel.innerText = uiCfg.importJsonBtn;
+    if (importPlanPdfLabel) importPlanPdfLabel.innerText = uiCfg.importPdfBtn;
+    if (planManualDivider) planManualDivider.innerText = uiCfg.importManualDivider;
     if (planShortNameLabel) planShortNameLabel.innerText = uiCfg.planShortNameLabel;
     if (planShortNameInput) planShortNameInput.placeholder = uiCfg.planShortNamePh;
     if (planFullNameLabel) planFullNameLabel.innerText = uiCfg.planFullNameLabel;
@@ -822,6 +947,10 @@ function applyReaderUILanguage(uiCode) {
     if (planParallelLabelText) planParallelLabelText.innerText = uiCfg.planParallelLabel;
     if (savePlanBtn) savePlanBtn.innerText = uiCfg.savePlanText;
     if (cancelCreatePlanBtn) cancelCreatePlanBtn.innerText = uiCfg.cancelPlanText;
+    if (exportPlanModalTitle) exportPlanModalTitle.innerText = uiCfg.exportPlanTitle;
+    if (closeExportPlanBtn) { closeExportPlanBtn.title = uiCfg.closeLabel; closeExportPlanBtn.setAttribute('aria-label', uiCfg.closeLabel); }
+    if (exportPlanJsonBtn) exportPlanJsonBtn.innerText = uiCfg.exportJsonBtn;
+    if (exportPlanPdfBtn) exportPlanPdfBtn.innerText = uiCfg.exportPdfBtn;
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
@@ -2097,6 +2226,10 @@ if (prevBtn) prevBtn.onclick = () => navigate(-1);
 if (nextBtn) nextBtn.onclick = () => navigate(1);
 
 document.addEventListener('keydown', (e) => {
+    if (isExportPlanModalOpen()) {
+        if (e.key === 'Escape') closeExportPlanModal();
+        return;
+    }
     if (isBookmarkModalOpen()) {
         if (e.key === 'Escape') closeBookmarkModal();
         return;
@@ -2293,20 +2426,51 @@ const BOOK_NAME_TO_INDEX = (() => {
             if (name) map.set(name.toLowerCase(), idx);
         });
     });
+    BOOK_ABBR.forEach((b, idx) => {
+        Object.values(b).forEach((abbr) => {
+            if (abbr) {
+                const low = abbr.toLowerCase();
+                if (!map.has(low)) map.set(low, idx);
+            }
+        });
+    });
     map.set('1 до тімофія', 53);
     map.set('2 до тімофія', 54);
+    map.set('псалтир', 18);
+    map.set('псалтирь', 18);
+    map.set('псалми', 18);
+    map.set('псалмы', 18);
+    map.set('psalms', 18);
+    map.set('salmos', 18);
+    map.set('psalmy', 18);
+    map.set('пс', 18);
+    map.set('ps', 18);
+    map.set('sal', 18);
     return map;
+})();
+
+const BOOK_ALIASES_SORTED = (() => {
+    const list = [];
+    BOOK_NAME_TO_INDEX.forEach((idx, name) => {
+        if (name && name.length >= 2) {
+            list.push({ name, idx });
+        }
+    });
+    list.sort((a, b) => b.name.length - a.name.length);
+    return list;
 })();
 
 function getBookIndexByName(name) {
     if (!name) return -1;
-    const idx = BOOK_NAME_TO_INDEX.get(String(name).trim().toLowerCase());
+    const cleaned = String(name).trim().replace(/\.$/, '').toLowerCase();
+    const idx = BOOK_NAME_TO_INDEX.get(cleaned);
     return idx !== undefined ? idx : -1;
 }
 
 let customReadingPlans = [];
 let activeReadingPlanState = null; // { planId, startDate, bannerVisible }
 let selectedModalPlanId = 'bible_365';
+let pendingExportPlanId = null;
 
 const createPlanDraft = {
     track1: new Set(NT_INDICES),
@@ -2336,11 +2500,23 @@ function getPlanDayNumber(startDateStr, totalDays) {
     return Math.min(Math.max(1, totalDays || 1), Math.max(1, diff + 1));
 }
 
+function isValidPlanRecord(p) {
+    if (!p || !p.id) return false;
+    const hasTracks = Array.isArray(p.track1) && p.track1.length > 0;
+    const hasCustom = Array.isArray(p.customSchedule) && p.customSchedule.length > 0;
+    return hasTracks || hasCustom;
+}
+
 function loadReadingPlansState() {
     try {
         const rawPlans = localStorage.getItem('bibleReadingPlans');
         const parsedPlans = rawPlans ? JSON.parse(rawPlans) : [];
-        customReadingPlans = Array.isArray(parsedPlans) ? parsedPlans.filter(p => p && p.id && Array.isArray(p.track1) && p.track1.length > 0) : [];
+        customReadingPlans = Array.isArray(parsedPlans)
+            ? parsedPlans.filter(isValidPlanRecord).map(p => Object.assign({}, p, {
+                builtin: false,
+                source: p.source === 'imported' ? 'imported' : 'custom'
+            }))
+            : [];
     } catch (e) {
         customReadingPlans = [];
     }
@@ -2460,8 +2636,47 @@ function computeTrackPortion(bookIndices, dayNum, totalDays) {
     };
 }
 
+function buildPortionFromCustomRefs(refs, fallbackText) {
+    if (!Array.isArray(refs) || refs.length === 0) {
+        return fallbackText ? { mode: 'text', chapters: null, verses: null, customText: fallbackText } : null;
+    }
+    const chapters = [];
+    const verses = [];
+    let hasVerseRange = false;
+
+    for (let i = 0; i < refs.length; i++) {
+        const r = refs[i];
+        if (!r || !Number.isInteger(r.bookIdx) || r.bookIdx < 0 || r.bookIdx >= BOOKS.length) continue;
+        const maxChap = BOOK_CHAPTER_COUNTS[r.bookIdx] || 1;
+        const cStart = Math.min(maxChap, Math.max(1, parseInt(r.chapStart, 10) || 1));
+        const cEnd = Math.min(maxChap, Math.max(cStart, parseInt(r.chapEnd, 10) || cStart));
+
+        if (r.vStart !== undefined && r.vStart !== null && cStart === cEnd) {
+            hasVerseRange = true;
+            const vs = Math.max(1, parseInt(r.vStart, 10) || 1);
+            const ve = Math.max(vs, parseInt(r.vEnd, 10) || vs);
+            for (let v = vs; v <= ve; v++) {
+                verses.push({ bookIdx: r.bookIdx, chap: cStart, verse: v });
+            }
+        } else {
+            for (let ch = cStart; ch <= cEnd; ch++) {
+                chapters.push({ bookIdx: r.bookIdx, chap: ch });
+            }
+        }
+    }
+
+    if (hasVerseRange && verses.length > 0 && chapters.length === 0) {
+        return { mode: 'verses', chapters: null, verses, customText: fallbackText || '' };
+    }
+    if (chapters.length > 0) {
+        return { mode: 'chapters', chapters, verses: null, customText: fallbackText || '' };
+    }
+    return fallbackText ? { mode: 'text', chapters: null, verses: null, customText: fallbackText } : null;
+}
+
 function formatPortionRange(portion, langCode, compact) {
     if (!portion) return '';
+    if (portion.mode === 'text') return portion.customText || '';
     const lang = normalizeLang(langCode || currentLang);
     const getName = (bIdx) => (compact ? BOOK_ABBR[bIdx][lang] : BOOKS[bIdx][lang]) || BOOKS[bIdx].ukr;
 
@@ -2489,17 +2704,29 @@ function formatPortionRange(portion, langCode, compact) {
         return `${getName(first.bookIdx)} ${first.chap}:${first.verse} – ${getName(last.bookIdx)} ${last.chap}:${last.verse}`;
     }
 
-    return '';
+    return portion.customText || '';
 }
 
 function getTodayPlanPortions(plan, dayOverride) {
     if (!plan) return null;
-    const dayNum = dayOverride || (activeReadingPlanState ? getPlanDayNumber(activeReadingPlanState.startDate, plan.days) : 1);
-    const track1 = computeTrackPortion(plan.track1, dayNum, plan.days);
+    const totalDays = Math.max(1, parseInt(plan.days, 10) || (Array.isArray(plan.customSchedule) ? plan.customSchedule.length : 1));
+    const dayNum = dayOverride || (activeReadingPlanState ? getPlanDayNumber(activeReadingPlanState.startDate, totalDays) : 1);
+
+    if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
+        const idx = Math.min(plan.customSchedule.length - 1, Math.max(0, dayNum - 1));
+        const entry = plan.customSchedule[idx] || {};
+        const track1 = buildPortionFromCustomRefs(entry.refs1, entry.text1 || entry.ref1 || '');
+        const track2 = (entry.refs2 && entry.refs2.length > 0) || entry.text2 || entry.ref2
+            ? buildPortionFromCustomRefs(entry.refs2, entry.text2 || entry.ref2 || '')
+            : null;
+        return { plan, dayNum, totalDays, track1, track2 };
+    }
+
+    const track1 = computeTrackPortion(plan.track1, dayNum, totalDays);
     const track2 = (plan.track2 && plan.track2.length > 0)
-        ? computeTrackPortion(plan.track2, dayNum, plan.days)
+        ? computeTrackPortion(plan.track2, dayNum, totalDays)
         : null;
-    return { plan, dayNum, totalDays: plan.days, track1, track2 };
+    return { plan, dayNum, totalDays, track1, track2 };
 }
 
 function rebuildTodayPlanHighlightCache() {
@@ -2675,7 +2902,7 @@ function openTodayReading() {
     }).catch(() => {});
 }
 
-// Модальне вікно "Відкрити план"
+// Модальне вікно "Плани доступні для читання"
 function isOpenPlanModalOpen() {
     return Boolean(openPlanModal && openPlanModal.classList.contains('open'));
 }
@@ -2688,11 +2915,133 @@ function closeOpenPlanModal() {
 
 function formatBooksSummary(bookIndices, uiCfg) {
     const count = Array.isArray(bookIndices) ? bookIndices.length : 0;
+    if (count === 0) return '';
     if (count === 66) return uiCfg.planAllBible;
     if (count === 39 && OT_INDICES.every(i => bookIndices.includes(i))) return uiCfg.otLabel;
     if (count === 27 && NT_INDICES.every(i => bookIndices.includes(i))) return uiCfg.ntLabel;
     if (count === 1 && bookIndices[0] === 18) return uiCfg.planPsalms;
     return `${count} ${uiCfg.planBooksWord}`;
+}
+
+function createExportIconSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const p1 = document.createElementNS(svgNS, 'path');
+    p1.setAttribute('d', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4');
+    const p2 = document.createElementNS(svgNS, 'polyline');
+    p2.setAttribute('points', '7 10 12 15 17 10');
+    const p3 = document.createElementNS(svgNS, 'line');
+    p3.setAttribute('x1', '12');
+    p3.setAttribute('y1', '15');
+    p3.setAttribute('x2', '12');
+    p3.setAttribute('y2', '3');
+
+    svg.appendChild(p1);
+    svg.appendChild(p2);
+    svg.appendChild(p3);
+    return svg;
+}
+
+function buildPlanCardElement(plan, uiLang, uiCfg) {
+    const names = getLocalizedPlanNames(plan, uiLang);
+    const isSelected = plan.id === selectedModalPlanId;
+    const isActive = Boolean(activeReadingPlanState && activeReadingPlanState.planId === plan.id);
+
+    const card = document.createElement('div');
+    card.className = 'plan-card' + (isSelected ? ' selected' : '');
+    card.onclick = () => {
+        selectedModalPlanId = plan.id;
+        renderOpenPlanModal();
+    };
+
+    const main = document.createElement('div');
+    main.className = 'plan-card-main';
+
+    const top = document.createElement('div');
+    top.className = 'plan-card-top';
+
+    const badge = document.createElement('span');
+    badge.className = 'plan-short-badge';
+    badge.innerText = names.shortName;
+    top.appendChild(badge);
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'plan-card-title';
+    titleEl.innerText = names.fullName;
+    titleEl.title = names.fullName;
+    top.appendChild(titleEl);
+
+    if (isActive) {
+        const activeTag = document.createElement('span');
+        activeTag.className = 'plan-active-tag';
+        const dayNum = getPlanDayNumber(activeReadingPlanState.startDate, plan.days);
+        const dayLabel = uiCfg.planDayOf.replace('{d}', String(dayNum)).replace('{n}', String(plan.days));
+        activeTag.innerText = `${uiCfg.planActiveTag} • ${dayLabel}`;
+        top.appendChild(activeTag);
+    }
+
+    const subEl = document.createElement('div');
+    subEl.className = 'plan-card-sub';
+    const scope1 = formatBooksSummary(plan.track1, uiCfg);
+    const scope2 = (plan.track2 && plan.track2.length > 0) ? ` + ${formatBooksSummary(plan.track2, uiCfg)} (${uiCfg.planParallelTag})` : '';
+    const scopeText = scope1 ? ` • ${scope1}${scope2}` : '';
+    subEl.innerText = `${plan.days} ${uiCfg.planDaysWord}${scopeText}`;
+
+    main.appendChild(top);
+    main.appendChild(subEl);
+    card.appendChild(main);
+
+    const actions = document.createElement('div');
+    actions.className = 'plan-card-actions';
+
+    if (!plan.builtin) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'plan-delete-btn';
+        delBtn.innerText = '✕';
+        delBtn.title = uiCfg.resetPlanText;
+        delBtn.setAttribute('aria-label', uiCfg.resetPlanText);
+        delBtn.onclick = (e) => {
+            e.stopPropagation();
+            customReadingPlans = customReadingPlans.filter(p => p.id !== plan.id);
+            saveCustomPlansState();
+            if (activeReadingPlanState && activeReadingPlanState.planId === plan.id) {
+                activeReadingPlanState = null;
+                saveActivePlanState();
+                clearTodayHighlightDom();
+                syncReadingPlanUI();
+            }
+            if (selectedModalPlanId === plan.id) {
+                selectedModalPlanId = PRESET_READING_PLANS[0].id;
+            }
+            renderOpenPlanModal();
+        };
+        actions.appendChild(delBtn);
+    }
+
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'plan-export-btn';
+    exportBtn.title = uiCfg.exportPlanTitle;
+    exportBtn.setAttribute('aria-label', uiCfg.exportPlanTitle);
+    exportBtn.appendChild(createExportIconSvg());
+    exportBtn.onclick = (e) => {
+        e.stopPropagation();
+        selectedModalPlanId = plan.id;
+        openExportPlanModal(plan.id);
+    };
+    actions.appendChild(exportBtn);
+
+    card.appendChild(actions);
+    return card;
 }
 
 function renderOpenPlanModal() {
@@ -2707,84 +3056,38 @@ function renderOpenPlanModal() {
     }
 
     openPlanModalBody.textContent = '';
-    const listEl = document.createElement('div');
-    listEl.className = 'plan-list';
 
-    plans.forEach((plan) => {
-        const names = getLocalizedPlanNames(plan, uiLang);
-        const isSelected = plan.id === selectedModalPlanId;
-        const isActive = Boolean(activeReadingPlanState && activeReadingPlanState.planId === plan.id);
+    const generalPlans = PRESET_READING_PLANS;
+    const myPlans = customReadingPlans.filter(p => p.source !== 'imported');
+    const uploadedPlans = customReadingPlans.filter(p => p.source === 'imported');
 
-        const card = document.createElement('div');
-        card.className = 'plan-card' + (isSelected ? ' selected' : '');
-        card.onclick = () => {
-            selectedModalPlanId = plan.id;
-            renderOpenPlanModal();
-        };
+    const sections = [
+        { title: uiCfg.planSectionGeneral, items: generalPlans, emptyText: '' },
+        { title: uiCfg.planSectionMine, items: myPlans, emptyText: uiCfg.planSectionEmptyMine },
+        { title: uiCfg.planSectionUploaded, items: uploadedPlans, emptyText: uiCfg.planSectionEmptyUploaded }
+    ];
 
-        const main = document.createElement('div');
-        main.className = 'plan-card-main';
+    sections.forEach((sec) => {
+        const heading = document.createElement('div');
+        heading.className = 'plan-section-heading';
+        heading.innerText = sec.title;
+        openPlanModalBody.appendChild(heading);
 
-        const top = document.createElement('div');
-        top.className = 'plan-card-top';
-
-        const badge = document.createElement('span');
-        badge.className = 'plan-short-badge';
-        badge.innerText = names.shortName;
-        top.appendChild(badge);
-
-        if (isActive) {
-            const activeTag = document.createElement('span');
-            activeTag.className = 'plan-active-tag';
-            const dayNum = getPlanDayNumber(activeReadingPlanState.startDate, plan.days);
-            const dayLabel = uiCfg.planDayOf.replace('{d}', String(dayNum)).replace('{n}', String(plan.days));
-            activeTag.innerText = `${uiCfg.planActiveTag} • ${dayLabel}`;
-            top.appendChild(activeTag);
+        if (sec.items.length === 0) {
+            const emptyEl = document.createElement('div');
+            emptyEl.className = 'plan-section-empty';
+            emptyEl.innerText = sec.emptyText;
+            openPlanModalBody.appendChild(emptyEl);
+            return;
         }
 
-        const titleEl = document.createElement('div');
-        titleEl.className = 'plan-card-title';
-        titleEl.innerText = names.fullName;
-
-        const subEl = document.createElement('div');
-        subEl.className = 'plan-card-sub';
-        const scope1 = formatBooksSummary(plan.track1, uiCfg);
-        const scope2 = (plan.track2 && plan.track2.length > 0) ? ` + ${formatBooksSummary(plan.track2, uiCfg)} (${uiCfg.planParallelTag})` : '';
-        subEl.innerText = `${plan.days} ${uiCfg.planDaysWord} • ${scope1}${scope2}`;
-
-        main.appendChild(top);
-        main.appendChild(titleEl);
-        main.appendChild(subEl);
-        card.appendChild(main);
-
-        if (!plan.builtin) {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'plan-delete-btn';
-            delBtn.innerText = '✕';
-            delBtn.title = uiCfg.resetPlanText;
-            delBtn.onclick = (e) => {
-                e.stopPropagation();
-                customReadingPlans = customReadingPlans.filter(p => p.id !== plan.id);
-                saveCustomPlansState();
-                if (activeReadingPlanState && activeReadingPlanState.planId === plan.id) {
-                    activeReadingPlanState = null;
-                    saveActivePlanState();
-                    clearTodayHighlightDom();
-                    syncReadingPlanUI();
-                }
-                if (selectedModalPlanId === plan.id) {
-                    selectedModalPlanId = PRESET_READING_PLANS[0].id;
-                }
-                renderOpenPlanModal();
-            };
-            card.appendChild(delBtn);
-        }
-
-        listEl.appendChild(card);
+        const listEl = document.createElement('div');
+        listEl.className = 'plan-list';
+        sec.items.forEach((plan) => {
+            listEl.appendChild(buildPlanCardElement(plan, uiLang, uiCfg));
+        });
+        openPlanModalBody.appendChild(listEl);
     });
-
-    openPlanModalBody.appendChild(listEl);
 
     const selectedPlan = findReadingPlanById(selectedModalPlanId);
     if (selectedPlan) {
@@ -2853,6 +3156,812 @@ if (resetPlanBtn) {
         clearTodayHighlightDom();
         syncReadingPlanUI();
         renderOpenPlanModal();
+    };
+}
+
+// Модальне вікно вивантаження плану (JSON / PDF)
+function isExportPlanModalOpen() {
+    return Boolean(exportPlanModal && exportPlanModal.classList.contains('open'));
+}
+
+function closeExportPlanModal() {
+    if (!exportPlanModal) return;
+    exportPlanModal.classList.remove('open');
+    if (exportPlanError) exportPlanError.innerText = '';
+    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen()) {
+        document.body.style.overflow = '';
+    }
+}
+
+function openExportPlanModal(planId) {
+    const plan = findReadingPlanById(planId);
+    if (!plan || !exportPlanModal) return;
+    pendingExportPlanId = plan.id;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const names = getLocalizedPlanNames(plan, window.currentUILang);
+    if (exportPlanModalName) {
+        exportPlanModalName.innerText = `${names.shortName} — ${names.fullName}`;
+    }
+    if (exportPlanError) exportPlanError.innerText = '';
+    if (exportPlanPdfBtn) {
+        exportPlanPdfBtn.disabled = false;
+        exportPlanPdfBtn.innerText = uiCfg.exportPdfBtn;
+    }
+    exportPlanModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function sanitizeFileSlug(name) {
+    const cleaned = String(name || 'reading-plan')
+        .replace(/[<>:"/\\|?*\x00-\x1f]+/g, '')
+        .trim()
+        .replace(/\s+/g, '_');
+    return cleaned.slice(0, 48) || 'reading-plan';
+}
+
+function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }, 800);
+}
+
+function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+}
+
+function buildPortablePlanPayload(plan) {
+    const names = getLocalizedPlanNames(plan, window.currentUILang);
+    const payload = {
+        format: 'bible-searcher-plan',
+        version: 1,
+        shortName: names.shortName,
+        fullName: names.fullName,
+        days: plan.days,
+        track1: Array.isArray(plan.track1) ? plan.track1.slice() : [],
+        track2: Array.isArray(plan.track2) && plan.track2.length > 0 ? plan.track2.slice() : null
+    };
+    if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
+        payload.customSchedule = plan.customSchedule;
+    }
+    return payload;
+}
+
+async function exportPlanToJson(plan) {
+    await ensureBibleData(currentLang).catch(() => {});
+    const payload = buildPortablePlanPayload(plan);
+    const schedulePreview = [];
+    for (let d = 1; d <= plan.days; d++) {
+        const info = getTodayPlanPortions(plan, d);
+        if (!info) continue;
+        const p1 = formatPortionRange(info.track1, currentLang, false);
+        const p2 = info.track2 ? formatPortionRange(info.track2, currentLang, false) : '';
+        schedulePreview.push(p2 ? { day: d, passage: p1, parallel: p2 } : { day: d, passage: p1 });
+    }
+    payload.schedule = schedulePreview;
+
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const filename = `${sanitizeFileSlug(payload.shortName)}.bibleplan.json`;
+    triggerBlobDownload(blob, filename);
+}
+
+const pdfAssetCache = {
+    libsPromise: null,
+    regularFont: null,
+    boldFont: null
+};
+
+function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[data-vendor-src="${src}"]`)) {
+            resolve();
+            return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.dataset.vendorSrc = src;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(s);
+    });
+}
+
+async function ensurePdfLibsLoaded(needFonts) {
+    if (!pdfAssetCache.libsPromise) {
+        pdfAssetCache.libsPromise = (async () => {
+            await loadScriptOnce('vendor/pdf-lib.min.js');
+            await loadScriptOnce('vendor/fontkit.umd.min.js');
+        })().catch((err) => {
+            pdfAssetCache.libsPromise = null;
+            throw err;
+        });
+    }
+    await pdfAssetCache.libsPromise;
+    if (needFonts) {
+        if (!pdfAssetCache.regularFont) {
+            const res = await fetch('fonts/DejaVuSans.ttf');
+            if (!res.ok) throw new Error('Font fetch failed');
+            pdfAssetCache.regularFont = new Uint8Array(await res.arrayBuffer());
+        }
+        if (!pdfAssetCache.boldFont) {
+            const resB = await fetch('fonts/DejaVuSans-Bold.ttf');
+            if (!resB.ok) throw new Error('Bold font fetch failed');
+            pdfAssetCache.boldFont = new Uint8Array(await resB.arrayBuffer());
+        }
+    }
+}
+
+const MONTH_DAYS_28_FEB = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+function fitPdfTextWidth(font, text, maxWidth, startSize, minSize) {
+    let size = startSize;
+    const str = String(text || '');
+    while (size > minSize && font.widthOfTextAtSize(str, size) > maxWidth) {
+        size -= 0.4;
+    }
+    if (font.widthOfTextAtSize(str, size) <= maxWidth) {
+        return { text: str, size };
+    }
+    let truncated = str;
+    while (truncated.length > 3 && font.widthOfTextAtSize(truncated + '…', size) > maxWidth) {
+        truncated = truncated.slice(0, -1);
+    }
+    return { text: truncated + '…', size };
+}
+
+async function exportPlanToPdf(plan) {
+    const uiLang = window.currentUILang;
+    const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+    await ensureBibleData(currentLang).catch(() => {});
+    await ensurePdfLibsLoaded(true);
+
+    const { PDFDocument, rgb } = window.PDFLib;
+    const pdfDoc = await PDFDocument.create();
+    pdfDoc.registerFontkit(window.fontkit);
+
+    const regularFont = await pdfDoc.embedFont(pdfAssetCache.regularFont);
+    const boldFont = await pdfDoc.embedFont(pdfAssetCache.boldFont);
+
+    const names = getLocalizedPlanNames(plan, uiLang);
+    const portable = buildPortablePlanPayload(plan);
+    pdfDoc.setTitle(names.fullName);
+    pdfDoc.setSubject('BSPLAN1:' + utf8ToBase64(JSON.stringify(portable)));
+    pdfDoc.setKeywords(['BSPLAN1', 'bible-reading-plan']);
+
+    // Будуємо список щоденних уривків
+    const allDays = [];
+    for (let d = 1; d <= plan.days; d++) {
+        const info = getTodayPlanPortions(plan, d);
+        const p1 = info ? formatPortionRange(info.track1, currentLang, true) : '';
+        const p2 = (info && info.track2) ? formatPortionRange(info.track2, currentLang, true) : '';
+        const passageText = p2 ? `${p1} | ${p2}` : p1;
+        allDays.push({ globalDay: d, passageText });
+    }
+
+    // Ділимо весь список на місяці (лютий = 28 днів)
+    const months = [];
+    let cursor = 0;
+    let mIdx = 0;
+    while (cursor < allDays.length) {
+        const len = MONTH_DAYS_28_FEB[mIdx % 12];
+        const count = Math.min(len, allDays.length - cursor);
+        const yearNum = Math.floor(mIdx / 12) + 1;
+        const baseMonthName = (uiCfg.monthNames && uiCfg.monthNames[mIdx % 12]) || `Month ${(mIdx % 12) + 1}`;
+        const monthTitle = allDays.length > 365
+            ? `${baseMonthName} (${uiCfg.pdfYearLabel.replace('{y}', String(yearNum))})`
+            : baseMonthName;
+        const items = [];
+        for (let k = 0; k < count; k++) {
+            items.push({
+                dayInMonth: k + 1,
+                globalDay: allDays[cursor + k].globalDay,
+                passageText: allDays[cursor + k].passageText
+            });
+        }
+        months.push({ title: monthTitle, items });
+        cursor += count;
+        mIdx++;
+    }
+
+    const PAGE_W = 595.28;
+    const PAGE_H = 841.89;
+    const MARGIN_X = 28;
+    const MARGIN_TOP = 26;
+    const MARGIN_BOTTOM = 24;
+    const CONTENT_W = PAGE_W - MARGIN_X * 2;
+    const COL_GAP = 12;
+    const COL_W = (CONTENT_W - COL_GAP) / 2;
+    const DAY_W = 24;
+    const BOX_W = 22;
+    const PASSAGE_W = COL_W - DAY_W - BOX_W;
+    const ROW_H = 12.6;
+    const SUBHDR_H = 13.5;
+    const MONTH_HDR_H = 16;
+    const MONTH_GAP = 8;
+
+    const cBlue = rgb(0.094, 0.482, 0.804);
+    const cMonthBg = rgb(0.91, 0.949, 0.992);
+    const cSubBg = rgb(0.945, 0.96, 0.98);
+    const cZebra = rgb(0.972, 0.984, 0.996);
+    const cWhite = rgb(1, 1, 1);
+    const cBorder = rgb(0.78, 0.84, 0.91);
+    const cText = rgb(0.11, 0.13, 0.16);
+    const cMuted = rgb(0.36, 0.4, 0.46);
+
+    let page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+    let yTop = PAGE_H - MARGIN_TOP;
+
+    // Заголовок плану на першій сторінці
+    const docTitle = fitPdfTextWidth(boldFont, names.fullName, CONTENT_W, 13, 9);
+    page.drawText(docTitle.text, {
+        x: MARGIN_X,
+        y: yTop - 12,
+        size: docTitle.size,
+        font: boldFont,
+        color: cText
+    });
+    const scope1 = formatBooksSummary(plan.track1, uiCfg);
+    const scope2 = (plan.track2 && plan.track2.length > 0) ? ` + ${formatBooksSummary(plan.track2, uiCfg)}` : '';
+    const subMeta = `${names.shortName} • ${plan.days} ${uiCfg.planDaysWord}${scope1 ? ' • ' + scope1 + scope2 : ''}`;
+    page.drawText(subMeta, {
+        x: MARGIN_X,
+        y: yTop - 24,
+        size: 8.2,
+        font: regularFont,
+        color: cMuted
+    });
+    yTop -= 33;
+
+    const drawColumnTable = (targetPage, startX, topY, rows, maxRows) => {
+        const tableH = SUBHDR_H + maxRows * ROW_H;
+
+        // Шапка стовпчика: День | Уривок | [ ]
+        targetPage.drawRectangle({
+            x: startX,
+            y: topY - SUBHDR_H,
+            width: COL_W,
+            height: SUBHDR_H,
+            color: cSubBg,
+            borderColor: cBorder,
+            borderWidth: 0.6
+        });
+
+        targetPage.drawText(uiCfg.pdfDayCol, {
+            x: startX + 3,
+            y: topY - SUBHDR_H + 4,
+            size: 6.8,
+            font: boldFont,
+            color: cMuted
+        });
+        targetPage.drawText(uiCfg.pdfPassageCol, {
+            x: startX + DAY_W + 4,
+            y: topY - SUBHDR_H + 4,
+            size: 6.8,
+            font: boldFont,
+            color: cMuted
+        });
+        // Маленький бокс-іконка в шапці правої колонки
+        targetPage.drawRectangle({
+            x: startX + DAY_W + PASSAGE_W + (BOX_W - 7) / 2,
+            y: topY - SUBHDR_H + (SUBHDR_H - 7) / 2,
+            width: 7,
+            height: 7,
+            borderColor: cMuted,
+            borderWidth: 0.7
+        });
+
+        for (let r = 0; r < maxRows; r++) {
+            const rowY = topY - SUBHDR_H - (r + 1) * ROW_H;
+            targetPage.drawRectangle({
+                x: startX,
+                y: rowY,
+                width: COL_W,
+                height: ROW_H,
+                color: (r % 2 === 1) ? cZebra : cWhite,
+                borderColor: cBorder,
+                borderWidth: 0.45
+            });
+
+            const item = rows[r];
+            if (item) {
+                const dayStr = String(item.dayInMonth);
+                const dayW = regularFont.widthOfTextAtSize(dayStr, 7.2);
+                targetPage.drawText(dayStr, {
+                    x: startX + (DAY_W - dayW) / 2,
+                    y: rowY + 3.8,
+                    size: 7.2,
+                    font: boldFont,
+                    color: cText
+                });
+
+                const fitted = fitPdfTextWidth(regularFont, item.passageText, PASSAGE_W - 7, 7.3, 5.6);
+                targetPage.drawText(fitted.text, {
+                    x: startX + DAY_W + 4,
+                    y: rowY + 3.8,
+                    size: fitted.size,
+                    font: regularFont,
+                    color: cText
+                });
+
+                // Бокс для відмітки прочитаного
+                targetPage.drawRectangle({
+                    x: startX + DAY_W + PASSAGE_W + (BOX_W - 7.5) / 2,
+                    y: rowY + (ROW_H - 7.5) / 2,
+                    width: 7.5,
+                    height: 7.5,
+                    color: cWhite,
+                    borderColor: cMuted,
+                    borderWidth: 0.75
+                });
+            }
+        }
+
+        // Вертикальні роздільники всередині стовпчика
+        targetPage.drawLine({
+            start: { x: startX + DAY_W, y: topY },
+            end: { x: startX + DAY_W, y: topY - tableH },
+            thickness: 0.5,
+            color: cBorder
+        });
+        targetPage.drawLine({
+            start: { x: startX + DAY_W + PASSAGE_W, y: topY },
+            end: { x: startX + DAY_W + PASSAGE_W, y: topY - tableH },
+            thickness: 0.5,
+            color: cBorder
+        });
+    };
+
+    for (let i = 0; i < months.length; i++) {
+        const m = months[i];
+        const half = Math.ceil(m.items.length / 2);
+        const leftRows = m.items.slice(0, half);
+        const rightRows = m.items.slice(half);
+        const blockH = MONTH_HDR_H + SUBHDR_H + half * ROW_H;
+
+        if (yTop - blockH < MARGIN_BOTTOM) {
+            page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+            yTop = PAGE_H - MARGIN_TOP;
+        }
+
+        // Смуга назви місяця
+        page.drawRectangle({
+            x: MARGIN_X,
+            y: yTop - MONTH_HDR_H,
+            width: CONTENT_W,
+            height: MONTH_HDR_H,
+            color: cMonthBg,
+            borderColor: cBorder,
+            borderWidth: 0.6
+        });
+        const firstG = m.items[0].globalDay;
+        const lastG = m.items[m.items.length - 1].globalDay;
+        const monthHeaderText = months.length > 1
+            ? `${m.title}  (${firstG}–${lastG})`
+            : `${m.title}  (${m.items.length} ${uiCfg.planDaysWord})`;
+        page.drawText(monthHeaderText, {
+            x: MARGIN_X + 6,
+            y: yTop - MONTH_HDR_H + 4.8,
+            size: 8.8,
+            font: boldFont,
+            color: cBlue
+        });
+
+        const colsTopY = yTop - MONTH_HDR_H;
+        drawColumnTable(page, MARGIN_X, colsTopY, leftRows, half);
+        drawColumnTable(page, MARGIN_X + COL_W + COL_GAP, colsTopY, rightRows, half);
+
+        yTop -= blockH + MONTH_GAP;
+    }
+
+    const pdfBytes = await pdfDoc.save();
+    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const filename = `${sanitizeFileSlug(names.shortName)}.pdf`;
+    triggerBlobDownload(blob, filename);
+}
+
+if (closeExportPlanBtn) closeExportPlanBtn.onclick = closeExportPlanModal;
+if (exportPlanModal) {
+    exportPlanModal.addEventListener('click', (e) => {
+        if (e.target === exportPlanModal) closeExportPlanModal();
+    });
+}
+if (exportPlanJsonBtn) {
+    exportPlanJsonBtn.onclick = async () => {
+        const plan = findReadingPlanById(pendingExportPlanId);
+        if (!plan) return;
+        try {
+            await exportPlanToJson(plan);
+            closeExportPlanModal();
+        } catch (err) {
+            const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            if (exportPlanError) exportPlanError.innerText = uiCfg.exportErrorText;
+        }
+    };
+}
+if (exportPlanPdfBtn) {
+    exportPlanPdfBtn.onclick = async () => {
+        const plan = findReadingPlanById(pendingExportPlanId);
+        if (!plan) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        if (exportPlanError) exportPlanError.innerText = '';
+        exportPlanPdfBtn.disabled = true;
+        exportPlanPdfBtn.innerText = uiCfg.exportGenerating;
+        try {
+            await exportPlanToPdf(plan);
+            closeExportPlanModal();
+        } catch (err) {
+            if (exportPlanError) exportPlanError.innerText = uiCfg.exportErrorText;
+        } finally {
+            exportPlanPdfBtn.disabled = false;
+            exportPlanPdfBtn.innerText = uiCfg.exportPdfBtn;
+        }
+    };
+}
+
+// Імпорт планів (JSON та PDF)
+function parsePassageStringToRefs(rawStr) {
+    if (!rawStr) return [];
+    const str = String(rawStr).replace(/\u00a0/g, ' ').trim();
+    if (!str) return [];
+    const parts = str.split(/[,;]+/);
+    const refs = [];
+    let lastBookIdx = -1;
+
+    for (let p = 0; p < parts.length; p++) {
+        let seg = parts[p].trim();
+        if (!seg) continue;
+
+        // Перевіряємо формат "BookA chA - BookB chB"
+        const crossMatch = seg.match(/^(.+?)\s+(\d+)\s*[-–—]\s*(.+?)\s+(\d+)$/);
+        if (crossMatch) {
+            const b1 = getBookIndexByName(crossMatch[1]);
+            const b2 = getBookIndexByName(crossMatch[3]);
+            if (b1 >= 0 && b2 >= 0 && b1 <= b2) {
+                const c1 = Math.max(1, parseInt(crossMatch[2], 10));
+                const c2 = Math.max(1, parseInt(crossMatch[4], 10));
+                if (b1 === b2) {
+                    refs.push({ bookIdx: b1, chapStart: c1, chapEnd: c2 });
+                } else {
+                    refs.push({ bookIdx: b1, chapStart: c1, chapEnd: BOOK_CHAPTER_COUNTS[b1] || c1 });
+                    for (let bi = b1 + 1; bi < b2; bi++) {
+                        refs.push({ bookIdx: bi, chapStart: 1, chapEnd: BOOK_CHAPTER_COUNTS[bi] || 1 });
+                    }
+                    refs.push({ bookIdx: b2, chapStart: 1, chapEnd: c2 });
+                }
+                lastBookIdx = b2;
+                continue;
+            }
+        }
+
+        // Шукаємо книгу на початку сегмента
+        const low = seg.toLowerCase();
+        let matchedBookIdx = -1;
+        let rest = seg;
+        for (let i = 0; i < BOOK_ALIASES_SORTED.length; i++) {
+            const alias = BOOK_ALIASES_SORTED[i];
+            if (low.startsWith(alias.name)) {
+                const nextChar = low.charAt(alias.name.length);
+                if (!nextChar || nextChar === ' ' || nextChar === '.' || nextChar === ':') {
+                    matchedBookIdx = alias.idx;
+                    rest = seg.slice(alias.name.length).replace(/^\s*\.?\s*/, '');
+                    break;
+                }
+            }
+        }
+        if (matchedBookIdx < 0 && lastBookIdx >= 0 && /^\d/.test(seg)) {
+            matchedBookIdx = lastBookIdx;
+            rest = seg;
+        }
+        if (matchedBookIdx < 0) continue;
+        lastBookIdx = matchedBookIdx;
+
+        // Якщо не вказані розділи, беремо всю книгу
+        if (!rest) {
+            refs.push({ bookIdx: matchedBookIdx, chapStart: 1, chapEnd: BOOK_CHAPTER_COUNTS[matchedBookIdx] || 1 });
+            continue;
+        }
+
+        const verseMatch = rest.match(/^(\d+)\s*:\s*(\d+)(?:\s*[-–—]\s*(\d+))?/);
+        if (verseMatch) {
+            const ch = parseInt(verseMatch[1], 10);
+            const vs = parseInt(verseMatch[2], 10);
+            const ve = verseMatch[3] ? parseInt(verseMatch[3], 10) : vs;
+            refs.push({ bookIdx: matchedBookIdx, chapStart: ch, chapEnd: ch, vStart: vs, vEnd: ve });
+            continue;
+        }
+
+        const chapMatch = rest.match(/^(\d+)(?:\s*[-–—]\s*(\d+))?/);
+        if (chapMatch) {
+            const cs = parseInt(chapMatch[1], 10);
+            const ce = chapMatch[2] ? parseInt(chapMatch[2], 10) : cs;
+            refs.push({ bookIdx: matchedBookIdx, chapStart: cs, chapEnd: ce });
+        }
+    }
+    return refs;
+}
+
+function finalizeImportedPlan(rawObj, fallbackTitle) {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (!rawObj || typeof rawObj !== 'object') return null;
+
+    let candidate = rawObj;
+    if (Array.isArray(rawObj)) {
+        candidate = { schedule: rawObj };
+    }
+
+    const baseName = String(fallbackTitle || 'Imported Plan').replace(/\.(json|pdf|txt)$/i, '').trim() || 'Imported Plan';
+    const track1 = Array.isArray(candidate.track1)
+        ? candidate.track1.map(Number).filter(idx => Number.isInteger(idx) && idx >= 0 && idx < BOOKS.length)
+        : [];
+    const track2 = Array.isArray(candidate.track2)
+        ? candidate.track2.map(Number).filter(idx => Number.isInteger(idx) && idx >= 0 && idx < BOOKS.length)
+        : [];
+
+    const rawSchedule = Array.isArray(candidate.customSchedule)
+        ? candidate.customSchedule
+        : (Array.isArray(candidate.schedule) ? candidate.schedule : null);
+
+    let customSchedule = null;
+    if (track1.length === 0 && rawSchedule && rawSchedule.length > 0) {
+        customSchedule = [];
+        const usedBooks1 = new Set();
+        const usedBooks2 = new Set();
+
+        for (let i = 0; i < rawSchedule.length; i++) {
+            const item = rawSchedule[i];
+            if (!item) continue;
+            if (typeof item === 'string') {
+                const refs1 = parsePassageStringToRefs(item);
+                refs1.forEach(r => usedBooks1.add(r.bookIdx));
+                customSchedule.push({ day: i + 1, text1: item, refs1 });
+            } else if (typeof item === 'object') {
+                const t1Str = String(item.text1 || item.passage || item.ref1 || item.ref || '').trim();
+                const t2Str = String(item.text2 || item.parallel || item.ref2 || '').trim();
+                const refs1 = Array.isArray(item.refs1) ? item.refs1 : parsePassageStringToRefs(t1Str);
+                const refs2 = Array.isArray(item.refs2) ? item.refs2 : parsePassageStringToRefs(t2Str);
+                refs1.forEach(r => usedBooks1.add(r.bookIdx));
+                refs2.forEach(r => usedBooks2.add(r.bookIdx));
+                if (t1Str || refs1.length > 0) {
+                    customSchedule.push({
+                        day: parseInt(item.day, 10) || (customSchedule.length + 1),
+                        text1: t1Str,
+                        text2: t2Str,
+                        refs1,
+                        refs2
+                    });
+                }
+            }
+        }
+
+        if (customSchedule.length === 0) return null;
+        customSchedule.sort((a, b) => a.day - b.day);
+        const daysCount = Math.min(1095, customSchedule.length);
+        const t1Arr = Array.from(usedBooks1).sort((a, b) => a - b);
+        const t2Arr = Array.from(usedBooks2).sort((a, b) => a - b);
+
+        const rawShort = String(candidate.shortName || '').trim();
+        const rawFull = String(candidate.fullName || candidate.name || candidate.title || '').trim();
+        return {
+            id: `imported_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+            shortName: rawShort || (rawFull || baseName).slice(0, 20),
+            fullName: rawFull || rawShort || `${baseName} (${daysCount} ${uiCfg.planDaysWord})`,
+            days: daysCount,
+            track1: t1Arr,
+            track2: t2Arr.length > 0 ? t2Arr : null,
+            customSchedule,
+            builtin: false,
+            source: 'imported'
+        };
+    }
+
+    if (track1.length === 0) return null;
+    const daysVal = Math.min(1095, Math.max(1, parseInt(candidate.days, 10) || 90));
+    const rawShort = String(candidate.shortName || '').trim();
+    const rawFull = String(candidate.fullName || candidate.name || candidate.title || '').trim();
+    const autoSummary = formatBooksSummary(track1, uiCfg) + (track2.length > 0 ? ` + ${formatBooksSummary(track2, uiCfg)}` : '');
+
+    return {
+        id: `imported_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        shortName: rawShort || (rawFull || baseName).slice(0, 20) || `${autoSummary.slice(0, 14)} ${daysVal}`,
+        fullName: rawFull || rawShort || `${baseName} (${daysVal} ${uiCfg.planDaysWord})`,
+        days: daysVal,
+        track1: Array.from(new Set(track1)).sort((a, b) => a - b),
+        track2: track2.length > 0 ? Array.from(new Set(track2)).sort((a, b) => a - b) : null,
+        customSchedule: Array.isArray(candidate.customSchedule) ? candidate.customSchedule : null,
+        builtin: false,
+        source: 'imported'
+    };
+}
+
+function saveImportedPlanAndOpenList(plan) {
+    customReadingPlans.push(plan);
+    saveCustomPlansState();
+    selectedModalPlanId = plan.id;
+    closeCreatePlanModal();
+    openOpenPlanModal();
+}
+
+async function decompressFlateBytes(uint8) {
+    if (typeof DecompressionStream !== 'function') return null;
+    for (const fmt of ['deflate', 'deflate-raw']) {
+        try {
+            const ds = new DecompressionStream(fmt);
+            const writer = ds.writable.getWriter();
+            writer.write(uint8);
+            writer.close();
+            const out = await new Response(ds.readable).arrayBuffer();
+            return new Uint8Array(out);
+        } catch (e) {}
+    }
+    return null;
+}
+
+function decodePdfLiteralStrings(contentText) {
+    const out = [];
+    let i = 0;
+    while (i < contentText.length) {
+        if (contentText[i] === '(') {
+            i++;
+            let str = '';
+            let depth = 1;
+            while (i < contentText.length && depth > 0) {
+                const ch = contentText[i];
+                if (ch === '\\') {
+                    i++;
+                    if (i >= contentText.length) break;
+                    const esc = contentText[i];
+                    if (esc === 'n') str += '\n';
+                    else if (esc === 'r') str += '\r';
+                    else if (esc === 't') str += '\t';
+                    else str += esc;
+                } else if (ch === '(') {
+                    depth++;
+                    str += ch;
+                } else if (ch === ')') {
+                    depth--;
+                    if (depth > 0) str += ch;
+                } else {
+                    str += ch;
+                }
+                i++;
+            }
+            if (str.trim()) out.push(str.trim());
+        } else {
+            i++;
+        }
+    }
+    return out;
+}
+
+async function parseExternalPdfToPlan(pdfDoc, filename) {
+    const rawLines = [];
+    try {
+        const objects = pdfDoc.context.enumerateIndirectObjects();
+        for (let i = 0; i < objects.length; i++) {
+            const obj = objects[i][1];
+            if (!obj || !obj.contents || !obj.dict) continue;
+            let bytes = obj.contents;
+            const filter = obj.dict.get(window.PDFLib.PDFName.of('Filter'));
+            if (filter && String(filter).includes('FlateDecode')) {
+                const inflated = await decompressFlateBytes(bytes);
+                if (inflated) bytes = inflated;
+            }
+            const decoded = new TextDecoder('latin1').decode(bytes);
+            if (decoded.includes('BT') && (decoded.includes('Tj') || decoded.includes('TJ'))) {
+                const strs = decodePdfLiteralStrings(decoded);
+                strs.forEach(s => rawLines.push(s));
+            }
+        }
+    } catch (e) {}
+
+    const entries = [];
+    for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i].trim();
+        if (!line) continue;
+        const segments = line.split(/\s*\|\s*/);
+        const refs1 = parsePassageStringToRefs(segments[0]);
+        if (refs1.length === 0) continue;
+        const refs2 = segments[1] ? parsePassageStringToRefs(segments[1]) : [];
+        entries.push({
+            day: entries.length + 1,
+            text1: segments[0],
+            text2: segments[1] || '',
+            refs1,
+            refs2
+        });
+    }
+    if (entries.length === 0) return null;
+    const title = (pdfDoc.getTitle && pdfDoc.getTitle()) || filename;
+    return finalizeImportedPlan({ title, customSchedule: entries }, filename);
+}
+
+async function handleImportJsonFile(file) {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (createPlanError) createPlanError.innerText = '';
+    try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const imported = finalizeImportedPlan(parsed, file.name);
+        if (!imported) {
+            if (createPlanError) createPlanError.innerText = uiCfg.importErrorFormat;
+            return;
+        }
+        saveImportedPlanAndOpenList(imported);
+    } catch (err) {
+        if (createPlanError) createPlanError.innerText = uiCfg.importErrorFormat;
+    }
+}
+
+async function handleImportPdfFile(file) {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (createPlanError) createPlanError.innerText = '';
+    try {
+        await ensurePdfLibsLoaded(false);
+        const buf = await file.arrayBuffer();
+        const pdfDoc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+        const subject = pdfDoc.getSubject ? (pdfDoc.getSubject() || '') : '';
+        if (subject.startsWith('BSPLAN1:')) {
+            const b64 = subject.slice('BSPLAN1:'.length).trim();
+            const jsonStr = base64ToUtf8(b64);
+            const parsed = JSON.parse(jsonStr);
+            const imported = finalizeImportedPlan(parsed, file.name);
+            if (imported) {
+                saveImportedPlanAndOpenList(imported);
+                return;
+            }
+        }
+        const fallbackPlan = await parseExternalPdfToPlan(pdfDoc, file.name);
+        if (fallbackPlan) {
+            saveImportedPlanAndOpenList(fallbackPlan);
+            return;
+        }
+        if (createPlanError) createPlanError.innerText = uiCfg.importErrorPdf;
+    } catch (err) {
+        if (createPlanError) createPlanError.innerText = uiCfg.importErrorPdf;
+    }
+}
+
+if (importPlanJsonBtn && importPlanJsonInput) {
+    importPlanJsonBtn.onclick = () => {
+        importPlanJsonInput.value = '';
+        importPlanJsonInput.click();
+    };
+    importPlanJsonInput.onchange = (e) => {
+        const f = e.target && e.target.files && e.target.files[0];
+        if (f) handleImportJsonFile(f);
+    };
+}
+if (importPlanPdfBtn && importPlanPdfInput) {
+    importPlanPdfBtn.onclick = () => {
+        importPlanPdfInput.value = '';
+        importPlanPdfInput.click();
+    };
+    importPlanPdfInput.onchange = (e) => {
+        const f = e.target && e.target.files && e.target.files[0];
+        if (f) handleImportPdfFile(f);
     };
 }
 
@@ -3003,7 +4112,8 @@ if (savePlanBtn) {
             days: daysVal,
             track1: t1,
             track2: t2,
-            builtin: false
+            builtin: false,
+            source: 'custom'
         };
         customReadingPlans.push(newPlan);
         saveCustomPlansState();

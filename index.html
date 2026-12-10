@@ -916,19 +916,35 @@
             cursor: default;
             pointer-events: none;
         }
+        .plan-section-heading {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #187bcd;
+            margin: 10px 0 5px;
+        }
+        .plan-section-heading:first-child {
+            margin-top: 0;
+        }
+        .plan-section-empty {
+            font-size: 12px;
+            color: #777;
+            padding: 3px 2px 4px;
+        }
         .plan-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 5px;
         }
         .plan-card {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 10px 12px;
+            gap: 6px;
+            padding: 6px 9px;
             border: 1px solid #d4d4d4;
-            border-radius: 10px;
+            border-radius: 8px;
             background: #f8f8f8;
             cursor: pointer;
             transition: background-color 0.12s ease, border-color 0.12s ease;
@@ -948,18 +964,21 @@
         .plan-card-top {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             gap: 6px;
-            margin-bottom: 3px;
+            min-width: 0;
+            margin-bottom: 2px;
         }
         .plan-short-badge {
             display: inline-block;
-            padding: 2px 7px;
-            border-radius: 6px;
+            flex-shrink: 0;
+            padding: 1px 6px;
+            border-radius: 5px;
             background: #e2e6eb;
             color: #1a1a1a;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
+            line-height: 1.3;
         }
         .plan-card.selected .plan-short-badge {
             background: var(--accent-color);
@@ -967,32 +986,50 @@
         }
         .plan-active-tag {
             display: inline-block;
-            padding: 2px 6px;
-            border-radius: 6px;
+            flex-shrink: 0;
+            padding: 1px 5px;
+            border-radius: 5px;
             background: #dff4e4;
             color: #1d6b34;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 600;
+            line-height: 1.3;
         }
         .plan-card-title {
-            font-size: 14px;
+            flex: 1;
+            min-width: 0;
+            font-size: 13.5px;
             font-weight: 600;
+            line-height: 1.25;
             color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .plan-card-sub {
-            font-size: 12.5px;
+            font-size: 11.5px;
             color: #555;
-            margin-top: 2px;
-            line-height: 1.35;
+            margin-top: 0;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
+        .plan-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .plan-export-btn,
         .plan-delete-btn {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             flex-shrink: 0;
             border: 1px solid #d0d0d0;
             border-radius: 6px;
             background: #ffffff;
-            color: #666;
+            color: #555;
             font-size: 13px;
             cursor: pointer;
             display: inline-flex;
@@ -1000,19 +1037,141 @@
             justify-content: center;
             padding: 0;
         }
+        .plan-export-btn svg {
+            width: 14px;
+            height: 14px;
+            display: block;
+        }
+        .plan-export-btn:hover {
+            background: #eef4fc;
+            border-color: #9dc2eb;
+            color: #187bcd;
+        }
         .plan-delete-btn:hover {
             background: #fdecec;
             border-color: #e4a1a1;
             color: #b42318;
         }
+        .plan-import-box {
+            padding: 8px 10px;
+            border: 1px solid #d4e3f5;
+            border-radius: 8px;
+            background: #f5f9ff;
+            margin-bottom: 10px;
+        }
+        .plan-import-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .plan-import-btn {
+            min-height: 34px;
+            padding: 6px 8px;
+            border: 1px solid #b8cde8;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #187bcd;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .plan-import-btn:hover {
+            background: #e8f2ff;
+            border-color: var(--accent-color);
+        }
+        .plan-import-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .plan-divider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 10px;
+            font-size: 11.5px;
+            color: #777;
+        }
+        .plan-divider::before,
+        .plan-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        .export-plan-card {
+            max-width: 340px;
+            padding: 14px 16px 16px;
+        }
+        .export-plan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .export-plan-close {
+            width: 26px;
+            height: 26px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 17px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .export-plan-close:hover {
+            color: #1a1a1a;
+        }
+        .export-choice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .export-choice-btn {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .export-choice-btn:hover {
+            background: #eef4fc;
+            border-color: var(--accent-color);
+            color: #187bcd;
+        }
+        .export-choice-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
         .plan-preview-box {
             margin-top: 10px;
-            padding: 9px 11px;
+            padding: 8px 10px;
             border: 1px solid #d4e3f5;
             border-radius: 8px;
             background: #f4f9ff;
-            font-size: 13px;
-            line-height: 1.4;
+            font-size: 12.5px;
+            line-height: 1.38;
             color: #1a1a1a;
         }
         .plan-form-group {
@@ -1473,7 +1632,7 @@
     <div id="openPlanModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="openPlanModalTitle">
         <div class="nav-modal">
             <div class="nav-modal-header">
-                <div id="openPlanModalTitle" class="nav-modal-title">Відкрити план</div>
+                <div id="openPlanModalTitle" class="nav-modal-title">Плани доступні для читання</div>
                 <button type="button" id="openPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
             </div>
             <div id="openPlanModalBody" class="nav-modal-body"></div>
@@ -1491,6 +1650,31 @@
                 <button type="button" id="createPlanCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
             </div>
             <div id="createPlanModalBody" class="nav-modal-body">
+                <div class="plan-import-box">
+                    <span id="planImportSectionLabel" class="plan-form-label">Завантажити план з файлу</span>
+                    <div class="plan-import-row">
+                        <button type="button" id="importPlanJsonBtn" class="plan-import-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span id="importPlanJsonLabel">Завантажити JSON</span>
+                        </button>
+                        <button type="button" id="importPlanPdfBtn" class="plan-import-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="12" y1="18" x2="12" y2="12"/>
+                                <polyline points="9 15 12 12 15 15"/>
+                            </svg>
+                            <span id="importPlanPdfLabel">Завантажити PDF</span>
+                        </button>
+                    </div>
+                    <input type="file" id="importPlanJsonInput" accept=".json,application/json,.txt" class="hidden">
+                    <input type="file" id="importPlanPdfInput" accept=".pdf,application/pdf" class="hidden">
+                </div>
+                <div id="planManualDivider" class="plan-divider">або створити вручну</div>
                 <div class="plan-form-row">
                     <div>
                         <label id="planShortNameLabel" class="plan-form-label" for="planShortNameInput">Коротка назва</label>
@@ -1525,6 +1709,22 @@
                 <button type="button" id="savePlanBtn" class="plan-btn-primary">Зберегти</button>
                 <button type="button" id="cancelCreatePlanBtn" class="plan-btn-secondary">Скасувати</button>
             </div>
+        </div>
+    </div>
+
+    <div id="exportPlanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="exportPlanModalTitle">
+        <div class="modal-card export-plan-card">
+            <div class="export-plan-header">
+                <div style="width: 26px;" aria-hidden="true"></div>
+                <div id="exportPlanModalTitle" style="font-size: 16px; font-weight: 600; text-align: center; flex: 1;">Вивантажити план</div>
+                <button type="button" id="closeExportPlanBtn" class="export-plan-close" aria-label="Закрити">✕</button>
+            </div>
+            <div id="exportPlanModalName" style="font-size: 13px; color: #555; text-align: center; line-height: 1.35;"></div>
+            <div class="export-choice-list">
+                <button type="button" id="exportPlanJsonBtn" class="export-choice-btn">Формат програми (JSON)</button>
+                <button type="button" id="exportPlanPdfBtn" class="export-choice-btn">PDF-розклад (.pdf)</button>
+            </div>
+            <div id="exportPlanError" class="plan-form-error" style="text-align: center; margin-top: 8px;"></div>
         </div>
     </div>
 
