@@ -297,9 +297,11 @@
 
     syncRestoreToLocalStorage();
 
-    // 2. IndexedDB
+    // 2. IndexedDB (кешуємо відкрите з'єднання, щоб не відкривати/закривати БД на кожен клік)
+    let idbOpenPromise = null;
     function openIDB() {
-        return new Promise((resolve, reject) => {
+        if (idbOpenPromise) return idbOpenPromise;
+        idbOpenPromise = new Promise((resolve, reject) => {
             if (!global.indexedDB) {
                 reject(new Error('No IndexedDB'));
                 return;
@@ -311,9 +313,23 @@
                     db.createObjectStore(IDB_STORE);
                 }
             };
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => reject(req.error || new Error('IDB open error'));
+            req.onsuccess = () => {
+                const db = req.result;
+                db.onversionchange = () => {
+                    try { db.close(); } catch (e) {}
+                    idbOpenPromise = null;
+                };
+                db.onclose = () => {
+                    idbOpenPromise = null;
+                };
+                resolve(db);
+            };
+            req.onerror = () => {
+                idbOpenPromise = null;
+                reject(req.error || new Error('IDB open error'));
+            };
         });
+        return idbOpenPromise;
     }
 
     async function readFromIDB() {
@@ -324,16 +340,13 @@
                 const store = tx.objectStore(IDB_STORE);
                 const req = store.get(IDB_KEY);
                 req.onsuccess = () => {
-                    try { db.close(); } catch (e) {}
                     const res = req.result;
                     resolve(res && typeof res === 'object' && res.data ? res : null);
                 };
-                req.onerror = () => {
-                    try { db.close(); } catch (e) {}
-                    resolve(null);
-                };
+                req.onerror = () => resolve(null);
             });
         } catch (e) {
+            idbOpenPromise = null;
             return null;
         }
     }
@@ -345,16 +358,12 @@
                 const tx = db.transaction(IDB_STORE, 'readwrite');
                 const store = tx.objectStore(IDB_STORE);
                 store.put(snapshot, IDB_KEY);
-                tx.oncomplete = () => {
-                    try { db.close(); } catch (e) {}
-                    resolve();
-                };
-                tx.onerror = () => {
-                    try { db.close(); } catch (e) {}
-                    resolve();
-                };
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => resolve();
             });
-        } catch (e) {}
+        } catch (e) {
+            idbOpenPromise = null;
+        }
     }
 
     // 3. Cache Storage (окремий кеш, який sw.js не видаляє при оновленні версії)
@@ -405,6 +414,7 @@
     global.addEventListener('keydown', retryPersistOnGesture, { once: true, passive: true });
 
     let asyncWriteTimer = null;
+    let pendingAsyncTs = 0;
     let hydratePromise = null;
     let hydrationDone = false;
 
@@ -416,6 +426,7 @@
     }
 
     function persistAsyncLayers(ts) {
+        pendingAsyncTs = 0;
         const snap = buildFullSnapshotFromLocal(ts);
         return Promise.all([
             writeToIDB(snap),
@@ -423,20 +434,44 @@
         ]);
     }
 
+    function flushPendingAsyncOnHide() {
+        if (!asyncWriteTimer && !pendingAsyncTs) return;
+        const ts = pendingAsyncTs || Date.now();
+        clearTimeout(asyncWriteTimer);
+        asyncWriteTimer = null;
+        persistAsyncLayers(ts);
+    }
+
+    global.addEventListener('pagehide', flushPendingAsyncOnHide);
+    document.addEventListener('freeze', flushPendingAsyncOnHide);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+            flushPendingAsyncOnHide();
+        }
+    });
+
     function persistNow() {
         clearTimeout(asyncWriteTimer);
         asyncWriteTimer = null;
         const ts = persistSyncLayers(Date.now());
-        return persistAsyncLayers(ts);
+        pendingAsyncTs = ts;
+        // Відкладаємо важку серіалізацію в IDB/CacheStorage за межі кліку, щоб не блокувати UI або перехід між сторінками
+        return new Promise((resolve) => {
+            asyncWriteTimer = setTimeout(() => {
+                asyncWriteTimer = null;
+                persistAsyncLayers(ts).then(resolve, resolve);
+            }, 35);
+        });
     }
 
     function schedulePersist(delayMs) {
         const ts = persistSyncLayers(Date.now());
+        pendingAsyncTs = ts;
         clearTimeout(asyncWriteTimer);
         asyncWriteTimer = setTimeout(() => {
             asyncWriteTimer = null;
             persistAsyncLayers(ts);
-        }, typeof delayMs === 'number' ? delayMs : 120);
+        }, typeof delayMs === 'number' ? delayMs : 150);
     }
 
     function hydrate() {
@@ -536,9 +571,15 @@
         return false;
     }
 
+    let lastAppliedThemeKey = '';
     function applyNightTheme() {
         const mode = normalizeNightMode(safeLSGet('nightMode'));
         const isDark = resolveIsDark(mode);
+        const themeKey = `${mode}:${isDark ? '1' : '0'}`;
+        if (themeKey === lastAppliedThemeKey) {
+            return { mode, isDark };
+        }
+        lastAppliedThemeKey = themeKey;
         const root = document.documentElement;
         if (root) {
             root.classList.toggle('dark-theme', isDark);

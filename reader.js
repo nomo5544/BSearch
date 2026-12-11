@@ -875,16 +875,15 @@ function ensureBibleData(langCode) {
     const cfg = LANG_CONFIG[lang];
     bibleLoadPromises[lang] = fetch(cfg.file)
         .then(r => {
-            if (r.status === 404) return '';
+            if (r.status === 404 || r.headers.get('content-length') === '0') return {};
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            return r.text();
+            return r.json().catch(() => ({}));
         })
-        .then(raw => {
-            const trimmed = (raw || '').trim();
-            const parsed = trimmed ? JSON.parse(trimmed) : {};
-            bibleDataCache[lang] = parsed;
+        .then(parsed => {
+            const safeData = (parsed && typeof parsed === 'object') ? parsed : {};
+            bibleDataCache[lang] = safeData;
             delete bibleLoadPromises[lang];
-            return parsed;
+            return safeData;
         })
         .catch(err => {
             delete bibleLoadPromises[lang];
@@ -1442,6 +1441,20 @@ function buildSinglePaneContent(container, langCode, bName, chapStr, highlightSt
 let renderRequestToken = 0;
 let scrollSaveTimer = null;
 let pendingRotateAnchor = null;
+let pendingChapterTransition = null;
+let pendingPane2Transition = null;
+
+function playTransitionAnim(el, dir) {
+    if (!el || !dir) return;
+    const cls = dir === 'next' ? 'chapter-anim-next' : (dir === 'prev' ? 'chapter-anim-prev' : 'chapter-anim-fade');
+    el.classList.remove('chapter-anim-next', 'chapter-anim-prev', 'chapter-anim-fade');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    const cleanup = () => {
+        el.classList.remove('chapter-anim-next', 'chapter-anim-prev', 'chapter-anim-fade');
+    };
+    el.addEventListener('animationend', cleanup, { once: true });
+}
 
 const portraitMobileMQ = window.matchMedia ? window.matchMedia('(max-width: 768px) and (orientation: portrait)') : null;
 function isMobilePortraitParallel() {
@@ -1540,6 +1553,11 @@ function renderAll() {
     Promise.all(tasks)
         .then(() => {
             if (token !== renderRequestToken || !readerLayoutEl) return;
+            const animDir1 = pendingChapterTransition;
+            const animDir2 = pendingPane2Transition;
+            pendingChapterTransition = null;
+            pendingPane2Transition = null;
+
             syncNavButtonsState();
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
@@ -1570,6 +1588,7 @@ function renderAll() {
                         requestAnimationFrame(() => window.scrollTo(0, savedScroll));
                     }
                 }
+                if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
                 return;
             }
 
@@ -1663,6 +1682,7 @@ function renderAll() {
                         requestAnimationFrame(() => window.scrollTo(0, savedScroll));
                     }
                 }
+                if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
                 readerLayoutEl.classList.add('async-panes');
@@ -1784,6 +1804,9 @@ function renderAll() {
                 };
 
                 applyInitialPaneScroll();
+                if (animDir1) playTransitionAnim(pane1, animDir1);
+                if (animDir2) playTransitionAnim(pane2, animDir2);
+                else if (animDir1 && syncParallel) playTransitionAnim(pane2, animDir1);
                 requestAnimationFrame(() => {
                     if (token === renderRequestToken) {
                         if (window.scrollY > 0) window.scrollTo(0, 0);
@@ -1808,7 +1831,7 @@ function renderAll() {
 }
 
 // 9. ОНОВЛЕННЯ ПОЗИЦІЇ ЧИТАННЯ
-function openRefInPlace(nextRef, nextLang, pushHistory) {
+function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir) {
     const targetLang = normalizeLang(nextLang || currentLang);
     const parsed = parseRefString(nextRef);
     if (!parsed.bookName) return;
@@ -1819,6 +1842,7 @@ function openRefInPlace(nextRef, nextLang, pushHistory) {
     vStart = parsed.vStart;
     vEnd = parsed.vEnd;
     currentLang = targetLang;
+    pendingChapterTransition = transitionDir || 'fade';
 
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
@@ -1836,12 +1860,13 @@ function openRefInPlace(nextRef, nextLang, pushHistory) {
     renderAll();
 }
 
-function openPane2Ref(nextRef, nextLang) {
+function openPane2Ref(nextRef, nextLang, transitionDir) {
     const targetLang = normalizeLang(nextLang || parallelLang);
     const parsed = parseRefString(nextRef);
     if (!parsed.bookName) return;
     parallelLang = targetLang;
     parallelRef = parsed.fullRef;
+    pendingPane2Transition = transitionDir || 'fade';
     localStorage.setItem('parallelLang', parallelLang);
     localStorage.setItem('parallelRef', parallelRef);
     if (window.AppStateStore) window.AppStateStore.persistNow();
@@ -2125,6 +2150,7 @@ if (parallelBtn) {
 if (searchBackBtn) {
     searchBackBtn.onclick = () => {
         saveCurrentScroll(true);
+        try { sessionStorage.setItem('bsTransition', 'to-search'); } catch (e) {}
         window.location.href = 'search.html';
     };
 }
@@ -2387,7 +2413,7 @@ function navigate(step) {
     if (!bookName) return;
     const nextChap = getAdjacentChapter(currentLang, bookName, chapterNum, step);
     if (nextChap === null) return;
-    openRefInPlace(`${bookName} ${nextChap}`, currentLang, true);
+    openRefInPlace(`${bookName} ${nextChap}`, currentLang, true, step > 0 ? 'next' : 'prev');
 }
 
 function navigatePane2(step) {
@@ -2396,7 +2422,7 @@ function navigatePane2(step) {
     const c2 = p2Parsed.chapterNum || '1';
     const nextChap = getAdjacentChapter(parallelLang, b2, c2, step);
     if (nextChap === null) return;
-    openPane2Ref(`${b2} ${nextChap}`, parallelLang);
+    openPane2Ref(`${b2} ${nextChap}`, parallelLang, step > 0 ? 'next' : 'prev');
 }
 
 if (prevBtn) prevBtn.onclick = () => navigate(-1);

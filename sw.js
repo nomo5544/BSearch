@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-searcher-v1.0246';
+const CACHE_NAME = 'bible-searcher-v1.0247';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -112,39 +112,33 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(event.request, MATCH_OPTIONS);
       const fallback = cached || (event.request.mode === 'navigate' ? await cache.match('index.html', MATCH_OPTIONS) : null);
 
-      if (fallback && self.navigator && self.navigator.onLine === false) {
-        return fallback;
-      }
-
       const cacheKey = (url.pathname.endsWith('.html') || url.pathname.endsWith('/'))
         ? (url.origin + url.pathname)
         : event.request;
 
-      const networkPromise = fetch(event.request, { cache: 'no-cache' })
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
-            cache.put(cacheKey, networkResponse.clone());
-            return networkResponse;
-          }
-          if (fallback) {
-            throw new Error(`HTTP ${networkResponse ? networkResponse.status : 'error'}`);
-          }
-          return networkResponse;
-        });
+      const revalidate = () => {
+        if (self.navigator && self.navigator.onLine === false) {
+          return Promise.resolve(null);
+        }
+        return fetch(event.request, { cache: 'no-cache' })
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.ok) {
+              cache.put(cacheKey, networkResponse.clone());
+              return networkResponse;
+            }
+            return null;
+          })
+          .catch(() => null);
+      };
 
-      if (!fallback) {
-        return networkPromise;
+      if (fallback) {
+        event.waitUntil(revalidate());
+        return fallback;
       }
 
-      let timerId;
-      const timeoutPromise = new Promise((resolve) => {
-        timerId = setTimeout(() => resolve(fallback), 3000);
-      });
-
-      const safeNetworkPromise = networkPromise.catch(() => fallback);
-      const res = await Promise.race([safeNetworkPromise, timeoutPromise]);
-      clearTimeout(timerId);
-      return res || fallback;
+      const netRes = await revalidate();
+      if (netRes) return netRes;
+      return fetch(event.request);
     })());
     return;
   }

@@ -12,6 +12,8 @@
     <link rel="manifest" href="app.webmanifest.json" crossorigin="use-credentials">
     <link rel="icon" type="image/png" sizes="192x192" href="icon192.png">
     <link rel="apple-touch-icon" href="icon192.png">
+    <link rel="prefetch" href="search.html">
+    <link rel="prefetch" href="script.js">
     <script src="state-store.js"></script>
     <script>
       window.__deferredInstallPrompt = null;
@@ -33,8 +35,13 @@
             --verse-spacing: 2px;
         }
 
+        @view-transition {
+            navigation: auto;
+        }
+
         html {
             background-color: var(--bg-color);
+            touch-action: manipulation;
         }
 
         body {
@@ -48,6 +55,11 @@
             line-height: var(--line-height);
             background-color: var(--bg-color);
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button, a, input, select, label, .btn-ui, .lang-button, .app-menu-btn, .app-menu-subbtn, .nav-grid-btn, .ref-header {
+            touch-action: manipulation;
         }
 
         /* Хедер */
@@ -62,6 +74,7 @@
             justify-content: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             height: 57px;
+            view-transition-name: app-header;
         }
 
         .top-bar {
@@ -402,6 +415,8 @@
             margin: 0 auto;
             padding: 0 20px;
             box-sizing: border-box;
+            overflow-x: clip;
+            view-transition-name: app-content;
         }
 
         body.parallel-mode .book-container {
@@ -416,6 +431,60 @@
 
         #reader-layout.async-panes {
             padding-bottom: 12px;
+        }
+
+        @keyframes chapterSlideNext {
+            from { opacity: 0.25; transform: translateX(22px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes chapterSlidePrev {
+            from { opacity: 0.25; transform: translateX(-22px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes chapterFadeIn {
+            from { opacity: 0.25; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pageContentEnter {
+            from { opacity: 0.25; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chapter-anim-next {
+            animation: chapterSlideNext 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .chapter-anim-prev {
+            animation: chapterSlidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .chapter-anim-fade {
+            animation: chapterFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .page-content-enter {
+            animation: pageContentEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        ::view-transition-old(app-content) {
+            animation: 0.16s ease-out both pageFadeOut;
+        }
+        ::view-transition-new(app-content) {
+            animation: 0.2s cubic-bezier(0.22, 1, 0.36, 1) both pageFadeIn;
+        }
+        @keyframes pageFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; transform: translateY(-4px); }
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .chapter-anim-next, .chapter-anim-prev, .chapter-anim-fade, .page-content-enter {
+                animation: none !important;
+            }
+            ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+                animation: none !important;
+            }
         }
 
         /* Стилі віршів (звичайний режим) */
@@ -529,6 +598,7 @@
             max-height: calc(100vh - 85px);
             max-height: calc(100dvh - 85px);
             overflow-y: auto;
+            overflow-x: clip;
             padding-right: 4px;
             padding-bottom: calc(50vh - 42px);
             padding-bottom: calc(50dvh - 42px);
@@ -2197,6 +2267,19 @@
     <div class="book-container">
         <div id="reader-layout"></div>
     </div>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem('bsTransition') === 'to-reader') {
+            sessionStorage.removeItem('bsTransition');
+            if (!('onpagereveal' in window)) {
+              var bc = document.querySelector('.book-container');
+              if (bc) bc.classList.add('page-content-enter');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <div id="bibleNavModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
         <div class="nav-modal">
@@ -2379,12 +2462,14 @@
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-                .then((reg) => reg.update().catch(() => {}))
+                .then((reg) => setTimeout(() => reg.update().catch(() => {}), 1500))
                 .catch(err => console.log(err));
             navigator.serviceWorker.ready
                 .then((reg) => {
                     if (reg.active && navigator.onLine !== false) {
-                        reg.active.postMessage({ action: 'ensureOfflineCache' });
+                        setTimeout(() => {
+                            reg.active.postMessage({ action: 'ensureOfflineCache' });
+                        }, 2000);
                     }
                 })
                 .catch(() => {});
@@ -2579,7 +2664,7 @@
           }
         } catch (e) {}
       }
-      displayVersion();
+      setTimeout(displayVersion, 1500);
 
       (function initPWAInstall() {
         const installBanner = document.getElementById('installBanner');

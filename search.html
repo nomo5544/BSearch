@@ -12,6 +12,8 @@
     <link rel="manifest" href="app.webmanifest.json" crossorigin="use-credentials">
     <link rel="icon" type="image/png" sizes="192x192" href="icon192.png">
     <link rel="apple-touch-icon" href="icon192.png">
+    <link rel="prefetch" href="index.html">
+    <link rel="prefetch" href="reader.js">
     <script src="state-store.js"></script>
     <script>
       window.__deferredInstallPrompt = null;
@@ -30,8 +32,13 @@
             --btn-bg: #ececec;
         }
 
+        @view-transition {
+            navigation: auto;
+        }
+
         html {
             background-color: var(--bg-color);
+            touch-action: manipulation;
         }
 
         body {
@@ -43,6 +50,11 @@
             font-family: 'Georgia', 'Times New Roman', serif;
             background-color: transparent;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button, a, input, select, label, .btn-ui, .lang-button, .toggle-label, .nav-grid-btn, .ref {
+            touch-action: manipulation;
         }
 
         body::after {
@@ -98,6 +110,7 @@
             justify-content: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             height: 57px;
+            view-transition-name: app-header;
         }
 
         .top-bar {
@@ -251,6 +264,35 @@
             padding: 0 20px;
             box-sizing: border-box;
             margin: 0 auto;
+            view-transition-name: app-content;
+        }
+
+        @keyframes pageContentEnter {
+            from { opacity: 0.25; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-content-enter {
+            animation: pageContentEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        ::view-transition-old(app-content) {
+            animation: 0.16s ease-out both pageFadeOut;
+        }
+        ::view-transition-new(app-content) {
+            animation: 0.2s cubic-bezier(0.22, 1, 0.36, 1) both pageFadeIn;
+        }
+        @keyframes pageFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; transform: translateY(-4px); }
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .page-content-enter { animation: none !important; }
+            ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+                animation: none !important;
+            }
         }
 
         h1 {
@@ -665,6 +707,19 @@
         <h1></h1>
         <div id="results"></div>
     </div>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem('bsTransition') === 'to-search') {
+            sessionStorage.removeItem('bsTransition');
+            if (!('onpagereveal' in window)) {
+              var mc = document.querySelector('.main-container');
+              if (mc) mc.classList.add('page-content-enter');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <div id="searchRangeModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
         <div class="nav-modal">
@@ -681,12 +736,14 @@
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-                .then((reg) => reg.update().catch(() => {}))
+                .then((reg) => setTimeout(() => reg.update().catch(() => {}), 1500))
                 .catch(err => console.log(err));
             navigator.serviceWorker.ready
                 .then((reg) => {
                     if (reg.active && navigator.onLine !== false) {
-                        reg.active.postMessage({ action: 'ensureOfflineCache' });
+                        setTimeout(() => {
+                            reg.active.postMessage({ action: 'ensureOfflineCache' });
+                        }, 2000);
                     }
                 })
                 .catch(() => {});
