@@ -1400,10 +1400,12 @@
         };
     }
 
-    if (resultsDiv) {
-        const savedSize = localStorage.getItem('readerFontSize') || localStorage.getItem('searchFontSize') || '19';
-        resultsDiv.style.fontSize = savedSize + 'px';
+    function syncSearchFontSize() {
+        if (!resultsDiv) return;
+        const savedSize = localStorage.getItem('readerFontSize') || localStorage.getItem('searchFontSize');
+        resultsDiv.style.fontSize = savedSize ? (savedSize + 'px') : '';
     }
+    syncSearchFontSize();
 
     if (copyRefsBtn) {
         let copyFeedbackTimer = null;
@@ -1469,8 +1471,7 @@
             const keys = new Set(res.changedKeys || []);
 
             if (keys.has('readerFontSize') && resultsDiv) {
-                const restoredSize = localStorage.getItem('readerFontSize') || '19';
-                resultsDiv.style.fontSize = restoredSize + 'px';
+                syncSearchFontSize();
             }
             if (keys.has('searchRangeBooks')) {
                 selectedRangeBooks = loadSelectedRange();
