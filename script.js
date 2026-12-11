@@ -937,7 +937,6 @@
         el.classList.add('clicked');
         saveScrollPosition(false);
         flushSaveState();
-        try { sessionStorage.setItem('bsTransition', 'to-reader'); } catch (e) {}
         window.location.href = `index.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
     }
 
@@ -1335,7 +1334,6 @@
                 saveScrollPosition(false);
             }
             flushSaveState();
-            try { sessionStorage.setItem('bsTransition', 'to-reader'); } catch (e) {}
             window.location.href = 'index.html';
         };
     }
@@ -1382,7 +1380,6 @@
                         if (match[4]) r += `-${match[4]}`;
                         saveScrollPosition(false);
                         flushSaveState();
-                        try { sessionStorage.setItem('bsTransition', 'to-reader'); } catch (e) {}
                         window.location.href = `index.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`;
                         return;
                     }

@@ -2150,7 +2150,6 @@ if (parallelBtn) {
 if (searchBackBtn) {
     searchBackBtn.onclick = () => {
         saveCurrentScroll(true);
-        try { sessionStorage.setItem('bsTransition', 'to-search'); } catch (e) {}
         window.location.href = 'search.html';
     };
 }
