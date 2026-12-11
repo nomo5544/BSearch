@@ -61,7 +61,7 @@ const LANG_CONFIG = {
         planShortNamePh: 'Напр. НЗ 90',
         planFullNameLabel: 'Повна назва плану',
         planFullNamePh: 'Напр. Новий Завіт за 90 днів',
-        planDaysLabel: 'Дні',
+        planDaysInlineLabel: 'Вибери потрібну кількість днів',
         planAnnualBtn: 'Річний план',
         planStartDateBtn: 'Дата початку',
         planNoDateBtn: 'Без дати',
@@ -164,7 +164,7 @@ const LANG_CONFIG = {
         planShortNamePh: 'Напр. НЗ 90',
         planFullNameLabel: 'Полное название плана',
         planFullNamePh: 'Напр. Новый Завет за 90 дней',
-        planDaysLabel: 'Дни',
+        planDaysInlineLabel: 'Выбери нужное количество дней',
         planAnnualBtn: 'Годовой план',
         planStartDateBtn: 'Дата начала',
         planNoDateBtn: 'Без даты',
@@ -267,7 +267,7 @@ const LANG_CONFIG = {
         planShortNamePh: 'e.g. NT 90',
         planFullNameLabel: 'Full plan name',
         planFullNamePh: 'e.g. New Testament in 90 days',
-        planDaysLabel: 'Days',
+        planDaysInlineLabel: 'Choose the number of days',
         planAnnualBtn: 'Yearly plan',
         planStartDateBtn: 'Start date',
         planNoDateBtn: 'No date',
@@ -370,7 +370,7 @@ const LANG_CONFIG = {
         planShortNamePh: 'Ej. NT 90',
         planFullNameLabel: 'Nombre completo del plan',
         planFullNamePh: 'Ej. Nuevo Testamento en 90 días',
-        planDaysLabel: 'Días',
+        planDaysInlineLabel: 'Elige la cantidad de días',
         planAnnualBtn: 'Plan anual',
         planStartDateBtn: 'Fecha de inicio',
         planNoDateBtn: 'Sin fecha',
@@ -473,7 +473,7 @@ const LANG_CONFIG = {
         planShortNamePh: 'Np. NT 90',
         planFullNameLabel: 'Pełna nazwa planu',
         planFullNamePh: 'Np. Nowy Testament w 90 dni',
-        planDaysLabel: 'Dni',
+        planDaysInlineLabel: 'Wybierz liczbę dni',
         planAnnualBtn: 'Plan roczny',
         planStartDateBtn: 'Data rozpoczęcia',
         planNoDateBtn: 'Bez daty',
@@ -816,7 +816,7 @@ const planAnnualBtn = document.getElementById('planAnnualBtn');
 const planStartDateBtn = document.getElementById('planStartDateBtn');
 const planStartDateInput = document.getElementById('planStartDateInput');
 const planNoDateBtn = document.getElementById('planNoDateBtn');
-const planDaysLabel = document.getElementById('planDaysLabel');
+const planDaysInlineLabel = document.getElementById('planDaysInlineLabel');
 const planDaysInput = document.getElementById('planDaysInput');
 const planFullNameLabel = document.getElementById('planFullNameLabel');
 const planFullNameInput = document.getElementById('planFullNameInput');
@@ -1041,7 +1041,7 @@ function applyReaderUILanguage(uiCode) {
     if (planAnnualBtn) planAnnualBtn.innerText = uiCfg.planAnnualBtn;
     if (planNoDateBtn) planNoDateBtn.innerText = uiCfg.planNoDateBtn;
     if (planStartDateInput) planStartDateInput.setAttribute('aria-label', uiCfg.planStartDateBtn);
-    if (planDaysLabel) planDaysLabel.innerText = uiCfg.planDaysLabel;
+    if (planDaysInlineLabel) planDaysInlineLabel.innerText = uiCfg.planDaysInlineLabel;
     syncAnnualBtnState();
     syncCreatePlanDateUI();
     if (planTrack1Label) planTrack1Label.innerText = uiCfg.planTrack1Label;

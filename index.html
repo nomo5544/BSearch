@@ -573,18 +573,17 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 10px 12px;
-            background: var(--header-bg);
-            border-bottom: 1px solid var(--border-color);
+            padding: 14px 16px 8px;
+            background: transparent;
+            border-bottom: none;
             flex-shrink: 0;
         }
 
         .nav-modal-icon-btn {
-            width: 36px;
-            height: 36px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            background: var(--btn-bg);
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
             font-size: 18px;
             line-height: 1;
             display: inline-flex;
@@ -592,14 +591,14 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            color: #1a1a1a;
+            color: #666;
             padding: 0;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            transition: color 0.15s ease;
         }
 
         .nav-modal-icon-btn:hover {
-            background-color: #e2e2e2;
-            border-color: #b8b8b8;
+            background-color: transparent;
+            color: #1a1a1a;
         }
 
         .nav-modal-icon-btn.hidden {
@@ -672,8 +671,11 @@
         }
 
         .nav-books-grid .nav-grid-btn {
-            min-height: 44px;
+            height: 34px;
+            min-height: 34px;
+            padding: 2px 4px;
             font-size: 19px;
+            line-height: 1;
         }
 
         .nav-grid-btn:hover {
@@ -797,36 +799,35 @@
             -webkit-overflow-scrolling: touch;
             overscroll-behavior: contain;
         }
-        .about-desc-block {
-            padding: 10px 12px;
+        .about-desc-block,
+        .about-plan-block {
+            padding: 11px 13px;
             border: 1px solid #d4e3f5;
             border-radius: 10px;
             background: #f5f9ff;
-        }
-        .about-desc-text {
-            font-size: 14px;
-            line-height: 1.48;
-            white-space: pre-line;
-            color: #1a1a1a;
         }
         .about-plan-block {
             margin-top: 10px;
-            padding: 10px 12px;
-            border: 1px solid #d4e3f5;
-            border-radius: 10px;
-            background: #f5f9ff;
         }
         .about-plan-title {
             font-size: 14px;
             font-weight: 600;
             color: #187bcd;
-            margin-bottom: 5px;
+            margin-bottom: 7px;
         }
+        .about-desc-text,
         .about-plan-text {
-            font-size: 13.5px;
-            line-height: 1.45;
-            white-space: pre-line;
+            font-size: 14px;
+            line-height: 1.48;
             color: #1a1a1a;
+        }
+        .about-desc-text p,
+        .about-plan-text p {
+            margin: 0 0 8px;
+        }
+        .about-desc-text p:last-child,
+        .about-plan-text p:last-child {
+            margin-bottom: 0;
         }
         .about-author-text {
             margin-top: 10px;
@@ -1309,20 +1310,21 @@
         }
         .plan-options-row {
             display: flex;
-            align-items: flex-end;
-            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
             margin-bottom: 10px;
         }
         .plan-opt-btn {
             height: 36px;
             min-height: 36px;
-            padding: 0 9px;
+            padding: 0 8px;
             border: 1px solid #ccc;
             border-radius: 8px;
             background: var(--btn-bg);
             color: #1a1a1a;
             font-family: Arial, sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
             line-height: 1;
             display: inline-flex;
@@ -1330,11 +1332,8 @@
             justify-content: center;
             cursor: pointer;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
             box-sizing: border-box;
-            flex: 1 1 0;
-            min-width: 0;
+            flex: 0 0 auto;
         }
         .plan-opt-btn:hover {
             background: #e2e2e2;
@@ -1347,12 +1346,8 @@
         }
         .plan-date-btn-wrap {
             position: relative;
-            flex: 1 1 0;
-            min-width: 0;
-            display: flex;
-        }
-        .plan-date-btn-wrap .plan-opt-btn {
-            width: 100%;
+            flex: 0 0 auto;
+            display: inline-flex;
         }
         .plan-date-native {
             position: absolute;
@@ -1364,14 +1359,22 @@
             margin: 0;
             border: 0;
         }
-        .plan-days-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+        .plan-days-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
             flex: 0 0 auto;
         }
+        .plan-days-inline-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
         #planDaysInput {
-            width: 58px;
+            width: 54px;
             padding: 0 6px;
             text-align: center;
             -moz-appearance: textfield;
@@ -1503,6 +1506,13 @@
             margin-top: 4px;
             min-height: 16px;
         }
+        @media (max-width: 540px) {
+            .plan-days-inline {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
         @media (max-width: 480px) {
             .plan-form-row {
                 grid-template-columns: minmax(82px, 1fr) minmax(120px, 1.85fr);
@@ -1512,7 +1522,10 @@
                 gap: 5px;
             }
             .plan-opt-btn {
-                padding: 0 6px;
+                padding: 0 7px;
+                font-size: 12.5px;
+            }
+            .plan-days-inline-label {
                 font-size: 12.5px;
             }
             #planDaysInput {
@@ -1692,8 +1705,8 @@
         @media (max-width: 600px) {
             .nav-modal-backdrop { padding: 6px; }
             .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
-            .nav-modal-header { padding: 7px 10px; }
-            .nav-modal-icon-btn { width: 32px; height: 32px; font-size: 16px; }
+            .nav-modal-header { padding: 12px 12px 6px; }
+            .nav-modal-icon-btn { width: 28px; height: 28px; font-size: 17px; }
             .nav-modal-title { font-size: 15px; }
             .nav-modal-body { padding: 8px; }
             .nav-section-label { font-size: 11px; margin: 0 0 5px; }
@@ -1701,10 +1714,11 @@
             .nav-books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
             .nav-books-grid .nav-grid-btn {
                 min-height: 0;
-                height: clamp(30px, 4.8dvh, 40px);
+                height: clamp(25px, 3.6dvh, 31px);
                 font-size: clamp(14.5px, 4.2vw, 17.5px);
+                line-height: 1;
                 letter-spacing: -0.03em;
-                padding: 2px 1px;
+                padding: 1px 1px;
                 border-radius: 6px;
                 white-space: nowrap;
                 overflow: hidden;
@@ -1855,20 +1869,21 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
         }
         html.dark-theme .nav-modal-header {
-            background: #22262e;
-            border-bottom-color: #2e333b;
+            background: transparent;
+            border-bottom: none;
         }
         html.dark-theme #openPlanModal .nav-modal-header,
         html.dark-theme #createPlanModal .nav-modal-header {
             background: transparent;
         }
         html.dark-theme .nav-modal-icon-btn {
-            border-color: #3e4550;
-            color: #e4e6eb;
+            border: none;
+            background: transparent;
+            color: #9aa3b2;
         }
         html.dark-theme .nav-modal-icon-btn:hover {
-            background-color: #30353f;
-            border-color: #4f5765;
+            background-color: transparent;
+            color: #e4e6eb;
         }
         html.dark-theme .nav-section-label {
             color: #9aa3b2;
@@ -2024,7 +2039,8 @@
         html.dark-theme .plan-divider::after {
             background: #343a44;
         }
-        html.dark-theme .plan-form-label {
+        html.dark-theme .plan-form-label,
+        html.dark-theme .plan-days-inline-label {
             color: #aeb6c2;
         }
         html.dark-theme .plan-input {
@@ -2299,8 +2315,8 @@
                         <input type="date" id="planStartDateInput" class="plan-date-native" aria-label="Дата початку">
                     </div>
                     <button type="button" id="planNoDateBtn" class="plan-opt-btn active">Без дати</button>
-                    <div class="plan-days-col">
-                        <label id="planDaysLabel" class="plan-form-label" for="planDaysInput">Дні</label>
+                    <div class="plan-days-inline">
+                        <label id="planDaysInlineLabel" class="plan-days-inline-label" for="planDaysInput">Вибери потрібну кількість днів</label>
                         <input type="number" id="planDaysInput" class="plan-input" min="1" max="1095" placeholder="90">
                     </div>
                 </div>
@@ -2398,9 +2414,9 @@
       const ABOUT_I18N = {
         ukr: {
           title: 'Про програму',
-          desc: 'Біблійний пошук — додаток для зручного пошуку слів у тексті, читання та дослідження Святого Письма різними мовами з офлайн-доступом.\n\nПошук (🔍): шукайте точні й часткові збіги слів і фраз, відкривайте біблійні посилання, обмежуйте пошук потрібними книгами та копіюйте знайдені посилання.\n\nПаралельне читання (⇄): порівнюйте два переклади одночасно — із синхронізованою прокруткою або незалежним читанням різних книг (перемикається в меню). Подвійний тап по віршу відкриває керування закладкою, а тривале натискання дозволяє поділитися віршем.',
+          desc: 'Біблійний пошук — додаток для зручного пошуку слів у тексті, читання та дослідження Святого Письма різними мовами з офлайн-доступом.\n\nПошук (🔍): шукайте точні й часткові збіги слів і фраз, відкривайте біблійні посилання, обмежуйте пошук потрібними книгами та копіюйте знайдені посилання.\n\nПаралельне читання (⇄): порівнюйте два переклади одночасно — із синхронізованою прокруткою або незалежним читанням різних книг (перемикається в меню). Подвійний тап по віршу відкриває керування закладкою, а тривале натискання дозволяє поділитися віршем.\n\nТемний режим: у меню (≡) → «Нічний режим» вмикайте тему вручну («Увімкнено» / «Вимкнено»), «Автоматично» (за часом доби) або «Як у пристрої».',
           planTitle: 'Плани читання',
-          planDesc: '• Створення плану: відкрийте меню (≡) → «План читання» → «Створити план». Вкажіть коротку й повну назву, кількість днів, оберіть книги (Старий Завіт, Новий Завіт, Псалми або окремі книги) та за потреби увімкніть паралельний список книг.\n• Користування планом: у «План читання» → «Відкрити план» виберіть готовий або власний план і натисніть «Почати план» (або «Скинути»). Після запуску в меню з’являється активна кнопка «Читати сьогодні», яка відкриває текст на сьогодні. Під закладкою з’являється вікно з діапазоном читання, а сам текст підсвічується, щоб було зручно бачити межі уривка. Коли завершите читання, натисніть на це вікно — воно приховається, а підсвічування зникне.',
+          planDesc: 'Створення плану: відкрийте меню (≡) → «План читання» → «Створити план». Завантажте готовий план із файлу (.json) або створіть вручну: вкажіть коротку й повну назву, оберіть «Річний план» (365 днів) чи введіть потрібну кількість днів, виберіть дату початку або режим «Без дати», позначте книги для читання та за потреби увімкніть «Книги для паралельного читання».\n\nКористування планом: у «План читання» → «Відкрити план» виберіть план із розділів «Загальні», «Мої плани» або «Завантажені» та натисніть «Почати план» (або «Скинути»). Кожен план можна вивантажити у форматі програми (.json) або як PDF-розклад за місяцями. Після запуску в меню активується кнопка «Читати сьогодні», а під закладкою з’являється вікно з уривком і підсвіткою віршів; натисніть на нього після прочитання, щоб приховати.',
           author: 'Автор: Олег Лозінський',
           versionLabel: 'Версія:',
           close: 'Закрити',
@@ -2409,9 +2425,9 @@
         },
         ru: {
           title: 'О программе',
-          desc: 'Библейский поиск — приложение для удобного поиска слов в тексте, чтения и изучения Писания на разных языках с офлайн-доступом.\n\nПоиск (🔍): ищите точные и частичные совпадения слов и фраз, переходите по библейским ссылкам, ограничивайте область поиска нужными книгами и копируйте ссылки.\n\nПараллельное чтение (⇄): сравнивайте два перевода одновременно — с синхронной прокруткой или независимым чтением разных книг (настраивается в меню). Двойное нажатие по стиху открывает управление закладкой, а долгое нажатие позволяет поделиться стихом.',
+          desc: 'Библейский поиск — приложение для удобного поиска слов в тексте, чтения и изучения Писания на разных языках с офлайн-доступом.\n\nПоиск (🔍): ищите точные и частичные совпадения слов и фраз, переходите по библейским ссылкам, ограничивайте область поиска нужными книгами и копируйте ссылки.\n\nПараллельное чтение (⇄): сравнивайте два перевода одновременно — с синхронной прокруткой или независимым чтением разных книг (настраивается в меню). Двойное нажатие по стиху открывает управление закладкой, а долгое нажатие позволяет поделиться стихом.\n\nТёмный режим: в меню (≡) → «Ночной режим» переключайте тему вручную («Включён» / «Выключен»), «Автоматически» (по времени суток) или «Как в устройстве».',
           planTitle: 'Планы чтения',
-          planDesc: '• Создание плана: откройте меню (≡) → «План чтения» → «Создать план». Задайте короткое и полное название, количество дней, выберите книги (Ветхий Завет, Новый Завет, Псалтирь или отдельные книги) и при желании включите параллельный список книг.\n• Использование плана: в «План чтения» → «Открыть план» выберите готовый или свой план и нажмите «Начать план» (или «Сбросить»). После запуска в меню появляется активная кнопка «Читать сегодня», которая открывает текст на сегодня. Под закладкой появляется окно с диапазоном чтения, а сам текст подсвечивается, чтобы было удобно видеть границы отрывка. Когда завершите чтение, нажмите на это окно — оно скроется, а подсветка исчезнет.',
+          planDesc: 'Создание плана: откройте меню (≡) → «План чтения» → «Создать план». Загрузите готовый план из файла (.json) или создайте вручную: укажите короткое и полное название, выберите «Годовой план» (365 дней) или введите нужное количество дней, выберите дату начала или режим «Без даты», отметьте книги и при желании включите «Книги для параллельного чтения».\n\nИспользование плана: в «План чтения» → «Открыть план» выберите план из разделов «Общие», «Мои планы» или «Загруженные» и нажмите «Начать план» (или «Сбросить»). Любой план можно выгрузить в формате приложения (.json) или как PDF-расписание по месяцам. После запуска в меню становится активной кнопка «Читать сегодня», а под закладкой появляется окно с отрывком и подсветкой стихов; нажмите на него после чтения, чтобы скрыть.',
           author: 'Автор: Олег Лозинский',
           versionLabel: 'Версия:',
           close: 'Закрыть',
@@ -2420,9 +2436,9 @@
         },
         en: {
           title: 'About',
-          desc: 'Bible Search — an app for convenient word search in text, reading, and studying Scripture across multiple languages with offline access.\n\nSearch (🔍): search exact or partial words and phrases, jump straight to Bible references, filter by selected books, and copy matched references.\n\nParallel reading (⇄): compare two translations side by side with synced scrolling or independent navigation (toggleable in Menu). Double-tap a verse to manage your bookmark, or press and hold to share a verse.',
+          desc: 'Bible Search — an app for convenient word search in text, reading, and studying Scripture across multiple languages with offline access.\n\nSearch (🔍): search exact or partial words and phrases, jump straight to Bible references, filter by selected books, and copy matched references.\n\nParallel reading (⇄): compare two translations side by side with synced scrolling or independent navigation (toggleable in Menu). Double-tap a verse to manage your bookmark, or press and hold to share a verse.\n\nDark mode: in Menu (≡) → "Night mode", switch manually ("On" / "Off"), choose "Automatic" (by time of day), or "Device setting".',
           planTitle: 'Reading Plans',
-          planDesc: '• Creating a plan: open Menu (≡) → "Reading plan" → "Create plan". Enter short and full names, number of days, select books (Old Testament, New Testament, Psalms, or individual books), and optionally enable a second parallel track.\n• Using a plan: in "Reading plan" → "Open plan", choose a preset or custom plan and tap "Start plan" (or "Reset"). After starting, an active "Read today" button appears in the menu and opens today’s text. Below the bookmark button, a window with today’s reading range appears, and the text itself is highlighted so you can easily see the passage boundaries. When you finish reading, tap this window — it will hide and the highlight will disappear.',
+          planDesc: 'Creating a plan: open Menu (≡) → "Reading plan" → "Create plan". Load a plan from a (.json) file or create one manually: enter short and full names, tap "Yearly plan" (365 days) or enter the desired number of days, pick a start date or "No date", select books to read, and optionally enable "Books for parallel reading".\n\nUsing a plan: in "Reading plan" → "Open plan", choose a plan under "General", "My Plans", or "Imported" and tap "Start plan" (or "Reset"). Any plan can be exported as app JSON or a monthly PDF schedule. Once started, "Read today" activates in the menu, and a summary box with verse highlighting appears below the bookmark; tap it when finished to hide.',
           author: 'Author: Oleh Lozinskyi',
           versionLabel: 'Version:',
           close: 'Close',
@@ -2431,9 +2447,9 @@
         },
         es: {
           title: 'Acerca de',
-          desc: 'Búsqueda Bíblica — aplicación para buscar palabras cómodamente en el texto, leer y estudiar las Escrituras en varios idiomas con acceso sin conexión.\n\nBúsqueda (🔍): busca coincidencias exactas o parciales de palabras y frases, abre citas bíblicas, filtra por libros y copia las referencias encontradas.\n\nLectura paralela (⇄): compara dos traducciones simultáneamente con desplazamiento sincronizado o lectura independiente (configurable en el menú). Toca dos veces un versículo para gestionar tu marcador o mantenlo pulsado para compartir el versículo.',
+          desc: 'Búsqueda Bíblica — aplicación para buscar palabras cómodamente en el texto, leer y estudiar las Escrituras en varios idiomas con acceso sin conexión.\n\nBúsqueda (🔍): busca coincidencias exactas o parciales de palabras y frases, abre citas bíblicas, filtra por libros y copia las referencias encontradas.\n\nLectura paralela (⇄): compara dos traducciones simultáneamente con desplazamiento sincronizado o lectura independiente (configurable en el menú). Toca dos veces un versículo para gestionar tu marcador o mantenlo pulsado para compartir el versículo.\n\nModo oscuro: en Menú (≡) → «Modo nocturno», activa o desactiva el tema manualmente, o elige «Automático» (según la hora) o «Como el dispositivo».',
           planTitle: 'Planes de lectura',
-          planDesc: '• Crear un plan: abre Menú (≡) → «Plan de lectura» → «Crear plan». Indica un nombre corto y completo, la cantidad de días, elige los libros (AT, NT, Salmos o libros individuales) y activa si deseas la lectura paralela.\n• Usar un plan: en «Plan de lectura» → «Abrir plan», elige un plan predefinido o propio y pulsa «Iniciar plan» (o «Restablecer»). Tras iniciarlo, aparece en el menú el botón activo «Leer hoy», que abre el texto para hoy. Debajo del marcador aparece una ventana con el rango de lectura y el texto se resalta para distinguir fácilmente los límites del pasaje. Al terminar de leer, toca esa ventana: se ocultará y el resaltado desaparecerá.',
+          planDesc: 'Crear un plan: abre Menú (≡) → «Plan de lectura» → «Crear plan». Carga un plan desde archivo (.json) o créalo manualmente: escribe un nombre corto y completo, elige «Plan anual» (365 días) o indica la cantidad de días, selecciona una fecha de inicio o «Sin fecha», marca los libros y, si lo deseas, activa «Libros para lectura paralela».\n\nUsar un plan: en «Plan de lectura» → «Abrir plan», elige un plan de «Generales», «Mis planes» o «Importados» y pulsa «Iniciar plan» (o «Restablecer»). Cada plan se puede exportar en JSON o en horario PDF mensual. Al iniciarlo, se activa «Leer hoy» en el menú y aparece una ventana con el pasaje resaltado; tócala al terminar para ocultarla.',
           author: 'Autor: Oleh Lozinskyi',
           versionLabel: 'Versión:',
           close: 'Cerrar',
@@ -2442,9 +2458,9 @@
         },
         pl: {
           title: 'O programie',
-          desc: 'Wyszukiwarka Biblijna — aplikacja do wygodnego wyszukiwania słów w tekście, czytania i studiowania Pisma Świętego w różnych językach z dostępem offline.\n\nWyszukiwanie (🔍): szukaj dokładnych i częściowych dopasowań słów oraz fraz, otwieraj odnośniki biblijne, zawężaj zakres do wybranych ksiąg i kopiuj wyniki.\n\nCzytanie równoległe (⇄): porównuj dwa tłumaczenia jednocześnie z synchronizacją przewijania lub niezależnym czytaniem (opcja w menu). Podwójne dotknięcie wersetu otwiera zakładkę, a dłuższe przytrzymanie pozwala udostępnić werset.',
+          desc: 'Wyszukiwarka Biblijna — aplikacja do wygodnego wyszukiwania słów w tekście, czytania i studiowania Pisma Świętego w różnych językach z dostępem offline.\n\nWyszukiwanie (🔍): szukaj dokładnych i częściowych dopasowań słów oraz fraz, otwieraj odnośniki biblijne, zawężaj zakres do wybranych ksiąg i kopiuj wyniki.\n\nCzytanie równoległe (⇄): porównuj dwa tłumaczenia jednocześnie z synchronizacją przewijania lub niezależnym czytaniem (opcja w menu). Podwójne dotknięcie wersetu otwiera zakładkę, a dłuższe przytrzymanie pozwala udostępnić werset.\n\nTryb ciemny: w Menu (≡) → «Tryb nocny» przełączaj motyw ręcznie («Włączony» / «Wyłączony»), «Automatycznie» (według pory dnia) lub «Jak w urządzeniu».',
           planTitle: 'Plany czytania',
-          planDesc: '• Tworzenie planu: otwórz Menu (≡) → «Plan czytania» → «Utwórz plan». Wpisz krótką i pełną nazwę, liczbę dni, wybierz księgi (Stary Testament, Nowy Testament, Psalmy lub wybrane księgi) oraz opcjonalnie włącz czytanie równoległe.\n• Korzystanie z planu: w «Plan czytania» → «Otwórz plan» wybierz gotowy lub własny plan i kliknij «Rozpocznij plan» (lub «Resetuj»). Po uruchomieniu w menu pojawia się aktywny przycisk «Czytaj dzisiaj», który otwiera tekst na dziś. Pod zakładką wyświetla się okno z zakresem czytania, a sam tekst jest podświetlony, aby łatwo było widać granice fragmentu. Gdy skończysz czytać, dotknij tego okna — schowa się, a podświetlenie zniknie.',
+          planDesc: 'Tworzenie planu: otwórz Menu (≡) → «Plan czytania» → «Utwórz plan». Wczytaj plan z pliku (.json) lub utwórz ręcznie: wpisz krótką i pełną nazwę, wybierz «Plan roczny» (365 dni) albo podaj liczbę dni, ustaw datę rozpoczęcia lub «Bez daty», zaznacz księgi i opcjonalnie włącz «Księgi do czytania równoległego».\n\nKorzystanie z planu: w «Plan czytania» → «Otwórz plan» wybierz plan z sekcji «Ogólne», «Moje plany» lub «Wczytane» i kliknij «Rozpocznij plan» (lub «Resetuj»). Każdy plan można wyeksportować jako JSON lub miesięczny harmonogram PDF. Po uruchomieniu w menu aktywuje się «Czytaj dzisiaj», a pod zakładką pojawia się okno z zakresem i podświetleniem wersetów; dotknij je po przeczytaniu, aby ukryć.',
           author: 'Autor: Oleh Lozinskyi',
           versionLabel: 'Wersja:',
           close: 'Zamknij',
@@ -2457,6 +2473,18 @@
         const l = window.currentUILang || localStorage.getItem('uiLang') || 'ukr';
         if (l === 'rus') return 'ru';
         return ABOUT_I18N[l] ? l : 'ukr';
+      }
+
+      function renderAboutParagraphs(container, text) {
+        if (!container) return;
+        container.textContent = '';
+        String(text || '').split(/\n\s*\n/).forEach((block) => {
+          const trimmed = block.trim();
+          if (!trimmed) return;
+          const p = document.createElement('p');
+          p.textContent = trimmed;
+          container.appendChild(p);
+        });
       }
 
       (function initAboutModal() {
@@ -2475,9 +2503,9 @@
           const t = ABOUT_I18N[langCode] || ABOUT_I18N.ukr;
           const ver = window.__appVersionText || '...';
           if (aboutTitle) aboutTitle.innerText = t.title;
-          if (aboutDesc) aboutDesc.innerText = t.desc;
+          renderAboutParagraphs(aboutDesc, t.desc);
           if (aboutPlanTitle) aboutPlanTitle.innerText = t.planTitle;
-          if (aboutPlanDesc) aboutPlanDesc.innerText = t.planDesc;
+          renderAboutParagraphs(aboutPlanDesc, t.planDesc);
           if (aboutAuthor) aboutAuthor.innerText = t.author;
           if (aboutVersion) aboutVersion.innerHTML = `${t.versionLabel} <span id="aboutVersionVal">${ver}</span>`;
           if (closeBtn) {

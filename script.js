@@ -823,20 +823,14 @@
 
         rangeModalBody.innerHTML = '';
 
-        const buildSectionRow = (labelText, startIdx, endIdx, extraClass) => {
-            const row = document.createElement('div');
-            row.className = extraClass ? `nav-section-row ${extraClass}` : 'nav-section-row';
-
-            const label = document.createElement('div');
-            label.className = 'nav-section-label';
-            label.innerText = labelText;
-
+        const buildTestamentBtn = (labelText, startIdx, endIdx) => {
             const allSelected = areRangeIndicesAllSelected(startIdx, endIdx);
-            const toggleBtn = document.createElement('button');
-            toggleBtn.type = 'button';
-            toggleBtn.className = 'nav-range-toggle-btn';
-            toggleBtn.innerText = allSelected ? uiCfg.noneBtn : uiCfg.allBtn;
-            toggleBtn.onclick = () => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = allSelected ? 'nav-grid-btn nav-testament-btn active' : 'nav-grid-btn nav-testament-btn';
+            btn.innerText = labelText;
+            btn.title = labelText;
+            btn.onclick = () => {
                 if (areRangeIndicesAllSelected(startIdx, endIdx)) {
                     for (let i = startIdx; i < endIdx; i++) {
                         selectedRangeBooks.delete(i);
@@ -848,15 +842,15 @@
                 }
                 onRangeChanged();
             };
-
-            row.appendChild(label);
-            row.appendChild(toggleBtn);
-            return row;
+            return btn;
         };
 
-        const buildBooksGrid = (startIdx, endIdx) => {
+        const buildBooksGrid = (startIdx, endIdx, testamentLabel) => {
             const grid = document.createElement('div');
             grid.className = 'nav-books-grid';
+            if (testamentLabel) {
+                grid.appendChild(buildTestamentBtn(testamentLabel, startIdx, endIdx));
+            }
             for (let i = startIdx; i < endIdx; i++) {
                 const uiBookName = BOOKS[i][uiLang] || BOOKS[i].ukr;
                 const abbr = (BOOK_ABBR[i] && BOOK_ABBR[i][uiLang]) || uiBookName;
@@ -878,11 +872,8 @@
             return grid;
         };
 
-        rangeModalBody.appendChild(buildSectionRow(uiCfg.allBibleLabel, 0, BOOKS.length, 'all-bible-row'));
-        rangeModalBody.appendChild(buildSectionRow(uiCfg.otLabel, 0, OT_COUNT, ''));
-        rangeModalBody.appendChild(buildBooksGrid(0, OT_COUNT));
-        rangeModalBody.appendChild(buildSectionRow(uiCfg.ntLabel, OT_COUNT, BOOKS.length, 'nt-row'));
-        rangeModalBody.appendChild(buildBooksGrid(OT_COUNT, BOOKS.length));
+        rangeModalBody.appendChild(buildBooksGrid(0, OT_COUNT, uiCfg.otLabel));
+        rangeModalBody.appendChild(buildBooksGrid(OT_COUNT, BOOKS.length, uiCfg.ntLabel));
     }
 
     function openRangeModal() {

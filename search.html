@@ -323,17 +323,16 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 10px 12px;
-            background: var(--header-bg);
-            border-bottom: 1px solid var(--border-color);
+            padding: 14px 16px 8px;
+            background: transparent;
+            border-bottom: none;
             flex-shrink: 0;
         }
         .nav-modal-icon-btn {
-            width: 36px;
-            height: 36px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            background: var(--btn-bg);
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
             font-size: 18px;
             line-height: 1;
             display: inline-flex;
@@ -341,13 +340,12 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            color: #1a1a1a;
+            color: #666;
             padding: 0;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            transition: color 0.15s ease;
         }
         .nav-modal-icon-btn:hover {
-            background-color: #e2e2e2;
-            border-color: #b8b8b8;
+            color: #1a1a1a;
         }
         .nav-modal-title {
             flex: 1;
@@ -364,54 +362,26 @@
             -webkit-overflow-scrolling: touch;
             overscroll-behavior: contain;
         }
-        .nav-section-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin: 2px 0 8px;
-        }
-        .nav-section-row.nt-row {
-            margin-top: 14px;
-        }
-        .nav-section-row.all-bible-row {
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #ececec;
-        }
         .nav-section-label {
             font-size: 12px;
             font-weight: 600;
             color: #666;
             text-transform: uppercase;
             letter-spacing: 0.03em;
-        }
-        .nav-range-toggle-btn {
-            min-height: 30px;
-            padding: 4px 12px;
-            border: 1px solid #d4d4d4;
-            border-radius: 6px;
-            background: #f5f5f5;
-            color: #1a1a1a;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.12s ease, border-color 0.12s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .nav-range-toggle-btn:hover {
-            background: #e2e2e2;
-            border-color: #b8b8b8;
+            margin: 10px 0 6px;
         }
         .nav-books-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
             gap: 6px;
         }
+        .nav-books-grid + .nav-books-grid {
+            margin-top: 12px;
+        }
         .nav-grid-btn {
-            min-height: 44px;
-            padding: 6px 4px;
+            height: 34px;
+            min-height: 34px;
+            padding: 2px 4px;
             border: 1px solid #d4d4d4;
             border-radius: 8px;
             background: #f5f5f5;
@@ -419,6 +389,7 @@
             font-family: Arial, sans-serif;
             font-size: 19px;
             font-weight: 400;
+            line-height: 1;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -427,6 +398,18 @@
             box-sizing: border-box;
             transition: background-color 0.12s ease, border-color 0.12s ease;
             -webkit-tap-highlight-color: transparent;
+        }
+        .nav-books-grid .nav-testament-btn {
+            grid-column: span 2;
+            font-size: 17px;
+            font-weight: 500;
+            padding: 2px 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        html[lang="es"] .nav-books-grid .nav-testament-btn {
+            font-size: 15.5px;
         }
         .nav-grid-btn:hover {
             background: #e2e2e2;
@@ -451,25 +434,33 @@
         @media (max-width: 600px) {
             .nav-modal-backdrop { padding: 6px; }
             .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
-            .nav-modal-header { padding: 7px 10px; }
-            .nav-modal-icon-btn { width: 32px; height: 32px; font-size: 16px; }
+            .nav-modal-header { padding: 12px 12px 6px; }
+            .nav-modal-icon-btn { width: 28px; height: 28px; font-size: 17px; }
             .nav-modal-title { font-size: 15px; }
             .nav-modal-body { padding: 8px; }
-            .nav-section-row { margin: 0 0 6px; }
-            .nav-section-row.nt-row { margin-top: 8px; }
-            .nav-section-row.all-bible-row { margin-bottom: 8px; padding-bottom: 6px; }
-            .nav-section-label { font-size: 11px; }
-            .nav-range-toggle-btn { min-height: 26px; padding: 3px 10px; font-size: 12px; }
+            .nav-section-label { font-size: 11px; margin: 7px 0 5px; }
             .nav-books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+            .nav-books-grid + .nav-books-grid { margin-top: 8px; }
             .nav-books-grid .nav-grid-btn {
                 min-height: 0;
-                height: clamp(30px, 4.8dvh, 40px);
+                height: clamp(25px, 3.6dvh, 31px);
                 font-size: clamp(14.5px, 4.2vw, 17.5px);
+                line-height: 1;
                 letter-spacing: -0.03em;
-                padding: 2px 1px;
+                padding: 1px 1px;
                 border-radius: 6px;
                 white-space: nowrap;
                 overflow: hidden;
+            }
+            .nav-books-grid .nav-testament-btn {
+                font-size: clamp(13px, 3.7vw, 15.5px);
+                font-weight: 500;
+                letter-spacing: -0.03em;
+                padding: 1px 2px;
+                text-overflow: ellipsis;
+            }
+            html[lang="es"] .nav-books-grid .nav-testament-btn {
+                font-size: clamp(10.5px, 2.8vw, 13px);
             }
         }
 
@@ -589,30 +580,26 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
         }
         html.dark-theme .nav-modal-header {
-            background: #22262e;
-            border-bottom-color: #2e333b;
+            background: transparent;
+            border-bottom: none;
         }
         html.dark-theme .nav-modal-icon-btn {
-            border-color: #3e4550;
-            color: #e4e6eb;
+            border: none;
+            background: transparent;
+            color: #9aa3b2;
         }
         html.dark-theme .nav-modal-icon-btn:hover {
-            background-color: #30353f;
-            border-color: #4f5765;
-        }
-        html.dark-theme .nav-section-row.all-bible-row {
-            border-bottom-color: #2e333b;
+            background-color: transparent;
+            color: #e4e6eb;
         }
         html.dark-theme .nav-section-label {
             color: #9aa3b2;
         }
-        html.dark-theme .nav-range-toggle-btn,
         html.dark-theme .nav-grid-btn {
             background: #252930;
             border-color: #383e48;
             color: #e4e6eb;
         }
-        html.dark-theme .nav-range-toggle-btn:hover,
         html.dark-theme .nav-grid-btn:hover {
             background: #313742;
             border-color: #4b5362;
@@ -682,6 +669,7 @@
     <div id="searchRangeModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
         <div class="nav-modal">
             <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
                 <div id="rangeModalTitle" class="nav-modal-title">Діапазон пошуку</div>
                 <button type="button" id="rangeCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
             </div>
