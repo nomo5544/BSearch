@@ -32,6 +32,7 @@
             allBibleLabel: 'Уся Біблія',
             otLabel: 'Старий Завіт',
             ntLabel: 'Новий Завіт',
+            testamentTitle: 'Вибрати всі книги завіту',
             allBtn: 'Всі',
             noneBtn: 'Жодної',
             closeLabel: 'Закрити',
@@ -54,6 +55,7 @@
             allBibleLabel: 'Вся Библия',
             otLabel: 'Ветхий Завет',
             ntLabel: 'Новый Завет',
+            testamentTitle: 'Выбрать все книги завета',
             allBtn: 'Все',
             noneBtn: 'Ни одной',
             closeLabel: 'Закрыть',
@@ -76,6 +78,7 @@
             allBibleLabel: 'Whole Bible',
             otLabel: 'Old Testament',
             ntLabel: 'New Testament',
+            testamentTitle: 'Select all books of the testament',
             allBtn: 'All',
             noneBtn: 'None',
             closeLabel: 'Close',
@@ -98,6 +101,7 @@
             allBibleLabel: 'Toda la Biblia',
             otLabel: 'Antiguo Testamento',
             ntLabel: 'Nuevo Testamento',
+            testamentTitle: 'Seleccionar todos los libros del testamento',
             allBtn: 'Todos',
             noneBtn: 'Ninguno',
             closeLabel: 'Cerrar',
@@ -120,6 +124,7 @@
             allBibleLabel: 'Cała Biblia',
             otLabel: 'Stary Testament',
             ntLabel: 'Nowy Testament',
+            testamentTitle: 'Wybierz wszystkie księgi testamentu',
             allBtn: 'Wszystkie',
             noneBtn: 'Żadnej',
             closeLabel: 'Zamknij',
@@ -829,7 +834,7 @@
             btn.type = 'button';
             btn.className = allSelected ? 'nav-grid-btn nav-testament-btn active' : 'nav-grid-btn nav-testament-btn';
             btn.innerText = labelText;
-            btn.title = labelText;
+            btn.title = uiCfg.testamentTitle || labelText;
             btn.onclick = () => {
                 if (areRangeIndicesAllSelected(startIdx, endIdx)) {
                     for (let i = startIdx; i < endIdx; i++) {

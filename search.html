@@ -193,7 +193,7 @@
         .lang-menu {
             position: absolute;
             top: calc(100% + 6px);
-            left: 0;
+            right: 0;
             width: max-content;
             background: #ffffff;
             border: 1px solid #ccc;
@@ -676,11 +676,17 @@
                 <span class="toggle-label" title="Точний пошук">📚</span>
             </label>
 
+            <button type="button" id="openReaderBtn" class="btn-ui" title="Перейти до текстів Біблії" aria-label="Перейти до текстів Біблії">📖</button>
+
             <button type="button" id="rangeBtn" class="btn-ui" title="Діапазон пошуку" aria-label="Діапазон пошуку" aria-haspopup="dialog" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M4 6H20M6 12H18M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
             </button>
+
+            <div id="resultCount" class="btn-ui" title="Очистити результати пошуку">0</div>
+
+            <input type="text" id="searchInput" placeholder="Введи слово чи посилання..." autocomplete="off" autofocus>
 
             <div class="lang-dropdown">
                 <button type="button" id="langToggle" class="lang-button" title="Змінити мову пошуку" aria-haspopup="true" aria-expanded="false">UA</button>
@@ -692,12 +698,6 @@
                     <button type="button" class="lang-option" data-lang="pl" role="menuitem">Polski</button>
                 </div>
             </div>
-
-            <div id="resultCount" class="btn-ui" title="Очистити результати пошуку">0</div>
-
-            <input type="text" id="searchInput" placeholder="Введи слово чи посилання..." autocomplete="off" autofocus>
-
-            <button type="button" id="openReaderBtn" class="btn-ui" title="Перейти до текстів Біблії" aria-label="Перейти до текстів Біблії">📖</button>
 
             <button type="button" id="copyRefsBtn" class="btn-ui" title="Копіювати посилання до всіх знайдених віршів" aria-label="Копіювати посилання до всіх знайдених віршів">📝</button>
         </div>
