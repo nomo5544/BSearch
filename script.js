@@ -190,17 +190,22 @@
         requestAnimationFrame(() => window.scrollTo(0, scrollY));
     }
 
+    function resetSearchAndFocus() {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = null;
+        if (searchInput) searchInput.value = '';
+        if (resultsDiv) resultsDiv.textContent = '';
+        window.updateCounterUI(0);
+        document.body.classList.remove('has-results');
+        clearSavedSearch();
+        if (window.scrollY > 0) window.scrollTo(0, 0);
+        if (searchInput) searchInput.focus();
+    }
+
     if (countDisplay) {
         countDisplay.onclick = () => {
             if (parseInt(countDisplay.textContent, 10) > 0) {
-                clearTimeout(searchDebounceTimer);
-                searchDebounceTimer = null;
-                searchInput.value = '';
-                resultsDiv.textContent = '';
-                window.updateCounterUI(0);
-                document.body.classList.remove('has-results');
-                clearSavedSearch();
-                searchInput.focus();
+                resetSearchAndFocus();
             }
         };
     }
@@ -1348,8 +1353,14 @@
         if (e.key === 'Escape') {
             if (isRangeModalOpen()) {
                 closeRangeModal();
+                return;
             }
-            closeLangMenu();
+            if (langMenu && langMenu.classList.contains('open')) {
+                closeLangMenu();
+                return;
+            }
+            e.preventDefault();
+            resetSearchAndFocus();
         }
     });
 

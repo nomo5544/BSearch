@@ -2428,6 +2428,10 @@ if (prevBtn) prevBtn.onclick = () => navigate(-1);
 if (nextBtn) nextBtn.onclick = () => navigate(1);
 
 document.addEventListener('keydown', (e) => {
+    const aboutModalEl = document.getElementById('aboutModal');
+    const installGuideModalEl = document.getElementById('installGuideModal');
+    if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
+    if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
     if (isDeletePlanModalOpen()) {
         if (e.key === 'Escape') closeDeletePlanModal();
         return;
@@ -2457,7 +2461,18 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'ArrowRight') {
         navigate(1);
     } else if (e.key === 'Escape') {
-        closeAllMenus();
+        const hasOpenMenu = Boolean(
+            (appMenu && appMenu.classList.contains('open')) ||
+            (langMenu && langMenu.classList.contains('open')) ||
+            (lang2Menu && lang2Menu.classList.contains('open'))
+        );
+        if (hasOpenMenu) {
+            closeAllMenus();
+            return;
+        }
+        e.preventDefault();
+        saveCurrentScroll(true);
+        window.location.href = 'search.html';
     }
 });
 
