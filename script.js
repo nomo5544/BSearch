@@ -167,6 +167,12 @@
     }
 
     function saveScrollPosition(flushAll) {
+        if (window.AppStateStore && !window.AppStateStore.isHydrated() && (!resultsDiv || resultsDiv.innerHTML === '')) {
+            return;
+        }
+        if (resultsDiv && resultsDiv.style.visibility === 'hidden') {
+            return;
+        }
         const y = Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
         localStorage.setItem('lastSearchScroll', String(y));
         if (window.AppStateStore) {
@@ -941,8 +947,8 @@
         }
         el.classList.add('clicked');
         saveScrollPosition(false);
-        flushSaveState();
-        window.location.href = `index.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
+        const targetUrl = `index.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
+        flushSaveStateAndNavigate(targetUrl);
     }
 
     function renderDirectResult(ref, text) {
@@ -1117,6 +1123,30 @@
             saveState();
         } else if (window.AppStateStore) {
             window.AppStateStore.persistNow();
+        }
+    }
+
+    function flushSaveStateAndNavigate(url) {
+        if (saveStateTimer) {
+            clearTimeout(saveStateTimer);
+            saveStateTimer = null;
+        }
+        if (searchInput && searchInput.value.trim().length >= 2) {
+            try {
+                localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
+            } catch (e) {
+                localStorage.removeItem('lastSearchResults');
+            }
+            localStorage.setItem('lastSearchQuery', searchInput.value);
+            localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
+            localStorage.setItem('lastSearchLang', window.currentLang);
+            localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+        }
+        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
+            window.AppStateStore.flushAndNavigate(url);
+        } else {
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            window.location.href = url;
         }
     }
 
@@ -1338,8 +1368,7 @@
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
-            flushSaveState();
-            window.location.href = 'index.html';
+            flushSaveStateAndNavigate('index.html');
         };
     }
 
@@ -1390,8 +1419,7 @@
                         let r = `${book} ${match[2]}:${match[3] || '1'}`;
                         if (match[4]) r += `-${match[4]}`;
                         saveScrollPosition(false);
-                        flushSaveState();
-                        window.location.href = `index.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`;
+                        flushSaveStateAndNavigate(`index.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`);
                         return;
                     }
                 }
@@ -1444,6 +1472,9 @@
     }, { passive: true });
 
     const flushSearchOnLifecycle = () => {
+        if (window.AppStateStore && !window.AppStateStore.isHydrated() && (!resultsDiv || resultsDiv.innerHTML === '')) {
+            return;
+        }
         if (resultsDiv && resultsDiv.innerHTML !== '') {
             saveScrollPosition(false);
         }
@@ -1519,6 +1550,11 @@
             } else if (keys.has('lastSearchScroll') && resultsDiv && resultsDiv.innerHTML !== '') {
                 const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
                 if (savedScroll > 0) restoreScrollPosition(savedScroll);
+            } else if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
+                const restoredLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);
+                if (restoredLang !== window.currentLang) {
+                    window.loadLanguage(restoredLang);
+                }
             }
         });
     }

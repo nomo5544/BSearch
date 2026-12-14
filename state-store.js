@@ -1,14 +1,19 @@
-// Багаторівневе тривале збереження стану застосунку (localStorage + Cookie + IndexedDB + CacheStorage + Persistent Storage)
+// Багаторівневе тривале збереження стану застосунку
+// (localStorage + Cookie + IndexedDB + CacheStorage + OPFS + Persistent Storage)
 (function (global) {
     'use strict';
 
+    const STORE_VERSION = 2;
     const COOKIE_NAME = 'bs_state';
+    const META_KEY = 'bsStateMeta';
+    const UPDATED_AT_KEY = 'bsStateUpdatedAt';
     const IDB_NAME = 'bible-searcher-state';
     const IDB_VERSION = 1;
     const IDB_STORE = 'kv';
     const IDB_KEY = 'app_state';
     const CACHE_BUCKET = 'bible-searcher-user-state';
     const CACHE_STATE_URL = '/__bible_searcher_state.json';
+    const OPFS_FILE = 'bible_searcher_state.json';
 
     const SMALL_KEYS = [
         'lastBibleRef',
@@ -32,13 +37,37 @@
         'nightMode'
     ];
 
-    const ALL_KEYS = SMALL_KEYS.concat([
+    const LARGE_KEYS = [
         'lastSearchResults',
         'clickedRefs',
         'appVersionText',
         'bibleReadingPlans',
+        'activeReadingPlan',
+        'searchFontSize'
+    ];
+
+    const ALL_KEYS = SMALL_KEYS.concat(LARGE_KEYS);
+
+    const LEGACY_DELETABLE_KEYS = new Set([
+        'lastSearchResults',
+        'lastSearchQuery',
+        'lastResultCount',
+        'lastSearchLang',
+        'lastSearchExact',
+        'lastSearchScroll',
+        'bibleBookmarkRef',
+        'bibleBookmarkLang',
         'activeReadingPlan'
     ]);
+
+    const SEARCH_GROUP_KEYS = [
+        'lastSearchResults',
+        'lastSearchQuery',
+        'lastResultCount',
+        'lastSearchLang',
+        'lastSearchExact',
+        'lastSearchScroll'
+    ];
 
     function safeLSGet(key) {
         try {
@@ -104,7 +133,7 @@
 
     function readCookieObj() {
         try {
-            const rawCookie = document.cookie || '';
+            const rawCookie = (global.document && global.document.cookie) || '';
             if (!rawCookie) return null;
             const parts = rawCookie.split(';');
             const prefix = COOKIE_NAME + '=';
@@ -123,22 +152,32 @@
 
     function writeCookieObj(obj) {
         try {
-            const buildStr = (payload) => encodeURIComponent(JSON.stringify(payload));
+            if (!global.document) return;
+            const buildPair = (payload) => COOKIE_NAME + '=' + encodeURIComponent(JSON.stringify(payload));
             const clone = Object.assign({}, obj);
-            let encoded = buildStr(clone);
-            if (encoded.length > 3500 && clone.sq && clone.sq.length > 200) {
-                clone.sq = clone.sq.slice(0, 200);
-                encoded = buildStr(clone);
+            let pair = buildPair(clone);
+
+            if (pair.length > 3600 && clone.sq && clone.sq.length > 120) {
+                clone.sq = clone.sq.slice(0, 120);
+                pair = buildPair(clone);
             }
-            if (encoded.length > 3500) {
+            if (pair.length > 3600) {
                 delete clone.pr;
-                encoded = buildStr(clone);
+                pair = buildPair(clone);
             }
-            if (encoded.length > 3500) {
+            if (pair.length > 3600) {
                 delete clone.sq;
-                encoded = buildStr(clone);
+                delete clone.sl;
+                delete clone.se;
+                delete clone.ss;
+                delete clone.sc;
+                pair = buildPair(clone);
             }
-            if (encoded.length > 3800) return;
+            if (pair.length > 3600) {
+                delete clone.s;
+                pair = buildPair(clone);
+            }
+            if (pair.length > 3950) return;
 
             const isHttps = global.location && global.location.protocol === 'https:';
             let inIframe = false;
@@ -151,12 +190,13 @@
                 ? 'SameSite=None; Secure'
                 : (isHttps ? 'SameSite=Lax; Secure' : 'SameSite=Lax');
 
-            document.cookie = `${COOKIE_NAME}=${encoded}; path=/; max-age=31536000; ${sameSite}`;
+            global.document.cookie = `${pair}; path=/; max-age=31536000; ${sameSite}`;
         } catch (e) {}
     }
 
     function cookieObjToSnapshot(c) {
         if (!c || typeof c !== 'object') return null;
+        const ts = Number(c.ts) || 0;
         const data = {};
         if (typeof c.r === 'string' && c.r) data.lastBibleRef = c.r;
         if (typeof c.l === 'string' && c.l) data.lastBibleLang = c.l;
@@ -180,126 +220,231 @@
         if (typeof c.bm === 'string' && c.bm) data.bibleBookmarkRef = c.bm;
         if (typeof c.bl === 'string' && c.bl) data.bibleBookmarkLang = c.bl;
         if (typeof c.nm === 'string' && c.nm) data.nightMode = c.nm;
+
+        const keyTs = {};
+        const dataKeys = Object.keys(data);
+        for (let i = 0; i < dataKeys.length; i++) {
+            keyTs[dataKeys[i]] = ts;
+        }
+
+        const deleted = {};
+        if (typeof c.del === 'string' && c.del) {
+            const codes = c.del.split(',');
+            for (let i = 0; i < codes.length; i++) {
+                const code = codes[i].trim();
+                if (code === 'bm') {
+                    if (!('bibleBookmarkRef' in data)) deleted.bibleBookmarkRef = ts;
+                    if (!('bibleBookmarkLang' in data)) deleted.bibleBookmarkLang = ts;
+                } else if (code === 'sq') {
+                    for (let j = 0; j < SEARCH_GROUP_KEYS.length; j++) {
+                        const sk = SEARCH_GROUP_KEYS[j];
+                        if (!(sk in data)) deleted[sk] = ts;
+                    }
+                } else if (code === 'ap') {
+                    deleted.activeReadingPlan = ts;
+                } else if (code === 'pr') {
+                    if (!('parallelRef' in data)) deleted.parallelRef = ts;
+                }
+            }
+        }
+
         return {
-            ts: Number(c.ts) || 0,
-            data
+            version: 2,
+            source: 'cookie',
+            ts,
+            data,
+            keyTs,
+            deleted
         };
     }
 
-    function buildCookieObjFromLocal(ts) {
-        const obj = { ts: ts || Date.now() };
-        const r = safeLSGet('lastBibleRef');
-        const l = safeLSGet('lastBibleLang');
-        const s = safeLSGet('lastBibleScroll');
-        const pm = safeLSGet('parallelMode');
-        const sp = safeLSGet('syncParallel');
-        const pl = safeLSGet('parallelLang');
-        const pr = safeLSGet('parallelRef');
-        const sq = safeLSGet('lastSearchQuery');
-        const sl = safeLSGet('lastSearchLang');
-        const se = safeLSGet('lastSearchExact');
-        const ss = safeLSGet('lastSearchScroll');
-        const sc = safeLSGet('lastResultCount');
-        const sr = encodeRangeHex(safeLSGet('searchRangeBooks'));
-        const ui = safeLSGet('uiLang');
-        const fs = safeLSGet('readerFontSize');
-        const xl = safeLSGet('selectedLang');
-        const bm = safeLSGet('bibleBookmarkRef');
-        const bl = safeLSGet('bibleBookmarkLang');
-        const nm = safeLSGet('nightMode');
+    function buildCookieObjFromState(state) {
+        const d = (state && state.data) || {};
+        const delMap = (state && state.deleted) || {};
+        const obj = { ts: (state && state.ts) || Date.now() };
 
-        if (r) obj.r = r;
-        if (l) obj.l = l;
-        if (s !== null) obj.s = s;
-        if (pm !== null) obj.pm = pm === '1' ? 1 : 0;
-        if (sp !== null) obj.sp = sp !== '0' ? 1 : 0;
-        if (pl) obj.pl = pl;
-        if (pr) obj.pr = pr;
-        if (sq !== null) obj.sq = sq;
-        if (sl) obj.sl = sl;
-        if (se !== null) obj.se = se === '1' ? 1 : 0;
-        if (ss !== null) obj.ss = ss;
-        if (sc !== null) obj.sc = sc;
+        if (d.lastBibleRef) obj.r = d.lastBibleRef;
+        if (d.lastBibleLang) obj.l = d.lastBibleLang;
+        if (d.lastBibleScroll !== undefined) obj.s = d.lastBibleScroll;
+        if (d.parallelMode !== undefined) obj.pm = d.parallelMode === '1' ? 1 : 0;
+        if (d.syncParallel !== undefined) obj.sp = d.syncParallel !== '0' ? 1 : 0;
+        if (d.parallelLang) obj.pl = d.parallelLang;
+        if (d.parallelRef) obj.pr = d.parallelRef;
+        if (d.lastSearchQuery !== undefined) obj.sq = d.lastSearchQuery;
+        if (d.lastSearchLang) obj.sl = d.lastSearchLang;
+        if (d.lastSearchExact !== undefined) obj.se = d.lastSearchExact === '1' ? 1 : 0;
+        if (d.lastSearchScroll !== undefined) obj.ss = d.lastSearchScroll;
+        if (d.lastResultCount !== undefined) obj.sc = d.lastResultCount;
+        const sr = encodeRangeHex(d.searchRangeBooks);
         if (sr) obj.sr = sr;
-        if (ui) obj.ui = ui;
-        if (fs) obj.fs = fs;
-        if (xl) obj.xl = xl;
-        if (bm) obj.bm = bm;
-        if (bl) obj.bl = bl;
-        if (nm) obj.nm = nm;
+        if (d.uiLang) obj.ui = d.uiLang;
+        if (d.readerFontSize) obj.fs = d.readerFontSize;
+        if (d.selectedLang) obj.xl = d.selectedLang;
+        if (d.bibleBookmarkRef) obj.bm = d.bibleBookmarkRef;
+        if (d.bibleBookmarkLang) obj.bl = d.bibleBookmarkLang;
+        if (d.nightMode) obj.nm = d.nightMode;
+
+        const delCodes = [];
+        if (delMap.bibleBookmarkRef && !d.bibleBookmarkRef) delCodes.push('bm');
+        if (delMap.lastSearchQuery && !d.lastSearchQuery) delCodes.push('sq');
+        if (delMap.activeReadingPlan && !d.activeReadingPlan) delCodes.push('ap');
+        if (delMap.parallelRef && !d.parallelRef) delCodes.push('pr');
+        if (delCodes.length > 0) {
+            obj.del = delCodes.join(',');
+        }
         return obj;
     }
 
-    function buildFullSnapshotFromLocal(ts) {
-        const data = {};
-        for (let i = 0; i < ALL_KEYS.length; i++) {
-            const k = ALL_KEYS[i];
-            const v = safeLSGet(k);
-            if (v !== null) {
-                data[k] = v;
+    function readLocalMeta() {
+        const legacyTs = Number(safeLSGet(UPDATED_AT_KEY)) || 0;
+        try {
+            const raw = safeLSGet(META_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    return {
+                        ts: Number(parsed.ts) || legacyTs,
+                        keyTs: parsed.keyTs && typeof parsed.keyTs === 'object' ? Object.assign({}, parsed.keyTs) : {},
+                        deleted: parsed.deleted && typeof parsed.deleted === 'object' ? Object.assign({}, parsed.deleted) : {},
+                        hasExplicitMeta: true
+                    };
+                }
             }
-        }
+        } catch (e) {}
         return {
-            ts: ts || Number(safeLSGet('bsStateUpdatedAt')) || Date.now(),
-            data
+            ts: legacyTs,
+            keyTs: {},
+            deleted: {},
+            hasExplicitMeta: false
         };
     }
 
-    function applySnapshotToLocalStorage(snapshot, overwriteExisting) {
-        if (!snapshot || !snapshot.data) return [];
+    function writeLocalMeta(state) {
+        try {
+            const payload = {
+                ts: state.ts || 0,
+                keyTs: state.keyTs || {},
+                deleted: state.deleted || {}
+            };
+            safeLSSet(META_KEY, JSON.stringify(payload));
+            if (payload.ts > 0) {
+                safeLSSet(UPDATED_AT_KEY, String(payload.ts));
+            }
+        } catch (e) {}
+    }
+
+    function initStateFromLocalStorage() {
+        const meta = readLocalMeta();
+        const data = {};
+        const keyTs = Object.assign({}, meta.keyTs);
+        const deleted = Object.assign({}, meta.deleted);
+
+        for (let i = 0; i < ALL_KEYS.length; i++) {
+            const k = ALL_KEYS[i];
+            const val = safeLSGet(k);
+            if (val !== null) {
+                data[k] = val;
+                if (keyTs[k] === undefined) {
+                    keyTs[k] = meta.ts || 0;
+                }
+                delete deleted[k];
+            } else {
+                delete keyTs[k];
+            }
+        }
+
+        // Очищаємо застарілі записи видалення для невідомих ключів
+        Object.keys(deleted).forEach((k) => {
+            if (ALL_KEYS.indexOf(k) === -1) delete deleted[k];
+        });
+
+        return {
+            version: STORE_VERSION,
+            ts: meta.ts || 0,
+            data,
+            keyTs,
+            deleted
+        };
+    }
+
+    let lastSyncedState = initStateFromLocalStorage();
+    let lastCookieSnapshot = null;
+    const preHydrateDirtyKeys = new Set();
+    const preHydrateDeletedKeys = new Set();
+    let pendingPostHydratePersist = false;
+    let hydrationDone = false;
+    let hydratePromise = null;
+
+    // 1. Синхронне відновлення з cookie ще до ініціалізації скриптів сторінки.
+    // Cookie відновлює лише SMALL_KEYS та явно зафіксовані видалення (c.del),
+    // не затираючи великі ключі (плани читання, результати пошуку), які в cookie не зберігаються.
+    function syncRestoreToLocalStorage() {
+        const cookieRaw = readCookieObj();
+        const cookieSnap = cookieObjToSnapshot(cookieRaw);
+        lastCookieSnapshot = cookieSnap;
+        if (!cookieSnap) return [];
+
         const changed = [];
-        const data = snapshot.data;
-        const keys = Object.keys(data);
-        for (let i = 0; i < keys.length; i++) {
-            const k = keys[i];
-            const val = data[k];
+        const cookieKeys = Object.keys(cookieSnap.data);
+        for (let i = 0; i < cookieKeys.length; i++) {
+            const k = cookieKeys[i];
+            const val = cookieSnap.data[k];
             if (val === undefined || val === null) continue;
-            const current = safeLSGet(k);
-            if (overwriteExisting || current === null) {
-                if (current !== String(val)) {
+            const localVal = lastSyncedState.data[k];
+            const localKeyTs = Number(lastSyncedState.keyTs[k]) || 0;
+            const localDelTs = Number(lastSyncedState.deleted[k]) || 0;
+            const cookieTs = cookieSnap.ts;
+
+            const shouldApply =
+                (localVal === undefined && localDelTs === 0) ||
+                (cookieTs > Math.max(localKeyTs, localDelTs));
+
+            if (shouldApply) {
+                if (safeLSGet(k) !== String(val)) {
                     safeLSSet(k, String(val));
                     changed.push(k);
                 }
+                lastSyncedState.data[k] = String(val);
+                lastSyncedState.keyTs[k] = cookieTs;
+                delete lastSyncedState.deleted[k];
             }
         }
-        // Якщо запис новіший і в ньому пошук, закладку або план очищено, видаляємо старі значення
-        if (overwriteExisting) {
-            ['lastSearchResults', 'lastSearchQuery', 'lastResultCount', 'lastSearchLang', 'lastSearchExact', 'lastSearchScroll', 'bibleBookmarkRef', 'bibleBookmarkLang', 'activeReadingPlan'].forEach(sk => {
-                if (!(sk in data) && safeLSGet(sk) !== null) {
-                    safeLSSet(sk, null);
-                    changed.push(sk);
+
+        const delKeys = Object.keys(cookieSnap.deleted);
+        for (let i = 0; i < delKeys.length; i++) {
+            const k = delKeys[i];
+            const cookieDelTs = Number(cookieSnap.deleted[k]) || 0;
+            const localKeyTs = Number(lastSyncedState.keyTs[k]) || 0;
+            const localDelTs = Number(lastSyncedState.deleted[k]) || 0;
+
+            if (cookieDelTs > Math.max(localKeyTs, localDelTs)) {
+                if (safeLSGet(k) !== null) {
+                    safeLSSet(k, null);
+                    changed.push(k);
                 }
-            });
-        }
-        if (snapshot.ts) {
-            const curTs = Number(safeLSGet('bsStateUpdatedAt')) || 0;
-            if (overwriteExisting || snapshot.ts > curTs) {
-                safeLSSet('bsStateUpdatedAt', String(snapshot.ts));
+                delete lastSyncedState.data[k];
+                delete lastSyncedState.keyTs[k];
+                lastSyncedState.deleted[k] = cookieDelTs;
             }
+        }
+
+        if (cookieSnap.ts > (lastSyncedState.ts || 0)) {
+            lastSyncedState.ts = cookieSnap.ts;
+        }
+        if (changed.length > 0) {
+            writeLocalMeta(lastSyncedState);
         }
         return changed;
     }
 
-    // 1. Синхронне відновлення з cookie ще до ініціалізації скриптів сторінки
-    function syncRestoreToLocalStorage() {
-        const cookieRaw = readCookieObj();
-        const cookieSnap = cookieObjToSnapshot(cookieRaw);
-        if (!cookieSnap) return [];
-
-        const localTs = Number(safeLSGet('bsStateUpdatedAt')) || 0;
-        const hasLocalCore = Boolean(safeLSGet('lastBibleRef') || safeLSGet('lastSearchQuery'));
-
-        if (cookieSnap.ts > localTs && (localTs > 0 || !hasLocalCore)) {
-            return applySnapshotToLocalStorage(cookieSnap, true);
-        }
-        return applySnapshotToLocalStorage(cookieSnap, false);
-    }
-
     syncRestoreToLocalStorage();
 
-    // 2. IndexedDB (кешуємо відкрите з'єднання, щоб не відкривати/закривати БД на кожен клік)
+    // 2. IndexedDB (кешуємо відкрите з'єднання, щоб під час pagehide транзакція могла стартувати синхронно)
     let idbOpenPromise = null;
+    let cachedIdbDb = null;
+
     function openIDB() {
+        if (cachedIdbDb) return Promise.resolve(cachedIdbDb);
         if (idbOpenPromise) return idbOpenPromise;
         idbOpenPromise = new Promise((resolve, reject) => {
             if (!global.indexedDB) {
@@ -315,16 +460,20 @@
             };
             req.onsuccess = () => {
                 const db = req.result;
+                cachedIdbDb = db;
                 db.onversionchange = () => {
                     try { db.close(); } catch (e) {}
+                    cachedIdbDb = null;
                     idbOpenPromise = null;
                 };
                 db.onclose = () => {
+                    cachedIdbDb = null;
                     idbOpenPromise = null;
                 };
                 resolve(db);
             };
             req.onerror = () => {
+                cachedIdbDb = null;
                 idbOpenPromise = null;
                 reject(req.error || new Error('IDB open error'));
             };
@@ -346,24 +495,38 @@
                 req.onerror = () => resolve(null);
             });
         } catch (e) {
+            cachedIdbDb = null;
             idbOpenPromise = null;
             return null;
         }
     }
 
-    async function writeToIDB(snapshot) {
-        try {
-            const db = await openIDB();
-            await new Promise((resolve) => {
+    function writeToIDBSyncOrAsync(snapshot) {
+        if (cachedIdbDb) {
+            try {
+                return new Promise((resolve) => {
+                    const tx = cachedIdbDb.transaction(IDB_STORE, 'readwrite');
+                    const store = tx.objectStore(IDB_STORE);
+                    store.put(snapshot, IDB_KEY);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                    tx.onabort = () => resolve();
+                });
+            } catch (e) {
+                cachedIdbDb = null;
+                idbOpenPromise = null;
+            }
+        }
+        return openIDB()
+            .then((db) => new Promise((resolve) => {
                 const tx = db.transaction(IDB_STORE, 'readwrite');
                 const store = tx.objectStore(IDB_STORE);
                 store.put(snapshot, IDB_KEY);
                 tx.oncomplete = () => resolve();
                 tx.onerror = () => resolve();
-            });
-        } catch (e) {
-            idbOpenPromise = null;
-        }
+                tx.onabort = () => resolve();
+            }))
+            .catch(() => {});
     }
 
     // 3. Cache Storage (окремий кеш, який sw.js не видаляє при оновленні версії)
@@ -380,27 +543,65 @@
         }
     }
 
-    async function writeToCacheStorage(snapshot) {
+    function writeToCacheStorage(snapshot) {
         try {
-            if (!('caches' in global)) return;
-            const cache = await global.caches.open(CACHE_BUCKET);
-            const response = new Response(JSON.stringify(snapshot), {
-                headers: { 'Content-Type': 'application/json; charset=utf-8' }
-            });
-            await cache.put(CACHE_STATE_URL, response);
+            if (!('caches' in global)) return Promise.resolve();
+            const payload = JSON.stringify(snapshot);
+            return global.caches.open(CACHE_BUCKET)
+                .then((cache) => {
+                    const response = new Response(payload, {
+                        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+                    });
+                    return cache.put(CACHE_STATE_URL, response);
+                })
+                .catch(() => {});
+        } catch (e) {
+            return Promise.resolve();
+        }
+    }
+
+    // 4. Origin Private File System (додатковий резервний рівень у Chromium / Safari)
+    async function readFromOPFS() {
+        try {
+            if (!global.navigator || !global.navigator.storage || typeof global.navigator.storage.getDirectory !== 'function') {
+                return null;
+            }
+            const root = await global.navigator.storage.getDirectory();
+            const handle = await root.getFileHandle(OPFS_FILE);
+            const file = await handle.getFile();
+            const text = await file.text();
+            if (!text) return null;
+            const parsed = JSON.parse(text);
+            return parsed && typeof parsed === 'object' && parsed.data ? parsed : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function writeToOPFS(snapshot) {
+        try {
+            if (!global.navigator || !global.navigator.storage || typeof global.navigator.storage.getDirectory !== 'function') {
+                return;
+            }
+            const root = await global.navigator.storage.getDirectory();
+            const handle = await root.getFileHandle(OPFS_FILE, { create: true });
+            if (typeof handle.createWritable !== 'function') return;
+            const writable = await handle.createWritable();
+            await writable.write(JSON.stringify(snapshot));
+            await writable.close();
         } catch (e) {}
     }
 
-    // 4. Запит Persistent Storage у ChromeOS / Chromium, щоб ОС не очищала дані після довгої паузи
+    // 5. Запит Persistent Storage у ChromeOS / Chromium / Android
     let persistRequested = false;
     async function requestPersistentStorage() {
         if (persistRequested) return;
         persistRequested = true;
         try {
-            if (navigator.storage && navigator.storage.persisted) {
-                const already = await navigator.storage.persisted();
-                if (!already && navigator.storage.persist) {
-                    await navigator.storage.persist();
+            if (global.navigator && global.navigator.storage && global.navigator.storage.persisted) {
+                const already = await global.navigator.storage.persisted();
+                if (!already && global.navigator.storage.persist) {
+                    await global.navigator.storage.persist();
                 }
             }
         } catch (e) {}
@@ -413,120 +614,387 @@
     global.addEventListener('pointerdown', retryPersistOnGesture, { once: true, passive: true });
     global.addEventListener('keydown', retryPersistOnGesture, { once: true, passive: true });
 
-    let asyncWriteTimer = null;
-    let pendingAsyncTs = 0;
-    let hydratePromise = null;
-    let hydrationDone = false;
-
-    function persistSyncLayers(ts) {
-        const stamp = ts || Date.now();
-        safeLSSet('bsStateUpdatedAt', String(stamp));
-        writeCookieObj(buildCookieObjFromLocal(stamp));
-        return stamp;
+    function cloneSnapshotForPersist(state) {
+        return {
+            version: STORE_VERSION,
+            ts: state.ts || Date.now(),
+            data: Object.assign({}, state.data),
+            keyTs: Object.assign({}, state.keyTs),
+            deleted: Object.assign({}, state.deleted)
+        };
     }
 
-    function persistAsyncLayers(ts) {
-        pendingAsyncTs = 0;
-        const snap = buildFullSnapshotFromLocal(ts);
-        return Promise.all([
-            writeToIDB(snap),
-            writeToCacheStorage(snap)
-        ]);
-    }
-
-    function flushPendingAsyncOnHide() {
-        if (!asyncWriteTimer && !pendingAsyncTs) return;
-        const ts = pendingAsyncTs || Date.now();
-        clearTimeout(asyncWriteTimer);
-        asyncWriteTimer = null;
-        persistAsyncLayers(ts);
-    }
-
-    global.addEventListener('pagehide', flushPendingAsyncOnHide);
-    document.addEventListener('freeze', flushPendingAsyncOnHide);
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
-            flushPendingAsyncOnHide();
+    function normalizeRemoteSnapshot(raw) {
+        if (!raw || typeof raw !== 'object' || !raw.data || typeof raw.data !== 'object') return null;
+        const ts = Number(raw.ts) || 0;
+        const data = {};
+        const rawKeys = Object.keys(raw.data);
+        for (let i = 0; i < rawKeys.length; i++) {
+            const k = rawKeys[i];
+            if (ALL_KEYS.indexOf(k) !== -1 && raw.data[k] !== null && raw.data[k] !== undefined) {
+                data[k] = String(raw.data[k]);
+            }
         }
-    });
+
+        if (Number(raw.version) >= 2 && raw.keyTs && typeof raw.keyTs === 'object') {
+            const keyTs = {};
+            const deleted = {};
+            Object.keys(data).forEach((k) => {
+                keyTs[k] = Number(raw.keyTs[k]) || ts;
+            });
+            if (raw.deleted && typeof raw.deleted === 'object') {
+                Object.keys(raw.deleted).forEach((k) => {
+                    if (ALL_KEYS.indexOf(k) !== -1 && !(k in data)) {
+                        const dTs = Number(raw.deleted[k]) || 0;
+                        if (dTs > 0) deleted[k] = dTs;
+                    }
+                });
+            }
+            return { version: Number(raw.version), ts, data, keyTs, deleted };
+        }
+
+        // Сумісність зі знімками v1 (без keyTs / deleted)
+        const keyTs = {};
+        Object.keys(data).forEach((k) => {
+            keyTs[k] = ts;
+        });
+        const deleted = {};
+        const looksComplete = Boolean(data.lastBibleRef || data.lastSearchQuery || data.uiLang || data.nightMode);
+        if (looksComplete && ts > 0) {
+            LEGACY_DELETABLE_KEYS.forEach((dk) => {
+                if (!(dk in data)) {
+                    deleted[dk] = ts;
+                }
+            });
+        }
+        return { version: 1, ts, data, keyTs, deleted };
+    }
+
+    let asyncWriteTimer = null;
+    let pendingAsyncDirty = false;
+    let asyncWriteQueue = Promise.resolve();
+
+    function enqueueAsyncWrite(snapshot) {
+        pendingAsyncDirty = false;
+        asyncWriteQueue = asyncWriteQueue
+            .then(() => Promise.all([
+                writeToIDBSyncOrAsync(snapshot),
+                writeToCacheStorage(snapshot),
+                writeToOPFS(snapshot)
+            ]))
+            .catch(() => {});
+        return asyncWriteQueue;
+    }
+
+    function captureLocalChanges() {
+        const prevTs = lastSyncedState.ts || 0;
+        const stamp = Math.max(Date.now(), prevTs + 1);
+        let anyChange = false;
+
+        for (let i = 0; i < ALL_KEYS.length; i++) {
+            const k = ALL_KEYS[i];
+            const curVal = safeLSGet(k);
+            const prevVal = (k in lastSyncedState.data) ? lastSyncedState.data[k] : null;
+
+            if (curVal !== prevVal) {
+                anyChange = true;
+                if (curVal === null) {
+                    delete lastSyncedState.data[k];
+                    delete lastSyncedState.keyTs[k];
+                    lastSyncedState.deleted[k] = stamp;
+                    if (!hydrationDone) {
+                        preHydrateDeletedKeys.add(k);
+                        preHydrateDirtyKeys.delete(k);
+                    }
+                } else {
+                    lastSyncedState.data[k] = curVal;
+                    lastSyncedState.keyTs[k] = stamp;
+                    delete lastSyncedState.deleted[k];
+                    if (!hydrationDone) {
+                        preHydrateDirtyKeys.add(k);
+                        preHydrateDeletedKeys.delete(k);
+                    }
+                }
+            }
+        }
+
+        if (anyChange) {
+            lastSyncedState.ts = stamp;
+            writeLocalMeta(lastSyncedState);
+            writeCookieObj(buildCookieObjFromState(lastSyncedState));
+        }
+        return anyChange;
+    }
 
     function persistNow() {
         clearTimeout(asyncWriteTimer);
         asyncWriteTimer = null;
-        const ts = persistSyncLayers(Date.now());
-        pendingAsyncTs = ts;
-        // Відкладаємо важку серіалізацію в IDB/CacheStorage за межі кліку, щоб не блокувати UI або перехід між сторінками
-        return new Promise((resolve) => {
-            asyncWriteTimer = setTimeout(() => {
-                asyncWriteTimer = null;
-                persistAsyncLayers(ts).then(resolve, resolve);
-            }, 35);
-        });
+        const changed = captureLocalChanges();
+
+        if (!hydrationDone) {
+            if (changed) {
+                pendingPostHydratePersist = true;
+            }
+            return hydrate().then(() => asyncWriteQueue);
+        }
+
+        if (!changed && !pendingAsyncDirty) {
+            return asyncWriteQueue;
+        }
+        return enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
     }
 
     function schedulePersist(delayMs) {
-        const ts = persistSyncLayers(Date.now());
-        pendingAsyncTs = ts;
+        const changed = captureLocalChanges();
+
+        if (!hydrationDone) {
+            if (changed) {
+                pendingPostHydratePersist = true;
+            }
+            hydrate();
+            return;
+        }
+
+        if (changed) {
+            pendingAsyncDirty = true;
+        }
+        if (!pendingAsyncDirty) return;
+
         clearTimeout(asyncWriteTimer);
         asyncWriteTimer = setTimeout(() => {
             asyncWriteTimer = null;
-            persistAsyncLayers(ts);
+            if (pendingAsyncDirty && hydrationDone) {
+                enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
+            }
         }, typeof delayMs === 'number' ? delayMs : 150);
+    }
+
+    function flushPendingAsyncOnHide() {
+        const changed = captureLocalChanges();
+        if (!hydrationDone) {
+            if (changed) {
+                pendingPostHydratePersist = true;
+            }
+            return;
+        }
+        if (asyncWriteTimer) {
+            clearTimeout(asyncWriteTimer);
+            asyncWriteTimer = null;
+        }
+        if (changed || pendingAsyncDirty) {
+            enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
+        }
+    }
+
+    function flushAndNavigate(url) {
+        if (!url) return;
+        const persistPromise = persistNow();
+        let navigated = false;
+        const go = () => {
+            if (navigated) return;
+            navigated = true;
+            global.location.href = url;
+        };
+        const timer = setTimeout(go, 120);
+        Promise.resolve(persistPromise).then(() => {
+            clearTimeout(timer);
+            go();
+        }, () => {
+            clearTimeout(timer);
+            go();
+        });
+    }
+
+    global.addEventListener('pagehide', flushPendingAsyncOnHide);
+    if (global.document) {
+        global.document.addEventListener('freeze', flushPendingAsyncOnHide);
+        global.document.addEventListener('visibilitychange', () => {
+            if (global.document.visibilityState === 'hidden') {
+                flushPendingAsyncOnHide();
+            }
+        });
     }
 
     function hydrate() {
         if (hydratePromise) return hydratePromise;
         hydratePromise = (async () => {
-            const [idbSnap, cacheSnap] = await Promise.all([
+            const [rawIdb, rawCache, rawOpfs] = await Promise.all([
                 readFromIDB(),
-                readFromCacheStorage()
+                readFromCacheStorage(),
+                readFromOPFS()
             ]);
 
-            const candidates = [idbSnap, cacheSnap].filter(Boolean);
-            if (candidates.length === 0) {
+            const remoteCandidates = [rawIdb, rawCache, rawOpfs]
+                .map(normalizeRemoteSnapshot)
+                .filter(Boolean);
+
+            // Додаємо any synchronous local changes that happened without calling persistNow before hydrate finished
+            captureLocalChanges();
+
+            if (remoteCandidates.length === 0) {
                 hydrationDone = true;
-                if (safeLSGet('lastBibleRef') || safeLSGet('lastSearchQuery')) {
-                    const existingTs = Number(safeLSGet('bsStateUpdatedAt')) || Date.now();
-                    safeLSSet('bsStateUpdatedAt', String(existingTs));
-                    writeCookieObj(buildCookieObjFromLocal(existingTs));
-                    await persistAsyncLayers(existingTs);
+                const hasAnyLocal = Object.keys(lastSyncedState.data).length > 0;
+                if (hasAnyLocal) {
+                    if (!lastSyncedState.ts) {
+                        const fallbackTs = Date.now();
+                        lastSyncedState.ts = fallbackTs;
+                        Object.keys(lastSyncedState.data).forEach((k) => {
+                            if (!lastSyncedState.keyTs[k]) lastSyncedState.keyTs[k] = fallbackTs;
+                        });
+                        writeLocalMeta(lastSyncedState);
+                        writeCookieObj(buildCookieObjFromState(lastSyncedState));
+                    }
+                    await enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
                 }
+                pendingPostHydratePersist = false;
                 return { restored: false, changedKeys: [] };
             }
 
-            candidates.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
-            const best = candidates[0];
-            const bestTs = Number(best.ts) || 0;
-            const localTs = Number(safeLSGet('bsStateUpdatedAt')) || 0;
-            const hasLocalCore = Boolean(safeLSGet('lastBibleRef') || safeLSGet('lastSearchQuery'));
+            const sources = [lastSyncedState].concat(remoteCandidates);
+            if (lastCookieSnapshot) {
+                sources.push(lastCookieSnapshot);
+            }
 
-            let changedKeys = [];
-            if (bestTs > localTs && (localTs > 0 || !hasLocalCore)) {
-                changedKeys = applySnapshotToLocalStorage(best, true);
-                writeCookieObj(buildCookieObjFromLocal(bestTs));
-            } else {
-                // Заповнюємо лише відсутні ключі (наприклад, large lastSearchResults / clickedRefs),
-                // якщо вони належать тому ж запиту пошуку або ще відсутні в localStorage
-                const filteredData = Object.assign({}, best.data);
-                const localQuery = safeLSGet('lastSearchQuery');
-                if (localQuery !== null && filteredData.lastSearchQuery !== localQuery) {
-                    delete filteredData.lastSearchResults;
-                    delete filteredData.lastSearchQuery;
-                    delete filteredData.lastResultCount;
-                    delete filteredData.lastSearchLang;
-                    delete filteredData.lastSearchExact;
-                    delete filteredData.lastSearchScroll;
-                }
-                changedKeys = applySnapshotToLocalStorage({ ts: bestTs, data: filteredData }, false);
-                if (hasLocalCore && localTs >= bestTs) {
-                    const syncTs = localTs || Date.now();
-                    safeLSSet('bsStateUpdatedAt', String(syncTs));
-                    writeCookieObj(buildCookieObjFromLocal(syncTs));
-                    await persistAsyncLayers(syncTs);
+            const mergedData = {};
+            const mergedKeyTs = {};
+            const mergedDeleted = {};
+            const changedKeys = [];
+
+            // Спочатку визначаємо переможця для lastSearchQuery, щоб не відновити HTML від іншого запиту
+            let queryWinnerVal = (lastSyncedState.data.lastSearchQuery !== undefined) ? lastSyncedState.data.lastSearchQuery : null;
+            let queryWinnerTs = Math.max(Number(lastSyncedState.keyTs.lastSearchQuery) || 0, Number(lastSyncedState.deleted.lastSearchQuery) || 0);
+            let queryWinnerDeleted = Boolean(lastSyncedState.deleted.lastSearchQuery && !(lastSyncedState.data.lastSearchQuery !== undefined));
+
+            for (let s = 1; s < sources.length; s++) {
+                const src = sources[s];
+                const vTs = ('lastSearchQuery' in src.data) ? (Number(src.keyTs.lastSearchQuery) || src.ts || 0) : -1;
+                const dTs = (src.deleted && src.deleted.lastSearchQuery) ? Number(src.deleted.lastSearchQuery) : -1;
+                const bestSrcTs = Math.max(vTs, dTs);
+                if (bestSrcTs > queryWinnerTs) {
+                    queryWinnerTs = bestSrcTs;
+                    if (dTs > vTs) {
+                        queryWinnerDeleted = true;
+                        queryWinnerVal = null;
+                    } else {
+                        queryWinnerDeleted = false;
+                        queryWinnerVal = src.data.lastSearchQuery;
+                    }
                 }
             }
 
+            for (let i = 0; i < ALL_KEYS.length; i++) {
+                const k = ALL_KEYS[i];
+                let bestAction = 'none'; // 'value' | 'delete'
+                let bestTs = -1;
+                let bestVal = null;
+
+                // Якщо користувач явно змінив/видалив ключ до завершення гідратації, локальна зміна має пріоритет
+                const localVal = safeLSGet(k);
+                const localHasVal = localVal !== null;
+                const localValTs = localHasVal ? (Number(lastSyncedState.keyTs[k]) || lastSyncedState.ts || 0) : -1;
+                const localDelTs = (!localHasVal && lastSyncedState.deleted[k]) ? Number(lastSyncedState.deleted[k]) : -1;
+
+                if (preHydrateDirtyKeys.has(k) && localHasVal) {
+                    bestAction = 'value';
+                    bestTs = Math.max(localValTs, 1);
+                    bestVal = localVal;
+                } else if (preHydrateDeletedKeys.has(k)) {
+                    bestAction = 'delete';
+                    bestTs = Math.max(localDelTs, 1);
+                } else {
+                    if (localHasVal) {
+                        bestAction = 'value';
+                        bestTs = localValTs;
+                        bestVal = localVal;
+                    } else if (localDelTs > 0) {
+                        bestAction = 'delete';
+                        bestTs = localDelTs;
+                    }
+
+                    for (let s = 1; s < sources.length; s++) {
+                        const src = sources[s];
+                        const hasVal = (k in src.data) && src.data[k] !== undefined && src.data[k] !== null;
+                        const vTs = hasVal ? (Number(src.keyTs[k]) || src.ts || 0) : -1;
+                        const dTs = (src.deleted && src.deleted[k]) ? Number(src.deleted[k]) : -1;
+
+                        // Не підтягуємо lastSearchResults від іншого запиту пошуку
+                        if (k === 'lastSearchResults' && hasVal) {
+                            if (queryWinnerDeleted) continue;
+                            if (queryWinnerVal !== null && src.data.lastSearchQuery !== queryWinnerVal) continue;
+                        }
+
+                        if (vTs >= dTs && vTs > -1) {
+                            // Віддаємо перевагу значенню при рівному timestamp, якщо локально значення відсутнє
+                            if (vTs > bestTs || (vTs === bestTs && bestAction !== 'value')) {
+                                bestAction = 'value';
+                                bestTs = vTs;
+                                bestVal = String(src.data[k]);
+                            }
+                        } else if (dTs > vTs && dTs > bestTs) {
+                            bestAction = 'delete';
+                            bestTs = dTs;
+                            bestVal = null;
+                        }
+                    }
+                }
+
+                if (bestAction === 'value' && bestVal !== null) {
+                    mergedData[k] = bestVal;
+                    mergedKeyTs[k] = bestTs > 0 ? bestTs : Date.now();
+                    if (localVal !== bestVal) {
+                        safeLSSet(k, bestVal);
+                        changedKeys.push(k);
+                    }
+                } else if (bestAction === 'delete') {
+                    mergedDeleted[k] = bestTs > 0 ? bestTs : Date.now();
+                    if (localHasVal) {
+                        safeLSSet(k, null);
+                        changedKeys.push(k);
+                    }
+                }
+            }
+
+            let maxMergedTs = lastSyncedState.ts || 0;
+            Object.keys(mergedKeyTs).forEach((k) => {
+                if (mergedKeyTs[k] > maxMergedTs) maxMergedTs = mergedKeyTs[k];
+            });
+            Object.keys(mergedDeleted).forEach((k) => {
+                if (mergedDeleted[k] > maxMergedTs) maxMergedTs = mergedDeleted[k];
+            });
+
+            lastSyncedState = {
+                version: STORE_VERSION,
+                ts: maxMergedTs,
+                data: mergedData,
+                keyTs: mergedKeyTs,
+                deleted: mergedDeleted
+            };
+
             hydrationDone = true;
+
+            const needsAsyncSync =
+                pendingPostHydratePersist ||
+                changedKeys.length > 0 ||
+                !rawIdb ||
+                !rawCache ||
+                !rawOpfs ||
+                Number(rawIdb.version || 0) < STORE_VERSION ||
+                Number(rawCache.version || 0) < STORE_VERSION ||
+                (Number(rawIdb.ts || 0) < maxMergedTs) ||
+                (Number(rawCache.ts || 0) < maxMergedTs);
+
+            pendingPostHydratePersist = false;
+            preHydrateDirtyKeys.clear();
+            preHydrateDeletedKeys.clear();
+
+            if (Object.keys(mergedData).length > 0 || Object.keys(mergedDeleted).length > 0) {
+                writeLocalMeta(lastSyncedState);
+                writeCookieObj(buildCookieObjFromState(lastSyncedState));
+                if (needsAsyncSync) {
+                    await enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
+                }
+            }
+
             return {
                 restored: changedKeys.length > 0,
                 changedKeys
@@ -540,10 +1008,11 @@
         hydrate,
         isHydrated: () => hydrationDone,
         persistNow,
-        schedulePersist
+        schedulePersist,
+        flushAndNavigate
     };
 
-    // Менеджер нічного режиму (light | dark | auto | system)
+    // Менеджер теми (light | dark | auto | system)
     const VALID_NIGHT_MODES = { light: true, dark: true, auto: true, system: true };
 
     function normalizeNightMode(mode) {
@@ -580,18 +1049,20 @@
             return { mode, isDark };
         }
         lastAppliedThemeKey = themeKey;
-        const root = document.documentElement;
+        const root = global.document && global.document.documentElement;
         if (root) {
             root.classList.toggle('dark-theme', isDark);
             root.style.colorScheme = isDark ? 'dark' : 'light';
         }
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) {
-            metaTheme.setAttribute('content', isDark ? '#1a1d22' : '#696969');
-        }
-        const metaApple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-        if (metaApple) {
-            metaApple.setAttribute('content', isDark ? 'black' : 'default');
+        if (global.document) {
+            const metaTheme = global.document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', isDark ? '#1a1d22' : '#696969');
+            }
+            const metaApple = global.document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+            if (metaApple) {
+                metaApple.setAttribute('content', isDark ? 'black' : 'default');
+            }
         }
         try {
             global.dispatchEvent(new CustomEvent('bible-theme-change', { detail: { mode, isDark } }));
@@ -626,11 +1097,13 @@
         }
     } catch (e) {}
 
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            applyNightTheme();
-        }
-    });
+    if (global.document) {
+        global.document.addEventListener('visibilitychange', () => {
+            if (global.document.visibilityState === 'visible') {
+                applyNightTheme();
+            }
+        });
+    }
     global.addEventListener('focus', applyNightTheme);
 
     applyNightTheme();

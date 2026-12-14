@@ -734,16 +734,17 @@ if (hasUrlRef) {
     localStorage.setItem('lastBibleScroll', '0');
     if (window.AppStateStore) window.AppStateStore.persistNow();
 } else if (hadSavedBibleRefAtStart) {
-    localStorage.setItem('lastBibleRef', fullRef);
-    localStorage.setItem('lastBibleLang', currentLang);
+    if (localStorage.getItem('lastBibleRef') !== fullRef) {
+        localStorage.setItem('lastBibleRef', fullRef);
+    }
+    if (localStorage.getItem('lastBibleLang') !== currentLang) {
+        localStorage.setItem('lastBibleLang', currentLang);
+    }
 }
 
 let parallelRef = localStorage.getItem('parallelRef') || '';
 if (!parallelRef || !parseRefString(parallelRef).bookName) {
     parallelRef = `${getTranslatedBookName(bookName, parallelLang)} ${chapterNum}`;
-    if (hadSavedBibleRefAtStart || localStorage.getItem('parallelRef')) {
-        localStorage.setItem('parallelRef', parallelRef);
-    }
 } else {
     const p2Parsed = parseRefString(parallelRef);
     const p2Aligned = getTranslatedBookName(p2Parsed.bookName, parallelLang);
@@ -948,6 +949,8 @@ if (fontSizeRange) {
     applyReaderFontSize(savedSize);
     fontSizeRange.oninput = () => {
         applyReaderFontSize(fontSizeRange.value);
+        localStorage.setItem('readerFontSize', fontSizeRange.value);
+        if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
     };
     fontSizeRange.onchange = () => {
         localStorage.setItem('readerFontSize', fontSizeRange.value);
@@ -1493,7 +1496,13 @@ function getWindowTopVisibleVerseInfo() {
     return null;
 }
 
+let hasRenderedChapterOnce = false;
+
 function saveCurrentScroll(flushAll) {
+    if (!hasRenderedChapterOnce || (window.AppStateStore && !window.AppStateStore.isHydrated())) {
+        if (flushAll && window.AppStateStore) window.AppStateStore.persistNow();
+        return;
+    }
     if (vStart !== null) {
         if (flushAll && window.AppStateStore) window.AppStateStore.persistNow();
         return;
@@ -1588,6 +1597,7 @@ function renderAll() {
                         requestAnimationFrame(() => window.scrollTo(0, savedScroll));
                     }
                 }
+                hasRenderedChapterOnce = true;
                 if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
                 return;
             }
@@ -1682,6 +1692,7 @@ function renderAll() {
                         requestAnimationFrame(() => window.scrollTo(0, savedScroll));
                     }
                 }
+                hasRenderedChapterOnce = true;
                 if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
@@ -1804,6 +1815,7 @@ function renderAll() {
                 };
 
                 applyInitialPaneScroll();
+                hasRenderedChapterOnce = true;
                 if (animDir1) playTransitionAnim(pane1, animDir1);
                 if (animDir2) playTransitionAnim(pane2, animDir2);
                 else if (animDir1 && syncParallel) playTransitionAnim(pane2, animDir1);
@@ -2149,8 +2161,12 @@ if (parallelBtn) {
 
 if (searchBackBtn) {
     searchBackBtn.onclick = () => {
-        saveCurrentScroll(true);
-        window.location.href = 'search.html';
+        saveCurrentScroll(false);
+        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
+            window.AppStateStore.flushAndNavigate('search.html');
+        } else {
+            window.location.href = 'search.html';
+        }
     };
 }
 
@@ -2471,8 +2487,12 @@ document.addEventListener('keydown', (e) => {
             return;
         }
         e.preventDefault();
-        saveCurrentScroll(true);
-        window.location.href = 'search.html';
+        saveCurrentScroll(false);
+        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
+            window.AppStateStore.flushAndNavigate('search.html');
+        } else {
+            window.location.href = 'search.html';
+        }
     }
 });
 
@@ -2612,7 +2632,13 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             syncReadingPlanUI();
             needsRerender = true;
         }
+        if (!hasUrlRef && !localStorage.getItem('lastBibleRef')) {
+            localStorage.setItem('lastBibleRef', fullRef);
+            localStorage.setItem('lastBibleLang', currentLang);
+            window.AppStateStore.persistNow();
+        }
         if (needsRerender) {
+            hasRenderedChapterOnce = false;
             renderAll();
         }
     });
