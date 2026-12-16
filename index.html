@@ -587,6 +587,10 @@
             border-top-color: var(--accent-color);
         }
 
+        .parallel-divider {
+            display: none;
+        }
+
         /* Діалогове вікно вибору книг/розділів/віршів */
         .nav-modal-backdrop {
             display: none;
@@ -1720,7 +1724,7 @@
             }
             .parallel-async-grid {
                 grid-template-columns: 1fr;
-                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
                 gap: 3px;
                 height: calc(100vh - 58px);
                 height: calc(100dvh - 58px);
@@ -1732,19 +1736,27 @@
                 padding-right: 4px;
                 padding-bottom: 0;
             }
-            body.independent-parallel .parallel-pane {
+            body.independent-parallel #parallelPane1 {
                 padding-top: 3px;
+            }
+            .parallel-divider {
+                display: block;
+                height: 1px;
+                width: 100%;
+                background-color: #d4d4d4;
+            }
+            body.independent-parallel .parallel-divider.active-pane {
+                height: 2px;
+                background-color: var(--accent-color);
             }
             #parallelPane1 {
                 border-bottom: none;
             }
+            body.independent-parallel #parallelPane2.active-pane,
+            body.independent-parallel #parallelPane2,
             #parallelPane2 {
-                border-top: 1px solid #d4d4d4;
-                padding-top: 3px;
-            }
-            body.independent-parallel #parallelPane2.active-pane {
-                border-top-width: 2px;
-                border-top-color: var(--accent-color);
+                border-top: none;
+                padding-top: 0;
             }
         }
 
@@ -1947,11 +1959,11 @@
             background-color: rgba(255, 215, 0, 0.36) !important;
         }
         @media (max-width: 768px) and (orientation: portrait) {
-            html.dark-theme #parallelPane2 {
-                border-top-color: #2e333b;
+            html.dark-theme .parallel-divider {
+                background-color: #2e333b;
             }
-            html.dark-theme body.independent-parallel #parallelPane2.active-pane {
-                border-top-color: var(--accent-color);
+            html.dark-theme body.independent-parallel .parallel-divider.active-pane {
+                background-color: var(--accent-color);
             }
         }
         html.dark-theme .today-reading-popup {

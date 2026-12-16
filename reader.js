@@ -1253,10 +1253,12 @@ function syncActiveHeaderText() {
 function syncActivePaneVisuals() {
     const pane1 = document.getElementById('parallelPane1');
     const pane2 = document.getElementById('parallelPane2');
+    const divider = document.getElementById('parallelDivider');
     const active = getEffectiveActivePane();
     const independent = isIndependentParallel();
     if (pane1) pane1.classList.toggle('active-pane', independent && active === 'pane1');
     if (pane2) pane2.classList.toggle('active-pane', independent && active === 'pane2');
+    if (divider) divider.classList.toggle('active-pane', independent && active === 'pane2');
 }
 
 function setActiveParallelPane(pane) {
@@ -1802,7 +1804,12 @@ function renderAll() {
                 pane2.className = 'parallel-pane';
                 buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2vStart, p2vEnd, false);
 
+                const divider = document.createElement('div');
+                divider.id = 'parallelDivider';
+                divider.className = 'parallel-divider';
+
                 asyncGrid.appendChild(pane1);
+                asyncGrid.appendChild(divider);
                 asyncGrid.appendChild(pane2);
                 readerLayoutEl.appendChild(asyncGrid);
 
