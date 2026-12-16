@@ -41,6 +41,8 @@ const LANG_CONFIG = {
         bookmarkNo: 'Ні',
         bookmarkReset: 'Скинути',
         readTodayText: 'Читати сьогодні',
+        recentHistoryText: 'Останній перегляд',
+        recentHistoryEmpty: 'Поки немає переглянутих уривків',
         readingPlanText: 'План читання',
         openPlanText: 'Відкрити план',
         openPlanModalTitleText: 'Плани доступні для читання',
@@ -144,6 +146,8 @@ const LANG_CONFIG = {
         bookmarkNo: 'Нет',
         bookmarkReset: 'Сбросить',
         readTodayText: 'Читать сегодня',
+        recentHistoryText: 'Последний просмотр',
+        recentHistoryEmpty: 'Пока нет просмотренных отрывков',
         readingPlanText: 'План чтения',
         openPlanText: 'Открыть план',
         openPlanModalTitleText: 'Планы, доступные для чтения',
@@ -247,6 +251,8 @@ const LANG_CONFIG = {
         bookmarkNo: 'No',
         bookmarkReset: 'Reset',
         readTodayText: 'Read today',
+        recentHistoryText: 'Recent history',
+        recentHistoryEmpty: 'No recently viewed passages yet',
         readingPlanText: 'Reading plan',
         openPlanText: 'Open plan',
         openPlanModalTitleText: 'Available Reading Plans',
@@ -350,6 +356,8 @@ const LANG_CONFIG = {
         bookmarkNo: 'No',
         bookmarkReset: 'Borrar',
         readTodayText: 'Leer hoy',
+        recentHistoryText: 'Visto recientemente',
+        recentHistoryEmpty: 'Aún no hay pasajes recientes',
         readingPlanText: 'Plan de lectura',
         openPlanText: 'Abrir plan',
         openPlanModalTitleText: 'Planes de lectura disponibles',
@@ -453,6 +461,8 @@ const LANG_CONFIG = {
         bookmarkNo: 'Nie',
         bookmarkReset: 'Resetuj',
         readTodayText: 'Czytaj dzisiaj',
+        recentHistoryText: 'Ostatnio otwierane',
+        recentHistoryEmpty: 'Brak ostatnio otwieranych fragmentów',
         readingPlanText: 'Plan czytania',
         openPlanText: 'Otwórz plan',
         openPlanModalTitleText: 'Dostępne plany czytania',
@@ -785,6 +795,7 @@ const refHeaderEl = document.getElementById('refHeader');
 const menuBtn = document.getElementById('menuBtn');
 const appMenu = document.getElementById('appMenu');
 const readTodayBtn = document.getElementById('readTodayBtn');
+const recentHistoryBtn = document.getElementById('recentHistoryBtn');
 const fontSizeItem = document.getElementById('fontSizeItem');
 const fontSizeRange = document.getElementById('fontSizeRange');
 const fontSizeVal = document.getElementById('fontSizeVal');
@@ -820,6 +831,15 @@ const bookmarkModalRef = document.getElementById('bookmarkModalRef');
 const bookmarkYesBtn = document.getElementById('bookmarkYesBtn');
 const bookmarkNoBtn = document.getElementById('bookmarkNoBtn');
 const bookmarkResetBtn = document.getElementById('bookmarkResetBtn');
+
+const recentHistoryModal = document.getElementById('recentHistoryModal');
+const recentHistoryModalTitle = document.getElementById('recentHistoryModalTitle');
+const recentHistoryModalBody = document.getElementById('recentHistoryModalBody');
+const recentHistoryCloseBtn = document.getElementById('recentHistoryCloseBtn');
+
+const RECENT_VIEWS_KEY = 'recentBibleViews';
+const MAX_RECENT_VIEWS = 10;
+let recentViewsList = [];
 
 const openPlanModal = document.getElementById('openPlanModal');
 const openPlanModalTitle = document.getElementById('openPlanModalTitle');
@@ -1045,6 +1065,13 @@ function applyReaderUILanguage(uiCode) {
     if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
     if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
     if (readTodayBtn) readTodayBtn.innerText = uiCfg.readTodayText;
+    if (recentHistoryBtn) recentHistoryBtn.innerText = uiCfg.recentHistoryText;
+    if (recentHistoryModalTitle) recentHistoryModalTitle.innerText = uiCfg.recentHistoryText;
+    if (recentHistoryCloseBtn) {
+        recentHistoryCloseBtn.title = uiCfg.closeLabel;
+        recentHistoryCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
     if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
     if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
     if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
@@ -1967,6 +1994,7 @@ function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir) {
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
     localStorage.setItem('lastBibleScroll', '0');
+    recordRecentView(fullRef, currentLang, true);
     if (window.AppStateStore) window.AppStateStore.persistNow();
 
     if (pushHistory) {
@@ -1993,6 +2021,9 @@ function openPane2Ref(nextRef, nextLang, transitionDir) {
     }
     localStorage.setItem('parallelLang', parallelLang);
     localStorage.setItem('parallelRef', parallelRef);
+    if (!syncParallel) {
+        recordRecentView(parallelRef, parallelLang, true);
+    }
     if (window.AppStateStore) window.AppStateStore.persistNow();
     if (window.location.search && window.history && typeof window.history.replaceState === 'function') {
         window.history.replaceState(null, '', window.location.pathname);
@@ -2005,6 +2036,7 @@ window.addEventListener('popstate', () => {
     const refParam = params.get('ref');
     const langParam = params.get('lang') || currentLang;
     if (isNavModalOpen()) closeNavModal();
+    if (isRecentHistoryModalOpen()) closeRecentHistoryModal();
     closeAllMenus();
     if (refParam) {
         openRefInPlace(decodeURIComponent(refParam).replace(/\+/g, ' '), langParam, false);
@@ -2108,6 +2140,23 @@ if (readTodayBtn) {
         closeAppMenu();
         openTodayReading();
     };
+}
+
+if (recentHistoryBtn) {
+    recentHistoryBtn.onclick = () => {
+        closeAppMenu();
+        openRecentHistoryModal();
+    };
+}
+
+if (recentHistoryCloseBtn) {
+    recentHistoryCloseBtn.onclick = closeRecentHistoryModal;
+}
+
+if (recentHistoryModal) {
+    recentHistoryModal.addEventListener('click', (e) => {
+        if (e.target === recentHistoryModal) closeRecentHistoryModal();
+    });
 }
 
 if (uiLangBtn && uiLangList) {
@@ -2253,6 +2302,7 @@ if (lang2Btn && lang2Menu) {
                 const vPart = p2Parsed.vStart !== null ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}` : '';
                 parallelRef = `${translated} ${p2Parsed.chapterNum}${vPart}`;
                 localStorage.setItem('parallelRef', parallelRef);
+                recordRecentView(parallelRef, parallelLang, true);
             }
             if (window.AppStateStore) window.AppStateStore.persistNow();
             renderAll();
@@ -2607,6 +2657,10 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeNavModal();
         return;
     }
+    if (isRecentHistoryModalOpen()) {
+        if (e.key === 'Escape') closeRecentHistoryModal();
+        return;
+    }
     if (e.key === 'ArrowLeft') {
         navigateActivePane(-1);
     } else if (e.key === 'ArrowRight') {
@@ -2701,6 +2755,14 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
                 localStorage.setItem('lastBibleLang', currentLang);
                 window.AppStateStore.persistNow();
             }
+            if (!localStorage.getItem(RECENT_VIEWS_KEY)) {
+                recordRecentView(fullRef, currentLang, true);
+                if (parallelMode && !syncParallel && parallelRef) {
+                    recordRecentView(parallelRef, parallelLang, true);
+                }
+                window.AppStateStore.persistNow();
+                if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
+            }
             return;
         }
         let needsRerender = false;
@@ -2770,6 +2832,17 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
             needsRerender = true;
+        }
+        if (keys.has(RECENT_VIEWS_KEY)) {
+            loadRecentViewsState();
+            if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
+        } else if (!localStorage.getItem(RECENT_VIEWS_KEY)) {
+            recordRecentView(fullRef, currentLang, true);
+            if (parallelMode && !syncParallel && parallelRef) {
+                recordRecentView(parallelRef, parallelLang, true);
+            }
+            window.AppStateStore.persistNow();
+            if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
         }
         if (!hasUrlRef && !localStorage.getItem('lastBibleRef')) {
             localStorage.setItem('lastBibleRef', fullRef);
@@ -3316,6 +3389,7 @@ function openTodayReading() {
             if (p2Ref) {
                 parallelRef = p2Ref;
                 localStorage.setItem('parallelRef', parallelRef);
+                recordRecentView(parallelRef, parallelLang, true);
             }
         }
 
@@ -4608,6 +4682,173 @@ if (savePlanBtn) {
     };
 }
 
+function getRecentViewKey(parsed, langCode) {
+    if (!parsed || !parsed.bookName) return '';
+    const lang = normalizeLang(langCode || 'ukr');
+    const bIdx = typeof BOOK_NAME_TO_INDEX !== 'undefined'
+        ? BOOK_NAME_TO_INDEX[parsed.bookName.toLowerCase()]
+        : undefined;
+    const bookKey = bIdx !== undefined ? String(bIdx) : parsed.bookName.toLowerCase();
+    return `${lang}|${bookKey}|${parsed.chapterNum}|${parsed.vStart ?? ''}|${parsed.vEnd ?? ''}`;
+}
+
+function loadRecentViewsState() {
+    try {
+        const raw = localStorage.getItem(RECENT_VIEWS_KEY);
+        if (!raw) {
+            recentViewsList = [];
+            return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+            recentViewsList = [];
+            return;
+        }
+        const seen = new Set();
+        const cleaned = [];
+        for (let i = 0; i < parsed.length; i++) {
+            const item = parsed[i];
+            if (!item || typeof item !== 'object' || typeof item.ref !== 'string') continue;
+            const refParsed = parseRefString(item.ref);
+            if (!refParsed.bookName) continue;
+            const lang = normalizeLang(item.lang || 'ukr');
+            const key = getRecentViewKey(refParsed, lang);
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            cleaned.push({
+                ref: refParsed.fullRef,
+                lang,
+                ts: Number(item.ts) || 0
+            });
+            if (cleaned.length >= MAX_RECENT_VIEWS) break;
+        }
+        recentViewsList = cleaned;
+    } catch (e) {
+        recentViewsList = [];
+    }
+}
+
+function saveRecentViewsState(skipPersist) {
+    try {
+        localStorage.setItem(RECENT_VIEWS_KEY, JSON.stringify(recentViewsList));
+        if (!skipPersist && window.AppStateStore) {
+            window.AppStateStore.schedulePersist(150);
+        }
+    } catch (e) {}
+}
+
+function recordRecentView(refStr, langCode, skipPersist) {
+    if (!refStr) return;
+    const parsed = parseRefString(refStr);
+    if (!parsed.bookName) return;
+    const lang = normalizeLang(langCode || currentLang);
+    const alignedBook = getTranslatedBookName(parsed.bookName, lang) || parsed.bookName;
+    const vPart = parsed.vStart !== null
+        ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
+        : '';
+    const canonicalRef = `${alignedBook} ${parsed.chapterNum}${vPart}`;
+    const canonicalParsed = parseRefString(canonicalRef);
+    const targetKey = getRecentViewKey(canonicalParsed, lang);
+    if (!targetKey) return;
+
+    const filtered = recentViewsList.filter(item => {
+        const p = parseRefString(item.ref);
+        return getRecentViewKey(p, item.lang) !== targetKey;
+    });
+    filtered.unshift({
+        ref: canonicalRef,
+        lang,
+        ts: Date.now()
+    });
+    recentViewsList = filtered.slice(0, MAX_RECENT_VIEWS);
+    saveRecentViewsState(skipPersist);
+}
+
+function isRecentHistoryModalOpen() {
+    return Boolean(recentHistoryModal && recentHistoryModal.classList.contains('open'));
+}
+
+function closeRecentHistoryModal() {
+    if (!recentHistoryModal) return;
+    recentHistoryModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function renderRecentHistoryModal() {
+    if (!recentHistoryModalBody) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    recentHistoryModalBody.innerHTML = '';
+
+    if (!recentViewsList || recentViewsList.length === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'recent-history-empty';
+        emptyEl.innerText = uiCfg.recentHistoryEmpty;
+        recentHistoryModalBody.appendChild(emptyEl);
+        return;
+    }
+
+    const listEl = document.createElement('div');
+    listEl.className = 'recent-history-list';
+
+    recentViewsList.forEach(item => {
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'recent-history-item';
+
+        const refSpan = document.createElement('span');
+        refSpan.className = 'recent-history-ref';
+        refSpan.innerText = item.ref;
+
+        const langSpan = document.createElement('span');
+        langSpan.className = 'recent-history-lang';
+        langSpan.innerText = (LANG_CONFIG[item.lang] && LANG_CONFIG[item.lang].label) || item.lang.toUpperCase();
+
+        rowBtn.appendChild(refSpan);
+        rowBtn.appendChild(langSpan);
+        rowBtn.onclick = () => {
+            closeRecentHistoryModal();
+            if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
+                openPane2Ref(item.ref, item.lang);
+            } else {
+                openRefInPlace(item.ref, item.lang, true);
+            }
+        };
+        listEl.appendChild(rowBtn);
+    });
+
+    recentHistoryModalBody.appendChild(listEl);
+}
+
+function openRecentHistoryModal() {
+    if (!recentHistoryModal) return;
+    closeAllMenus();
+    loadRecentViewsState();
+    renderRecentHistoryModal();
+    if (recentHistoryModalBody) recentHistoryModalBody.scrollTop = 0;
+    recentHistoryModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function initRecentViewsAtStartup() {
+    loadRecentViewsState();
+    if (urlTargetsPane1) {
+        recordRecentView(fullRef, currentLang, true);
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+    } else if (urlTargetsPane2) {
+        if (recentViewsList.length === 0) {
+            recordRecentView(fullRef, currentLang, true);
+        }
+        recordRecentView(parallelRef, parallelLang, true);
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+    } else if (!window.AppStateStore && recentViewsList.length === 0) {
+        recordRecentView(fullRef, currentLang, true);
+        if (parallelMode && !syncParallel && parallelRef) {
+            recordRecentView(parallelRef, parallelLang, true);
+        }
+    }
+}
+
 loadReadingPlansState();
 rebuildTodayPlanHighlightCache();
+initRecentViewsAtStartup();
 renderAll();
