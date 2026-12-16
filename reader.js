@@ -693,20 +693,30 @@ const urlParams = new URLSearchParams(window.location.search);
 const hasUrlRef = urlParams.has('ref') && urlParams.get('ref').trim() !== '';
 const rawUrlRef = hasUrlRef ? decodeURIComponent(urlParams.get('ref')).replace(/\+/g, ' ').trim() : '';
 
+let parallelMode = localStorage.getItem('parallelMode') === '1';
+let syncParallel = localStorage.getItem('syncParallel') !== '0';
+let activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2')
+    ? 'pane2'
+    : 'pane1';
+const urlTargetsPane2 = Boolean(hasUrlRef && activeParallelPane === 'pane2');
+const urlTargetsPane1 = Boolean(hasUrlRef && !urlTargetsPane2);
+
 let currentLang = normalizeLang(
-    (hasUrlRef && urlParams.get('lang')) ||
+    (urlTargetsPane1 && urlParams.get('lang')) ||
     localStorage.getItem('lastBibleLang') ||
     localStorage.getItem('selectedLang') ||
     'ukr'
 );
 window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
 
-let parallelMode = localStorage.getItem('parallelMode') === '1';
-let syncParallel = localStorage.getItem('syncParallel') !== '0';
-let parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+let parallelLang = normalizeLang(
+    (urlTargetsPane2 && urlParams.get('lang')) ||
+    localStorage.getItem('parallelLang') ||
+    (currentLang === 'ukr' ? 'en' : 'ukr')
+);
 
 const hadSavedBibleRefAtStart = Boolean(localStorage.getItem('lastBibleRef'));
-let fullRef = rawUrlRef || localStorage.getItem('lastBibleRef') || LANG_CONFIG[currentLang].firstChapterRef;
+let fullRef = (urlTargetsPane1 ? rawUrlRef : '') || localStorage.getItem('lastBibleRef') || LANG_CONFIG[currentLang].firstChapterRef;
 let parsedMain = parseRefString(fullRef);
 if (!parsedMain.bookName) {
     fullRef = LANG_CONFIG[currentLang].firstChapterRef;
@@ -728,7 +738,7 @@ let chapterNum = parsedMain.chapterNum;
 let vStart = parsedMain.vStart;
 let vEnd = parsedMain.vEnd;
 
-if (hasUrlRef) {
+if (urlTargetsPane1) {
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
     localStorage.setItem('lastBibleScroll', '0');
@@ -742,16 +752,27 @@ if (hasUrlRef) {
     }
 }
 
-let parallelRef = localStorage.getItem('parallelRef') || '';
+let parallelRef = (urlTargetsPane2 ? rawUrlRef : '') || localStorage.getItem('parallelRef') || '';
 if (!parallelRef || !parseRefString(parallelRef).bookName) {
     parallelRef = `${getTranslatedBookName(bookName, parallelLang)} ${chapterNum}`;
 } else {
     const p2Parsed = parseRefString(parallelRef);
     const p2Aligned = getTranslatedBookName(p2Parsed.bookName, parallelLang);
     if (p2Aligned && p2Aligned !== p2Parsed.bookName) {
-        parallelRef = `${p2Aligned} ${p2Parsed.chapterNum}`;
-        localStorage.setItem('parallelRef', parallelRef);
+        const p2VPart = p2Parsed.vStart !== null
+            ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}`
+            : '';
+        parallelRef = `${p2Aligned} ${p2Parsed.chapterNum}${p2VPart}`;
+        if (!urlTargetsPane2) {
+            localStorage.setItem('parallelRef', parallelRef);
+        }
     }
+}
+if (urlTargetsPane2) {
+    localStorage.setItem('parallelRef', parallelRef);
+    localStorage.setItem('parallelLang', parallelLang);
+    localStorage.setItem('activeParallelPane', 'pane2');
+    if (window.AppStateStore) window.AppStateStore.persistNow();
 }
 
 const bibleDataCache = {};
@@ -1199,8 +1220,69 @@ function syncLangControls() {
     }
 }
 
+let suppressPaneActiveOnScrollUntil = 0;
+
+function isIndependentParallel() {
+    return Boolean(parallelMode && !syncParallel);
+}
+
+function getEffectiveActivePane() {
+    return (isIndependentParallel() && activeParallelPane === 'pane2') ? 'pane2' : 'pane1';
+}
+
+function getPane2RefParts() {
+    const p2 = parseRefString(parallelRef);
+    const b2 = p2.bookName || getTranslatedBookName(bookName, parallelLang);
+    const c2 = p2.chapterNum || chapterNum || '1';
+    return { bookName: b2, chapterNum: c2 };
+}
+
+function getActiveHeaderRefText() {
+    if (getEffectiveActivePane() === 'pane2') {
+        const p2 = getPane2RefParts();
+        return p2.bookName ? `${p2.bookName} ${p2.chapterNum}` : '';
+    }
+    return bookName ? `${bookName} ${chapterNum}` : '';
+}
+
+function syncActiveHeaderText() {
+    if (!refHeaderEl || copiedNoticeTimer) return;
+    refHeaderEl.innerText = getActiveHeaderRefText();
+}
+
+function syncActivePaneVisuals() {
+    const pane1 = document.getElementById('parallelPane1');
+    const pane2 = document.getElementById('parallelPane2');
+    const active = getEffectiveActivePane();
+    const independent = isIndependentParallel();
+    if (pane1) pane1.classList.toggle('active-pane', independent && active === 'pane1');
+    if (pane2) pane2.classList.toggle('active-pane', independent && active === 'pane2');
+}
+
+function setActiveParallelPane(pane) {
+    const nextPane = pane === 'pane2' ? 'pane2' : 'pane1';
+    const changed = activeParallelPane !== nextPane;
+    activeParallelPane = nextPane;
+    if (localStorage.getItem('activeParallelPane') !== nextPane) {
+        localStorage.setItem('activeParallelPane', nextPane);
+        if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
+    }
+    syncActivePaneVisuals();
+    if (changed || isIndependentParallel()) {
+        syncActiveHeaderText();
+        syncNavButtonsState();
+    }
+}
+
 function syncParallelUIState() {
+    if (!parallelMode || syncParallel) {
+        activeParallelPane = 'pane1';
+        if (localStorage.getItem('activeParallelPane') === 'pane2') {
+            localStorage.setItem('activeParallelPane', 'pane1');
+        }
+    }
     document.body.classList.toggle('parallel-mode', parallelMode);
+    document.body.classList.toggle('independent-parallel', isIndependentParallel());
     if (parallelBtn) {
         parallelBtn.classList.toggle('active', parallelMode);
         parallelBtn.setAttribute('aria-pressed', parallelMode ? 'true' : 'false');
@@ -1218,6 +1300,7 @@ function syncParallelUIState() {
     if (syncParallelCheckbox) {
         syncParallelCheckbox.checked = syncParallel;
     }
+    syncActivePaneVisuals();
 }
 
 // 7. ПОДІЛИТИСЯ / СКОПІЮВАТИ ВІРШ ПО ДОВГОМУ НАТИСКАННЮ
@@ -1228,7 +1311,7 @@ function showCopiedNotice(message) {
     refHeaderEl.innerText = message;
     copiedNoticeTimer = setTimeout(() => {
         copiedNoticeTimer = null;
-        refHeaderEl.innerText = bookName ? `${bookName} ${chapterNum}` : '';
+        refHeaderEl.innerText = getActiveHeaderRefText();
     }, 1500);
 }
 
@@ -1550,9 +1633,7 @@ function renderAll() {
 
     clearTimeout(copiedNoticeTimer);
     copiedNoticeTimer = null;
-    if (refHeaderEl) {
-        refHeaderEl.innerText = bookName ? `${bookName} ${chapterNum}` : '';
-    }
+    syncActiveHeaderText();
 
     const tasks = [ensureBibleData(currentLang)];
     if (parallelMode) {
@@ -1759,6 +1840,8 @@ function renderAll() {
                 pane1.addEventListener('scroll', () => {
                     if (syncParallel) {
                         syncScrollBetweenPanes(pane1, pane2);
+                    } else if (Date.now() > suppressPaneActiveOnScrollUntil) {
+                        setActiveParallelPane('pane1');
                     }
                     clearTimeout(scrollSaveTimer);
                     scrollSaveTimer = setTimeout(saveCurrentScroll, 200);
@@ -1768,9 +1851,22 @@ function renderAll() {
                     pane2.addEventListener('scroll', () => {
                         syncScrollBetweenPanes(pane2, pane1);
                     }, { passive: true });
+                } else {
+                    const activatePane1 = () => setActiveParallelPane('pane1');
+                    const activatePane2 = () => setActiveParallelPane('pane2');
+                    pane1.addEventListener('pointerdown', activatePane1, { passive: true });
+                    pane1.addEventListener('touchstart', activatePane1, { passive: true });
+                    pane2.addEventListener('pointerdown', activatePane2, { passive: true });
+                    pane2.addEventListener('touchstart', activatePane2, { passive: true });
+                    pane2.addEventListener('scroll', () => {
+                        if (Date.now() > suppressPaneActiveOnScrollUntil) {
+                            setActiveParallelPane('pane2');
+                        }
+                    }, { passive: true });
                 }
 
                 const applyInitialPaneScroll = () => {
+                    suppressPaneActiveOnScrollUntil = Date.now() + 180;
                     if (window.scrollY > 0) window.scrollTo(0, 0);
                     if (vStart !== null) {
                         const el = pane1.querySelector('#target');
@@ -1815,6 +1911,7 @@ function renderAll() {
                 };
 
                 applyInitialPaneScroll();
+                syncActivePaneVisuals();
                 hasRenderedChapterOnce = true;
                 if (animDir1) playTransitionAnim(pane1, animDir1);
                 if (animDir2) playTransitionAnim(pane2, animDir2);
@@ -1855,6 +1952,10 @@ function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir) {
     vEnd = parsed.vEnd;
     currentLang = targetLang;
     pendingChapterTransition = transitionDir || 'fade';
+    if (isIndependentParallel()) {
+        activeParallelPane = 'pane1';
+        localStorage.setItem('activeParallelPane', 'pane1');
+    }
 
     localStorage.setItem('lastBibleRef', fullRef);
     localStorage.setItem('lastBibleLang', currentLang);
@@ -1879,9 +1980,16 @@ function openPane2Ref(nextRef, nextLang, transitionDir) {
     parallelLang = targetLang;
     parallelRef = parsed.fullRef;
     pendingPane2Transition = transitionDir || 'fade';
+    if (isIndependentParallel()) {
+        activeParallelPane = 'pane2';
+        localStorage.setItem('activeParallelPane', 'pane2');
+    }
     localStorage.setItem('parallelLang', parallelLang);
     localStorage.setItem('parallelRef', parallelRef);
     if (window.AppStateStore) window.AppStateStore.persistNow();
+    if (window.location.search && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', window.location.pathname);
+    }
     renderAll();
 }
 
@@ -2100,6 +2208,7 @@ function bindPrimaryLangDropdown(btnEl, menuEl) {
             e.stopPropagation();
             const nextLang = normalizeLang(opt.dataset.lang);
             closeAllMenus();
+            if (isIndependentParallel()) setActiveParallelPane('pane1');
             if (nextLang === currentLang) return;
             const translatedBook = getTranslatedBookName(bookName, nextLang);
             const versePart = vStart !== null ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : '';
@@ -2127,6 +2236,7 @@ if (lang2Btn && lang2Menu) {
             if (!parallelMode) return;
             const nextLang = normalizeLang(opt.dataset.lang);
             closeAllMenus();
+            if (isIndependentParallel()) setActiveParallelPane('pane2');
             if (nextLang === parallelLang) return;
             parallelLang = nextLang;
             localStorage.setItem('parallelLang', parallelLang);
@@ -2367,7 +2477,7 @@ function openNavModal(targetPane) {
 }
 
 if (refHeaderEl) {
-    refHeaderEl.onclick = () => openNavModal('pane1');
+    refHeaderEl.onclick = () => openNavModal(getEffectiveActivePane());
 }
 
 if (navBackBtn) {
@@ -2412,8 +2522,18 @@ function getAdjacentChapter(langCode, bName, chapStr, step) {
 }
 
 function syncNavButtonsState() {
-    const hasPrev = getAdjacentChapter(currentLang, bookName, chapterNum, -1) !== null;
-    const hasNext = getAdjacentChapter(currentLang, bookName, chapterNum, 1) !== null;
+    const activePane = getEffectiveActivePane();
+    let navLang = currentLang;
+    let navBook = bookName;
+    let navChap = chapterNum;
+    if (activePane === 'pane2') {
+        const p2 = getPane2RefParts();
+        navLang = parallelLang;
+        navBook = p2.bookName;
+        navChap = p2.chapterNum;
+    }
+    const hasPrev = getAdjacentChapter(navLang, navBook, navChap, -1) !== null;
+    const hasNext = getAdjacentChapter(navLang, navBook, navChap, 1) !== null;
     if (prevBtn) {
         prevBtn.disabled = !hasPrev;
         prevBtn.setAttribute('aria-disabled', hasPrev ? 'false' : 'true');
@@ -2426,22 +2546,30 @@ function syncNavButtonsState() {
 
 function navigate(step) {
     if (!bookName) return;
+    if (isIndependentParallel()) activeParallelPane = 'pane1';
     const nextChap = getAdjacentChapter(currentLang, bookName, chapterNum, step);
     if (nextChap === null) return;
     openRefInPlace(`${bookName} ${nextChap}`, currentLang, true, step > 0 ? 'next' : 'prev');
 }
 
 function navigatePane2(step) {
-    const p2Parsed = parseRefString(parallelRef);
-    const b2 = p2Parsed.bookName || getTranslatedBookName(bookName, parallelLang);
-    const c2 = p2Parsed.chapterNum || '1';
-    const nextChap = getAdjacentChapter(parallelLang, b2, c2, step);
+    if (isIndependentParallel()) activeParallelPane = 'pane2';
+    const p2 = getPane2RefParts();
+    const nextChap = getAdjacentChapter(parallelLang, p2.bookName, p2.chapterNum, step);
     if (nextChap === null) return;
-    openPane2Ref(`${b2} ${nextChap}`, parallelLang, step > 0 ? 'next' : 'prev');
+    openPane2Ref(`${p2.bookName} ${nextChap}`, parallelLang, step > 0 ? 'next' : 'prev');
 }
 
-if (prevBtn) prevBtn.onclick = () => navigate(-1);
-if (nextBtn) nextBtn.onclick = () => navigate(1);
+function navigateActivePane(step) {
+    if (getEffectiveActivePane() === 'pane2') {
+        navigatePane2(step);
+    } else {
+        navigate(step);
+    }
+}
+
+if (prevBtn) prevBtn.onclick = () => navigateActivePane(-1);
+if (nextBtn) nextBtn.onclick = () => navigateActivePane(1);
 
 document.addEventListener('keydown', (e) => {
     const aboutModalEl = document.getElementById('aboutModal');
@@ -2473,9 +2601,9 @@ document.addEventListener('keydown', (e) => {
         return;
     }
     if (e.key === 'ArrowLeft') {
-        navigate(-1);
+        navigateActivePane(-1);
     } else if (e.key === 'ArrowRight') {
-        navigate(1);
+        navigateActivePane(1);
     } else if (e.key === 'Escape') {
         const hasOpenMenu = Boolean(
             (appMenu && appMenu.classList.contains('open')) ||
@@ -2591,6 +2719,10 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             syncParallel = localStorage.getItem('syncParallel') !== '0';
             needsRerender = true;
         }
+        if (keys.has('activeParallelPane')) {
+            activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
+            needsRerender = true;
+        }
         if (keys.has('parallelLang')) {
             parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
             needsRerender = true;
@@ -2602,7 +2734,7 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
                 needsRerender = true;
             }
         }
-        if (!hasUrlRef && (keys.has('lastBibleRef') || keys.has('lastBibleLang') || keys.has('lastBibleScroll'))) {
+        if (!urlTargetsPane1 && (keys.has('lastBibleRef') || keys.has('lastBibleLang') || keys.has('lastBibleScroll'))) {
             const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
             const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
             const parsedNext = parseRefString(nextRef);

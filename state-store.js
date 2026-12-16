@@ -34,7 +34,8 @@
         'selectedLang',
         'bibleBookmarkRef',
         'bibleBookmarkLang',
-        'nightMode'
+        'nightMode',
+        'activeParallelPane'
     ];
 
     const LARGE_KEYS = [
@@ -220,6 +221,7 @@
         if (typeof c.bm === 'string' && c.bm) data.bibleBookmarkRef = c.bm;
         if (typeof c.bl === 'string' && c.bl) data.bibleBookmarkLang = c.bl;
         if (typeof c.nm === 'string' && c.nm) data.nightMode = c.nm;
+        if (c.apn === '1' || c.apn === '2') data.activeParallelPane = c.apn === '2' ? 'pane2' : 'pane1';
 
         const keyTs = {};
         const dataKeys = Object.keys(data);
@@ -283,6 +285,9 @@
         if (d.bibleBookmarkRef) obj.bm = d.bibleBookmarkRef;
         if (d.bibleBookmarkLang) obj.bl = d.bibleBookmarkLang;
         if (d.nightMode) obj.nm = d.nightMode;
+        if (d.activeParallelPane === 'pane1' || d.activeParallelPane === 'pane2') {
+            obj.apn = d.activeParallelPane === 'pane2' ? '2' : '1';
+        }
 
         const delCodes = [];
         if (delMap.bibleBookmarkRef && !d.bibleBookmarkRef) delCodes.push('bm');
