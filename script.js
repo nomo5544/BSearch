@@ -19,7 +19,7 @@
         ukr: {
             label: 'UA',
             htmlLang: 'uk',
-            appTitle: 'Біблійний Пошук',
+            appTitle: 'Bible Read and Search',
             file: 'bibleTextUA.json',
             placeholder: 'Введи слово чи посилання...',
             copyTitle: 'Копіювати посилання до всіх знайдених віршів',
@@ -42,7 +42,7 @@
         ru: {
             label: 'RU',
             htmlLang: 'ru',
-            appTitle: 'Библейский Поиск',
+            appTitle: 'Bible Read and Search',
             file: 'bibleTextRU.json',
             placeholder: 'Введите слово или ссылку...',
             copyTitle: 'Копировать ссылки на все найденные стихи',
@@ -65,7 +65,7 @@
         en: {
             label: 'EN',
             htmlLang: 'en',
-            appTitle: 'Bible Search',
+            appTitle: 'Bible Read and Search',
             file: 'bibleTextEN.json',
             placeholder: 'Enter a word or reference...',
             copyTitle: 'Copy references to all found verses',
@@ -88,7 +88,7 @@
         es: {
             label: 'ES',
             htmlLang: 'es',
-            appTitle: 'Búsqueda Bíblica',
+            appTitle: 'Bible Read and Search',
             file: 'bibleTextES.json',
             placeholder: 'Introduce una palabra o referencia...',
             copyTitle: 'Copiar referencias de todos los versículos encontrados',
@@ -111,7 +111,7 @@
         pl: {
             label: 'PL',
             htmlLang: 'pl',
-            appTitle: 'Wyszukiwarka Biblijna',
+            appTitle: 'Bible Read and Search',
             file: 'bibleTextPL.json',
             placeholder: 'Wpisz słowo lub odnośnik...',
             copyTitle: 'Kopiuj odnośniki do wszystkich znalezionych wersetów',

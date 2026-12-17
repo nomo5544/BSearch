@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Bible Searcher",
-  "short_name": "BS",
+  "name": "Bible Read and Search",
+  "short_name": "BibleRS",
   "description": "Зручне читання та пошук у Біблії",
   "start_url": "./index.html",
   "scope": "./",
