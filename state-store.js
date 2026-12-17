@@ -45,7 +45,8 @@
         'bibleReadingPlans',
         'activeReadingPlan',
         'searchFontSize',
-        'recentBibleViews'
+        'recentBibleViews',
+        'bibleBookmarks'
     ];
 
     const ALL_KEYS = SMALL_KEYS.concat(LARGE_KEYS);

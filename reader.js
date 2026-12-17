@@ -43,6 +43,8 @@ const LANG_CONFIG = {
         readTodayText: 'Читати сьогодні',
         recentHistoryText: 'Останній перегляд',
         recentHistoryEmpty: 'Поки немає переглянутих уривків',
+        bookmarksBtnText: 'Закладки',
+        bookmarksEmpty: 'Поки немає закладок',
         readingPlanText: 'План читання',
         openPlanText: 'Відкрити план',
         openPlanModalTitleText: 'Плани доступні для читання',
@@ -148,6 +150,8 @@ const LANG_CONFIG = {
         readTodayText: 'Читать сегодня',
         recentHistoryText: 'Последний просмотр',
         recentHistoryEmpty: 'Пока нет просмотренных отрывков',
+        bookmarksBtnText: 'Закладки',
+        bookmarksEmpty: 'Пока нет закладок',
         readingPlanText: 'План чтения',
         openPlanText: 'Открыть план',
         openPlanModalTitleText: 'Планы, доступные для чтения',
@@ -253,6 +257,8 @@ const LANG_CONFIG = {
         readTodayText: 'Read today',
         recentHistoryText: 'Recent history',
         recentHistoryEmpty: 'No recently viewed passages yet',
+        bookmarksBtnText: 'Bookmarks',
+        bookmarksEmpty: 'No bookmarks yet',
         readingPlanText: 'Reading plan',
         openPlanText: 'Open plan',
         openPlanModalTitleText: 'Available Reading Plans',
@@ -358,6 +364,8 @@ const LANG_CONFIG = {
         readTodayText: 'Leer hoy',
         recentHistoryText: 'Visto recientemente',
         recentHistoryEmpty: 'Aún no hay pasajes recientes',
+        bookmarksBtnText: 'Marcadores',
+        bookmarksEmpty: 'Aún no hay marcadores',
         readingPlanText: 'Plan de lectura',
         openPlanText: 'Abrir plan',
         openPlanModalTitleText: 'Planes de lectura disponibles',
@@ -463,6 +471,8 @@ const LANG_CONFIG = {
         readTodayText: 'Czytaj dzisiaj',
         recentHistoryText: 'Ostatnio otwierane',
         recentHistoryEmpty: 'Brak ostatnio otwieranych fragmentów',
+        bookmarksBtnText: 'Zakładki',
+        bookmarksEmpty: 'Brak zakładek',
         readingPlanText: 'Plan czytania',
         openPlanText: 'Otwórz plan',
         openPlanModalTitleText: 'Dostępne plany czytania',
@@ -796,6 +806,7 @@ const menuBtn = document.getElementById('menuBtn');
 const appMenu = document.getElementById('appMenu');
 const readTodayBtn = document.getElementById('readTodayBtn');
 const recentHistoryBtn = document.getElementById('recentHistoryBtn');
+const bookmarksMenuBtn = document.getElementById('bookmarksMenuBtn');
 const fontSizeItem = document.getElementById('fontSizeItem');
 const fontSizeRange = document.getElementById('fontSizeRange');
 const fontSizeVal = document.getElementById('fontSizeVal');
@@ -837,9 +848,18 @@ const recentHistoryModalTitle = document.getElementById('recentHistoryModalTitle
 const recentHistoryModalBody = document.getElementById('recentHistoryModalBody');
 const recentHistoryCloseBtn = document.getElementById('recentHistoryCloseBtn');
 
+const bookmarksModal = document.getElementById('bookmarksModal');
+const bookmarksModalTitle = document.getElementById('bookmarksModalTitle');
+const bookmarksModalBody = document.getElementById('bookmarksModalBody');
+const bookmarksCloseBtn = document.getElementById('bookmarksCloseBtn');
+
 const RECENT_VIEWS_KEY = 'recentBibleViews';
 const MAX_RECENT_VIEWS = 10;
 let recentViewsList = [];
+
+const BOOKMARKS_KEY = 'bibleBookmarks';
+const MAX_BOOKMARKS = 10;
+let bookmarksList = [];
 
 const openPlanModal = document.getElementById('openPlanModal');
 const openPlanModalTitle = document.getElementById('openPlanModalTitle');
@@ -1072,6 +1092,13 @@ function applyReaderUILanguage(uiCode) {
         recentHistoryCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
     }
     if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
+    if (bookmarksMenuBtn) bookmarksMenuBtn.innerText = uiCfg.bookmarksBtnText;
+    if (bookmarksModalTitle) bookmarksModalTitle.innerText = uiCfg.bookmarksBtnText;
+    if (bookmarksCloseBtn) {
+        bookmarksCloseBtn.title = uiCfg.closeLabel;
+        bookmarksCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (isBookmarksModalOpen()) renderBookmarksModal();
     if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
     if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
     if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
@@ -1184,7 +1211,7 @@ function openBookmarkModal(refStr, langCode) {
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
     if (bookmarkResetBtn) {
         bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
-        const hasExisting = Boolean(bookmarkRef && parseRefString(bookmarkRef).bookName);
+        const hasExisting = bookmarksList.length > 0 || Boolean(bookmarkRef && parseRefString(bookmarkRef).bookName);
         bookmarkResetBtn.disabled = !hasExisting;
         bookmarkResetBtn.setAttribute('aria-disabled', hasExisting ? 'false' : 'true');
     }
@@ -1199,12 +1226,7 @@ function openBookmarkModal(refStr, langCode) {
 if (bookmarkYesBtn) {
     bookmarkYesBtn.onclick = () => {
         if (pendingBookmarkRef) {
-            bookmarkRef = pendingBookmarkRef;
-            bookmarkLang = normalizeLang(pendingBookmarkLang || currentLang);
-            localStorage.setItem('bibleBookmarkRef', bookmarkRef);
-            localStorage.setItem('bibleBookmarkLang', bookmarkLang);
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            syncBookmarkUI();
+            addBookmarkEntry(pendingBookmarkRef, pendingBookmarkLang);
         }
         closeBookmarkModal();
     };
@@ -1214,12 +1236,7 @@ if (bookmarkNoBtn) {
 }
 if (bookmarkResetBtn) {
     bookmarkResetBtn.onclick = () => {
-        bookmarkRef = '';
-        bookmarkLang = currentLang;
-        localStorage.removeItem('bibleBookmarkRef');
-        localStorage.removeItem('bibleBookmarkLang');
-        if (window.AppStateStore) window.AppStateStore.persistNow();
-        syncBookmarkUI();
+        removeMatchingOrLatestBookmark(pendingBookmarkRef, pendingBookmarkLang);
         closeBookmarkModal();
     };
 }
@@ -2037,6 +2054,7 @@ window.addEventListener('popstate', () => {
     const langParam = params.get('lang') || currentLang;
     if (isNavModalOpen()) closeNavModal();
     if (isRecentHistoryModalOpen()) closeRecentHistoryModal();
+    if (isBookmarksModalOpen()) closeBookmarksModal();
     closeAllMenus();
     if (refParam) {
         openRefInPlace(decodeURIComponent(refParam).replace(/\+/g, ' '), langParam, false);
@@ -2156,6 +2174,23 @@ if (recentHistoryCloseBtn) {
 if (recentHistoryModal) {
     recentHistoryModal.addEventListener('click', (e) => {
         if (e.target === recentHistoryModal) closeRecentHistoryModal();
+    });
+}
+
+if (bookmarksMenuBtn) {
+    bookmarksMenuBtn.onclick = () => {
+        closeAppMenu();
+        openBookmarksModal();
+    };
+}
+
+if (bookmarksCloseBtn) {
+    bookmarksCloseBtn.onclick = closeBookmarksModal;
+}
+
+if (bookmarksModal) {
+    bookmarksModal.addEventListener('click', (e) => {
+        if (e.target === bookmarksModal) closeBookmarksModal();
     });
 }
 
@@ -2344,13 +2379,23 @@ if (bookmarkBtn) {
         const parsed = parseRefString(bookmarkRef);
         if (!parsed.bookName) return;
         closeAllMenus();
-        const curData = bibleDataCache[currentLang];
-        const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
-            ? normalizeLang(bookmarkLang)
-            : normalizeLang(currentLang);
-        const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
-        const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
-        openRefInPlace(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang, true);
+        if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
+            const curData = bibleDataCache[parallelLang];
+            const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
+                ? normalizeLang(bookmarkLang)
+                : normalizeLang(parallelLang);
+            const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
+            const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
+            openPane2Ref(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang);
+        } else {
+            const curData = bibleDataCache[currentLang];
+            const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
+                ? normalizeLang(bookmarkLang)
+                : normalizeLang(currentLang);
+            const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
+            const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
+            openRefInPlace(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang, true);
+        }
     };
 }
 
@@ -2661,6 +2706,10 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeRecentHistoryModal();
         return;
     }
+    if (isBookmarksModalOpen()) {
+        if (e.key === 'Escape') closeBookmarksModal();
+        return;
+    }
     if (e.key === 'ArrowLeft') {
         navigateActivePane(-1);
     } else if (e.key === 'ArrowRight') {
@@ -2822,10 +2871,10 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
                 needsRerender = true;
             }
         }
-        if (keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
-            bookmarkRef = localStorage.getItem('bibleBookmarkRef') || '';
-            bookmarkLang = localStorage.getItem('bibleBookmarkLang') ? normalizeLang(localStorage.getItem('bibleBookmarkLang')) : currentLang;
+        if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+            loadBookmarksState();
             syncBookmarkUI();
+            if (isBookmarksModalOpen()) renderBookmarksModal();
         }
         if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
             loadReadingPlansState();
@@ -4848,7 +4897,233 @@ function initRecentViewsAtStartup() {
     }
 }
 
+function syncPrimaryBookmarkFromList(writeLegacyKeys) {
+    const latest = bookmarksList[0] || null;
+    if (latest) {
+        bookmarkRef = latest.ref;
+        bookmarkLang = normalizeLang(latest.lang || currentLang);
+        if (writeLegacyKeys) {
+            localStorage.setItem('bibleBookmarkRef', bookmarkRef);
+            localStorage.setItem('bibleBookmarkLang', bookmarkLang);
+        }
+    } else {
+        bookmarkRef = '';
+        bookmarkLang = currentLang;
+        if (writeLegacyKeys) {
+            localStorage.removeItem('bibleBookmarkRef');
+            localStorage.removeItem('bibleBookmarkLang');
+        }
+    }
+}
+
+function loadBookmarksState() {
+    try {
+        const raw = localStorage.getItem(BOOKMARKS_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                const seen = new Set();
+                const cleaned = [];
+                for (let i = 0; i < parsed.length; i++) {
+                    const item = parsed[i];
+                    if (!item || typeof item !== 'object' || typeof item.ref !== 'string') continue;
+                    const refParsed = parseRefString(item.ref);
+                    if (!refParsed.bookName) continue;
+                    const lang = normalizeLang(item.lang || 'ukr');
+                    const alignedBook = getTranslatedBookName(refParsed.bookName, lang) || refParsed.bookName;
+                    const vPart = refParsed.vStart !== null
+                        ? `:${refParsed.vStart}${refParsed.vEnd !== refParsed.vStart ? '-' + refParsed.vEnd : ''}`
+                        : '';
+                    const canonicalRef = `${alignedBook} ${refParsed.chapterNum}${vPart}`;
+                    const canonicalParsed = parseRefString(canonicalRef);
+                    const key = getRecentViewKey(canonicalParsed, lang);
+                    if (!key || seen.has(key)) continue;
+                    seen.add(key);
+                    cleaned.push({
+                        ref: canonicalRef,
+                        lang,
+                        ts: Number(item.ts) || 0
+                    });
+                    if (cleaned.length >= MAX_BOOKMARKS) break;
+                }
+                bookmarksList = cleaned;
+                syncPrimaryBookmarkFromList(false);
+                return;
+            }
+        }
+    } catch (e) {}
+
+    const legacyRef = localStorage.getItem('bibleBookmarkRef') || '';
+    const legacyParsed = parseRefString(legacyRef);
+    if (legacyRef && legacyParsed.bookName) {
+        const lang = normalizeLang(localStorage.getItem('bibleBookmarkLang') || currentLang);
+        const alignedBook = getTranslatedBookName(legacyParsed.bookName, lang) || legacyParsed.bookName;
+        const vPart = legacyParsed.vStart !== null
+            ? `:${legacyParsed.vStart}${legacyParsed.vEnd !== legacyParsed.vStart ? '-' + legacyParsed.vEnd : ''}`
+            : '';
+        bookmarksList = [{
+            ref: `${alignedBook} ${legacyParsed.chapterNum}${vPart}`,
+            lang,
+            ts: 0
+        }];
+    } else {
+        bookmarksList = [];
+    }
+    syncPrimaryBookmarkFromList(false);
+}
+
+function saveBookmarksState(skipPersist) {
+    try {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarksList));
+        syncPrimaryBookmarkFromList(true);
+        if (!skipPersist && window.AppStateStore) {
+            window.AppStateStore.persistNow();
+        }
+    } catch (e) {}
+}
+
+function addBookmarkEntry(refStr, langCode) {
+    if (!refStr) return;
+    const parsed = parseRefString(refStr);
+    if (!parsed.bookName) return;
+    const lang = normalizeLang(langCode || currentLang);
+    const alignedBook = getTranslatedBookName(parsed.bookName, lang) || parsed.bookName;
+    const vPart = parsed.vStart !== null
+        ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
+        : '';
+    const canonicalRef = `${alignedBook} ${parsed.chapterNum}${vPart}`;
+    const canonicalParsed = parseRefString(canonicalRef);
+    const targetKey = getRecentViewKey(canonicalParsed, lang);
+    if (!targetKey) return;
+
+    const filtered = bookmarksList.filter(item => {
+        const p = parseRefString(item.ref);
+        return getRecentViewKey(p, item.lang) !== targetKey;
+    });
+    filtered.unshift({
+        ref: canonicalRef,
+        lang,
+        ts: Date.now()
+    });
+    bookmarksList = filtered.slice(0, MAX_BOOKMARKS);
+    saveBookmarksState(false);
+    syncBookmarkUI();
+    if (isBookmarksModalOpen()) renderBookmarksModal();
+}
+
+function removeBookmarkAt(idx) {
+    if (idx < 0 || idx >= bookmarksList.length) return;
+    bookmarksList.splice(idx, 1);
+    saveBookmarksState(false);
+    syncBookmarkUI();
+    if (isBookmarksModalOpen()) renderBookmarksModal();
+}
+
+function removeMatchingOrLatestBookmark(refStr, langCode) {
+    if (bookmarksList.length === 0) {
+        saveBookmarksState(false);
+        syncBookmarkUI();
+        return;
+    }
+    let removeIdx = 0;
+    if (refStr) {
+        const parsed = parseRefString(refStr);
+        if (parsed.bookName) {
+            const lang = normalizeLang(langCode || currentLang);
+            const exactKey = getRecentViewKey(parsed, lang);
+            const exactIdx = bookmarksList.findIndex(item => getRecentViewKey(parseRefString(item.ref), item.lang) === exactKey);
+            if (exactIdx !== -1) {
+                removeIdx = exactIdx;
+            }
+        }
+    }
+    removeBookmarkAt(removeIdx);
+}
+
+function isBookmarksModalOpen() {
+    return Boolean(bookmarksModal && bookmarksModal.classList.contains('open'));
+}
+
+function closeBookmarksModal() {
+    if (!bookmarksModal) return;
+    bookmarksModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function renderBookmarksModal() {
+    if (!bookmarksModalBody) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    bookmarksModalBody.innerHTML = '';
+
+    if (!bookmarksList || bookmarksList.length === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'recent-history-empty';
+        emptyEl.innerText = uiCfg.bookmarksEmpty;
+        bookmarksModalBody.appendChild(emptyEl);
+        return;
+    }
+
+    const listEl = document.createElement('div');
+    listEl.className = 'recent-history-list';
+
+    bookmarksList.forEach((item, idx) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'recent-history-row';
+
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'recent-history-item';
+
+        const refSpan = document.createElement('span');
+        refSpan.className = 'recent-history-ref';
+        refSpan.innerText = item.ref;
+
+        const langSpan = document.createElement('span');
+        langSpan.className = 'recent-history-lang';
+        langSpan.innerText = (LANG_CONFIG[item.lang] && LANG_CONFIG[item.lang].label) || item.lang.toUpperCase();
+
+        rowBtn.appendChild(refSpan);
+        rowBtn.appendChild(langSpan);
+        rowBtn.onclick = () => {
+            closeBookmarksModal();
+            if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
+                openPane2Ref(item.ref, item.lang);
+            } else {
+                openRefInPlace(item.ref, item.lang, true);
+            }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'recent-history-del-btn';
+        delBtn.innerText = '✕';
+        delBtn.title = uiCfg.deletePlanConfirm;
+        delBtn.setAttribute('aria-label', `${uiCfg.deletePlanConfirm}: ${item.ref}`);
+        delBtn.onclick = (e) => {
+            e.stopPropagation();
+            removeBookmarkAt(idx);
+        };
+
+        rowDiv.appendChild(rowBtn);
+        rowDiv.appendChild(delBtn);
+        listEl.appendChild(rowDiv);
+    });
+
+    bookmarksModalBody.appendChild(listEl);
+}
+
+function openBookmarksModal() {
+    if (!bookmarksModal) return;
+    closeAllMenus();
+    loadBookmarksState();
+    renderBookmarksModal();
+    if (bookmarksModalBody) bookmarksModalBody.scrollTop = 0;
+    bookmarksModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
 loadReadingPlansState();
+loadBookmarksState();
 rebuildTodayPlanHighlightCache();
 initRecentViewsAtStartup();
 renderAll();
