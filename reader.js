@@ -856,7 +856,6 @@ const bookmarkModalQuestion = document.getElementById('bookmarkModalQuestion');
 const bookmarkModalRef = document.getElementById('bookmarkModalRef');
 const bookmarkYesBtn = document.getElementById('bookmarkYesBtn');
 const bookmarkNoBtn = document.getElementById('bookmarkNoBtn');
-const bookmarkResetBtn = document.getElementById('bookmarkResetBtn');
 
 const recentHistoryModal = document.getElementById('recentHistoryModal');
 const recentHistoryModalTitle = document.getElementById('recentHistoryModalTitle');
@@ -1160,7 +1159,6 @@ function applyReaderUILanguage(uiCode) {
     if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
     if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
-    if (bookmarkResetBtn) bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
     syncBookmarkUI();
     syncReadingPlanUI();
     if (isOpenPlanModalOpen()) renderOpenPlanModal();
@@ -1230,12 +1228,6 @@ function openBookmarkModal(refStr, langCode) {
     if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
     if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
-    if (bookmarkResetBtn) {
-        bookmarkResetBtn.innerText = uiCfg.bookmarkReset;
-        const hasExisting = bookmarksList.length > 0 || Boolean(bookmarkRef && parseRefString(bookmarkRef).bookName);
-        bookmarkResetBtn.disabled = !hasExisting;
-        bookmarkResetBtn.setAttribute('aria-disabled', hasExisting ? 'false' : 'true');
-    }
     if (bookmarkModalRef) {
         const uiBook = getTranslatedBookName(parsed.bookName, window.currentUILang);
         const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
@@ -1254,12 +1246,6 @@ if (bookmarkYesBtn) {
 }
 if (bookmarkNoBtn) {
     bookmarkNoBtn.onclick = closeBookmarkModal;
-}
-if (bookmarkResetBtn) {
-    bookmarkResetBtn.onclick = () => {
-        removeMatchingOrLatestBookmark(pendingBookmarkRef, pendingBookmarkLang);
-        closeBookmarkModal();
-    };
 }
 if (bookmarkModal) {
     bookmarkModal.addEventListener('click', (e) => {
@@ -1328,17 +1314,15 @@ function syncActivePaneVisuals() {
 
 function setActiveParallelPane(pane) {
     const nextPane = pane === 'pane2' ? 'pane2' : 'pane1';
-    const changed = activeParallelPane !== nextPane;
+    if (activeParallelPane === nextPane) return;
     activeParallelPane = nextPane;
     if (localStorage.getItem('activeParallelPane') !== nextPane) {
         localStorage.setItem('activeParallelPane', nextPane);
         if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
     }
     syncActivePaneVisuals();
-    if (changed || isIndependentParallel()) {
-        syncActiveHeaderText();
-        syncNavButtonsState();
-    }
+    syncActiveHeaderText();
+    syncNavButtonsState();
 }
 
 function syncParallelUIState() {
@@ -1398,6 +1382,7 @@ async function shareVerse(text, ref) {
 
 if (readerLayoutEl) {
     let pressTimer = null;
+    let pressVisualTimer = null;
     let activePressEl = null;
     let pressStartX = 0;
     let pressStartY = 0;
@@ -1406,6 +1391,10 @@ if (readerLayoutEl) {
         if (pressTimer) {
             clearTimeout(pressTimer);
             pressTimer = null;
+        }
+        if (pressVisualTimer) {
+            clearTimeout(pressVisualTimer);
+            pressVisualTimer = null;
         }
         if (activePressEl) {
             activePressEl.classList.remove('pressing');
@@ -1422,9 +1411,18 @@ if (readerLayoutEl) {
             pressStartX = e.touches[0].clientX;
             pressStartY = e.touches[0].clientY;
         }
-        item.classList.add('pressing');
+        pressVisualTimer = setTimeout(() => {
+            pressVisualTimer = null;
+            if (activePressEl === item) {
+                item.classList.add('pressing');
+            }
+        }, 110);
         pressTimer = setTimeout(() => {
             pressTimer = null;
+            if (pressVisualTimer) {
+                clearTimeout(pressVisualTimer);
+                pressVisualTimer = null;
+            }
             const key = item.dataset.key;
             const vNum = item.dataset.vnum;
             const itemLang = item.dataset.lang || currentLang;
@@ -1432,7 +1430,8 @@ if (readerLayoutEl) {
             const itemChap = item.dataset.chap || chapterNum;
             const data = bibleDataCache[itemLang];
             if (navigator.vibrate) navigator.vibrate(40);
-            item.classList.replace('pressing', 'shared-flash');
+            item.classList.remove('pressing');
+            item.classList.add('shared-flash');
             activePressEl = null;
             if (key && data && data[key]) {
                 shareVerse(data[key], `${itemBook} ${itemChap}:${vNum}`);
@@ -1616,19 +1615,30 @@ function isMobilePortraitParallel() {
     return window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
 }
 
-function getTopVisibleVerseInfo(pane) {
+function getTopVisibleVerseInfo(pane, cachedItems) {
     if (!pane) return null;
-    const items = pane.querySelectorAll('.verse-item[data-vnum]');
-    const top = pane.scrollTop;
-    for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        if (item.offsetTop + item.offsetHeight > top + 4) {
-            const h = Math.max(1, item.offsetHeight);
-            const ratio = Math.max(0, Math.min(1, (top - item.offsetTop) / h));
-            return { vNum: item.dataset.vnum, ratio };
+    const items = cachedItems || pane.querySelectorAll('.verse-item[data-vnum]');
+    const len = items.length;
+    if (len === 0) return null;
+    const threshold = pane.scrollTop + 4;
+    let lo = 0;
+    let hi = len - 1;
+    let idx = -1;
+    while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const item = items[mid];
+        if (item.offsetTop + item.offsetHeight > threshold) {
+            idx = mid;
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
         }
     }
-    return null;
+    if (idx === -1) return null;
+    const item = items[idx];
+    const h = Math.max(1, item.offsetHeight);
+    const ratio = Math.max(0, Math.min(1, (pane.scrollTop - item.offsetTop) / h));
+    return { vNum: item.dataset.vnum, ratio };
 }
 
 function getWindowTopVisibleVerseInfo() {
@@ -1878,41 +1888,90 @@ function renderAll() {
                 asyncGrid.appendChild(pane2);
                 readerLayoutEl.appendChild(asyncGrid);
 
-                let ignorePane1Until = 0;
-                let ignorePane2Until = 0;
+                const pane1Items = Array.from(pane1.querySelectorAll('.verse-item[data-vnum]'));
+                const pane2Items = Array.from(pane2.querySelectorAll('.verse-item[data-vnum]'));
+                const pane1ByVNum = new Map();
+                for (let i = 0; i < pane1Items.length; i++) {
+                    pane1ByVNum.set(pane1Items[i].dataset.vnum, pane1Items[i]);
+                }
+                const pane2ByVNum = new Map();
+                for (let i = 0; i < pane2Items.length; i++) {
+                    pane2ByVNum.set(pane2Items[i].dataset.vnum, pane2Items[i]);
+                }
+
+                let activeScrollDriver = null;
+                let driverIdleTimer = null;
+                let lastProgrammaticTop1 = -1;
+                let lastProgrammaticTop2 = -1;
+
+                const markScrollDriver = (driver) => {
+                    activeScrollDriver = driver;
+                    if (driver === 'pane1') lastProgrammaticTop1 = -1;
+                    else lastProgrammaticTop2 = -1;
+                    clearTimeout(driverIdleTimer);
+                    driverIdleTimer = setTimeout(() => {
+                        activeScrollDriver = null;
+                    }, 110);
+                };
 
                 const syncScrollBetweenPanes = (sourcePane, targetPane) => {
                     if (!syncParallel) return;
-                    const now = Date.now();
-                    if (sourcePane === pane1 && now < ignorePane1Until) return;
-                    if (sourcePane === pane2 && now < ignorePane2Until) return;
-                    if (targetPane === pane2) {
-                        ignorePane2Until = now + 120;
-                    } else {
-                        ignorePane1Until = now + 120;
-                    }
+                    const isFromPane1 = sourcePane === pane1;
+                    const sourceItems = isFromPane1 ? pane1Items : pane2Items;
+                    const targetMap = isFromPane1 ? pane2ByVNum : pane1ByVNum;
 
+                    const srcTop = sourcePane.scrollTop;
                     const maxSource = sourcePane.scrollHeight - sourcePane.clientHeight;
                     const maxTarget = targetPane.scrollHeight - targetPane.clientHeight;
-                    if (maxSource > 0 && sourcePane.scrollTop >= maxSource - 3) {
-                        targetPane.scrollTop = Math.max(0, maxTarget);
-                    } else if (sourcePane.scrollTop <= 2) {
-                        targetPane.scrollTop = 0;
+                    let nextTop;
+                    if (maxSource > 0 && srcTop >= maxSource - 3) {
+                        nextTop = Math.max(0, maxTarget);
+                    } else if (srcTop <= 2) {
+                        nextTop = 0;
                     } else {
-                        const info = getTopVisibleVerseInfo(sourcePane);
-                        const targetEl = info ? targetPane.querySelector(`.verse-item[data-vnum="${info.vNum}"]`) : null;
+                        const info = getTopVisibleVerseInfo(sourcePane, sourceItems);
+                        const targetEl = info ? targetMap.get(info.vNum) : null;
                         if (targetEl) {
-                            targetPane.scrollTop = Math.max(0, targetEl.offsetTop + info.ratio * targetEl.offsetHeight);
+                            nextTop = Math.max(0, targetEl.offsetTop + info.ratio * targetEl.offsetHeight);
                         } else if (maxSource > 0 && maxTarget > 0) {
-                            targetPane.scrollTop = (sourcePane.scrollTop / maxSource) * maxTarget;
+                            nextTop = (srcTop / maxSource) * maxTarget;
+                        } else {
+                            return;
                         }
+                    }
+
+                    nextTop = Math.max(0, Math.min(Math.max(0, maxTarget), nextTop));
+                    if (Math.abs(targetPane.scrollTop - nextTop) >= 0.5) {
+                        if (isFromPane1) {
+                            lastProgrammaticTop2 = nextTop;
+                        } else {
+                            lastProgrammaticTop1 = nextTop;
+                        }
+                        targetPane.scrollTop = nextTop;
                     }
                 };
 
+                if (syncParallel) {
+                    const takeDriver1 = () => markScrollDriver('pane1');
+                    const takeDriver2 = () => markScrollDriver('pane2');
+                    pane1.addEventListener('touchstart', takeDriver1, { passive: true });
+                    pane1.addEventListener('pointerdown', takeDriver1, { passive: true });
+                    pane1.addEventListener('wheel', takeDriver1, { passive: true });
+                    pane2.addEventListener('touchstart', takeDriver2, { passive: true });
+                    pane2.addEventListener('pointerdown', takeDriver2, { passive: true });
+                    pane2.addEventListener('wheel', takeDriver2, { passive: true });
+                }
+
                 pane1.addEventListener('scroll', () => {
                     if (syncParallel) {
+                        if (activeScrollDriver === 'pane2') return;
+                        if (lastProgrammaticTop1 >= 0 && Math.abs(pane1.scrollTop - lastProgrammaticTop1) <= 2) {
+                            lastProgrammaticTop1 = -1;
+                            return;
+                        }
+                        markScrollDriver('pane1');
                         syncScrollBetweenPanes(pane1, pane2);
-                    } else if (Date.now() > suppressPaneActiveOnScrollUntil) {
+                    } else if (activeParallelPane !== 'pane1' && Date.now() > suppressPaneActiveOnScrollUntil) {
                         setActiveParallelPane('pane1');
                     }
                     clearTimeout(scrollSaveTimer);
@@ -1921,17 +1980,27 @@ function renderAll() {
 
                 if (syncParallel) {
                     pane2.addEventListener('scroll', () => {
+                        if (activeScrollDriver === 'pane1') return;
+                        if (lastProgrammaticTop2 >= 0 && Math.abs(pane2.scrollTop - lastProgrammaticTop2) <= 2) {
+                            lastProgrammaticTop2 = -1;
+                            return;
+                        }
+                        markScrollDriver('pane2');
                         syncScrollBetweenPanes(pane2, pane1);
                     }, { passive: true });
                 } else {
-                    const activatePane1 = () => setActiveParallelPane('pane1');
-                    const activatePane2 = () => setActiveParallelPane('pane2');
+                    const activatePane1 = () => {
+                        if (activeParallelPane !== 'pane1') setActiveParallelPane('pane1');
+                    };
+                    const activatePane2 = () => {
+                        if (activeParallelPane !== 'pane2') setActiveParallelPane('pane2');
+                    };
                     pane1.addEventListener('pointerdown', activatePane1, { passive: true });
                     pane1.addEventListener('touchstart', activatePane1, { passive: true });
                     pane2.addEventListener('pointerdown', activatePane2, { passive: true });
                     pane2.addEventListener('touchstart', activatePane2, { passive: true });
                     pane2.addEventListener('scroll', () => {
-                        if (Date.now() > suppressPaneActiveOnScrollUntil) {
+                        if (activeParallelPane !== 'pane2' && Date.now() > suppressPaneActiveOnScrollUntil) {
                             setActiveParallelPane('pane2');
                         }
                     }, { passive: true });
@@ -1946,26 +2015,32 @@ function renderAll() {
                             pane1.scrollTop = Math.max(0, el.offsetTop - pane1.clientHeight / 2 + el.clientHeight / 2);
                         }
                         if (syncParallel) {
-                            const p2Target = pane2.querySelector(`[data-vnum="${vStart}"]`);
+                            const p2Target = pane2ByVNum.get(String(vStart));
                             if (p2Target) {
-                                pane2.scrollTop = Math.max(0, p2Target.offsetTop - pane2.clientHeight / 2 + p2Target.clientHeight / 2);
+                                const top2 = Math.max(0, p2Target.offsetTop - pane2.clientHeight / 2 + p2Target.clientHeight / 2);
+                                lastProgrammaticTop2 = top2;
+                                pane2.scrollTop = top2;
                             }
                         }
                     } else if (pendingRotateAnchor && syncParallel) {
                         const anchor = pendingRotateAnchor;
                         pendingRotateAnchor = null;
-                        const el1 = pane1.querySelector(`.verse-item[data-vnum="${anchor.vNum}"]`);
+                        const el1 = pane1ByVNum.get(String(anchor.vNum));
                         if (el1) {
-                            pane1.scrollTop = Math.max(0, el1.offsetTop + anchor.ratio * el1.offsetHeight);
+                            const top1 = Math.max(0, el1.offsetTop + anchor.ratio * el1.offsetHeight);
+                            lastProgrammaticTop1 = top1;
+                            pane1.scrollTop = top1;
                         }
-                        const el2 = pane2.querySelector(`.verse-item[data-vnum="${anchor.vNum}"]`);
+                        const el2 = pane2ByVNum.get(String(anchor.vNum));
                         if (el2) {
-                            pane2.scrollTop = Math.max(0, el2.offsetTop + anchor.ratio * el2.offsetHeight);
+                            const top2 = Math.max(0, el2.offsetTop + anchor.ratio * el2.offsetHeight);
+                            lastProgrammaticTop2 = top2;
+                            pane2.scrollTop = top2;
                         }
                     } else {
                         const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
                         if (savedScroll > 0) {
-                            const lastVerse1 = pane1.querySelector('.verse-item[data-vnum]:last-of-type');
+                            const lastVerse1 = pane1Items[pane1Items.length - 1];
                             const maxSafeScroll = lastVerse1 ? Math.max(0, lastVerse1.offsetTop) : savedScroll;
                             pane1.scrollTop = Math.min(savedScroll, maxSafeScroll);
                             if (syncParallel) {
@@ -1975,7 +2050,7 @@ function renderAll() {
                     }
 
                     if (!syncParallel && p2vStart !== null) {
-                        const p2V = pane2.querySelector(`[data-vnum="${p2vStart}"]`);
+                        const p2V = pane2ByVNum.get(String(p2vStart));
                         if (p2V) {
                             pane2.scrollTop = Math.max(0, p2V.offsetTop - pane2.clientHeight / 2 + p2V.clientHeight / 2);
                         }
@@ -1992,9 +2067,9 @@ function renderAll() {
                     if (token === renderRequestToken) {
                         if (window.scrollY > 0) window.scrollTo(0, 0);
                         if (syncParallel) {
-                            const info = getTopVisibleVerseInfo(pane1);
+                            const info = getTopVisibleVerseInfo(pane1, pane1Items);
                             if (!info && pane1.scrollTop > 0) {
-                                const lastVerse1 = pane1.querySelector('.verse-item[data-vnum]:last-of-type');
+                                const lastVerse1 = pane1Items[pane1Items.length - 1];
                                 if (lastVerse1) {
                                     pane1.scrollTop = Math.max(0, lastVerse1.offsetTop);
                                     syncScrollBetweenPanes(pane1, pane2);
