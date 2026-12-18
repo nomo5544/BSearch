@@ -691,17 +691,20 @@
         }
 
         /* Історія та закладки */
-        #recentHistoryModal,
-        #bookmarksModal,
         #planProgressModal {
             align-items: flex-start;
             padding-top: 14px;
         }
+        #recentHistoryModal,
+        #bookmarksModal {
+            align-items: flex-start;
+            padding-top: 53px;
+        }
         #recentHistoryModal .nav-modal,
         #bookmarksModal .nav-modal {
             max-width: 440px;
-            max-height: calc(100vh - 28px);
-            max-height: calc(100dvh - 28px);
+            max-height: calc(100vh - 67px);
+            max-height: calc(100dvh - 67px);
         }
         #planProgressModal .nav-modal {
             max-width: 540px;
@@ -2108,8 +2111,8 @@
 
         @media (max-width: 600px) {
             .nav-modal-backdrop { padding: 6px; }
-            #recentHistoryModal, #bookmarksModal { padding-top: 8px; }
-            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+            #recentHistoryModal, #bookmarksModal { padding-top: 53px; }
+            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 59px); max-height: calc(100dvh - 59px); }
             .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
             .nav-modal-header { padding: 12px 12px 6px; }
             .nav-modal-icon-btn { width: 28px; height: 28px; font-size: 17px; }
@@ -2131,6 +2134,11 @@
             }
             .nav-num-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
             .nav-num-grid .nav-grid-btn { min-height: 38px; font-size: 14px; padding: 4px 2px; }
+        }
+
+        @media (max-width: 440px) {
+            #recentHistoryModal, #bookmarksModal { padding-top: 51px; }
+            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); }
         }
 
         /* Нічний режим */
