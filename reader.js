@@ -4246,9 +4246,27 @@ function renderPlanProgressModal() {
         const headEl = document.createElement('div');
         headEl.className = 'plan-progress-head';
 
-        const metaEl = document.createElement('div');
+        const infoEl = document.createElement('div');
+        infoEl.className = 'plan-progress-info';
+
+        const dateStr = getPlanDateForDay(activeReadingPlanState.startDate, day);
+        const shortDate = dateStr ? dateStr.slice(0, 5) : '';
+        if (shortDate) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'plan-progress-date';
+            let statusSuffix = '';
+            if (isToday) statusSuffix = ` • ${uiCfg.planProgressTodayTag}`;
+            else if (isDone) statusSuffix = ` • ${uiCfg.planProgressDayRead}`;
+            else if (isMissed) statusSuffix = ` • ${uiCfg.planProgressDayMissed}`;
+            dateEl.innerText = shortDate;
+            dateEl.title = `${fullDayLabel} (${dateStr})${statusSuffix}`;
+            infoEl.appendChild(dateEl);
+        }
+
+        const metaEl = document.createElement('span');
         metaEl.className = 'plan-progress-meta';
         metaEl.innerText = `${day}/${totalDays}`;
+        infoEl.appendChild(metaEl);
 
         const cb = document.createElement('input');
         cb.type = 'checkbox';
@@ -4266,23 +4284,9 @@ function renderPlanProgressModal() {
             }
         };
 
-        headEl.appendChild(metaEl);
+        headEl.appendChild(infoEl);
         headEl.appendChild(cb);
         row.appendChild(headEl);
-
-        const dateStr = getPlanDateForDay(activeReadingPlanState.startDate, day);
-        const shortDate = dateStr ? dateStr.slice(0, 5) : '';
-        if (shortDate) {
-            const dateEl = document.createElement('div');
-            dateEl.className = 'plan-progress-date';
-            let statusSuffix = '';
-            if (isToday) statusSuffix = ` • ${uiCfg.planProgressTodayTag}`;
-            else if (isDone) statusSuffix = ` • ${uiCfg.planProgressDayRead}`;
-            else if (isMissed) statusSuffix = ` • ${uiCfg.planProgressDayMissed}`;
-            dateEl.innerText = shortDate + (isToday ? ` • ${uiCfg.planProgressTodayTag}` : '');
-            dateEl.title = `${fullDayLabel} (${dateStr})${statusSuffix}`;
-            row.appendChild(dateEl);
-        }
 
         let t1Portion = null;
         let t2Portion = null;
