@@ -1268,8 +1268,11 @@ function applyReaderUILanguage(uiCode) {
 function syncBookmarkUI() {
     if (!bookmarkBtn) return;
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    const parsed = parseRefString(bookmarkRef);
-    const hasBookmark = Boolean(bookmarkRef && parsed.bookName);
+    const hasList = Array.isArray(bookmarksList) && bookmarksList.length > 0;
+    const nextIdx = hasList ? ((bookmarkCycleIndex + 1) % bookmarksList.length + bookmarksList.length) % bookmarksList.length : 0;
+    const previewRef = hasList ? bookmarksList[nextIdx].ref : bookmarkRef;
+    const parsed = parseRefString(previewRef);
+    const hasBookmark = Boolean(previewRef && parsed.bookName);
     bookmarkBtn.disabled = !hasBookmark;
     bookmarkBtn.setAttribute('aria-disabled', hasBookmark ? 'false' : 'true');
     bookmarkBtn.classList.toggle('active', hasBookmark);
@@ -2576,35 +2579,48 @@ if (searchBackBtn) {
 }
 
 let bookmarkBtnTapTimer = null;
+let bookmarkCycleIndex = -1;
 
-function jumpToLatestBookmark() {
-    if (!bookmarkRef) return;
-    const parsed = parseRefString(bookmarkRef);
+function jumpToNextBookmark() {
+    const hasList = Array.isArray(bookmarksList) && bookmarksList.length > 0;
+    if (!hasList && !bookmarkRef) return;
+
+    let targetRef = bookmarkRef;
+    let targetBookmarkLang = bookmarkLang;
+    if (hasList) {
+        bookmarkCycleIndex = (bookmarkCycleIndex + 1) % bookmarksList.length;
+        const entry = bookmarksList[bookmarkCycleIndex];
+        targetRef = entry.ref;
+        targetBookmarkLang = entry.lang || bookmarkLang;
+    }
+
+    const parsed = parseRefString(targetRef);
     if (!parsed.bookName) return;
     closeAllMenus();
     if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
         const curData = bibleDataCache[parallelLang];
-        const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
-            ? normalizeLang(bookmarkLang)
+        const targetLang = (curData && Object.keys(curData).length === 0 && targetBookmarkLang)
+            ? normalizeLang(targetBookmarkLang)
             : normalizeLang(parallelLang);
         const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
         const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
         openPane2Ref(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang);
     } else {
         const curData = bibleDataCache[currentLang];
-        const targetLang = (curData && Object.keys(curData).length === 0 && bookmarkLang)
-            ? normalizeLang(bookmarkLang)
+        const targetLang = (curData && Object.keys(curData).length === 0 && targetBookmarkLang)
+            ? normalizeLang(targetBookmarkLang)
             : normalizeLang(currentLang);
         const bookInLang = getTranslatedBookName(parsed.bookName, targetLang);
         const vPart = parsed.vStart !== null ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}` : '';
         openRefInPlace(`${bookInLang} ${parsed.chapterNum}${vPart}`, targetLang, true);
     }
+    syncBookmarkUI();
 }
 
 if (bookmarkBtn) {
     bookmarkBtn.onclick = (e) => {
         e.stopPropagation();
-        if (!bookmarkRef) return;
+        if (!bookmarkRef && (!Array.isArray(bookmarksList) || bookmarksList.length === 0)) return;
         if (bookmarkBtnTapTimer) {
             clearTimeout(bookmarkBtnTapTimer);
             bookmarkBtnTapTimer = null;
@@ -2613,7 +2629,7 @@ if (bookmarkBtn) {
         }
         bookmarkBtnTapTimer = setTimeout(() => {
             bookmarkBtnTapTimer = null;
-            jumpToLatestBookmark();
+            jumpToNextBookmark();
         }, 280);
     };
 }
@@ -5762,6 +5778,7 @@ function addBookmarkEntry(refStr, langCode) {
         ts: Date.now()
     });
     bookmarksList = filtered.slice(0, MAX_BOOKMARKS);
+    bookmarkCycleIndex = -1;
     saveBookmarksState(false);
     syncBookmarkUI();
     if (isBookmarksModalOpen()) renderBookmarksModal();
@@ -5770,6 +5787,11 @@ function addBookmarkEntry(refStr, langCode) {
 function removeBookmarkAt(idx) {
     if (idx < 0 || idx >= bookmarksList.length) return;
     bookmarksList.splice(idx, 1);
+    if (bookmarksList.length === 0) {
+        bookmarkCycleIndex = -1;
+    } else if (idx <= bookmarkCycleIndex) {
+        bookmarkCycleIndex--;
+    }
     saveBookmarksState(false);
     syncBookmarkUI();
     if (isBookmarksModalOpen()) renderBookmarksModal();
@@ -5841,12 +5863,14 @@ function renderBookmarksModal() {
         rowBtn.appendChild(refSpan);
         rowBtn.appendChild(langSpan);
         rowBtn.onclick = () => {
+            bookmarkCycleIndex = idx;
             closeBookmarksModal();
             if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
                 openPane2Ref(item.ref, item.lang);
             } else {
                 openRefInPlace(item.ref, item.lang, true);
             }
+            syncBookmarkUI();
         };
 
         const delBtn = document.createElement('button');
