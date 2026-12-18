@@ -57,8 +57,17 @@ const LANG_CONFIG = {
         planSectionEmptyMine: 'Поки немає створених планів',
         planSectionEmptyUploaded: 'Поки немає завантажених планів',
         createPlanText: 'Створити план',
+        planProgressText: 'Прогрес',
+        planProgressEmpty: 'Немає активного плану',
+        planProgressDayRead: 'Прочитано',
+        planProgressDayMissed: 'Пропущено',
+        planProgressTodayTag: 'Сьогодні',
+        planCompanionLabel: 'Супровід',
+        planCompanionHint: 'Відкривати уривок на сьогодні при першому відкритті програми',
         startPlanText: 'Почати план',
-        resetPlanText: 'Скинути',
+        resetPlanText: 'Завершити план',
+        finishPlanQuestion: 'Завершити активний план?',
+        finishPlanConfirm: 'Завершити',
         deletePlanText: 'Видалити план',
         deletePlanQuestion: 'Видалити цей план?',
         deletePlanConfirm: 'Видалити',
@@ -87,7 +96,7 @@ const LANG_CONFIG = {
         planErrorNoBooks: 'Оберіть хоча б одну книгу для читання.',
         planErrorNoBooks2: 'Оберіть книги для паралельного читання.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
-        planPopupHint: 'Натисніть, щоб приховати вікно та підсвітку',
+        planPopupHint: 'Натисніть, щоб відмітити прочитаним і приховати',
         exportPlanTitle: 'Вивантажити план',
         exportJsonBtn: 'Формат програми (JSON)',
         exportPdfBtn: 'PDF-розклад (.pdf)',
@@ -167,8 +176,17 @@ const LANG_CONFIG = {
         planSectionEmptyMine: 'Пока нет созданных планов',
         planSectionEmptyUploaded: 'Пока нет загруженных планов',
         createPlanText: 'Создать план',
+        planProgressText: 'Прогресс',
+        planProgressEmpty: 'Нет активного плана',
+        planProgressDayRead: 'Прочитано',
+        planProgressDayMissed: 'Пропущено',
+        planProgressTodayTag: 'Сегодня',
+        planCompanionLabel: 'Сопровождение',
+        planCompanionHint: 'Открывать отрывок на сегодня при первом открытии программы',
         startPlanText: 'Начать план',
-        resetPlanText: 'Сбросить',
+        resetPlanText: 'Завершить план',
+        finishPlanQuestion: 'Завершить активный план?',
+        finishPlanConfirm: 'Завершить',
         deletePlanText: 'Удалить план',
         deletePlanQuestion: 'Удалить этот план?',
         deletePlanConfirm: 'Удалить',
@@ -197,7 +215,7 @@ const LANG_CONFIG = {
         planErrorNoBooks: 'Выберите хотя бы одну книгу для чтения.',
         planErrorNoBooks2: 'Выберите книги для параллельного чтения.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
-        planPopupHint: 'Нажмите, чтобы скрыть окно и подсветку',
+        planPopupHint: 'Нажмите, чтобы отметить прочитанным и скрыть',
         exportPlanTitle: 'Выгрузить план',
         exportJsonBtn: 'Формат программы (JSON)',
         exportPdfBtn: 'PDF-расписание (.pdf)',
@@ -277,8 +295,17 @@ const LANG_CONFIG = {
         planSectionEmptyMine: 'No custom plans yet',
         planSectionEmptyUploaded: 'No imported plans yet',
         createPlanText: 'Create plan',
+        planProgressText: 'Progress',
+        planProgressEmpty: 'No active plan',
+        planProgressDayRead: 'Read',
+        planProgressDayMissed: 'Missed',
+        planProgressTodayTag: 'Today',
+        planCompanionLabel: 'Companion',
+        planCompanionHint: 'Open today’s passage on the first app launch of the day',
         startPlanText: 'Start plan',
-        resetPlanText: 'Reset',
+        resetPlanText: 'Finish plan',
+        finishPlanQuestion: 'Finish the active plan?',
+        finishPlanConfirm: 'Finish',
         deletePlanText: 'Delete plan',
         deletePlanQuestion: 'Delete this plan?',
         deletePlanConfirm: 'Delete',
@@ -307,7 +334,7 @@ const LANG_CONFIG = {
         planErrorNoBooks: 'Select at least one book to read.',
         planErrorNoBooks2: 'Select books for parallel reading.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
-        planPopupHint: 'Tap to hide window and highlight',
+        planPopupHint: 'Tap to mark as read and hide',
         exportPlanTitle: 'Export plan',
         exportJsonBtn: 'App format (JSON)',
         exportPdfBtn: 'PDF schedule (.pdf)',
@@ -387,8 +414,17 @@ const LANG_CONFIG = {
         planSectionEmptyMine: 'Aún no hay planes propios',
         planSectionEmptyUploaded: 'Aún no hay planes importados',
         createPlanText: 'Crear plan',
+        planProgressText: 'Progreso',
+        planProgressEmpty: 'No hay plan activo',
+        planProgressDayRead: 'Leído',
+        planProgressDayMissed: 'Pendiente',
+        planProgressTodayTag: 'Hoy',
+        planCompanionLabel: 'Acompañamiento',
+        planCompanionHint: 'Abrir el pasaje de hoy al abrir la app por primera vez en el día',
         startPlanText: 'Iniciar plan',
-        resetPlanText: 'Restablecer',
+        resetPlanText: 'Finalizar plan',
+        finishPlanQuestion: '¿Finalizar el plan activo?',
+        finishPlanConfirm: 'Finalizar',
         deletePlanText: 'Eliminar plan',
         deletePlanQuestion: '¿Eliminar este plan?',
         deletePlanConfirm: 'Eliminar',
@@ -417,7 +453,7 @@ const LANG_CONFIG = {
         planErrorNoBooks: 'Selecciona al menos un libro.',
         planErrorNoBooks2: 'Selecciona libros para lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
-        planPopupHint: 'Toca para ocultar ventana y resaltado',
+        planPopupHint: 'Toca para marcar como leído y ocultar',
         exportPlanTitle: 'Exportar plan',
         exportJsonBtn: 'Formato de la app (JSON)',
         exportPdfBtn: 'Horario en PDF (.pdf)',
@@ -497,8 +533,17 @@ const LANG_CONFIG = {
         planSectionEmptyMine: 'Brak własnych planów',
         planSectionEmptyUploaded: 'Brak wczytanych planów',
         createPlanText: 'Utwórz plan',
+        planProgressText: 'Postęp',
+        planProgressEmpty: 'Brak aktywnego planu',
+        planProgressDayRead: 'Przeczytano',
+        planProgressDayMissed: 'Pominięto',
+        planProgressTodayTag: 'Dzisiaj',
+        planCompanionLabel: 'Towarzyszenie',
+        planCompanionHint: 'Otwieraj dzisiejszy fragment przy pierwszym uruchomieniu aplikacji w dniu',
         startPlanText: 'Rozpocznij plan',
-        resetPlanText: 'Resetuj',
+        resetPlanText: 'Zakończ plan',
+        finishPlanQuestion: 'Zakończyć aktywny plan?',
+        finishPlanConfirm: 'Zakończ',
         deletePlanText: 'Usuń plan',
         deletePlanQuestion: 'Usunąć ten plan?',
         deletePlanConfirm: 'Usuń',
@@ -527,7 +572,7 @@ const LANG_CONFIG = {
         planErrorNoBooks: 'Wybierz co najmniej jedną księgę.',
         planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
         planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
-        planPopupHint: 'Dotknij, aby ukryć okno i podświetlenie',
+        planPopupHint: 'Dotknij, aby oznaczyć jako przeczytane i ukryć',
         exportPlanTitle: 'Eksportuj plan',
         exportJsonBtn: 'Format aplikacji (JSON)',
         exportPdfBtn: 'Harmonogram PDF (.pdf)',
@@ -829,6 +874,7 @@ const readingPlanBtn = document.getElementById('readingPlanBtn');
 const readingPlanSublist = document.getElementById('readingPlanSublist');
 const openPlanBtn = document.getElementById('openPlanBtn');
 const createPlanBtn = document.getElementById('createPlanBtn');
+const planProgressBtn = document.getElementById('planProgressBtn');
 const uiLangBtn = document.getElementById('uiLangBtn');
 const uiLangList = document.getElementById('uiLangList');
 const nightModeBtn = document.getElementById('nightModeBtn');
@@ -932,6 +978,18 @@ const deletePlanModalQuestion = document.getElementById('deletePlanModalQuestion
 const deletePlanModalName = document.getElementById('deletePlanModalName');
 const confirmDeletePlanBtn = document.getElementById('confirmDeletePlanBtn');
 const cancelDeletePlanBtn = document.getElementById('cancelDeletePlanBtn');
+
+const finishPlanModal = document.getElementById('finishPlanModal');
+const finishPlanModalQuestion = document.getElementById('finishPlanModalQuestion');
+const finishPlanModalName = document.getElementById('finishPlanModalName');
+const confirmFinishPlanBtn = document.getElementById('confirmFinishPlanBtn');
+const cancelFinishPlanBtn = document.getElementById('cancelFinishPlanBtn');
+
+const planProgressModal = document.getElementById('planProgressModal');
+const planProgressModalTitle = document.getElementById('planProgressModalTitle');
+const planProgressCloseBtn = document.getElementById('planProgressCloseBtn');
+const planProgressSummary = document.getElementById('planProgressSummary');
+const planProgressModalBody = document.getElementById('planProgressModalBody');
 
 const navModal = document.getElementById('bibleNavModal');
 const navBackBtn = document.getElementById('navBackBtn');
@@ -1122,6 +1180,9 @@ function applyReaderUILanguage(uiCode) {
     if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
     if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
     if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
+    if (planProgressBtn) planProgressBtn.innerText = uiCfg.planProgressText;
+    if (planProgressModalTitle) planProgressModalTitle.innerText = uiCfg.planProgressText;
+    if (planProgressCloseBtn) { planProgressCloseBtn.title = uiCfg.closeLabel; planProgressCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
     if (openPlanModalTitle) openPlanModalTitle.innerText = uiCfg.openPlanModalTitleText;
     if (openPlanCloseBtn) { openPlanCloseBtn.title = uiCfg.closeLabel; openPlanCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
     if (startPlanBtn) startPlanBtn.innerText = uiCfg.startPlanText;
@@ -1153,6 +1214,9 @@ function applyReaderUILanguage(uiCode) {
     if (deletePlanModalQuestion) deletePlanModalQuestion.innerText = uiCfg.deletePlanQuestion;
     if (confirmDeletePlanBtn) confirmDeletePlanBtn.innerText = uiCfg.deletePlanConfirm;
     if (cancelDeletePlanBtn) cancelDeletePlanBtn.innerText = uiCfg.cancelPlanText;
+    if (finishPlanModalQuestion) finishPlanModalQuestion.innerText = uiCfg.finishPlanQuestion;
+    if (confirmFinishPlanBtn) confirmFinishPlanBtn.innerText = uiCfg.finishPlanConfirm;
+    if (cancelFinishPlanBtn) cancelFinishPlanBtn.innerText = uiCfg.cancelPlanText;
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
@@ -1177,6 +1241,15 @@ function applyReaderUILanguage(uiCode) {
             deletePlanModalName.innerText = `${delNames.shortName} — ${delNames.fullName}`;
         }
     }
+    if (isFinishPlanModalOpen() && activeReadingPlanState) {
+        const finPlan = findReadingPlanById(activeReadingPlanState.planId);
+        if (finPlan && finishPlanModalName) {
+            const finNames = getLocalizedPlanNames(finPlan, normalizedUI);
+            const doneCount = getCompletedDaysCount(finPlan);
+            finishPlanModalName.innerText = `${finNames.shortName} — ${finNames.fullName} (${doneCount}/${finPlan.days})`;
+        }
+    }
+    if (isPlanProgressModalOpen()) renderPlanProgressModal();
 
     if (typeof window.updateAboutUI === 'function') {
         window.updateAboutUI(normalizedUI);
@@ -2248,6 +2321,14 @@ if (createPlanBtn) {
     };
 }
 
+if (planProgressBtn) {
+    planProgressBtn.onclick = () => {
+        if (planProgressBtn.disabled) return;
+        closeAppMenu();
+        openPlanProgressModal();
+    };
+}
+
 if (readTodayBtn) {
     readTodayBtn.onclick = () => {
         if (readTodayBtn.disabled) return;
@@ -2810,6 +2891,10 @@ document.addEventListener('keydown', (e) => {
     const installGuideModalEl = document.getElementById('installGuideModal');
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
+    if (isFinishPlanModalOpen()) {
+        if (e.key === 'Escape') closeFinishPlanModal();
+        return;
+    }
     if (isDeletePlanModalOpen()) {
         if (e.key === 'Escape') closeDeletePlanModal();
         return;
@@ -2836,6 +2921,10 @@ document.addEventListener('keydown', (e) => {
     }
     if (isRecentHistoryModalOpen()) {
         if (e.key === 'Escape') closeRecentHistoryModal();
+        return;
+    }
+    if (isPlanProgressModalOpen()) {
+        if (e.key === 'Escape') closePlanProgressModal();
         return;
     }
     if (isBookmarksModalOpen()) {
@@ -2944,6 +3033,7 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
                 window.AppStateStore.persistNow();
                 if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
             }
+            maybeAutoOpenCompanionReading();
             return;
         }
         let needsRerender = false;
@@ -3012,6 +3102,8 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             loadReadingPlansState();
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
+            if (isPlanProgressModalOpen()) renderPlanProgressModal();
+            if (isOpenPlanModalOpen()) renderOpenPlanModal();
             needsRerender = true;
         }
         if (keys.has(RECENT_VIEWS_KEY)) {
@@ -3034,6 +3126,7 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             hasRenderedChapterOnce = false;
             renderAll();
         }
+        maybeAutoOpenCompanionReading();
     });
 }
 
@@ -3172,6 +3265,52 @@ function isValidPlanRecord(p) {
     return hasTracks || hasCustom;
 }
 
+function getPlanTotalDays(plan) {
+    if (!plan) return 1;
+    return Math.max(1, parseInt(plan.days, 10) || (Array.isArray(plan.customSchedule) ? plan.customSchedule.length : 1));
+}
+
+function normalizeCompletedDays(arr) {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set();
+    for (let i = 0; i < arr.length; i++) {
+        const d = parseInt(arr[i], 10);
+        if (Number.isInteger(d) && d >= 1) seen.add(d);
+    }
+    return Array.from(seen).sort((a, b) => a - b);
+}
+
+function getCompletedDaysCount(plan) {
+    if (!activeReadingPlanState || !plan) return 0;
+    const totalDays = getPlanTotalDays(plan);
+    const list = normalizeCompletedDays(activeReadingPlanState.completedDays);
+    let count = 0;
+    for (let i = 0; i < list.length; i++) {
+        if (list[i] <= totalDays) count++;
+    }
+    return count;
+}
+
+function getActivePlanBannerDay(plan) {
+    if (!plan) return 1;
+    const totalDays = getPlanTotalDays(plan);
+    if (activeReadingPlanState && Number.isInteger(activeReadingPlanState.bannerDay) && activeReadingPlanState.bannerDay >= 1 && activeReadingPlanState.bannerDay <= totalDays) {
+        return activeReadingPlanState.bannerDay;
+    }
+    return activeReadingPlanState ? getPlanDayNumber(activeReadingPlanState.startDate, totalDays) : 1;
+}
+
+function getPlanDateForDay(startDateStr, dayNum) {
+    const p = parseYmdDate(startDateStr);
+    if (!p) return '';
+    const utc = Date.UTC(p.year, p.month - 1, p.day) + (Math.max(1, dayNum) - 1) * 86400000;
+    const dt = new Date(utc);
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const y = dt.getUTCFullYear();
+    return `${d}.${m}.${y}`;
+}
+
 function loadReadingPlansState() {
     try {
         const rawPlans = localStorage.getItem('bibleReadingPlans');
@@ -3189,10 +3328,16 @@ function loadReadingPlansState() {
         const rawActive = localStorage.getItem('activeReadingPlan');
         const parsedActive = rawActive ? JSON.parse(rawActive) : null;
         if (parsedActive && parsedActive.planId) {
+            const parsedBannerDay = parseInt(parsedActive.bannerDay, 10);
+            const rawStart = typeof parsedActive.startDate === 'string' ? parsedActive.startDate.trim() : '';
             activeReadingPlanState = {
                 planId: String(parsedActive.planId),
-                startDate: String(parsedActive.startDate || getLocalDateKey()),
-                bannerVisible: parsedActive.bannerVisible !== false
+                startDate: parseYmdDate(rawStart) ? rawStart : getLocalDateKey(),
+                bannerVisible: parsedActive.bannerVisible !== false,
+                bannerDay: (Number.isInteger(parsedBannerDay) && parsedBannerDay >= 1) ? parsedBannerDay : null,
+                completedDays: normalizeCompletedDays(parsedActive.completedDays),
+                companionEnabled: Boolean(parsedActive.companionEnabled),
+                lastCompanionDate: typeof parsedActive.lastCompanionDate === 'string' ? parsedActive.lastCompanionDate : ''
             };
         } else {
             activeReadingPlanState = null;
@@ -3259,22 +3404,13 @@ function buildTrackChapters(bookIndices) {
     return list;
 }
 
-function computeTrackPortion(bookIndices, dayNum, totalDays, langOverride) {
+function buildTrackPortionCache(bookIndices, totalDays, langOverride) {
     const chapters = buildTrackChapters(bookIndices);
     if (chapters.length === 0) return null;
     const dTotal = Math.max(1, parseInt(totalDays, 10) || 1);
-    const day = Math.min(dTotal, Math.max(1, parseInt(dayNum, 10) || 1));
-
     if (chapters.length >= dTotal) {
-        const startIdx = Math.floor(((day - 1) * chapters.length) / dTotal);
-        const endIdx = Math.max(startIdx, Math.floor((day * chapters.length) / dTotal) - 1);
-        return {
-            mode: 'chapters',
-            chapters: chapters.slice(startIdx, endIdx + 1),
-            verses: null
-        };
+        return { chapters, totalDays: dTotal, allVerses: null };
     }
-
     const prefLang = normalizeLang(langOverride || window.currentUILang || currentLang);
     const dataLang = (bibleDataCache[prefLang] && Object.keys(bibleDataCache[prefLang]).length > 0)
         ? prefLang
@@ -3282,37 +3418,60 @@ function computeTrackPortion(bookIndices, dayNum, totalDays, langOverride) {
             ? currentLang
             : Object.keys(bibleDataCache).find(l => bibleDataCache[l] && Object.keys(bibleDataCache[l]).length > 0));
     const data = dataLang ? bibleDataCache[dataLang] : null;
+    let allVerses = null;
     if (data && Object.keys(data).length > 0) {
         const index = getBibleIndexFor(dataLang, data);
-        const allVerses = [];
+        const list = [];
         for (let i = 0; i < chapters.length; i++) {
             const { bookIdx, chap } = chapters[i];
-            const bName = BOOKS[bookIdx][dataLang];
+            const bName = BOOKS[bookIdx] && BOOKS[bookIdx][dataLang];
+            if (!bName) continue;
             const chapMap = index.get(bName);
             const vList = chapMap ? chapMap.get(chap) : null;
             if (vList && vList.length > 0) {
                 for (let j = 0; j < vList.length; j++) {
-                    allVerses.push({ bookIdx, chap, verse: vList[j] });
+                    list.push({ bookIdx, chap, verse: vList[j] });
                 }
             }
         }
-        if (allVerses.length > 0) {
-            const vStartIdx = Math.floor(((day - 1) * allVerses.length) / dTotal);
-            const vEndIdx = Math.max(vStartIdx, Math.floor((day * allVerses.length) / dTotal) - 1);
-            return {
-                mode: 'verses',
-                chapters: null,
-                verses: allVerses.slice(vStartIdx, vEndIdx + 1)
-            };
-        }
+        if (list.length > 0) allVerses = list;
     }
+    return { chapters, totalDays: dTotal, allVerses };
+}
 
-    const fallbackIdx = Math.min(chapters.length - 1, Math.floor(((day - 1) * chapters.length) / dTotal));
+function getPortionFromTrackCache(cache, dayNum) {
+    if (!cache || cache.chapters.length === 0) return null;
+    const dTotal = cache.totalDays;
+    const day = Math.min(dTotal, Math.max(1, parseInt(dayNum, 10) || 1));
+    if (cache.chapters.length >= dTotal) {
+        const startIdx = Math.floor(((day - 1) * cache.chapters.length) / dTotal);
+        const endIdx = Math.max(startIdx, Math.floor((day * cache.chapters.length) / dTotal) - 1);
+        return {
+            mode: 'chapters',
+            chapters: cache.chapters.slice(startIdx, endIdx + 1),
+            verses: null
+        };
+    }
+    if (cache.allVerses && cache.allVerses.length > 0) {
+        const vStartIdx = Math.floor(((day - 1) * cache.allVerses.length) / dTotal);
+        const vEndIdx = Math.max(vStartIdx, Math.floor((day * cache.allVerses.length) / dTotal) - 1);
+        return {
+            mode: 'verses',
+            chapters: null,
+            verses: cache.allVerses.slice(vStartIdx, vEndIdx + 1)
+        };
+    }
+    const fallbackIdx = Math.min(cache.chapters.length - 1, Math.floor(((day - 1) * cache.chapters.length) / dTotal));
     return {
         mode: 'chapters',
-        chapters: [chapters[fallbackIdx]],
+        chapters: [cache.chapters[fallbackIdx]],
         verses: null
     };
+}
+
+function computeTrackPortion(bookIndices, dayNum, totalDays, langOverride) {
+    const cache = buildTrackPortionCache(bookIndices, totalDays, langOverride);
+    return getPortionFromTrackCache(cache, dayNum);
 }
 
 function buildPortionFromCustomRefs(refs, fallbackText) {
@@ -3357,7 +3516,10 @@ function formatPortionRange(portion, langCode, compact) {
     if (!portion) return '';
     if (portion.mode === 'text') return portion.customText || '';
     const lang = normalizeLang(langCode || window.currentUILang || currentLang);
-    const getName = (bIdx) => (compact ? BOOK_ABBR[bIdx][lang] : BOOKS[bIdx][lang]) || BOOKS[bIdx].ukr;
+    const getName = (bIdx) => (compact && BOOK_ABBR[bIdx] && BOOK_ABBR[bIdx][lang])
+        || (BOOKS[bIdx] && BOOKS[bIdx][lang])
+        || (BOOKS[bIdx] && BOOKS[bIdx].ukr)
+        || '';
 
     if (portion.mode === 'chapters' && portion.chapters && portion.chapters.length > 0) {
         const first = portion.chapters[0];
@@ -3389,7 +3551,7 @@ function formatPortionRange(portion, langCode, compact) {
 function getTodayPlanPortions(plan, dayOverride, langOverride) {
     if (!plan) return null;
     const totalDays = Math.max(1, parseInt(plan.days, 10) || (Array.isArray(plan.customSchedule) ? plan.customSchedule.length : 1));
-    const dayNum = dayOverride || (activeReadingPlanState ? getPlanDayNumber(activeReadingPlanState.startDate, totalDays) : 1);
+    const dayNum = dayOverride || getActivePlanBannerDay(plan);
 
     if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
         const idx = Math.min(plan.customSchedule.length - 1, Math.max(0, dayNum - 1));
@@ -3481,6 +3643,10 @@ function syncReadingPlanUI() {
         readTodayBtn.disabled = !hasActive;
         readTodayBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
     }
+    if (planProgressBtn) {
+        planProgressBtn.disabled = !hasActive;
+        planProgressBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
+    }
 
     if (!todayReadingPopup) return;
     if (!hasActive || !activeReadingPlanState.bannerVisible) {
@@ -3514,39 +3680,80 @@ function syncReadingPlanUI() {
     positionTodayReadingPopup();
 }
 
-function dismissTodayReadingBanner() {
+function markActivePlanDayCompleted(dayNum) {
     if (!activeReadingPlanState) return;
+    const plan = findReadingPlanById(activeReadingPlanState.planId);
+    if (!plan) return;
+    const totalDays = Math.max(1, parseInt(plan.days, 10) || 1);
+    const targetDay = Math.min(totalDays, Math.max(1, parseInt(dayNum, 10) || getActivePlanBannerDay(plan)));
+    const set = new Set(normalizeCompletedDays(activeReadingPlanState.completedDays));
+    set.add(targetDay);
+    activeReadingPlanState.completedDays = Array.from(set).sort((a, b) => a - b);
+    saveActivePlanState();
+    if (isPlanProgressModalOpen()) renderPlanProgressModal();
+    if (isOpenPlanModalOpen()) renderOpenPlanModal();
+}
+
+function unmarkActivePlanDayCompleted(dayNum) {
+    if (!activeReadingPlanState) return;
+    const targetDay = parseInt(dayNum, 10);
+    if (!Number.isInteger(targetDay) || targetDay < 1) return;
+    activeReadingPlanState.completedDays = normalizeCompletedDays(activeReadingPlanState.completedDays).filter(d => d !== targetDay);
+    saveActivePlanState();
+    if (isPlanProgressModalOpen()) renderPlanProgressModal();
+    if (isOpenPlanModalOpen()) renderOpenPlanModal();
+}
+
+function dismissTodayReadingBanner(markRead) {
+    if (!activeReadingPlanState) return;
+    const activePlan = findReadingPlanById(activeReadingPlanState.planId);
+    if (markRead && activePlan) {
+        const dayToMark = getActivePlanBannerDay(activePlan);
+        const set = new Set(normalizeCompletedDays(activeReadingPlanState.completedDays));
+        set.add(dayToMark);
+        activeReadingPlanState.completedDays = Array.from(set).sort((a, b) => a - b);
+    }
     activeReadingPlanState.bannerVisible = false;
+    activeReadingPlanState.bannerDay = null;
     saveActivePlanState();
     clearTodayHighlightDom();
     if (todayReadingPopup) todayReadingPopup.style.display = 'none';
+    if (isPlanProgressModalOpen()) renderPlanProgressModal();
+    if (isOpenPlanModalOpen()) renderOpenPlanModal();
 }
 
 if (todayReadingPopup) {
     todayReadingPopup.addEventListener('click', (e) => {
         e.stopPropagation();
-        dismissTodayReadingBanner();
+        dismissTodayReadingBanner(true);
     });
     todayReadingPopup.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            dismissTodayReadingBanner();
+            dismissTodayReadingBanner(true);
         }
     });
 }
 
 window.addEventListener('resize', positionTodayReadingPopup);
 
-function openTodayReading() {
+function openPlanDayReading(dayOverride) {
     if (!activeReadingPlanState) return;
     const plan = findReadingPlanById(activeReadingPlanState.planId);
     if (!plan) return;
+    const totalDays = Math.max(1, parseInt(plan.days, 10) || 1);
+    const todayDay = getPlanDayNumber(activeReadingPlanState.startDate, totalDays);
+    const targetDay = (Number.isInteger(dayOverride) && dayOverride >= 1)
+        ? Math.min(totalDays, dayOverride)
+        : todayDay;
 
     ensureBibleData(currentLang).then(() => {
+        if (!activeReadingPlanState) return;
         activeReadingPlanState.bannerVisible = true;
+        activeReadingPlanState.bannerDay = (targetDay === todayDay) ? null : targetDay;
         saveActivePlanState();
 
-        const info = getTodayPlanPortions(plan);
+        const info = getTodayPlanPortions(plan, targetDay);
         if (!info || !info.track1) return;
 
         let targetRef = '';
@@ -3581,6 +3788,24 @@ function openTodayReading() {
             syncReadingPlanUI();
         }
     }).catch(() => {});
+}
+
+function openTodayReading() {
+    openPlanDayReading(null);
+}
+
+let companionCheckedOnLoad = false;
+function maybeAutoOpenCompanionReading() {
+    if (companionCheckedOnLoad) return;
+    companionCheckedOnLoad = true;
+    if (hasUrlRef) return;
+    if (!activeReadingPlanState || !activeReadingPlanState.companionEnabled) return;
+    if (!findReadingPlanById(activeReadingPlanState.planId)) return;
+    const todayKey = getLocalDateKey();
+    if (activeReadingPlanState.lastCompanionDate === todayKey) return;
+    activeReadingPlanState.lastCompanionDate = todayKey;
+    saveActivePlanState();
+    openTodayReading();
 }
 
 // Модальне вікно "Плани доступні для читання"
@@ -3677,7 +3902,36 @@ function buildPlanCardElement(plan, uiLang, uiCfg) {
     subEl.innerText = `${plan.days} ${uiCfg.planDaysWord}${scopeText}`;
 
     main.appendChild(top);
-    main.appendChild(subEl);
+
+    const subRow = document.createElement('div');
+    subRow.className = 'plan-card-sub-row';
+    subRow.appendChild(subEl);
+
+    if (isActive && activeReadingPlanState) {
+        const compLabel = document.createElement('label');
+        compLabel.className = 'plan-companion-toggle';
+        compLabel.title = uiCfg.planCompanionHint;
+        compLabel.onclick = (e) => e.stopPropagation();
+
+        const compSpan = document.createElement('span');
+        compSpan.innerText = uiCfg.planCompanionLabel;
+
+        const compCb = document.createElement('input');
+        compCb.type = 'checkbox';
+        compCb.checked = Boolean(activeReadingPlanState.companionEnabled);
+        compCb.onchange = (e) => {
+            e.stopPropagation();
+            if (!activeReadingPlanState) return;
+            activeReadingPlanState.companionEnabled = Boolean(compCb.checked);
+            saveActivePlanState();
+        };
+
+        compLabel.appendChild(compSpan);
+        compLabel.appendChild(compCb);
+        subRow.appendChild(compLabel);
+    }
+
+    main.appendChild(subRow);
     card.appendChild(main);
 
     const actions = document.createElement('div');
@@ -3824,12 +4078,19 @@ if (startPlanBtn) {
     startPlanBtn.onclick = () => {
         const plan = findReadingPlanById(selectedModalPlanId);
         if (!plan) return;
+        const prevCompanion = activeReadingPlanState ? Boolean(activeReadingPlanState.companionEnabled) : false;
         activeReadingPlanState = {
             planId: plan.id,
             startDate: parseYmdDate(plan.startDate) ? plan.startDate : getLocalDateKey(),
-            bannerVisible: true
+            bannerVisible: true,
+            bannerDay: null,
+            completedDays: [],
+            companionEnabled: prevCompanion,
+            lastCompanionDate: getLocalDateKey()
         };
         saveActivePlanState();
+        rebuildTodayPlanHighlightCache();
+        syncReadingPlanUI();
         closeOpenPlanModal();
         openTodayReading();
     };
@@ -3837,12 +4098,276 @@ if (startPlanBtn) {
 
 if (resetPlanBtn) {
     resetPlanBtn.onclick = () => {
+        if (!activeReadingPlanState || !findReadingPlanById(activeReadingPlanState.planId)) return;
+        openFinishPlanModal();
+    };
+}
+
+// Діалогове вікно підтвердження завершення активного плану
+function isFinishPlanModalOpen() {
+    return Boolean(finishPlanModal && (finishPlanModal.style.display === 'flex' || finishPlanModal.classList.contains('open')));
+}
+
+function closeFinishPlanModal() {
+    if (!finishPlanModal) return;
+    finishPlanModal.classList.remove('open');
+    finishPlanModal.style.display = 'none';
+    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isPlanProgressModalOpen()) {
+        document.body.style.overflow = '';
+    }
+}
+
+function openFinishPlanModal() {
+    if (!finishPlanModal || !activeReadingPlanState) return;
+    const plan = findReadingPlanById(activeReadingPlanState.planId);
+    if (!plan) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const names = getLocalizedPlanNames(plan, window.currentUILang);
+    const doneCount = getCompletedDaysCount(plan);
+    if (finishPlanModalQuestion) finishPlanModalQuestion.innerText = uiCfg.finishPlanQuestion;
+    if (finishPlanModalName) finishPlanModalName.innerText = `${names.shortName} — ${names.fullName} (${doneCount}/${plan.days})`;
+    if (confirmFinishPlanBtn) confirmFinishPlanBtn.innerText = uiCfg.finishPlanConfirm;
+    if (cancelFinishPlanBtn) cancelFinishPlanBtn.innerText = uiCfg.cancelPlanText;
+    finishPlanModal.classList.add('open');
+    finishPlanModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+if (cancelFinishPlanBtn) cancelFinishPlanBtn.onclick = closeFinishPlanModal;
+if (finishPlanModal) {
+    finishPlanModal.addEventListener('click', (e) => {
+        if (e.target === finishPlanModal) closeFinishPlanModal();
+    });
+}
+if (confirmFinishPlanBtn) {
+    confirmFinishPlanBtn.onclick = () => {
+        closeFinishPlanModal();
         activeReadingPlanState = null;
         saveActivePlanState();
         clearTodayHighlightDom();
         syncReadingPlanUI();
-        renderOpenPlanModal();
+        if (isOpenPlanModalOpen()) renderOpenPlanModal();
+        if (isPlanProgressModalOpen()) closePlanProgressModal();
     };
+}
+
+// Модальне вікно прогресу активного плану
+function isPlanProgressModalOpen() {
+    return Boolean(planProgressModal && planProgressModal.classList.contains('open'));
+}
+
+function closePlanProgressModal() {
+    if (!planProgressModal) return;
+    planProgressModal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function renderPlanProgressModal() {
+    if (!planProgressModalBody || !planProgressSummary) return;
+    const uiLang = normalizeLang(window.currentUILang);
+    const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+    const plan = activeReadingPlanState ? findReadingPlanById(activeReadingPlanState.planId) : null;
+
+    planProgressSummary.textContent = '';
+    planProgressModalBody.textContent = '';
+
+    if (!plan || !activeReadingPlanState) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'recent-history-empty';
+        emptyEl.innerText = uiCfg.planProgressEmpty;
+        planProgressModalBody.appendChild(emptyEl);
+        return;
+    }
+
+    const totalDays = getPlanTotalDays(plan);
+    const todayDay = getPlanDayNumber(activeReadingPlanState.startDate, totalDays);
+    const completedSet = new Set(normalizeCompletedDays(activeReadingPlanState.completedDays));
+    let completedCount = 0;
+    completedSet.forEach(d => {
+        if (d >= 1 && d <= totalDays) completedCount++;
+    });
+    const pct = Math.round((completedCount / totalDays) * 100);
+    const names = getLocalizedPlanNames(plan, uiLang);
+
+    const summaryRow = document.createElement('div');
+    summaryRow.className = 'plan-progress-summary-row';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'plan-progress-plan-name';
+    nameEl.innerText = names.shortName;
+    nameEl.title = names.fullName;
+
+    const statsEl = document.createElement('span');
+    statsEl.className = 'plan-progress-stats';
+    statsEl.innerText = `${completedCount} / ${totalDays} (${pct}%)`;
+
+    summaryRow.appendChild(nameEl);
+    summaryRow.appendChild(statsEl);
+
+    const barTrack = document.createElement('div');
+    barTrack.className = 'plan-progress-bar-track';
+    const barFill = document.createElement('div');
+    barFill.className = 'plan-progress-bar-fill';
+    barFill.style.width = `${pct}%`;
+    barTrack.appendChild(barFill);
+
+    planProgressSummary.appendChild(summaryRow);
+    planProgressSummary.appendChild(barTrack);
+
+    const hasCustomSchedule = Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0;
+    const track1Cache = hasCustomSchedule ? null : buildTrackPortionCache(plan.track1, totalDays, uiLang);
+    const track2Cache = (!hasCustomSchedule && Array.isArray(plan.track2) && plan.track2.length > 0)
+        ? buildTrackPortionCache(plan.track2, totalDays, uiLang)
+        : null;
+
+    const listEl = document.createElement('div');
+    listEl.className = 'plan-progress-list';
+    const frag = document.createDocumentFragment();
+
+    for (let day = 1; day <= totalDays; day++) {
+        const isDone = completedSet.has(day);
+        const isToday = day === todayDay;
+        const isMissed = !isDone && day < todayDay;
+
+        const row = document.createElement('div');
+        row.className = 'plan-progress-row'
+            + (isDone ? ' is-completed' : '')
+            + (isToday ? ' is-today' : '')
+            + (isMissed ? ' is-missed' : '');
+        row.dataset.day = String(day);
+
+        const fullDayLabel = uiCfg.planDayOf.replace('{d}', String(day)).replace('{n}', String(totalDays));
+        const headEl = document.createElement('div');
+        headEl.className = 'plan-progress-head';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'plan-progress-meta';
+        metaEl.innerText = `${day}/${totalDays}`;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'plan-progress-checkbox';
+        cb.checked = isDone;
+        cb.setAttribute('aria-label', fullDayLabel);
+        cb.onclick = (e) => {
+            e.stopPropagation();
+            if (!isDone) {
+                e.preventDefault();
+                closePlanProgressModal();
+                openPlanDayReading(day);
+            } else {
+                unmarkActivePlanDayCompleted(day);
+            }
+        };
+
+        headEl.appendChild(metaEl);
+        headEl.appendChild(cb);
+        row.appendChild(headEl);
+
+        const dateStr = getPlanDateForDay(activeReadingPlanState.startDate, day);
+        const shortDate = dateStr ? dateStr.slice(0, 5) : '';
+        if (shortDate) {
+            const dateEl = document.createElement('div');
+            dateEl.className = 'plan-progress-date';
+            let statusSuffix = '';
+            if (isToday) statusSuffix = ` • ${uiCfg.planProgressTodayTag}`;
+            else if (isDone) statusSuffix = ` • ${uiCfg.planProgressDayRead}`;
+            else if (isMissed) statusSuffix = ` • ${uiCfg.planProgressDayMissed}`;
+            dateEl.innerText = shortDate + (isToday ? ` • ${uiCfg.planProgressTodayTag}` : '');
+            dateEl.title = `${fullDayLabel} (${dateStr})${statusSuffix}`;
+            row.appendChild(dateEl);
+        }
+
+        let t1Portion = null;
+        let t2Portion = null;
+        if (hasCustomSchedule) {
+            const idx = Math.min(plan.customSchedule.length - 1, Math.max(0, day - 1));
+            const entry = plan.customSchedule[idx] || {};
+            t1Portion = buildPortionFromCustomRefs(entry.refs1, entry.text1 || entry.ref1 || '');
+            t2Portion = (entry.refs2 && entry.refs2.length > 0) || entry.text2 || entry.ref2
+                ? buildPortionFromCustomRefs(entry.refs2, entry.text2 || entry.ref2 || '')
+                : null;
+        } else {
+            t1Portion = getPortionFromTrackCache(track1Cache, day);
+            t2Portion = getPortionFromTrackCache(track2Cache, day);
+        }
+
+        const p1Short = t1Portion ? formatPortionRange(t1Portion, uiLang, true) : '';
+        const p2Short = t2Portion ? formatPortionRange(t2Portion, uiLang, true) : '';
+        const p1Full = t1Portion ? formatPortionRange(t1Portion, uiLang, false) : '';
+        const p2Full = t2Portion ? formatPortionRange(t2Portion, uiLang, false) : '';
+        const passageEl = document.createElement('div');
+        passageEl.className = 'plan-progress-passage';
+        passageEl.innerText = p2Short ? `${p1Short} | ${p2Short}` : p1Short;
+
+        const fullPassageText = p2Full ? `${p1Full} | ${p2Full}` : p1Full;
+        const statusText = isToday
+            ? ` • ${uiCfg.planProgressTodayTag}`
+            : (isDone ? ` • ${uiCfg.planProgressDayRead}` : (isMissed ? ` • ${uiCfg.planProgressDayMissed}` : ''));
+        row.title = `${fullDayLabel}${dateStr ? ' (' + dateStr + ')' : ''}${statusText} — ${fullPassageText}`;
+
+        row.appendChild(passageEl);
+
+        row.onclick = () => {
+            closePlanProgressModal();
+            openPlanDayReading(day);
+        };
+
+        frag.appendChild(row);
+    }
+
+    listEl.appendChild(frag);
+    planProgressModalBody.appendChild(listEl);
+}
+
+function focusPlanProgressModalScroll() {
+    if (!planProgressModalBody) return;
+    const focusRow = planProgressModalBody.querySelector('.plan-progress-row.is-missed')
+        || planProgressModalBody.querySelector('.plan-progress-row.is-today');
+    if (focusRow) {
+        const bodyRect = planProgressModalBody.getBoundingClientRect();
+        const rowRect = focusRow.getBoundingClientRect();
+        planProgressModalBody.scrollTop = Math.max(0, rowRect.top - bodyRect.top + planProgressModalBody.scrollTop - 12);
+    } else {
+        planProgressModalBody.scrollTop = 0;
+    }
+}
+
+function openPlanProgressModal() {
+    if (!planProgressModal || !activeReadingPlanState) return;
+    const plan = findReadingPlanById(activeReadingPlanState.planId);
+    if (!plan) return;
+    closeAllMenus();
+    const uiLang = normalizeLang(window.currentUILang);
+    const totalDays = getPlanTotalDays(plan);
+    const hasCustomSchedule = Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0;
+    const needsVerseData = !hasCustomSchedule && (
+        buildTrackChapters(plan.track1).length < totalDays ||
+        (Array.isArray(plan.track2) && plan.track2.length > 0 && buildTrackChapters(plan.track2).length < totalDays)
+    );
+    const hasCachedLangData = Boolean(bibleDataCache[uiLang] && Object.keys(bibleDataCache[uiLang]).length > 0);
+
+    const showModal = () => {
+        renderPlanProgressModal();
+        planProgressModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        focusPlanProgressModalScroll();
+    };
+
+    if (!needsVerseData || hasCachedLangData) {
+        showModal();
+    } else {
+        ensureBibleData(uiLang).catch(() => {}).finally(() => {
+            showModal();
+        });
+    }
+}
+
+if (planProgressCloseBtn) planProgressCloseBtn.onclick = closePlanProgressModal;
+if (planProgressModal) {
+    planProgressModal.addEventListener('click', (e) => {
+        if (e.target === planProgressModal) closePlanProgressModal();
+    });
 }
 
 // Діалогове вікно підтвердження видалення плану
@@ -3855,7 +4380,7 @@ function closeDeletePlanModal() {
     deletePlanModal.classList.remove('open');
     deletePlanModal.style.display = 'none';
     pendingDeletePlanId = null;
-    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen()) {
+    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isFinishPlanModalOpen() && !isPlanProgressModalOpen()) {
         document.body.style.overflow = '';
     }
 }
@@ -4863,7 +5388,7 @@ if (savePlanBtn) {
     };
 }
 
-function getLocalDateKey(ts) {
+function getHistoryDateKey(ts) {
     const n = Number(ts);
     if (!n || isNaN(n) || n <= 0) return '';
     const d = new Date(n);
@@ -4877,15 +5402,17 @@ function getRecentViewKey(parsed, langCode) {
     if (!parsed || !parsed.bookName) return '';
     const lang = normalizeLang(langCode || 'ukr');
     const bIdx = typeof BOOK_NAME_TO_INDEX !== 'undefined'
-        ? BOOK_NAME_TO_INDEX[parsed.bookName.toLowerCase()]
+        ? (BOOK_NAME_TO_INDEX instanceof Map
+            ? BOOK_NAME_TO_INDEX.get(parsed.bookName.toLowerCase())
+            : BOOK_NAME_TO_INDEX[parsed.bookName.toLowerCase()])
         : undefined;
     const bookKey = bIdx !== undefined ? String(bIdx) : parsed.bookName.toLowerCase();
     return `${lang}|${bookKey}|${parsed.chapterNum}|${parsed.vStart ?? ''}|${parsed.vEnd ?? ''}`;
 }
 
 function rolloverHistoryIfNeeded() {
-    const todayKey = getLocalDateKey(Date.now());
-    const needsRollover = historyTodayList.some(item => getLocalDateKey(item.ts) !== todayKey);
+    const todayKey = getHistoryDateKey(Date.now());
+    const needsRollover = historyTodayList.some(item => getHistoryDateKey(item.ts) !== todayKey);
     if (!needsRollover) return;
 
     const combined = historyTodayList.concat(historyEarlierList)
@@ -4900,7 +5427,7 @@ function rolloverHistoryIfNeeded() {
         const parsed = parseRefString(item.ref);
         const key = getRecentViewKey(parsed, item.lang);
         if (!key) continue;
-        if (getLocalDateKey(item.ts) === todayKey) {
+        if (getHistoryDateKey(item.ts) === todayKey) {
             if (!seenToday.has(key) && nextToday.length < MAX_HISTORY_TODAY) {
                 seenToday.add(key);
                 nextToday.push(item);
@@ -4930,7 +5457,7 @@ function loadRecentViewsState() {
             historyEarlierList = [];
             return;
         }
-        const todayKey = getLocalDateKey(Date.now());
+        const todayKey = getHistoryDateKey(Date.now());
         const seenToday = new Set();
         const seenEarlier = new Set();
         const todayItems = [];
@@ -4954,7 +5481,7 @@ function loadRecentViewsState() {
             if (!key) continue;
 
             const ts = Number(item.ts) || 0;
-            const itemDay = getLocalDateKey(ts);
+            const itemDay = getHistoryDateKey(ts);
             if (itemDay && itemDay === todayKey) {
                 if (seenToday.has(key) || todayItems.length >= MAX_HISTORY_TODAY) continue;
                 seenToday.add(key);
@@ -5346,3 +5873,6 @@ loadBookmarksState();
 rebuildTodayPlanHighlightCache();
 initRecentViewsAtStartup();
 renderAll();
+if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function') {
+    maybeAutoOpenCompanionReading();
+}

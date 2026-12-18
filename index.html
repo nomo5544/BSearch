@@ -692,13 +692,19 @@
 
         /* Історія та закладки */
         #recentHistoryModal,
-        #bookmarksModal {
+        #bookmarksModal,
+        #planProgressModal {
             align-items: flex-start;
             padding-top: 14px;
         }
         #recentHistoryModal .nav-modal,
         #bookmarksModal .nav-modal {
             max-width: 440px;
+            max-height: calc(100vh - 28px);
+            max-height: calc(100dvh - 28px);
+        }
+        #planProgressModal .nav-modal {
+            max-width: 540px;
             max-height: calc(100vh - 28px);
             max-height: calc(100dvh - 28px);
         }
@@ -886,7 +892,8 @@
             display: flex;
         }
         #exportPlanModal,
-        #deletePlanModal {
+        #deletePlanModal,
+        #finishPlanModal {
             z-index: 3200;
         }
         .modal-card {
@@ -1105,9 +1112,10 @@
             padding: 0 10px;
             border-radius: 8px;
             font-family: Arial, sans-serif;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            line-height: 1;
+            line-height: 1.15;
+            text-align: center;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1258,7 +1266,16 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .plan-card-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+        }
         .plan-card-sub {
+            flex: 1;
+            min-width: 0;
             font-size: 13.5px;
             color: #555;
             margin-top: 0;
@@ -1266,6 +1283,164 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+        .plan-companion-toggle {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 5px;
+            margin-top: 0;
+            padding: 2px 7px;
+            border: 1px solid #c5ddc9;
+            border-radius: 5px;
+            background: #f2fbf4;
+            color: #1d6b34;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .plan-companion-toggle input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            accent-color: #1d6b34;
+            cursor: pointer;
+        }
+        .plan-progress-summary {
+            padding: 0 14px 10px;
+            border-bottom: 1px solid #e6e6e6;
+            flex-shrink: 0;
+        }
+        .plan-progress-summary-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 13.5px;
+            color: #333;
+        }
+        .plan-progress-plan-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .plan-progress-stats {
+            flex-shrink: 0;
+            font-weight: 600;
+            color: #187bcd;
+            font-variant-numeric: tabular-nums;
+        }
+        .plan-progress-bar-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 99px;
+            background: #e6ecf2;
+            overflow: hidden;
+        }
+        .plan-progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: var(--accent-color);
+            transition: width 0.2s ease;
+        }
+        .plan-progress-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .plan-progress-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            padding: 5px 6px;
+            border: 1px solid #d4d4d4;
+            border-radius: 7px;
+            background: #f8f8f8;
+            color: #1a1a1a;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+        }
+        .plan-progress-row:hover {
+            background: #eef4fc;
+            border-color: #b8cde8;
+        }
+        .plan-progress-row.is-today {
+            background: #eef6ff;
+            border-color: var(--accent-color);
+        }
+        .plan-progress-row.is-completed {
+            background: #f3fbf5;
+            border-color: #c2dfc8;
+        }
+        .plan-progress-row.is-missed {
+            border-color: #e6c6a8;
+            background: #fffaf4;
+        }
+        .plan-progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            min-width: 0;
+        }
+        .plan-progress-checkbox {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            margin: 0;
+            accent-color: #1d6b34;
+            cursor: pointer;
+        }
+        .plan-progress-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            min-width: 0;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #444;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .plan-progress-row.is-today .plan-progress-meta {
+            color: #187bcd;
+        }
+        .plan-progress-row.is-completed .plan-progress-meta {
+            color: #1d6b34;
+        }
+        .plan-progress-date {
+            font-size: 10.5px;
+            font-weight: 400;
+            color: #777;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .plan-progress-passage {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #1a1a1a;
+            line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .plan-progress-row.is-completed .plan-progress-passage {
+            color: #3d5a45;
         }
         .plan-card-actions {
             display: flex;
@@ -2233,7 +2408,8 @@
         }
         html.dark-theme #bookmarkModalRef,
         html.dark-theme #exportPlanModalName,
-        html.dark-theme #deletePlanModalName {
+        html.dark-theme #deletePlanModalName,
+        html.dark-theme #finishPlanModalName {
             color: #aeb6c2 !important;
         }
         html.dark-theme #closeInstallModalBtn,
@@ -2290,6 +2466,62 @@
         }
         html.dark-theme .plan-card-sub {
             color: #9aa3b2;
+        }
+        html.dark-theme .plan-companion-toggle {
+            background: #1a2d21;
+            border-color: #2f593b;
+            color: #7ee29a;
+        }
+        html.dark-theme .plan-progress-summary {
+            border-bottom-color: #2e333b;
+        }
+        html.dark-theme .plan-progress-plan-name {
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-progress-stats {
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-progress-bar-track {
+            background: #2b313a;
+        }
+        html.dark-theme .plan-progress-row {
+            background: #252930;
+            border-color: #383e48;
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-progress-row:hover {
+            background: #2d3542;
+            border-color: #4b5c72;
+        }
+        html.dark-theme .plan-progress-row.is-today {
+            background: #1d2e42;
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .plan-progress-row.is-completed {
+            background: #1b2c21;
+            border-color: #2f593b;
+        }
+        html.dark-theme .plan-progress-row.is-missed {
+            background: #2e261f;
+            border-color: #694e34;
+        }
+        html.dark-theme .plan-progress-meta {
+            color: #9aa3b2;
+        }
+        html.dark-theme .plan-progress-row.is-today .plan-progress-meta {
+            color: #6cb6ff;
+        }
+        html.dark-theme .plan-progress-row.is-completed .plan-progress-meta {
+            color: #7ee29a;
+        }
+        html.dark-theme .plan-progress-date {
+            color: #8892a2;
+        }
+        html.dark-theme .plan-progress-passage {
+            color: #e4e6eb;
+        }
+        html.dark-theme .plan-progress-row.is-completed .plan-progress-passage {
+            color: #a7d5b4;
         }
         html.dark-theme .plan-export-btn,
         html.dark-theme .plan-delete-btn {
@@ -2421,6 +2653,7 @@
                     </div>
                     <button type="button" id="readingPlanBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">План читання</button>
                     <div id="readingPlanSublist" class="app-menu-sublist" role="menu">
+                        <button type="button" id="planProgressBtn" class="app-menu-subbtn" role="menuitem" aria-disabled="true" disabled>Прогрес</button>
                         <button type="button" id="openPlanBtn" class="app-menu-subbtn" role="menuitem">Відкрити план</button>
                         <button type="button" id="createPlanBtn" class="app-menu-subbtn" role="menuitem">Створити план</button>
                     </div>
@@ -2589,7 +2822,7 @@
             <div id="openPlanModalBody" class="nav-modal-body"></div>
             <div class="plan-modal-footer">
                 <button type="button" id="startPlanBtn" class="plan-btn-primary">Почати план</button>
-                <button type="button" id="resetPlanBtn" class="plan-btn-secondary">Скинути</button>
+                <button type="button" id="resetPlanBtn" class="plan-btn-secondary">Завершити план</button>
             </div>
         </div>
     </div>
@@ -2684,6 +2917,29 @@
                 <button type="button" id="confirmDeletePlanBtn" class="plan-btn-danger">Видалити</button>
                 <button type="button" id="cancelDeletePlanBtn" class="plan-btn-secondary">Скасувати</button>
             </div>
+        </div>
+    </div>
+
+    <div id="finishPlanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="finishPlanModalQuestion">
+        <div class="modal-card" style="max-width: 320px; padding: 16px;">
+            <div id="finishPlanModalQuestion" style="font-size: 16px; font-weight: 600; margin-bottom: 6px; text-align: center;">Завершити активний план?</div>
+            <div id="finishPlanModalName" style="font-size: 14px; color: #555; margin-bottom: 14px; text-align: center; line-height: 1.35;"></div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="confirmFinishPlanBtn" class="plan-btn-danger">Завершити</button>
+                <button type="button" id="cancelFinishPlanBtn" class="plan-btn-secondary">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="planProgressModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="planProgressModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
+                <div id="planProgressModalTitle" class="nav-modal-title">Прогрес</div>
+                <button type="button" id="planProgressCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="planProgressSummary" class="plan-progress-summary"></div>
+            <div id="planProgressModalBody" class="nav-modal-body"></div>
         </div>
     </div>
 
