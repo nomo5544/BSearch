@@ -1077,7 +1077,13 @@ function getBibleIndexFor(langCode, data) {
 function applyReaderFontSize(size) {
     const clamped = Math.min(40, Math.max(14, parseInt(size, 10) || 22));
     document.documentElement.style.setProperty('--verse-font-size', clamped + 'px');
-    if (fontSizeRange) fontSizeRange.value = String(clamped);
+    if (fontSizeRange) {
+        const min = parseFloat(fontSizeRange.min) || 14;
+        const max = parseFloat(fontSizeRange.max) || 40;
+        const pct = Math.min(100, Math.max(0, ((clamped - min) / (max - min)) * 100));
+        fontSizeRange.value = String(clamped);
+        fontSizeRange.style.setProperty('--range-pct', pct + '%');
+    }
     if (fontSizeVal) fontSizeVal.textContent = String(clamped);
 }
 

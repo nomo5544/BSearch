@@ -31,6 +31,8 @@
             --accent-color: #1E90FF;
             --text-color: #1a1a1a;
             --btn-bg: #ececec;
+            --btn-active-bg: #c8c8c8;
+            --btn-active-border: #9a9a9a;
             --line-height: 1.3;
             --verse-spacing: 2px;
         }
@@ -109,8 +111,10 @@
             border-color: #b8b8b8;
         }
 
-        .btn-ui:active, .lang-button:active {
-            background-color: #dcdcdc;
+        .btn-ui:active, .lang-button:active,
+        .btn-ui[aria-expanded="true"], .lang-button[aria-expanded="true"] {
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
         }
 
         #menuBtn { font-size: 36px; font-weight: 400; line-height: 1; overflow: hidden; }
@@ -132,13 +136,13 @@
             opacity: 0.42;
         }
         #bookmarkBtn.active {
-            background: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
+            background: var(--btn-active-bg);
+            color: var(--text-color);
+            border-color: var(--btn-active-border);
         }
         #bookmarkBtn.active:hover {
-            background: #187bcd;
-            border-color: #187bcd;
+            background: #bababa;
+            border-color: #8f8f8f;
         }
         #bookmarkBtn.active svg path {
             fill: currentColor;
@@ -151,13 +155,13 @@
         }
         #parallelBtn { font-size: 20px; font-weight: 400; }
         #parallelBtn.active {
-            background: var(--accent-color);
-            color: #ffffff;
-            border-color: var(--accent-color);
+            background: var(--btn-active-bg);
+            color: var(--text-color);
+            border-color: var(--btn-active-border);
         }
         #parallelBtn.active:hover {
-            background: #187bcd;
-            border-color: #187bcd;
+            background: #bababa;
+            border-color: #8f8f8f;
         }
 
         .ref-header {
@@ -246,8 +250,10 @@
             border-color: #b8b8b8;
         }
 
-        .app-menu-btn:active {
-            background-color: #dcdcdc;
+        .app-menu-btn:active,
+        .app-menu-btn[aria-expanded="true"] {
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
         }
 
         .app-menu-btn:disabled {
@@ -285,12 +291,31 @@
         }
 
         .app-menu-item-check input[type="checkbox"] {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
             width: 18px;
             height: 18px;
             margin: 0;
             cursor: pointer;
             flex-shrink: 0;
-            accent-color: var(--accent-color);
+            background: #ffffff;
+            border: 1.5px solid #8a8a8a;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .app-menu-item-check input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid #000000;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
         }
 
         .app-menu-range-row {
@@ -301,10 +326,52 @@
         }
 
         .app-menu-range-row input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
             flex: 1;
             min-width: 0;
+            height: 18px;
             margin: 0;
+            background: transparent;
             cursor: pointer;
+            --range-pct: 30.77%;
+        }
+
+        .app-menu-range-row input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #9e9e9e 0%, #9e9e9e var(--range-pct), #ffffff var(--range-pct), #ffffff 100%);
+            border: 1px solid #8a8a8a;
+            box-sizing: border-box;
+        }
+
+        .app-menu-range-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #969696;
+            border: 1px solid #6e6e6e;
+            margin-top: -6px;
+            box-sizing: border-box;
+        }
+
+        .app-menu-range-row input[type="range"]::-moz-range-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #9e9e9e 0%, #9e9e9e var(--range-pct), #ffffff var(--range-pct), #ffffff 100%);
+            border: 1px solid #8a8a8a;
+            box-sizing: border-box;
+        }
+
+        .app-menu-range-row input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #969696;
+            border: 1px solid #6e6e6e;
+            box-sizing: border-box;
         }
 
         .app-menu-range-val {
@@ -354,9 +421,9 @@
         }
 
         .app-menu-subbtn.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #ffffff;
+            background: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+            color: var(--text-color);
         }
 
         .lang-menu {
@@ -2149,6 +2216,8 @@
             --accent-color: #3b9eff;
             --text-color: #e4e6eb;
             --btn-bg: #252930;
+            --btn-active-bg: #414957;
+            --btn-active-border: #626e82;
         }
         html.dark-theme .header {
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -2164,8 +2233,11 @@
             border-color: #4f5765;
         }
         html.dark-theme .btn-ui:active,
-        html.dark-theme .lang-button:active {
-            background-color: #39404b;
+        html.dark-theme .lang-button:active,
+        html.dark-theme .btn-ui[aria-expanded="true"],
+        html.dark-theme .lang-button[aria-expanded="true"] {
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
         }
         html.dark-theme #prevBtn:disabled,
         html.dark-theme #nextBtn:disabled {
@@ -2173,14 +2245,14 @@
         }
         html.dark-theme #bookmarkBtn.active,
         html.dark-theme #parallelBtn.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #ffffff;
+            background: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+            color: var(--text-color);
         }
         html.dark-theme #bookmarkBtn.active:hover,
         html.dark-theme #parallelBtn.active:hover {
-            background: #2b8be8;
-            border-color: #2b8be8;
+            background: #4d5768;
+            border-color: #6f7c91;
         }
         @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
             html.dark-theme #prevBtn,
@@ -2222,8 +2294,33 @@
             border-color: #4f5765;
         }
         html.dark-theme .app-menu-btn:active,
+        html.dark-theme .app-menu-btn[aria-expanded="true"],
         html.dark-theme .app-menu-subbtn:active {
-            background-color: #39404b;
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+        }
+        html.dark-theme .app-menu-item-check input[type="checkbox"] {
+            background: #252930;
+            border-color: #626e82;
+        }
+        html.dark-theme .app-menu-item-check input[type="checkbox"]:checked::after {
+            border-color: #e4e6eb;
+        }
+        html.dark-theme .app-menu-range-row input[type="range"]::-webkit-slider-runnable-track {
+            background: linear-gradient(to right, #545f73 0%, #545f73 var(--range-pct), #252930 var(--range-pct), #252930 100%);
+            border-color: #626e82;
+        }
+        html.dark-theme .app-menu-range-row input[type="range"]::-webkit-slider-thumb {
+            background: #5f6b80;
+            border-color: #7c899f;
+        }
+        html.dark-theme .app-menu-range-row input[type="range"]::-moz-range-track {
+            background: linear-gradient(to right, #545f73 0%, #545f73 var(--range-pct), #252930 var(--range-pct), #252930 100%);
+            border-color: #626e82;
+        }
+        html.dark-theme .app-menu-range-row input[type="range"]::-moz-range-thumb {
+            background: #5f6b80;
+            border-color: #7c899f;
         }
         html.dark-theme .app-menu-btn:disabled {
             color: rgba(228, 230, 235, 0.34);
@@ -2236,9 +2333,9 @@
             border-color: #2e333b;
         }
         html.dark-theme .app-menu-subbtn.active {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            color: #ffffff;
+            background: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+            color: var(--text-color);
         }
         html.dark-theme .lang-option {
             color: #e4e6eb;
