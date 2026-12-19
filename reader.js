@@ -117,7 +117,8 @@ const LANG_CONFIG = {
             nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новий Завіт і Псалми (90 днів)' },
             nt_90: { shortName: 'НЗ 90', fullName: 'Новий Завіт за 90 днів' },
             ps_30: { shortName: 'Псалми 30', fullName: 'Книга Псалмів за 30 днів' },
-            ot_nt_365: { shortName: 'СЗ + НЗ 365', fullName: 'Старий і Новий Завіт паралельно (365 днів)' }
+            ot_nt_365: { shortName: 'СЗ + НЗ 365', fullName: 'Старий і Новий Завіт паралельно (365 днів)' },
+            chrono_365: { shortName: 'Хронологія 365', fullName: 'Вся Біблія у хронологічному порядку (365 днів)' }
         }
     },
     ru: {
@@ -237,7 +238,8 @@ const LANG_CONFIG = {
             nt_ps_90: { shortName: 'НЗ + Пс 90', fullName: 'Новый Завет и Псалтирь (90 дней)' },
             nt_90: { shortName: 'НЗ 90', fullName: 'Новый Завет за 90 дней' },
             ps_30: { shortName: 'Псалтирь 30', fullName: 'Псалтирь за 30 дней' },
-            ot_nt_365: { shortName: 'ВЗ + НЗ 365', fullName: 'Ветхий и Новый Завет параллельно (365 дней)' }
+            ot_nt_365: { shortName: 'ВЗ + НЗ 365', fullName: 'Ветхий и Новый Завет параллельно (365 дней)' },
+            chrono_365: { shortName: 'Хронология 365', fullName: 'Вся Библия в хронологическом порядке (365 дней)' }
         }
     },
     en: {
@@ -357,7 +359,8 @@ const LANG_CONFIG = {
             nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'New Testament & Psalms (90 days)' },
             nt_90: { shortName: 'NT 90', fullName: 'New Testament in 90 days' },
             ps_30: { shortName: 'Psalms 30', fullName: 'Psalms in 30 days' },
-            ot_nt_365: { shortName: 'OT + NT 365', fullName: 'Old & New Testament Parallel (365 days)' }
+            ot_nt_365: { shortName: 'OT + NT 365', fullName: 'Old & New Testament Parallel (365 days)' },
+            chrono_365: { shortName: 'Chrono 365', fullName: 'Whole Bible in Chronological Order (365 days)' }
         }
     },
     es: {
@@ -477,7 +480,8 @@ const LANG_CONFIG = {
             nt_ps_90: { shortName: 'NT + Sal 90', fullName: 'Nuevo Testamento y Salmos (90 días)' },
             nt_90: { shortName: 'NT 90', fullName: 'Nuevo Testamento en 90 días' },
             ps_30: { shortName: 'Salmos 30', fullName: 'Salmos en 30 días' },
-            ot_nt_365: { shortName: 'AT + NT 365', fullName: 'AT y NT en paralelo (365 días)' }
+            ot_nt_365: { shortName: 'AT + NT 365', fullName: 'AT y NT en paralelo (365 días)' },
+            chrono_365: { shortName: 'Cronología 365', fullName: 'Toda la Biblia en orden cronológico (365 días)' }
         }
     },
     pl: {
@@ -597,7 +601,8 @@ const LANG_CONFIG = {
             nt_ps_90: { shortName: 'NT + Ps 90', fullName: 'Nowy Testament i Psalmy (90 dni)' },
             nt_90: { shortName: 'NT 90', fullName: 'Nowy Testament w 90 dni' },
             ps_30: { shortName: 'Psalmy 30', fullName: 'Psalmy w 30 dni' },
-            ot_nt_365: { shortName: 'ST + NT 365', fullName: 'Stary i Nowy Testament równolegle (365 dni)' }
+            ot_nt_365: { shortName: 'ST + NT 365', fullName: 'Stary i Nowy Testament równolegle (365 dni)' },
+            chrono_365: { shortName: 'Chronologia 365', fullName: 'Cała Biblia w porządku chronologicznym (365 dni)' }
         }
     }
 };
@@ -3174,9 +3179,49 @@ const OT_INDICES = makeRangeArray(0, 38);
 const NT_INDICES = makeRangeArray(39, 65);
 const ALL_INDICES = makeRangeArray(0, 65);
 const PSALMS_INDICES = [18];
+// Усі 66 книг у хронологічному порядку подій та написання
+const CHRONO_INDICES = [
+    0, 17, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 18, 10, 19, 20, 21, 13,
+    30, 28, 31, 29, 27, 22, 32, 11, 33, 35, 34, 23, 24, 25, 26,
+    14, 36, 37, 16, 15, 38,
+    41, 39, 40, 42, 43,
+    58, 47, 51, 52, 45, 46, 44, 48, 50, 56, 49, 53, 55, 59, 60, 54, 57, 64, 61, 62, 63, 65
+];
+// Хронологічний порядок по розділах: Йов між Буття 11 та 12, гармонізація Євангелій за подіями, Галатів перед Дії 16
+const CHRONO_CHAPTER_RANGES = [
+    // Старий Завіт: Буття 1–11, Йов 1–42, Буття 12–50
+    [0, 1, 11], [17, 1, 42], [0, 12, 50],
+    [1, 1, 40], [2, 1, 27], [3, 1, 36], [4, 1, 34], [5, 1, 24], [6, 1, 21], [7, 1, 4],
+    [8, 1, 31], [9, 1, 24], [12, 1, 29], [18, 1, 150],
+    [10, 1, 22], [19, 1, 31], [20, 1, 12], [21, 1, 8], [13, 1, 36],
+    [30, 1, 1], [28, 1, 3], [31, 1, 4], [29, 1, 9], [27, 1, 14], [22, 1, 66], [32, 1, 7],
+    [11, 1, 25], [33, 1, 3], [35, 1, 3], [34, 1, 3], [23, 1, 52], [24, 1, 5], [25, 1, 48], [26, 1, 12],
+    [14, 1, 10], [36, 1, 2], [37, 1, 14], [16, 1, 10], [15, 1, 13], [38, 1, 4],
+    // Євангелії: чергування за хронологією подій
+    [42, 1, 1], [41, 1, 1], [39, 1, 1], [41, 2, 2], [39, 2, 2],
+    [41, 3, 3], [39, 3, 3], [40, 1, 1], [39, 4, 4], [42, 2, 2], [42, 3, 3], [42, 4, 4],
+    [41, 4, 4], [41, 5, 5], [40, 2, 2], [42, 5, 5],
+    [41, 6, 6], [39, 5, 5], [39, 6, 6], [39, 7, 7], [39, 8, 8], [41, 7, 7], [39, 9, 9], [39, 10, 10], [39, 11, 11], [39, 12, 12], [40, 3, 3],
+    [39, 13, 13], [40, 4, 4], [41, 8, 8], [40, 5, 5], [40, 6, 6], [39, 14, 14], [41, 9, 9], [42, 6, 6],
+    [40, 7, 7], [39, 15, 15], [40, 8, 8], [39, 16, 16], [40, 9, 9], [39, 17, 17], [39, 18, 18],
+    [42, 7, 7], [42, 8, 8], [42, 9, 9], [42, 10, 10],
+    [41, 10, 10], [41, 11, 11], [41, 12, 12], [41, 13, 13], [41, 14, 14], [41, 15, 15], [41, 16, 16], [42, 11, 11],
+    [41, 17, 17], [41, 18, 18], [40, 10, 10], [39, 19, 19], [39, 20, 20], [41, 19, 19],
+    [42, 12, 12], [39, 21, 21], [40, 11, 11], [41, 20, 20], [40, 12, 12], [39, 22, 22], [39, 23, 23],
+    [41, 21, 21], [40, 13, 13], [39, 24, 24], [39, 25, 25],
+    [40, 14, 14], [39, 26, 26], [41, 22, 22], [42, 13, 13], [42, 14, 14], [42, 15, 15], [42, 16, 16], [42, 17, 17], [42, 18, 18],
+    [39, 27, 27], [40, 15, 15], [41, 23, 23], [42, 19, 19],
+    [40, 16, 16], [39, 28, 28], [41, 24, 24], [42, 20, 20], [42, 21, 21],
+    // Дії та Послання: Послання до Галатів перед Дії 16
+    [43, 1, 12], [58, 1, 5], [43, 13, 15], [47, 1, 6], [43, 16, 18], [51, 1, 5], [52, 1, 3],
+    [43, 19, 19], [45, 1, 16], [46, 1, 13], [43, 20, 20], [44, 1, 16], [43, 21, 28],
+    [48, 1, 6], [50, 1, 4], [56, 1, 1], [49, 1, 4], [53, 1, 6], [55, 1, 3],
+    [59, 1, 5], [60, 1, 3], [54, 1, 4], [57, 1, 13], [64, 1, 1], [61, 1, 5], [62, 1, 1], [63, 1, 1], [65, 1, 22]
+];
 
 const PRESET_READING_PLANS = [
     { id: 'bible_365', days: 365, track1: ALL_INDICES, track2: null, builtin: true },
+    { id: 'chrono_365', days: 365, track1: CHRONO_INDICES, track2: null, preserveOrder: true, chapterRanges: CHRONO_CHAPTER_RANGES, builtin: true },
     { id: 'nt_ps_90', days: 90, track1: NT_INDICES, track2: PSALMS_INDICES, builtin: true },
     { id: 'nt_90', days: 90, track1: NT_INDICES, track2: null, builtin: true },
     { id: 'ps_30', days: 30, track1: PSALMS_INDICES, track2: null, builtin: true },
@@ -3417,13 +3462,44 @@ function getLocalizedPlanNames(plan, uiLang) {
     };
 }
 
-function buildTrackChapters(bookIndices) {
-    const uniqueSorted = Array.from(new Set(bookIndices || []))
-        .filter(idx => Number.isInteger(idx) && idx >= 0 && idx < BOOKS.length)
-        .sort((a, b) => a - b);
+function sanitizeChapterRanges(raw) {
+    if (!Array.isArray(raw) || raw.length === 0) return null;
+    const out = [];
+    for (let i = 0; i < raw.length; i++) {
+        const seg = raw[i];
+        if (!Array.isArray(seg) || seg.length < 3) continue;
+        const bIdx = parseInt(seg[0], 10);
+        if (!Number.isInteger(bIdx) || bIdx < 0 || bIdx >= BOOKS.length) continue;
+        const maxChap = BOOK_CHAPTER_COUNTS[bIdx] || 1;
+        const cStart = Math.min(maxChap, Math.max(1, parseInt(seg[1], 10) || 1));
+        const cEnd = Math.min(maxChap, Math.max(cStart, parseInt(seg[2], 10) || cStart));
+        out.push([bIdx, cStart, cEnd]);
+    }
+    return out.length > 0 ? out : null;
+}
+
+function buildTrackChapters(bookIndices, preserveOrder, chapterRanges) {
+    const validRanges = sanitizeChapterRanges(chapterRanges);
+    if (validRanges) {
+        const seen = new Set();
+        const list = [];
+        for (let i = 0; i < validRanges.length; i++) {
+            const [bIdx, cStart, cEnd] = validRanges[i];
+            for (let ch = cStart; ch <= cEnd; ch++) {
+                const key = `${bIdx}:${ch}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                list.push({ bookIdx: bIdx, chap: ch });
+            }
+        }
+        return list;
+    }
+    const unique = Array.from(new Set(bookIndices || []))
+        .filter(idx => Number.isInteger(idx) && idx >= 0 && idx < BOOKS.length);
+    const ordered = preserveOrder ? unique : unique.sort((a, b) => a - b);
     const list = [];
-    for (let i = 0; i < uniqueSorted.length; i++) {
-        const bIdx = uniqueSorted[i];
+    for (let i = 0; i < ordered.length; i++) {
+        const bIdx = ordered[i];
         const count = BOOK_CHAPTER_COUNTS[bIdx] || 1;
         for (let ch = 1; ch <= count; ch++) {
             list.push({ bookIdx: bIdx, chap: ch });
@@ -3432,8 +3508,8 @@ function buildTrackChapters(bookIndices) {
     return list;
 }
 
-function buildTrackPortionCache(bookIndices, totalDays, langOverride) {
-    const chapters = buildTrackChapters(bookIndices);
+function buildTrackPortionCache(bookIndices, totalDays, langOverride, preserveOrder, chapterRanges) {
+    const chapters = buildTrackChapters(bookIndices, preserveOrder, chapterRanges);
     if (chapters.length === 0) return null;
     const dTotal = Math.max(1, parseInt(totalDays, 10) || 1);
     if (chapters.length >= dTotal) {
@@ -3497,8 +3573,8 @@ function getPortionFromTrackCache(cache, dayNum) {
     };
 }
 
-function computeTrackPortion(bookIndices, dayNum, totalDays, langOverride) {
-    const cache = buildTrackPortionCache(bookIndices, totalDays, langOverride);
+function computeTrackPortion(bookIndices, dayNum, totalDays, langOverride, preserveOrder, chapterRanges) {
+    const cache = buildTrackPortionCache(bookIndices, totalDays, langOverride, preserveOrder, chapterRanges);
     return getPortionFromTrackCache(cache, dayNum);
 }
 
@@ -3540,6 +3616,21 @@ function buildPortionFromCustomRefs(refs, fallbackText) {
     return fallbackText ? { mode: 'text', chapters: null, verses: null, customText: fallbackText } : null;
 }
 
+function isContiguousCanonicalChapters(chapters) {
+    for (let i = 1; i < chapters.length; i++) {
+        const prev = chapters[i - 1];
+        const curr = chapters[i];
+        if (curr.bookIdx === prev.bookIdx) {
+            if (curr.chap !== prev.chap + 1) return false;
+        } else if (curr.bookIdx === prev.bookIdx + 1) {
+            if (prev.chap !== (BOOK_CHAPTER_COUNTS[prev.bookIdx] || 1) || curr.chap !== 1) return false;
+        } else {
+            return false;
+        }
+    }
+    return true;
+}
+
 function formatPortionRange(portion, langCode, compact) {
     if (!portion) return '';
     if (portion.mode === 'text') return portion.customText || '';
@@ -3550,15 +3641,30 @@ function formatPortionRange(portion, langCode, compact) {
         || '';
 
     if (portion.mode === 'chapters' && portion.chapters && portion.chapters.length > 0) {
-        const first = portion.chapters[0];
-        const last = portion.chapters[portion.chapters.length - 1];
-        if (first.bookIdx === last.bookIdx) {
-            if (first.chap === last.chap) {
-                return `${getName(first.bookIdx)} ${first.chap}`;
+        if (isContiguousCanonicalChapters(portion.chapters)) {
+            const first = portion.chapters[0];
+            const last = portion.chapters[portion.chapters.length - 1];
+            if (first.bookIdx === last.bookIdx) {
+                if (first.chap === last.chap) {
+                    return `${getName(first.bookIdx)} ${first.chap}`;
+                }
+                return `${getName(first.bookIdx)} ${first.chap}–${last.chap}`;
             }
-            return `${getName(first.bookIdx)} ${first.chap}–${last.chap}`;
+            return `${getName(first.bookIdx)} ${first.chap} – ${getName(last.bookIdx)} ${last.chap}`;
         }
-        return `${getName(first.bookIdx)} ${first.chap} – ${getName(last.bookIdx)} ${last.chap}`;
+        const segments = [];
+        for (let i = 0; i < portion.chapters.length; i++) {
+            const c = portion.chapters[i];
+            const lastSeg = segments[segments.length - 1];
+            if (lastSeg && lastSeg.bookIdx === c.bookIdx && c.chap === lastSeg.end + 1) {
+                lastSeg.end = c.chap;
+            } else {
+                segments.push({ bookIdx: c.bookIdx, start: c.chap, end: c.chap });
+            }
+        }
+        return segments
+            .map(seg => `${getName(seg.bookIdx)} ${seg.start === seg.end ? seg.start : `${seg.start}–${seg.end}`}`)
+            .join(', ');
     }
 
     if (portion.mode === 'verses' && portion.verses && portion.verses.length > 0) {
@@ -3591,9 +3697,10 @@ function getTodayPlanPortions(plan, dayOverride, langOverride) {
         return { plan, dayNum, totalDays, track1, track2 };
     }
 
-    const track1 = computeTrackPortion(plan.track1, dayNum, totalDays, langOverride);
+    const preserveOrder = plan.preserveOrder === true;
+    const track1 = computeTrackPortion(plan.track1, dayNum, totalDays, langOverride, preserveOrder, plan.chapterRanges);
     const track2 = (plan.track2 && plan.track2.length > 0)
-        ? computeTrackPortion(plan.track2, dayNum, totalDays, langOverride)
+        ? computeTrackPortion(plan.track2, dayNum, totalDays, langOverride, preserveOrder, plan.chapterRanges2)
         : null;
     return { plan, dayNum, totalDays, track1, track2 };
 }
@@ -4259,9 +4366,10 @@ function renderPlanProgressModal() {
     planProgressSummary.appendChild(barTrack);
 
     const hasCustomSchedule = Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0;
-    const track1Cache = hasCustomSchedule ? null : buildTrackPortionCache(plan.track1, totalDays, uiLang);
+    const preserveOrder = plan.preserveOrder === true;
+    const track1Cache = hasCustomSchedule ? null : buildTrackPortionCache(plan.track1, totalDays, uiLang, preserveOrder, plan.chapterRanges);
     const track2Cache = (!hasCustomSchedule && Array.isArray(plan.track2) && plan.track2.length > 0)
-        ? buildTrackPortionCache(plan.track2, totalDays, uiLang)
+        ? buildTrackPortionCache(plan.track2, totalDays, uiLang, preserveOrder, plan.chapterRanges2)
         : null;
 
     const listEl = document.createElement('div');
@@ -4402,9 +4510,10 @@ function openPlanProgressModal() {
     const uiLang = normalizeLang(window.currentUILang);
     const totalDays = getPlanTotalDays(plan);
     const hasCustomSchedule = Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0;
+    const preserveOrder = plan.preserveOrder === true;
     const needsVerseData = !hasCustomSchedule && (
-        buildTrackChapters(plan.track1).length < totalDays ||
-        (Array.isArray(plan.track2) && plan.track2.length > 0 && buildTrackChapters(plan.track2).length < totalDays)
+        buildTrackChapters(plan.track1, preserveOrder, plan.chapterRanges).length < totalDays ||
+        (Array.isArray(plan.track2) && plan.track2.length > 0 && buildTrackChapters(plan.track2, preserveOrder, plan.chapterRanges2).length < totalDays)
     );
     const hasCachedLangData = Boolean(bibleDataCache[uiLang] && Object.keys(bibleDataCache[uiLang]).length > 0);
 
@@ -4576,6 +4685,12 @@ function buildPortablePlanPayload(plan, uiLangOverride) {
         startDate: validStart,
         noDate: validStart ? false : (plan.noDate === true || !plan.builtin)
     };
+    if (plan.preserveOrder === true) {
+        payload.preserveOrder = true;
+    }
+    if (Array.isArray(plan.chapterRanges) && plan.chapterRanges.length > 0) {
+        payload.chapterRanges = plan.chapterRanges.map(seg => seg.slice());
+    }
     if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
         payload.customSchedule = plan.customSchedule;
     }
@@ -5155,13 +5270,19 @@ function finalizeImportedPlan(rawObj, fallbackTitle) {
     const autoSummary = formatBooksSummary(track1, uiCfg) + (track2.length > 0 ? ` + ${formatBooksSummary(track2, uiCfg)}` : '');
     const validStart = parseYmdDate(candidate.startDate) ? String(candidate.startDate).trim() : null;
 
+    const keepOrder = candidate.preserveOrder === true;
+    const validRanges = sanitizeChapterRanges(candidate.chapterRanges);
+    const uniqueT1 = Array.from(new Set(track1));
+    const uniqueT2 = Array.from(new Set(track2));
     return {
         id: `imported_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         shortName: rawShort || (rawFull || baseName).slice(0, 20) || `${autoSummary.slice(0, 14)} ${daysVal}`,
         fullName: rawFull || rawShort || `${baseName} (${daysVal} ${uiCfg.planDaysWord})`,
         days: daysVal,
-        track1: Array.from(new Set(track1)).sort((a, b) => a - b),
-        track2: track2.length > 0 ? Array.from(new Set(track2)).sort((a, b) => a - b) : null,
+        track1: keepOrder ? uniqueT1 : uniqueT1.sort((a, b) => a - b),
+        track2: uniqueT2.length > 0 ? (keepOrder ? uniqueT2 : uniqueT2.sort((a, b) => a - b)) : null,
+        preserveOrder: keepOrder ? true : false,
+        chapterRanges: validRanges,
         customSchedule: Array.isArray(candidate.customSchedule) ? candidate.customSchedule : null,
         startDate: validStart,
         noDate: validStart ? false : true,
