@@ -65,6 +65,9 @@ const LANG_CONFIG = {
         planCompanionLabel: 'Супровід',
         planCompanionHint: 'Відкривати уривок на сьогодні при першому відкритті програми',
         startPlanText: 'Почати план',
+        startPlanQuestion: 'Почати вибраний план?',
+        startPlanWarning: 'Ця дія скине уже діючі плани і почне вибраний план з початку.',
+        startPlanConfirm: 'Почати',
         resetPlanText: 'Завершити план',
         finishPlanQuestion: 'Завершити активний план?',
         finishPlanConfirm: 'Завершити',
@@ -186,6 +189,9 @@ const LANG_CONFIG = {
         planCompanionLabel: 'Сопровождение',
         planCompanionHint: 'Открывать отрывок на сегодня при первом открытии программы',
         startPlanText: 'Начать план',
+        startPlanQuestion: 'Начать выбранный план?',
+        startPlanWarning: 'Это действие сбросит уже действующие планы и начнёт выбранный план с начала.',
+        startPlanConfirm: 'Начать',
         resetPlanText: 'Завершить план',
         finishPlanQuestion: 'Завершить активный план?',
         finishPlanConfirm: 'Завершить',
@@ -307,6 +313,9 @@ const LANG_CONFIG = {
         planCompanionLabel: 'Companion',
         planCompanionHint: 'Open today’s passage on the first app launch of the day',
         startPlanText: 'Start plan',
+        startPlanQuestion: 'Start the selected plan?',
+        startPlanWarning: 'This action will reset any active plans and start the selected plan from the beginning.',
+        startPlanConfirm: 'Start',
         resetPlanText: 'Finish plan',
         finishPlanQuestion: 'Finish the active plan?',
         finishPlanConfirm: 'Finish',
@@ -428,6 +437,9 @@ const LANG_CONFIG = {
         planCompanionLabel: 'Acompañamiento',
         planCompanionHint: 'Abrir el pasaje de hoy al abrir la app por primera vez en el día',
         startPlanText: 'Iniciar plan',
+        startPlanQuestion: '¿Iniciar el plan seleccionado?',
+        startPlanWarning: 'Esta acción restablecerá los planes activos e iniciará el plan seleccionado desde el principio.',
+        startPlanConfirm: 'Iniciar',
         resetPlanText: 'Finalizar plan',
         finishPlanQuestion: '¿Finalizar el plan activo?',
         finishPlanConfirm: 'Finalizar',
@@ -549,6 +561,9 @@ const LANG_CONFIG = {
         planCompanionLabel: 'Towarzyszenie',
         planCompanionHint: 'Otwieraj dzisiejszy fragment przy pierwszym uruchomieniu aplikacji w dniu',
         startPlanText: 'Rozpocznij plan',
+        startPlanQuestion: 'Rozpocząć wybrany plan?',
+        startPlanWarning: 'Ta czynność zresetuje już aktywne plany i rozpocznie wybrany plan od początku.',
+        startPlanConfirm: 'Rozpocznij',
         resetPlanText: 'Zakończ plan',
         finishPlanQuestion: 'Zakończyć aktywny plan?',
         finishPlanConfirm: 'Zakończ',
@@ -995,6 +1010,13 @@ const finishPlanModalName = document.getElementById('finishPlanModalName');
 const confirmFinishPlanBtn = document.getElementById('confirmFinishPlanBtn');
 const cancelFinishPlanBtn = document.getElementById('cancelFinishPlanBtn');
 
+const startPlanModal = document.getElementById('startPlanModal');
+const startPlanModalQuestion = document.getElementById('startPlanModalQuestion');
+const startPlanModalName = document.getElementById('startPlanModalName');
+const startPlanModalWarning = document.getElementById('startPlanModalWarning');
+const confirmStartPlanBtn = document.getElementById('confirmStartPlanBtn');
+const cancelStartPlanBtn = document.getElementById('cancelStartPlanBtn');
+
 const planProgressModal = document.getElementById('planProgressModal');
 const planProgressModalTitle = document.getElementById('planProgressModalTitle');
 const planProgressCloseBtn = document.getElementById('planProgressCloseBtn');
@@ -1233,6 +1255,10 @@ function applyReaderUILanguage(uiCode) {
     if (finishPlanModalQuestion) finishPlanModalQuestion.innerText = uiCfg.finishPlanQuestion;
     if (confirmFinishPlanBtn) confirmFinishPlanBtn.innerText = uiCfg.finishPlanConfirm;
     if (cancelFinishPlanBtn) cancelFinishPlanBtn.innerText = uiCfg.cancelPlanText;
+    if (startPlanModalQuestion) startPlanModalQuestion.innerText = uiCfg.startPlanQuestion;
+    if (startPlanModalWarning) startPlanModalWarning.innerText = uiCfg.startPlanWarning;
+    if (confirmStartPlanBtn) confirmStartPlanBtn.innerText = uiCfg.startPlanConfirm;
+    if (cancelStartPlanBtn) cancelStartPlanBtn.innerText = uiCfg.cancelPlanText;
     if (aboutBtn) aboutBtn.innerText = uiCfg.aboutBtnText;
     if (navBackBtn) { navBackBtn.title = uiCfg.backLabel; navBackBtn.setAttribute('aria-label', uiCfg.backLabel); }
     if (navCloseBtn) { navCloseBtn.title = uiCfg.closeLabel; navCloseBtn.setAttribute('aria-label', uiCfg.closeLabel); }
@@ -1263,6 +1289,13 @@ function applyReaderUILanguage(uiCode) {
             const finNames = getLocalizedPlanNames(finPlan, normalizedUI);
             const doneCount = getCompletedDaysCount(finPlan);
             finishPlanModalName.innerText = `${finNames.shortName} — ${finNames.fullName} (${doneCount}/${finPlan.days})`;
+        }
+    }
+    if (isStartPlanModalOpen() && pendingStartPlanId) {
+        const stPlan = findReadingPlanById(pendingStartPlanId);
+        if (stPlan && startPlanModalName) {
+            const stNames = getLocalizedPlanNames(stPlan, normalizedUI);
+            startPlanModalName.innerText = `${stNames.shortName} — ${stNames.fullName}`;
         }
     }
     if (isPlanProgressModalOpen()) renderPlanProgressModal();
@@ -2923,6 +2956,10 @@ document.addEventListener('keydown', (e) => {
     const installGuideModalEl = document.getElementById('installGuideModal');
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
+    if (isStartPlanModalOpen()) {
+        if (e.key === 'Escape') closeStartPlanModal();
+        return;
+    }
     if (isFinishPlanModalOpen()) {
         if (e.key === 'Escape') closeFinishPlanModal();
         return;
@@ -4224,26 +4261,78 @@ if (openPlanModal) {
     });
 }
 
+let pendingStartPlanId = null;
+
+function isStartPlanModalOpen() {
+    return Boolean(startPlanModal && (startPlanModal.style.display === 'flex' || startPlanModal.classList.contains('open')));
+}
+
+function closeStartPlanModal() {
+    if (!startPlanModal) return;
+    startPlanModal.classList.remove('open');
+    startPlanModal.style.display = 'none';
+    pendingStartPlanId = null;
+    if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isFinishPlanModalOpen() && !isDeletePlanModalOpen() && !isPlanProgressModalOpen()) {
+        document.body.style.overflow = '';
+    }
+}
+
+function openStartPlanModal(planId) {
+    const plan = findReadingPlanById(planId);
+    if (!plan || !startPlanModal) return;
+    pendingStartPlanId = plan.id;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const names = getLocalizedPlanNames(plan, window.currentUILang);
+    if (startPlanModalQuestion) startPlanModalQuestion.innerText = uiCfg.startPlanQuestion;
+    if (startPlanModalName) startPlanModalName.innerText = `${names.shortName} — ${names.fullName}`;
+    if (startPlanModalWarning) startPlanModalWarning.innerText = uiCfg.startPlanWarning;
+    if (confirmStartPlanBtn) confirmStartPlanBtn.innerText = uiCfg.startPlanConfirm;
+    if (cancelStartPlanBtn) cancelStartPlanBtn.innerText = uiCfg.cancelPlanText;
+    startPlanModal.classList.add('open');
+    startPlanModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function startReadingPlanById(planId) {
+    const plan = findReadingPlanById(planId);
+    if (!plan) return;
+    const prevCompanion = activeReadingPlanState ? Boolean(activeReadingPlanState.companionEnabled) : false;
+    activeReadingPlanState = {
+        planId: plan.id,
+        startDate: parseYmdDate(plan.startDate) ? plan.startDate : getLocalDateKey(),
+        bannerVisible: true,
+        bannerDay: null,
+        bannerPart: 1,
+        completedDays: [],
+        companionEnabled: prevCompanion,
+        lastCompanionDate: getLocalDateKey()
+    };
+    saveActivePlanState();
+    rebuildTodayPlanHighlightCache();
+    syncReadingPlanUI();
+    closeOpenPlanModal();
+    openTodayReading();
+}
+
 if (startPlanBtn) {
     startPlanBtn.onclick = () => {
         const plan = findReadingPlanById(selectedModalPlanId);
         if (!plan) return;
-        const prevCompanion = activeReadingPlanState ? Boolean(activeReadingPlanState.companionEnabled) : false;
-        activeReadingPlanState = {
-            planId: plan.id,
-            startDate: parseYmdDate(plan.startDate) ? plan.startDate : getLocalDateKey(),
-            bannerVisible: true,
-            bannerDay: null,
-            bannerPart: 1,
-            completedDays: [],
-            companionEnabled: prevCompanion,
-            lastCompanionDate: getLocalDateKey()
-        };
-        saveActivePlanState();
-        rebuildTodayPlanHighlightCache();
-        syncReadingPlanUI();
-        closeOpenPlanModal();
-        openTodayReading();
+        openStartPlanModal(plan.id);
+    };
+}
+if (cancelStartPlanBtn) cancelStartPlanBtn.onclick = closeStartPlanModal;
+if (startPlanModal) {
+    startPlanModal.addEventListener('click', (e) => {
+        if (e.target === startPlanModal) closeStartPlanModal();
+    });
+}
+if (confirmStartPlanBtn) {
+    confirmStartPlanBtn.onclick = () => {
+        const targetId = pendingStartPlanId;
+        closeStartPlanModal();
+        if (!targetId) return;
+        startReadingPlanById(targetId);
     };
 }
 

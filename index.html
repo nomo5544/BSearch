@@ -968,7 +968,8 @@
         }
         #exportPlanModal,
         #deletePlanModal,
-        #finishPlanModal {
+        #finishPlanModal,
+        #startPlanModal {
             z-index: 3200;
         }
         .modal-card {
@@ -2534,7 +2535,9 @@
         html.dark-theme #bookmarkModalRef,
         html.dark-theme #exportPlanModalName,
         html.dark-theme #deletePlanModalName,
-        html.dark-theme #finishPlanModalName {
+        html.dark-theme #finishPlanModalName,
+        html.dark-theme #startPlanModalName,
+        html.dark-theme #startPlanModalWarning {
             color: #aeb6c2 !important;
         }
         html.dark-theme #closeInstallModalBtn,
@@ -3059,6 +3062,18 @@
             <div style="display: flex; gap: 8px;">
                 <button type="button" id="confirmFinishPlanBtn" class="plan-btn-danger">Завершити</button>
                 <button type="button" id="cancelFinishPlanBtn" class="plan-btn-secondary">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="startPlanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="startPlanModalQuestion">
+        <div class="modal-card" style="max-width: 320px; padding: 16px;">
+            <div id="startPlanModalQuestion" style="font-size: 16px; font-weight: 600; margin-bottom: 6px; text-align: center;">Почати вибраний план?</div>
+            <div id="startPlanModalName" style="font-size: 14px; color: #555; margin-bottom: 8px; text-align: center; line-height: 1.35;"></div>
+            <div id="startPlanModalWarning" style="font-size: 13px; color: #555; margin-bottom: 14px; text-align: center; line-height: 1.35;">Ця дія скине уже діючі плани і почне вибраний план з початку.</div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" id="confirmStartPlanBtn" class="plan-btn-primary">Почати</button>
+                <button type="button" id="cancelStartPlanBtn" class="plan-btn-secondary">Скасувати</button>
             </div>
         </div>
     </div>
