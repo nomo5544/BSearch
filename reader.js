@@ -4267,11 +4267,25 @@ function renderPlanProgressModal() {
     const listEl = document.createElement('div');
     listEl.className = 'plan-progress-list';
     const frag = document.createDocumentFragment();
+    const isYearlyPlan = totalDays === 365 || totalDays === 366;
+    let currentGroupKey = null;
+    let currentGridEl = null;
 
     for (let day = 1; day <= totalDays; day++) {
         const isDone = completedSet.has(day);
         const isToday = day === todayDay;
         const isMissed = !isDone && day < todayDay;
+
+        const dateStr = getPlanDateForDay(activeReadingPlanState.startDate, day);
+        const groupKey = (isYearlyPlan && dateStr && dateStr.length >= 10)
+            ? `${dateStr.slice(6, 10)}-${dateStr.slice(3, 5)}`
+            : `g-${Math.floor((day - 1) / 30)}`;
+        if (groupKey !== currentGroupKey) {
+            currentGroupKey = groupKey;
+            currentGridEl = document.createElement('div');
+            currentGridEl.className = 'plan-progress-grid';
+            frag.appendChild(currentGridEl);
+        }
 
         const row = document.createElement('div');
         row.className = 'plan-progress-row'
@@ -4287,7 +4301,6 @@ function renderPlanProgressModal() {
         const infoEl = document.createElement('div');
         infoEl.className = 'plan-progress-info';
 
-        const dateStr = getPlanDateForDay(activeReadingPlanState.startDate, day);
         const shortDate = dateStr ? dateStr.slice(0, 5) : '';
         if (shortDate) {
             const dateEl = document.createElement('span');
@@ -4361,7 +4374,7 @@ function renderPlanProgressModal() {
             openPlanDayReading(day);
         };
 
-        frag.appendChild(row);
+        currentGridEl.appendChild(row);
     }
 
     listEl.appendChild(frag);
