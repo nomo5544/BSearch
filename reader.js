@@ -97,6 +97,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Оберіть книги для паралельного читання.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
         planPopupHint: 'Натисніть, щоб відмітити прочитаним і приховати',
+        planPopupNextHint: 'Натисніть, щоб відкрити другу частину читання',
         exportPlanTitle: 'Вивантажити план',
         exportJsonBtn: 'Формат програми (JSON)',
         exportPdfBtn: 'PDF-розклад (.pdf)',
@@ -216,6 +217,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Выберите книги для параллельного чтения.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
         planPopupHint: 'Нажмите, чтобы отметить прочитанным и скрыть',
+        planPopupNextHint: 'Нажмите, чтобы открыть вторую часть чтения',
         exportPlanTitle: 'Выгрузить план',
         exportJsonBtn: 'Формат программы (JSON)',
         exportPdfBtn: 'PDF-расписание (.pdf)',
@@ -335,6 +337,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Select books for parallel reading.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
         planPopupHint: 'Tap to mark as read and hide',
+        planPopupNextHint: 'Tap to open the second part',
         exportPlanTitle: 'Export plan',
         exportJsonBtn: 'App format (JSON)',
         exportPdfBtn: 'PDF schedule (.pdf)',
@@ -454,6 +457,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Selecciona libros para lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
         planPopupHint: 'Toca para marcar como leído y ocultar',
+        planPopupNextHint: 'Toca para abrir la segunda parte',
         exportPlanTitle: 'Exportar plan',
         exportJsonBtn: 'Formato de la app (JSON)',
         exportPdfBtn: 'Horario en PDF (.pdf)',
@@ -573,6 +577,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
         planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
         planPopupHint: 'Dotknij, aby oznaczyć jako przeczytane i ukryć',
+        planPopupNextHint: 'Dotknij, aby otworzyć drugą część',
         exportPlanTitle: 'Eksportuj plan',
         exportJsonBtn: 'Format aplikacji (JSON)',
         exportPdfBtn: 'Harmonogram PDF (.pdf)',
@@ -3357,6 +3362,7 @@ function loadReadingPlansState() {
                 startDate: parseYmdDate(rawStart) ? rawStart : getLocalDateKey(),
                 bannerVisible: parsedActive.bannerVisible !== false,
                 bannerDay: (Number.isInteger(parsedBannerDay) && parsedBannerDay >= 1) ? parsedBannerDay : null,
+                bannerPart: parsedActive.bannerPart === 2 ? 2 : 1,
                 completedDays: normalizeCompletedDays(parsedActive.completedDays),
                 companionEnabled: Boolean(parsedActive.companionEnabled),
                 lastCompanionDate: typeof parsedActive.lastCompanionDate === 'string' ? parsedActive.lastCompanionDate : ''
@@ -3616,8 +3622,15 @@ function rebuildTodayPlanHighlightCache() {
         }
     };
 
-    addPortion(info.track1);
-    addPortion(info.track2);
+    if (info.track2) {
+        if (activeReadingPlanState.bannerPart === 2) {
+            addPortion(info.track2);
+        } else {
+            addPortion(info.track1);
+        }
+    } else {
+        addPortion(info.track1);
+    }
 }
 
 function isVerseInTodayPlan(bName, chapStr, vNum) {
@@ -3688,16 +3701,22 @@ function syncReadingPlanUI() {
     const dayText = uiCfg.planDayOf
         .replace('{d}', String(info.dayNum))
         .replace('{n}', String(info.totalDays));
+    const hasTwoParts = Boolean(info.track2);
+    const activePart = (hasTwoParts && activeReadingPlanState.bannerPart === 2) ? 2 : 1;
+
     if (todayReadingMeta) {
-        todayReadingMeta.innerText = `${names.shortName} • ${dayText}`;
+        todayReadingMeta.innerText = hasTwoParts
+            ? `${names.shortName} • ${dayText} • ${activePart}/2`
+            : `${names.shortName} • ${dayText}`;
     }
 
-    const p1Str = formatPortionRange(info.track1, uiLang, false);
-    const p2Str = info.track2 ? formatPortionRange(info.track2, uiLang, false) : '';
+    const activePortion = (hasTwoParts && activePart === 2) ? info.track2 : info.track1;
     if (todayReadingText) {
-        todayReadingText.innerText = p2Str ? `${p1Str}  |  ${p2Str}` : p1Str;
+        todayReadingText.innerText = formatPortionRange(activePortion, uiLang, false);
     }
-    todayReadingPopup.title = uiCfg.planPopupHint;
+    todayReadingPopup.title = (hasTwoParts && activePart === 1)
+        ? (uiCfg.planPopupNextHint || uiCfg.planPopupHint)
+        : uiCfg.planPopupHint;
     todayReadingPopup.style.display = 'block';
     positionTodayReadingPopup();
 }
@@ -3737,6 +3756,7 @@ function dismissTodayReadingBanner(markRead) {
     }
     activeReadingPlanState.bannerVisible = false;
     activeReadingPlanState.bannerDay = null;
+    activeReadingPlanState.bannerPart = 1;
     saveActivePlanState();
     clearTodayHighlightDom();
     if (todayReadingPopup) todayReadingPopup.style.display = 'none';
@@ -3744,26 +3764,40 @@ function dismissTodayReadingBanner(markRead) {
     if (isOpenPlanModalOpen()) renderOpenPlanModal();
 }
 
+function handleTodayReadingPopupClick() {
+    if (!activeReadingPlanState) return;
+    const activePlan = findReadingPlanById(activeReadingPlanState.planId);
+    if (activePlan) {
+        const dayToRead = getActivePlanBannerDay(activePlan);
+        const info = getTodayPlanPortions(activePlan, dayToRead);
+        if (info && info.track2 && activeReadingPlanState.bannerPart !== 2) {
+            openPlanDayReading(dayToRead, 2);
+            return;
+        }
+    }
+    dismissTodayReadingBanner(true);
+}
+
 if (todayReadingPopup) {
     todayReadingPopup.addEventListener('click', (e) => {
         e.stopPropagation();
-        dismissTodayReadingBanner(true);
+        handleTodayReadingPopupClick();
     });
     todayReadingPopup.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            dismissTodayReadingBanner(true);
+            handleTodayReadingPopupClick();
         }
     });
 }
 
 window.addEventListener('resize', positionTodayReadingPopup);
 
-function openPlanDayReading(dayOverride) {
+function openPlanDayReading(dayOverride, partOverride) {
     if (!activeReadingPlanState) return;
     const plan = findReadingPlanById(activeReadingPlanState.planId);
     if (!plan) return;
-    const totalDays = Math.max(1, parseInt(plan.days, 10) || 1);
+    const totalDays = getPlanTotalDays(plan);
     const todayDay = getPlanDayNumber(activeReadingPlanState.startDate, totalDays);
     const targetDay = (Number.isInteger(dayOverride) && dayOverride >= 1)
         ? Math.min(totalDays, dayOverride)
@@ -3771,43 +3805,30 @@ function openPlanDayReading(dayOverride) {
 
     ensureBibleData(currentLang).then(() => {
         if (!activeReadingPlanState) return;
-        activeReadingPlanState.bannerVisible = true;
-        activeReadingPlanState.bannerDay = (targetDay === todayDay) ? null : targetDay;
-        saveActivePlanState();
-
         const info = getTodayPlanPortions(plan, targetDay);
         if (!info || !info.track1) return;
 
+        const targetPart = (info.track2 && partOverride === 2) ? 2 : 1;
+        activeReadingPlanState.bannerVisible = true;
+        activeReadingPlanState.bannerDay = (targetDay === todayDay) ? null : targetDay;
+        activeReadingPlanState.bannerPart = targetPart;
+        saveActivePlanState();
+
+        const activePortion = (targetPart === 2 && info.track2) ? info.track2 : info.track1;
         let targetRef = '';
-        if (info.track1.mode === 'chapters' && info.track1.chapters && info.track1.chapters.length > 0) {
-            const first = info.track1.chapters[0];
+        if (activePortion.mode === 'chapters' && activePortion.chapters && activePortion.chapters.length > 0) {
+            const first = activePortion.chapters[0];
             targetRef = `${BOOKS[first.bookIdx][currentLang]} ${first.chap}`;
-        } else if (info.track1.mode === 'verses' && info.track1.verses && info.track1.verses.length > 0) {
-            const first = info.track1.verses[0];
+        } else if (activePortion.mode === 'verses' && activePortion.verses && activePortion.verses.length > 0) {
+            const first = activePortion.verses[0];
             targetRef = `${BOOKS[first.bookIdx][currentLang]} ${first.chap}:${first.verse}`;
         }
 
-        if (parallelMode && !syncParallel && info.track2) {
-            let p2Ref = '';
-            if (info.track2.mode === 'chapters' && info.track2.chapters && info.track2.chapters.length > 0) {
-                const first2 = info.track2.chapters[0];
-                p2Ref = `${BOOKS[first2.bookIdx][parallelLang]} ${first2.chap}`;
-            } else if (info.track2.mode === 'verses' && info.track2.verses && info.track2.verses.length > 0) {
-                const first2 = info.track2.verses[0];
-                p2Ref = `${BOOKS[first2.bookIdx][parallelLang]} ${first2.chap}:${first2.verse}`;
-            }
-            if (p2Ref) {
-                parallelRef = p2Ref;
-                localStorage.setItem('parallelRef', parallelRef);
-                recordRecentView(parallelRef, parallelLang, true);
-            }
-        }
+        rebuildTodayPlanHighlightCache();
+        syncReadingPlanUI();
 
         if (targetRef) {
             openRefInPlace(targetRef, currentLang, true);
-        } else {
-            rebuildTodayPlanHighlightCache();
-            syncReadingPlanUI();
         }
     }).catch(() => {});
 }
@@ -4106,6 +4127,7 @@ if (startPlanBtn) {
             startDate: parseYmdDate(plan.startDate) ? plan.startDate : getLocalDateKey(),
             bannerVisible: true,
             bannerDay: null,
+            bannerPart: 1,
             completedDays: [],
             companionEnabled: prevCompanion,
             lastCompanionDate: getLocalDateKey()
