@@ -3280,7 +3280,7 @@
       try {
         const cachedVer = localStorage.getItem('appVersionText');
         if (cachedVer) {
-          window.__appVersionText = cachedVer;
+          window.__appVersionText = cachedVer.replace(/^v/i, '');
           if (typeof window.updateAboutUI === 'function') {
             window.updateAboutUI(getActiveUILang());
           }
@@ -3291,10 +3291,10 @@
         try {
           const response = await fetch('sw.js?_=' + Date.now(), { cache: 'no-store' });
           const text = await response.text();
-          const match = text.match(/v\d+\.\d+/);
+          const match = text.match(/biblers-v(\d+\.\d+(?:\.\d+)?)/i);
           if (match) {
-            window.__appVersionText = match[0];
-            try { localStorage.setItem('appVersionText', match[0]); } catch (e) {}
+            window.__appVersionText = match[1];
+            try { localStorage.setItem('appVersionText', match[1]); } catch (e) {}
             if (typeof window.updateAboutUI === 'function') {
               window.updateAboutUI(getActiveUILang());
             }
