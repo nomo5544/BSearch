@@ -1,12 +1,12 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.25.293** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.25.296** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
 ## Збереження стану (`state-store.js`)
 
-Застосунок не використовує `.env`-секрети. Користувацький стан дзеркалиться між шістьма сховищами браузера (`window.AppStateStore`):
+Змінні середовища сервера наведені в `.env.example` (`GEMINI_API_KEY` для опційного ШІ-асистента, `PORT`). Користувацький стан дзеркалиться між шістьма сховищами браузера (`window.AppStateStore`):
 
 1. **`localStorage`** — основне швидке читання та запис.
 2. **Cookie (`bs_state`)** — компактна резервна копія лише для `SMALL_KEYS`.
@@ -28,6 +28,7 @@
 | `Cache-Control` (`.webmanifest`, `.html`, `.js`) | `no-cache` | Перевірка актуальності коду та маніфесту при кожному зверненні. |
 | `Cache-Control` (`.json`, `.jpg`, `.png`) | `public, max-age=86400` | Доба кешування текстів Біблії та графіки. |
 | `Content-Type` (`.webmanifest`) | `application/manifest+json; charset=utf-8` | Коректний MIME-тип маніфесту. |
+| `GEMINI_API_KEY` | Змінна оточення | Серверний ключ для маршруту `POST /api/assistant` (у браузер не передається). |
 
 ---
 
@@ -48,13 +49,13 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.25.293'` (при зміні видаляє старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.25.296'` (при зміні видаляє старі кеші коду під час `activate`) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
 | `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
 | `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
 
 Стратегії запитів:
-- `/sw.js` не перехоплюється кешем.
+- `/sw.js` та `/api/*` не перехоплюються кешем.
 - Навігація, `.html`, `.js` — **stale-while-revalidate**.
 - `DATA_ASSETS` — **cache-first** (фонове довантаження при `activate` або через повідомлення `ensureOfflineCache`).
 

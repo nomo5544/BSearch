@@ -7,6 +7,15 @@
     const langMenu = document.getElementById('langMenu');
     const exactMatch = document.getElementById('exactMatch');
     const copyRefsBtn = document.getElementById('copyRefsBtn');
+    const assistantBtn = document.getElementById('assistantBtn');
+    const assistantModal = document.getElementById('assistantModal');
+    const assistantModalTitle = document.getElementById('assistantModalTitle');
+    const assistantCloseBtn = document.getElementById('assistantCloseBtn');
+    const assistantForm = document.getElementById('assistantForm');
+    const assistantNotice = document.getElementById('assistantNotice');
+    const assistantInput = document.getElementById('assistantInput');
+    const assistantCancelBtn = document.getElementById('assistantCancelBtn');
+    const assistantSubmitBtn = document.getElementById('assistantSubmitBtn');
     const rangeBtn = document.getElementById('rangeBtn');
     const openReaderBtn = document.getElementById('openReaderBtn');
     const searchRangeModal = document.getElementById('searchRangeModal');
@@ -37,7 +46,20 @@
             noneBtn: 'Жодної',
             closeLabel: 'Закрити',
             emptyFilePrefix: 'Файл перекладу',
-            emptyFileSuffix: 'порожній або відсутній.'
+            emptyFileSuffix: 'порожній або відсутній.',
+            assistantLabel: 'асистент',
+            assistantTitle: 'ШІ-асистент',
+            assistantBtnTitle: 'ШІ-асистент пошуку віршів',
+            assistantPlaceholder: 'Опиши тему, питання або ситуацію для пошуку віршів...',
+            assistantSubmit: 'Знайти',
+            assistantLoading: 'Пошук...',
+            assistantCancel: 'Скасувати',
+            assistantOfflineNotice: 'Немає підключення до інтернету: робота ШІ-асистента обмежена. Звичайний пошук по тексту Біблії працює офлайн.',
+            assistantUnavailableNotice: 'ШІ-асистент тимчасово недоступний у цьому режимі (потрібен активний сервер і доступ до сервісу ШІ). Звичайний пошук працює без обмежень.',
+            assistantErrorNotice: 'Не вдалося отримати відповідь від асистента. Спробуй ще раз пізніше.',
+            assistantRateLimitNotice: 'Перевищено ліміт запитів. Спробуй ще раз трохи згодом.',
+            assistantTooShortNotice: 'Введи щонайменше 2 символи для запиту.',
+            assistantNoResultsNotice: 'За цим запитом не знайдено відповідних віршів у поточному перекладі.'
         },
         ru: {
             label: 'RU',
@@ -60,7 +82,20 @@
             noneBtn: 'Ни одной',
             closeLabel: 'Закрыть',
             emptyFilePrefix: 'Файл перевода',
-            emptyFileSuffix: 'пуст или отсутствует.'
+            emptyFileSuffix: 'пуст или отсутствует.',
+            assistantLabel: 'ассистент',
+            assistantTitle: 'ИИ-ассистент',
+            assistantBtnTitle: 'ИИ-ассистент поиска стихов',
+            assistantPlaceholder: 'Опишите тему, вопрос или ситуацию для поиска стихов...',
+            assistantSubmit: 'Найти',
+            assistantLoading: 'Поиск...',
+            assistantCancel: 'Отмена',
+            assistantOfflineNotice: 'Нет подключения к интернету: работа ИИ-ассистента ограничена. Обычный поиск по тексту Библии работает офлайн.',
+            assistantUnavailableNotice: 'ИИ-ассистент временно недоступен в этом режиме (нужен активный сервер и доступ к сервису ИИ). Обычный поиск работает без ограничений.',
+            assistantErrorNotice: 'Не удалось получить ответ от ассистента. Попробуйте ещё раз позже.',
+            assistantRateLimitNotice: 'Превышен лимит запросов. Попробуйте снова чуть позже.',
+            assistantTooShortNotice: 'Введите не менее 2 символов для запроса.',
+            assistantNoResultsNotice: 'По этому запросу не найдено подходящих стихов в текущем переводе.'
         },
         en: {
             label: 'EN',
@@ -83,7 +118,20 @@
             noneBtn: 'None',
             closeLabel: 'Close',
             emptyFilePrefix: 'Translation file',
-            emptyFileSuffix: 'is empty or missing.'
+            emptyFileSuffix: 'is empty or missing.',
+            assistantLabel: 'assistant',
+            assistantTitle: 'AI assistant',
+            assistantBtnTitle: 'AI verse search assistant',
+            assistantPlaceholder: 'Describe a topic, question, or situation to find verses...',
+            assistantSubmit: 'Find',
+            assistantLoading: 'Searching...',
+            assistantCancel: 'Cancel',
+            assistantOfflineNotice: 'No internet connection: AI assistant functionality is limited. Regular Bible text search still works offline.',
+            assistantUnavailableNotice: 'AI assistant is currently unavailable in this mode (requires an active server and AI service access). Regular search works without limits.',
+            assistantErrorNotice: 'Could not get a response from the assistant. Please try again later.',
+            assistantRateLimitNotice: 'Rate limit reached. Please try again shortly.',
+            assistantTooShortNotice: 'Please enter at least 2 characters.',
+            assistantNoResultsNotice: 'No matching verses were found in the current translation.'
         },
         es: {
             label: 'ES',
@@ -106,7 +154,20 @@
             noneBtn: 'Ninguno',
             closeLabel: 'Cerrar',
             emptyFilePrefix: 'El archivo de traducción',
-            emptyFileSuffix: 'está vacío o falta.'
+            emptyFileSuffix: 'está vacío o falta.',
+            assistantLabel: 'asistente',
+            assistantTitle: 'Asistente de IA',
+            assistantBtnTitle: 'Asistente de IA para buscar versículos',
+            assistantPlaceholder: 'Describe un tema, pregunta o situación para buscar versículos...',
+            assistantSubmit: 'Buscar',
+            assistantLoading: 'Buscando...',
+            assistantCancel: 'Cancelar',
+            assistantOfflineNotice: 'Sin conexión a internet: la función del asistente de IA está limitada. La búsqueda normal en la Biblia sigue funcionando sin conexión.',
+            assistantUnavailableNotice: 'El asistente de IA no está disponible en este modo (requiere un servidor activo y acceso al servicio de IA). La búsqueda normal funciona sin límites.',
+            assistantErrorNotice: 'No se pudo obtener respuesta del asistente. Inténtalo de nuevo más tarde.',
+            assistantRateLimitNotice: 'Se alcanzó el límite de solicitudes. Inténtalo de nuevo en un momento.',
+            assistantTooShortNotice: 'Introduce al menos 2 caracteres.',
+            assistantNoResultsNotice: 'No se encontraron versículos coincidentes en la traducción actual.'
         },
         pl: {
             label: 'PL',
@@ -129,7 +190,20 @@
             noneBtn: 'Żadnej',
             closeLabel: 'Zamknij',
             emptyFilePrefix: 'Plik tłumaczenia',
-            emptyFileSuffix: 'jest pusty lub go brakuje.'
+            emptyFileSuffix: 'jest pusty lub go brakuje.',
+            assistantLabel: 'asystent',
+            assistantTitle: 'Asystent AI',
+            assistantBtnTitle: 'Asystent AI do wyszukiwania wersetów',
+            assistantPlaceholder: 'Opisz temat, pytanie lub sytuację, aby znaleźć wersety...',
+            assistantSubmit: 'Szukaj',
+            assistantLoading: 'Szukanie...',
+            assistantCancel: 'Anuluj',
+            assistantOfflineNotice: 'Brak połączenia z internetem: działanie asystenta AI jest ograniczone. Zwykłe wyszukiwanie w tekście Biblii działa offline.',
+            assistantUnavailableNotice: 'Asystent AI jest chwilowo niedostępny w tym trybie (wymagany aktywny serwer i dostęp do usługi AI). Zwykłe wyszukiwanie działa bez ograniczeń.',
+            assistantErrorNotice: 'Nie udało się uzyskać odpowiedzi od asystenta. Spróbuj ponownie później.',
+            assistantRateLimitNotice: 'Przekroczono limit zapytań. Spróbuj ponownie za chwilę.',
+            assistantTooShortNotice: 'Wpisz co najmniej 2 znaki.',
+            assistantNoResultsNotice: 'Nie znaleziono pasujących wersetów w bieżącym tłumaczeniu.'
         }
     };
 
@@ -1205,6 +1279,19 @@
             openReaderBtn.title = cfg.readerBtnTitle;
             openReaderBtn.setAttribute('aria-label', cfg.readerBtnTitle);
         }
+        if (assistantBtn) {
+            assistantBtn.textContent = cfg.assistantLabel;
+            assistantBtn.title = cfg.assistantBtnTitle;
+            assistantBtn.setAttribute('aria-label', cfg.assistantLabel);
+        }
+        if (assistantModalTitle) assistantModalTitle.textContent = cfg.assistantTitle;
+        if (assistantCloseBtn) assistantCloseBtn.setAttribute('aria-label', cfg.closeLabel);
+        if (assistantInput) assistantInput.placeholder = cfg.assistantPlaceholder;
+        if (assistantCancelBtn) assistantCancelBtn.textContent = cfg.assistantCancel;
+        if (assistantSubmitBtn) {
+            assistantSubmitBtn.textContent = assistantBusy ? cfg.assistantLoading : cfg.assistantSubmit;
+        }
+        syncAssistantConnectivityUI();
 
         updateRangeBtnState();
         if (isRangeModalOpen()) {
@@ -1378,8 +1465,343 @@
         }
     });
 
+    let assistantBusy = false;
+    let assistantAbortController = null;
+
+    function isAssistantModalOpen() {
+        return Boolean(assistantModal && assistantModal.classList.contains('open'));
+    }
+
+    function setAssistantNotice(message, isError) {
+        if (!assistantNotice) return;
+        if (!message) {
+            assistantNotice.textContent = '';
+            assistantNotice.classList.remove('visible', 'error');
+            return;
+        }
+        assistantNotice.textContent = message;
+        assistantNotice.classList.add('visible');
+        assistantNotice.classList.toggle('error', Boolean(isError));
+    }
+
+    function syncAssistantConnectivityUI() {
+        const offline = navigator.onLine === false;
+        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        if (assistantBtn) {
+            assistantBtn.classList.toggle('offline', offline);
+        }
+        if (assistantInput) {
+            assistantInput.disabled = offline || assistantBusy;
+        }
+        if (assistantSubmitBtn) {
+            assistantSubmitBtn.disabled = offline || assistantBusy;
+        }
+        if (offline) {
+            setAssistantNotice(cfg.assistantOfflineNotice, false);
+        } else if (assistantNotice && assistantNotice.textContent === cfg.assistantOfflineNotice) {
+            setAssistantNotice('', false);
+        }
+    }
+
+    function openAssistantModal() {
+        if (!assistantModal) return;
+        closeLangMenu();
+        if (isRangeModalOpen()) closeRangeModal();
+        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        setAssistantNotice('', false);
+        syncAssistantConnectivityUI();
+        if (assistantSubmitBtn) {
+            assistantSubmitBtn.textContent = assistantBusy ? cfg.assistantLoading : cfg.assistantSubmit;
+        }
+        assistantModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (assistantBtn) assistantBtn.setAttribute('aria-expanded', 'true');
+        if (assistantInput && navigator.onLine !== false && !assistantBusy) {
+            requestAnimationFrame(() => assistantInput.focus());
+        }
+    }
+
+    function closeAssistantModal() {
+        if (!assistantModal) return;
+        if (assistantAbortController) {
+            assistantAbortController.abort();
+            assistantAbortController = null;
+        }
+        assistantBusy = false;
+        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        if (assistantSubmitBtn) assistantSubmitBtn.textContent = cfg.assistantSubmit;
+        syncAssistantConnectivityUI();
+        assistantModal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (assistantBtn) assistantBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function appendHighlightedText(parent, text, words) {
+        const cleanWords = Array.from(new Set(
+            (Array.isArray(words) ? words : [])
+                .filter(w => typeof w === 'string')
+                .map(w => w.trim())
+                .filter(w => w.length >= 2)
+        )).sort((a, b) => b.length - a.length);
+
+        if (cleanWords.length === 0) {
+            parent.appendChild(document.createTextNode(text));
+            return;
+        }
+
+        const pattern = cleanWords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+        let regex;
+        try {
+            regex = new RegExp(`(${pattern})`, 'giu');
+        } catch (e) {
+            parent.appendChild(document.createTextNode(text));
+            return;
+        }
+
+        let lastIndex = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+            if (match[0].length === 0) {
+                regex.lastIndex++;
+                continue;
+            }
+            if (match.index > lastIndex) {
+                parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            parent.appendChild(mark);
+            lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < text.length) {
+            parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+    }
+
+    function resolveAssistantVerses(items) {
+        const data = window.currentLangData || {};
+        const lang = window.currentLang;
+        const resolved = [];
+        const seenRefs = new Set();
+
+        for (const item of (Array.isArray(items) ? items : [])) {
+            if (!item || typeof item !== 'object') continue;
+            const bookIndex = Number(item.bookIndex);
+            const chapter = Number(item.chapter);
+            const verseStart = Number(item.verseStart);
+            const rawEnd = item.verseEnd !== undefined && item.verseEnd !== null ? Number(item.verseEnd) : verseStart;
+
+            if (!Number.isInteger(bookIndex) || bookIndex < 0 || bookIndex >= BOOKS.length) continue;
+            if (!selectedRangeBooks.has(bookIndex)) continue;
+            if (!Number.isInteger(chapter) || chapter < 1) continue;
+            if (!Number.isInteger(verseStart) || verseStart < 1) continue;
+            const verseEnd = Number.isInteger(rawEnd) && rawEnd >= verseStart ? Math.min(rawEnd, verseStart + 10) : verseStart;
+
+            const bookName = BOOKS[bookIndex][lang];
+            if (!bookName) continue;
+
+            for (let v = verseStart; v <= verseEnd; v++) {
+                const ref = `${bookName} ${chapter}:${v}`;
+                if (seenRefs.has(ref)) continue;
+                const text = data[ref];
+                if (typeof text !== 'string' || !text) continue;
+                seenRefs.add(ref);
+                resolved.push({
+                    ref,
+                    text,
+                    highlightWords: Array.isArray(item.highlightWords) ? item.highlightWords : []
+                });
+            }
+        }
+        return resolved;
+    }
+
+    function renderAssistantResults(entries) {
+        if (!resultsDiv) return;
+        const clickedSet = new Set(getClickedRefs());
+        const fragment = document.createDocumentFragment();
+
+        for (const entry of entries) {
+            const div = document.createElement('div');
+            div.className = 'verse';
+
+            const refSpan = document.createElement('span');
+            refSpan.className = clickedSet.has(entry.ref) ? 'ref clicked' : 'ref';
+            refSpan.textContent = entry.ref;
+
+            div.appendChild(refSpan);
+            div.appendChild(document.createTextNode(' '));
+            appendHighlightedText(div, entry.text, entry.highlightWords);
+            fragment.appendChild(div);
+        }
+
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = null;
+        clearTimeout(saveStateTimer);
+        saveStateTimer = null;
+
+        if (searchInput) searchInput.value = '';
+        resultsDiv.textContent = '';
+        resultsDiv.appendChild(fragment);
+        document.body.classList.add('has-results');
+        if (countDisplay) window.updateCounterUI(entries.length);
+        localStorage.setItem('lastSearchScroll', '0');
+        try {
+            localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
+        } catch (e) {
+            localStorage.removeItem('lastSearchResults');
+        }
+        localStorage.setItem('lastSearchQuery', '');
+        localStorage.setItem('lastResultCount', String(entries.length));
+        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        if (window.scrollY > 0) window.scrollTo(0, 0);
+    }
+
+    if (assistantBtn) {
+        assistantBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (isAssistantModalOpen()) {
+                closeAssistantModal();
+            } else {
+                openAssistantModal();
+            }
+        };
+    }
+    if (assistantCloseBtn) assistantCloseBtn.onclick = closeAssistantModal;
+    if (assistantCancelBtn) assistantCancelBtn.onclick = closeAssistantModal;
+    if (assistantModal) {
+        assistantModal.addEventListener('click', (e) => {
+            if (e.target === assistantModal) closeAssistantModal();
+        });
+    }
+    if (assistantInput) {
+        assistantInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (assistantForm && typeof assistantForm.requestSubmit === 'function') {
+                    assistantForm.requestSubmit();
+                } else if (assistantForm) {
+                    assistantForm.dispatchEvent(new Event('submit', { cancelable: true }));
+                }
+            }
+        });
+    }
+    if (assistantForm) {
+        assistantForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (assistantBusy) return;
+
+            const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            if (navigator.onLine === false) {
+                syncAssistantConnectivityUI();
+                return;
+            }
+
+            const query = assistantInput ? assistantInput.value.trim() : '';
+            if (query.length < 2) {
+                setAssistantNotice(cfg.assistantTooShortNotice, true);
+                if (assistantInput) assistantInput.focus();
+                return;
+            }
+
+            assistantBusy = true;
+            setAssistantNotice('', false);
+            if (assistantSubmitBtn) assistantSubmitBtn.textContent = cfg.assistantLoading;
+            syncAssistantConnectivityUI();
+
+            const controller = new AbortController();
+            assistantAbortController = controller;
+            const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+            try {
+                const allowedBooks = selectedRangeBooks.size < BOOKS.length
+                    ? Array.from(selectedRangeBooks).sort((a, b) => a - b)
+                    : null;
+
+                const response = await fetch('/api/assistant', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        query,
+                        lang: window.currentLang,
+                        allowedBooks
+                    }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+
+                if (response.status === 401 || response.status === 403 || response.status === 404 || response.status === 405 || response.status === 503) {
+                    setAssistantNotice(cfg.assistantUnavailableNotice, true);
+                    return;
+                }
+                if (response.status === 429) {
+                    setAssistantNotice(cfg.assistantRateLimitNotice, true);
+                    return;
+                }
+
+                const payload = await response.json().catch(() => null);
+                if (!response.ok || !payload || !Array.isArray(payload.results)) {
+                    setAssistantNotice(cfg.assistantErrorNotice, true);
+                    return;
+                }
+
+                if (!window.currentLangData || Object.keys(window.currentLangData).length === 0) {
+                    const langCfg = LANG_CONFIG[window.currentLang] || LANG_CONFIG.ukr;
+                    const dataRes = await fetch(langCfg.file);
+                    if (dataRes.ok) {
+                        const parsedData = await dataRes.json().catch(() => ({}));
+                        if (parsedData && typeof parsedData === 'object') {
+                            dataCacheByLang[window.currentLang] = parsedData;
+                            window.currentLangData = parsedData;
+                        }
+                    }
+                }
+
+                const entries = resolveAssistantVerses(payload.results);
+                if (entries.length === 0) {
+                    setAssistantNotice(cfg.assistantNoResultsNotice, false);
+                    return;
+                }
+
+                renderAssistantResults(entries);
+                if (assistantInput) assistantInput.value = '';
+                closeAssistantModal();
+            } catch (err) {
+                clearTimeout(timeoutId);
+                if (err && err.name === 'AbortError') {
+                    if (isAssistantModalOpen()) {
+                        setAssistantNotice(cfg.assistantErrorNotice, true);
+                    }
+                } else if (navigator.onLine === false) {
+                    setAssistantNotice(cfg.assistantOfflineNotice, false);
+                } else {
+                    setAssistantNotice(cfg.assistantUnavailableNotice, true);
+                }
+            } finally {
+                clearTimeout(timeoutId);
+                if (assistantAbortController === controller) {
+                    assistantAbortController = null;
+                }
+                assistantBusy = false;
+                const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+                if (assistantSubmitBtn) assistantSubmitBtn.textContent = activeCfg.assistantSubmit;
+                syncAssistantConnectivityUI();
+            }
+        });
+    }
+
+    window.addEventListener('online', syncAssistantConnectivityUI);
+    window.addEventListener('offline', syncAssistantConnectivityUI);
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (isAssistantModalOpen()) {
+                closeAssistantModal();
+                return;
+            }
             if (isRangeModalOpen()) {
                 closeRangeModal();
                 return;
@@ -1537,8 +1959,13 @@
                 );
                 const recoveredExact = localStorage.getItem('lastSearchExact') === '1';
                 if (exactMatch) exactMatch.checked = recoveredExact;
+                const recoveredResults = localStorage.getItem('lastSearchResults') || '';
                 if (searchInput && recoveredQuery.trim().length >= 2) {
                     searchInput.value = recoveredQuery;
+                    if (resultsDiv) resultsDiv.textContent = '';
+                    window.loadLanguage(recoveredLang);
+                } else if (recoveredResults) {
+                    if (searchInput) searchInput.value = '';
                     if (resultsDiv) resultsDiv.textContent = '';
                     window.loadLanguage(recoveredLang);
                 } else if (keys.has('lastSearchQuery') && recoveredQuery.trim().length < 2) {
