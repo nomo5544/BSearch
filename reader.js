@@ -2594,19 +2594,80 @@ if (lang2Btn && lang2Menu) {
     });
 }
 
+let parallelBtnTapTimer = null;
+
+function swapParallelLanguages() {
+    if (!parallelMode) return;
+    if (currentLang === parallelLang) return;
+
+    const prevLang1 = currentLang;
+    const prevLang2 = parallelLang;
+    currentLang = prevLang2;
+    parallelLang = prevLang1;
+
+    const vPart1 = vStart !== null ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : '';
+    const translatedBook1 = getTranslatedBookName(bookName, currentLang);
+    bookName = translatedBook1;
+    fullRef = `${translatedBook1} ${chapterNum}${vPart1}`;
+
+    if (syncParallel) {
+        const translatedBook2 = getTranslatedBookName(bookName, parallelLang);
+        parallelRef = `${translatedBook2} ${chapterNum}`;
+    } else {
+        const p2Parsed = parseRefString(parallelRef);
+        const p2Book = getTranslatedBookName(p2Parsed.bookName || bookName, parallelLang);
+        const p2Chap = p2Parsed.chapterNum || chapterNum;
+        const p2VPart = p2Parsed.vStart !== null ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}` : '';
+        parallelRef = `${p2Book} ${p2Chap}${p2VPart}`;
+    }
+
+    localStorage.setItem('lastBibleLang', currentLang);
+    localStorage.setItem('lastBibleRef', fullRef);
+    localStorage.setItem('parallelLang', parallelLang);
+    localStorage.setItem('parallelRef', parallelRef);
+    if (window.AppStateStore) window.AppStateStore.persistNow();
+
+    if (window.location.search) {
+        const nextUrl = `?ref=${encodeURIComponent(fullRef)}&lang=${currentLang}`;
+        history.replaceState({ ref: fullRef, lang: currentLang }, '', nextUrl);
+    }
+
+    renderAll();
+}
+
 if (parallelBtn) {
     parallelBtn.onclick = (e) => {
         e.stopPropagation();
         closeAllMenus();
-        parallelMode = !parallelMode;
-        localStorage.setItem('parallelMode', parallelMode ? '1' : '0');
-        if (parallelMode && syncParallel) {
-            const book2 = getTranslatedBookName(bookName, parallelLang);
-            parallelRef = `${book2} ${chapterNum}`;
-            localStorage.setItem('parallelRef', parallelRef);
+        if (!parallelMode) {
+            if (parallelBtnTapTimer) {
+                clearTimeout(parallelBtnTapTimer);
+                parallelBtnTapTimer = null;
+            }
+            parallelMode = true;
+            localStorage.setItem('parallelMode', '1');
+            if (syncParallel) {
+                const book2 = getTranslatedBookName(bookName, parallelLang);
+                parallelRef = `${book2} ${chapterNum}`;
+                localStorage.setItem('parallelRef', parallelRef);
+            }
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            renderAll();
+            return;
         }
-        if (window.AppStateStore) window.AppStateStore.persistNow();
-        renderAll();
+        if (parallelBtnTapTimer) {
+            clearTimeout(parallelBtnTapTimer);
+            parallelBtnTapTimer = null;
+            swapParallelLanguages();
+            return;
+        }
+        parallelBtnTapTimer = setTimeout(() => {
+            parallelBtnTapTimer = null;
+            parallelMode = false;
+            localStorage.setItem('parallelMode', '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            renderAll();
+        }, 280);
     };
 }
 
