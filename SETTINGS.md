@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія програми: **2.25.291** · Довідник серверної конфігурації, PWA-кешу, тем оформлення, URL-параметрів і ключів локального стану.
+Версія програми: **2.25.292** · Довідник серверної конфігурації, PWA-кешу, тем оформлення, URL-параметрів і ключів локального стану.
 
 ---
 
@@ -26,11 +26,11 @@
 | :--- | :--- | :--- |
 | `PORT` (`process.env.PORT`) | `3000` | Порт HTTP-сервера Express. |
 | `HOST` | `'0.0.0.0'` | Інтерфейс прослуховування. |
-| `Cache-Control` для `.webmanifest.json`, `.html`, `.js` | `no-cache` | Браузер щоразу перевіряє актуальність коду та маніфесту. |
+| `Cache-Control` для `.webmanifest`, `.html`, `.js` | `no-cache` | Браузер щоразу перевіряє актуальність коду та маніфесту. |
 | `Cache-Control` для `.json`, `.jpg`, `.png` | `public, max-age=86400` | Доба кешування текстів Біблії та графіки. |
-| `Content-Type` для маніфесту | `application/manifest+json; charset=utf-8` | Коректна роздача `app.webmanifest.json`. |
+| `Content-Type` для маніфесту | `application/manifest+json; charset=utf-8` | Коректна роздача `manifest.webmanifest`. |
 
-### 2. PWA-маніфест (`app.webmanifest.json`)
+### 2. PWA-маніфест (`manifest.webmanifest`)
 | Поле | Значення | Призначення |
 | :--- | :--- | :--- |
 | `id` | `"./"` | Власний відносний ідентифікатор PWA для ізоляції від інших застосунків на тому самому домені. |
@@ -43,9 +43,9 @@
 ### 3. Service Worker (`sw.js`)
 | Константа | Значення | Опис |
 | :--- | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.25.291'` | Кеш коду, сторінок і даних. При зміні старі кеші видаляються під час `activate`. |
+| `CACHE_NAME` | `'biblers-v2.25.292'` | Кеш коду, сторінок і даних. При зміні старі кеші видаляються під час `activate`. |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` | Захищений кеш користувацького стану (зберігається при оновленнях). |
-| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `app.webmanifest.json`, `icon192.png`, `icon512.png` | Кешуються атомарно на етапі `install`. |
+| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` | Кешуються атомарно на етапі `install`. |
 | `DATA_ASSETS` | 5 файлів `bibleText*.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` | Довантажуються у фоні на етапі `activate` та за запитом (`ensureOfflineCache`). |
 
 Стратегії запитів у `sw.js`:

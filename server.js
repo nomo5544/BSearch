@@ -7,7 +7,7 @@ const HOST = '0.0.0.0';
 
 app.use(express.static(path.resolve(__dirname), {
   setHeaders(res, filePath) {
-    if (filePath.endsWith('.webmanifest.json') || filePath.endsWith('.webmanifest')) {
+    if (filePath.endsWith('.webmanifest')) {
       res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache');
     } else if (filePath.endsWith('.html') || filePath.endsWith('.js')) {

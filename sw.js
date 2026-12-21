@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biblers-v2.25.291';
+const CACHE_NAME = 'biblers-v2.25.292';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   'search.html',
   'search.js',
   'state-store.js',
-  'app.webmanifest.json',
+  'manifest.webmanifest',
   'icon192.png',
   'icon512.png'
 ];

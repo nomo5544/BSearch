@@ -1,6 +1,6 @@
 # Bible Read and Search (BibleRS)
 
-Версія програми: **2.25.291** · Вебзастосунок і PWA для читання, паралельного вивчення та пошуку в Біблії п’ятьма мовами (`ukr`, `ru`, `en`, `es`, `pl`).
+Версія програми: **2.25.292** · Вебзастосунок і PWA для читання, паралельного вивчення та пошуку в Біблії п’ятьма мовами (`ukr`, `ru`, `en`, `es`, `pl`).
 
 Додаткова документація:
 - [SETTINGS.md](./SETTINGS.md) — конфігурація сервера, PWA, кешування, теми та всі ключі стану.
@@ -18,8 +18,8 @@ BibleRS побудований як легкий статичний вебзас
  ├── reader.html + reader.js  ── Читалка, навігація, паралельний режим, закладки, історія, плани, PDF/JSON
  ├── search.html + search.js  ── Пошук по Біблії, точний/частковий збіг, фільтри книг, прямі посилання
  ├── state-store.js           ── Багаторівневе локальне збереження стану + менеджер теми (BibleTheme)
- ├── sw.js                    ── Service Worker (кеш коду biblers-v2.25.291 + офлайн-тексти й шрифти)
- └── app.webmanifest.json     ── Маніфест PWA (id: "./", standalone)
+ ├── sw.js                    ── Service Worker (кеш коду biblers-v2.25.292 + офлайн-тексти й шрифти)
+ └── manifest.webmanifest     ── Маніфест PWA (id: "./", standalone)
 
 Сервер (server.js)
  └── Express static           ── Роздача HTML, JS, manifest, 5 JSON-текстів Біблії, іконок і vendor-бібліотек
@@ -34,7 +34,7 @@ BibleRS побудований як легкий статичний вебзас
 | `search.html`, `search.js` | Сторінка пошуку по Біблії та переходу до знайдених віршів. |
 | `state-store.js` | Синхронізація стану між 6 сховищами браузера та керування світлою/темною темою. |
 | `sw.js` | Офлайн-кешування інтерфейсу (`CORE_ASSETS`) і ресурсів даних (`DATA_ASSETS`). |
-| `app.webmanifest.json` | Параметри встановлення PWA та ідентифікація застосунку. |
+| `manifest.webmanifest` | Параметри встановлення PWA та ідентифікація застосунку. |
 | `bibleText{UK,RU,EN,ES,PL}.json` | Локальні тексти Біблії п’ятьма мовами (сумарно ~28 МБ). |
 | `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans*.ttf` | Клієнтська генерація PDF-розкладів планів читання з кирилицею та діакритикою. |
 
@@ -49,8 +49,8 @@ BibleRS побудований як легкий статичний вебзас
 - **`npm run lint`** — синтаксична перевірка `server.js`, `search.js`, `reader.js`, `sw.js`, `state-store.js`.
 
 ### Ключові точки конфігурації
-- **Версія програми** зберігається у `package.json` (`"version"`) та `sw.js` (`CACHE_NAME = 'biblers-v2.25.291'`); вікно «Про програму» в `reader.html` зчитує версію напряму з `sw.js` без префікса `v`.
-- **Кешування сервера**: `.webmanifest.json`, `.html` і `.js` віддаються з `Cache-Control: no-cache`, а `.json`, `.jpg`, `.png` — із `public, max-age=86400`.
+- **Версія програми** зберігається у `package.json` (`"version"`) та `sw.js` (`CACHE_NAME = 'biblers-v2.25.292'`); вікно «Про програму» в `reader.html` зчитує версію напряму з `sw.js` без префікса `v`.
+- **Кешування сервера**: `.webmanifest`, `.html` і `.js` віддаються з `Cache-Control: no-cache`, а `.json`, `.jpg`, `.png` — із `public, max-age=86400`.
 - Повний перелік параметрів, ключів `localStorage`, режимів теми та URL-параметрів наведено в [SETTINGS.md](./SETTINGS.md).
 
 ---
