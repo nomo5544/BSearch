@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія програми: **2.25.290** · Довідник серверної конфігурації, PWA-кешу, тем оформлення, URL-параметрів і ключів локального стану.
+Версія програми: **2.25.291** · Довідник серверної конфігурації, PWA-кешу, тем оформлення, URL-параметрів і ключів локального стану.
 
 ---
 
@@ -43,9 +43,9 @@
 ### 3. Service Worker (`sw.js`)
 | Константа | Значення | Опис |
 | :--- | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.25.290'` | Кеш коду, сторінок і даних. При зміні старі кеші видаляються під час `activate`. |
+| `CACHE_NAME` | `'biblers-v2.25.291'` | Кеш коду, сторінок і даних. При зміні старі кеші видаляються під час `activate`. |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` | Захищений кеш користувацького стану (зберігається при оновленнях). |
-| `CORE_ASSETS` | `./`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `app.webmanifest.json`, `icon192.png`, `icon512.png`, `bg.jpg` | Кешуються атомарно на етапі `install`. |
+| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `app.webmanifest.json`, `icon192.png`, `icon512.png` | Кешуються атомарно на етапі `install`. |
 | `DATA_ASSETS` | 5 файлів `bibleText*.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` | Довантажуються у фоні на етапі `activate` та за запитом (`ensureOfflineCache`). |
 
 Стратегії запитів у `sw.js`:

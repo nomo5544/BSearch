@@ -20,7 +20,7 @@
             label: 'UA',
             htmlLang: 'uk',
             appTitle: 'Bible Read and Search',
-            file: 'bibleTextUA.json',
+            file: 'bibleTextUK.json',
             placeholder: 'Введи слово чи посилання...',
             copyTitle: 'Копіювати посилання до всіх знайдених віршів',
             copiedTitle: 'Посилання скопійовано!',

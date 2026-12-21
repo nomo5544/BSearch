@@ -1,8 +1,9 @@
-const CACHE_NAME = 'biblers-v2.25.290';
+const CACHE_NAME = 'biblers-v2.25.291';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
   './',
+  'index.html',
   'reader.html',
   'reader.js',
   'search.html',
@@ -10,12 +11,11 @@ const CORE_ASSETS = [
   'state-store.js',
   'app.webmanifest.json',
   'icon192.png',
-  'icon512.png',
-  'bg.jpg'
+  'icon512.png'
 ];
 
 const DATA_ASSETS = [
-  'bibleTextUA.json',
+  'bibleTextUK.json',
   'bibleTextRU.json',
   'bibleTextEN.json',
   'bibleTextES.json',

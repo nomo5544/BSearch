@@ -4,7 +4,7 @@ const LANG_CONFIG = {
         label: 'UA',
         htmlLang: 'uk',
         readerTitle: 'Bible Read and Search',
-        file: 'bibleTextUA.json',
+        file: 'bibleTextUK.json',
         firstChapterRef: 'Буття 1',
         notFound: 'Розділ не знайдено.',
         emptyFile: 'Файл перекладу порожній або відсутній.',
