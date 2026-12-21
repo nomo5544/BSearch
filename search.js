@@ -947,7 +947,7 @@
         }
         el.classList.add('clicked');
         saveScrollPosition(false);
-        const targetUrl = `index.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
+        const targetUrl = `reader.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
         flushSaveStateAndNavigate(targetUrl);
     }
 
@@ -1368,7 +1368,7 @@
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
-            flushSaveStateAndNavigate('index.html');
+            flushSaveStateAndNavigate('reader.html');
         };
     }
 
@@ -1419,7 +1419,7 @@
                         let r = `${book} ${match[2]}:${match[3] || '1'}`;
                         if (match[4]) r += `-${match[4]}`;
                         saveScrollPosition(false);
-                        flushSaveStateAndNavigate(`index.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`);
+                        flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`);
                         return;
                     }
                 }

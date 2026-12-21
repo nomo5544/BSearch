@@ -3,7 +3,7 @@
   "name": "Bible Read and Search",
   "short_name": "BibleRS",
   "description": "Зручне читання та пошук у Біблії",
-  "start_url": "./index.html",
+  "start_url": "./reader.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

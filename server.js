@@ -19,7 +19,7 @@ app.use(express.static(path.resolve(__dirname), {
 }));
 
 app.get('/', (req, res) => {
-  res.sendFile(path.resolve(__dirname, 'index.html'));
+  res.sendFile(path.resolve(__dirname, 'reader.html'));
 });
 
 app.listen(PORT, HOST, () => {

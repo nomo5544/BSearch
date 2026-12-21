@@ -1,12 +1,12 @@
-const CACHE_NAME = 'biblers-v2.25.289';
+const CACHE_NAME = 'biblers-v2.25.290';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
   './',
-  'index.html',
+  'reader.html',
   'reader.js',
   'search.html',
-  'script.js',
+  'search.js',
   'state-store.js',
   'app.webmanifest.json',
   'icon192.png',
@@ -110,7 +110,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request, MATCH_OPTIONS);
-      const fallback = cached || (event.request.mode === 'navigate' ? await cache.match('index.html', MATCH_OPTIONS) : null);
+      const fallback = cached || (event.request.mode === 'navigate' ? await cache.match('reader.html', MATCH_OPTIONS) : null);
 
       const cacheKey = (url.pathname.endsWith('.html') || url.pathname.endsWith('/'))
         ? (url.origin + url.pathname)
