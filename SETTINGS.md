@@ -1,105 +1,108 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія програми: **2.25.292** · Довідник серверної конфігурації, PWA-кешу, тем оформлення, URL-параметрів і ключів локального стану.
+Версія: **2.25.292** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
-## Огляд і архітектура верхнього рівня
+## Збереження стану (`state-store.js`)
 
-Застосунок не використовує `.env`-секрети чи серверну базу даних. Стан користувача захищено багаторівневим сховищем у `state-store.js` (`window.AppStateStore`), яке дзеркалить дані між шістьма механізмами браузера:
+Застосунок не використовує `.env`-секрети. Користувацький стан дзеркалиться між шістьма сховищами браузера (`window.AppStateStore`):
 
-1. **`localStorage`** — швидке основне читання та запис під час роботи.
-2. **Cookie (`bs_state`)** — компактна резервна копія лише для малих ключів (`SMALL_KEYS`).
+1. **`localStorage`** — основне швидке читання та запис.
+2. **Cookie (`bs_state`)** — компактна резервна копія лише для `SMALL_KEYS`.
 3. **IndexedDB** — база `bible-searcher-state` (версія `1`, сховище `kv`, ключ `app_state`).
-4. **CacheStorage** — окремий бакет `bible-searcher-user-state`, віртуальний запис `/__bible_searcher_state.json` (не видаляється при оновленні кешу коду).
-5. **OPFS (Origin Private File System)** — файл `bible_searcher_state.json` (де підтримується браузером).
-6. **Persistent Storage API** — запит на тривале зберігання, щоб браузер не очищував стан автоматично.
+4. **CacheStorage** — окремий бакет `bible-searcher-user-state`, віртуальний запис `/__bible_searcher_state.json`.
+5. **OPFS** — файл `bible_searcher_state.json` (де підтримується).
+6. **Persistent Storage API** — запит на постійну квоту зберігання.
 
-Менеджер теми (`window.BibleTheme`) також розташований у `state-store.js` і синхронізує клас `dark-theme` на `<html>` на обох сторінках (`reader.html` і `search.html`).
+Менеджер теми (`window.BibleTheme`) синхронізує клас `dark-theme` на `<html>` у `reader.html` та `search.html`.
 
 ---
 
-## Конфігурація та налаштування
+## Сервер (`server.js`)
 
-### 1. Сервер (`server.js`)
-| Параметр | Значення за замовчуванням | Опис |
+| Параметр | Значення | Призначення |
 | :--- | :--- | :--- |
 | `PORT` (`process.env.PORT`) | `3000` | Порт HTTP-сервера Express. |
 | `HOST` | `'0.0.0.0'` | Інтерфейс прослуховування. |
-| `Cache-Control` для `.webmanifest`, `.html`, `.js` | `no-cache` | Браузер щоразу перевіряє актуальність коду та маніфесту. |
-| `Cache-Control` для `.json`, `.jpg`, `.png` | `public, max-age=86400` | Доба кешування текстів Біблії та графіки. |
-| `Content-Type` для маніфесту | `application/manifest+json; charset=utf-8` | Коректна роздача `manifest.webmanifest`. |
-
-### 2. PWA-маніфест (`manifest.webmanifest`)
-| Поле | Значення | Призначення |
-| :--- | :--- | :--- |
-| `id` | `"./"` | Власний відносний ідентифікатор PWA для ізоляції від інших застосунків на тому самому домені. |
-| `name` / `short_name` | `"Bible Read and Search"` / `"BibleRS"` | Повна та коротка назви застосунку. |
-| `start_url` / `scope` | `"./reader.html"` / `"./"` | Точка входу та область дії PWA. |
-| `display` | `"standalone"` | Запуск як окреме вікно без панелі браузера. |
-| `background_color` / `theme_color` | `"#ffffff"` / `"#696969"` | Базові кольори фону та системної панелі. |
-| `icons` | `icon192.png`, `icon512.png` (`purpose: "any"`) | PNG-іконки застосунку. |
-
-### 3. Service Worker (`sw.js`)
-| Константа | Значення | Опис |
-| :--- | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.25.292'` | Кеш коду, сторінок і даних. При зміні старі кеші видаляються під час `activate`. |
-| `STATE_CACHE_NAME` | `'bible-searcher-user-state'` | Захищений кеш користувацького стану (зберігається при оновленнях). |
-| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` | Кешуються атомарно на етапі `install`. |
-| `DATA_ASSETS` | 5 файлів `bibleText*.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` | Довантажуються у фоні на етапі `activate` та за запитом (`ensureOfflineCache`). |
-
-Стратегії запитів у `sw.js`:
-- `/sw.js` ніколи не перехоплюється кешем.
-- Навігація, `.html`, `.js` — **stale-while-revalidate** (миттєва віддача з кешу + фонове оновлення за наявності мережі).
-- `DATA_ASSETS` — **cache-first** (без зайвих повторних завантажень великих JSON і шрифтів).
-
-### 4. Ключі стану (`state-store.js`)
-**Малі ключі (`SMALL_KEYS`, дублюються також у cookie `bs_state`):**
-| Ключ | Допустимі значення / формат | Опис |
-| :--- | :--- | :--- |
-| `lastBibleRef` | Рядок посилання (напр. `"Буття 1"`) | Останній відкритий уривок основної панелі. |
-| `lastBibleLang` / `selectedLang` | `ukr`, `ru`, `en`, `es`, `pl` | Мова тексту основної панелі / вибрана мова пошуку. |
-| `lastBibleScroll` | Число (`px`) | Позиція прокручування основної панелі. |
-| `parallelMode` | `'1'` / `'0'` | Увімкнений чи вимкнений паралельний режим. |
-| `syncParallel` | `'1'` / `'0'` (типово `'1'`) | Синхронізація прокручування й навігації обох панелей. |
-| `parallelLang` / `parallelRef` | Код мови / рядок посилання | Мова й поточний уривок другої панелі. |
-| `activeParallelPane` | `'pane1'` / `'pane2'` | Активна панель у незалежному паралельному режимі. |
-| `lastSearchQuery`, `lastSearchLang`, `lastSearchExact`, `lastSearchScroll`, `lastResultCount` | Рядок / код / `'1'`/`'0'` / число | Стан останнього пошуку. |
-| `searchRangeBooks` | JSON-масив індексів `0..65` | Фільтр книг для пошуку (у cookie пакується в hex-бітмаску або `'all'`). |
-| `uiLang` | `ukr`, `ru`, `en`, `es`, `pl` (типово `'ukr'`) | Мова інтерфейсу. |
-| `readerFontSize` | `14`..`40` (типово `22`) | Розмір шрифту (спільний для читання й пошуку). |
-| `nightMode` | `light`, `dark`, `auto`, `system` (типово `'light'`) | Режим теми; `auto` вмикає темну тему з **20:00 до 07:00**. |
-| `bibleBookmarkRef`, `bibleBookmarkLang` | Рядок / код мови | Застарілі (legacy) ключі одиночної закладки. |
-
-**Великі ключі (`LARGE_KEYS`, зберігаються без cookie):**
-- `lastSearchResults` — HTML-кеш останніх результатів пошуку.
-- `clickedRefs` — масив відкритих посилань із результатів пошуку.
-- `appVersionText` — кешований рядок версії для вікна «Про програму».
-- `bibleReadingPlans` — масив власних та імпортованих планів читання.
-- `activeReadingPlan` — об’єкт активного плану (`planId`, `startDate`, `bannerVisible`, `bannerDay`, `bannerPart`, `completedDays`, `companionEnabled`, `lastCompanionDate`).
-- `searchFontSize` — резервний ключ розміру шрифту пошуку.
-- `recentBibleViews` — історія переглядів («Сьогодні» та «Раніше»).
-- `bibleBookmarks` — список збережених закладок (до 10).
-
-### 5. URL-параметри та версіонування
-- Підтримуються параметри `reader.html?ref=<посилання>&lang=<код_мови>` — відкривають зазначений уривок в активній панелі (або в першій панелі, якщо синхронізація увімкнена).
-- `displayVersion()` у `reader.html` через 1.5 с після завантаження робить `fetch('sw.js?_=' + Date.now(), { cache: 'no-store' })` і дістає версію регулярним виразом `/biblers-v(\d+\.\d+(?:\.\d+)?)/i`, відкидаючи префікс `v`.
+| `Cache-Control` (`.webmanifest`, `.html`, `.js`) | `no-cache` | Перевірка актуальності коду та маніфесту при кожному зверненні. |
+| `Cache-Control` (`.json`, `.jpg`, `.png`) | `public, max-age=86400` | Доба кешування текстів Біблії та графіки. |
+| `Content-Type` (`.webmanifest`) | `application/manifest+json; charset=utf-8` | Коректний MIME-тип маніфесту. |
 
 ---
 
-## Сценарії та можливості
+## PWA-маніфест (`manifest.webmanifest`)
 
-- **Випуск нового оновлення**: змінити версію однаково в `sw.js` (`CACHE_NAME = 'biblers-vX.Y.Z'`) і `package.json` (`"version": "X.Y.Z"`). Старий кеш коду буде очищено автоматично, а `bible-searcher-user-state` і решта рівнів збережуть дані користувача.
-- **Примусове скидання кешу користувачем**: кнопка «Оновити» у вікні «Про програму» очищає кеші застосунку й перезавантажує сторінку.
-- **Перемикання теми**: `light` (світла), `dark` (темна), `auto` (автоматично темна у години `>= 20` або `< 7`, перевірка по таймеру), `system` (`prefers-color-scheme: dark`).
-- **Стиснення фільтра книг у cookie**: `encodeRangeHex` / `decodeRangeHex` у `state-store.js` кодує 66 книг у 3×24-бітні hex-слова (`18` символів) або `'all'`.
+| Поле | Значення |
+| :--- | :--- |
+| `id` | `"./"` (відносний ідентифікатор для ізоляції від інших PWA на тому самому домені) |
+| `name` / `short_name` | `"Bible Read and Search"` / `"BibleRS"` |
+| `start_url` / `scope` | `"./reader.html"` / `"./"` |
+| `display` | `"standalone"` |
+| `background_color` / `theme_color` | `"#ffffff"` / `"#696969"` |
+| `icons` | `icon192.png`, `icon512.png` (`purpose: "any"`) |
+
+---
+
+## Service Worker (`sw.js`)
+
+| Константа | Значення |
+| :--- | :--- |
+| `CACHE_NAME` | `'biblers-v2.25.292'` (при зміні видаляє старі кеші коду під час `activate`) |
+| `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
+| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
+| `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
+
+Стратегії запитів:
+- `/sw.js` не перехоплюється кешем.
+- Навігація, `.html`, `.js` — **stale-while-revalidate**.
+- `DATA_ASSETS` — **cache-first** (фонове довантаження при `activate` або через повідомлення `ensureOfflineCache`).
+
+---
+
+## Ключі локального стану
+
+### Малі ключі (`SMALL_KEYS`, дублюються у cookie `bs_state`)
+| Ключ | Допустимі значення / формат | Опис |
+| :--- | :--- | :--- |
+| `lastBibleRef` | Рядок (напр. `"Буття 1"`) | Поточний уривок основної панелі. |
+| `lastBibleLang` / `selectedLang` | `ukr`, `ru`, `en`, `es`, `pl` | Мова основної панелі / вибрана мова пошуку. |
+| `lastBibleScroll` | Число (`px`) | Позиція прокручування основної панелі. |
+| `parallelMode` | `'1'` / `'0'` | Стан паралельного режиму. |
+| `syncParallel` | `'1'` / `'0'` (типово `'1'`) | Синхронізація прокручування й переходів обох панелей. |
+| `parallelLang` / `parallelRef` | Код мови / рядок | Мова й уривок другої панелі. |
+| `activeParallelPane` | `'pane1'` / `'pane2'` | Активна панель у незалежному режимі. |
+| `lastSearchQuery`, `lastSearchLang`, `lastSearchExact`, `lastSearchScroll`, `lastResultCount` | Рядок / код / `'1'`/`'0'` / число | Параметри й позиція останнього пошуку. |
+| `searchRangeBooks` | JSON-масив індексів `0..65` | Фільтр книг (у cookie стискається через `encodeRangeHex` у 3×24-бітний hex або `'all'`). |
+| `uiLang` | `ukr`, `ru`, `en`, `es`, `pl` (типово `'ukr'`) | Мова інтерфейсу. |
+| `readerFontSize` | `14`..`40` (типово `22`) | Єдиний розмір шрифту читання та пошуку. |
+| `nightMode` | `light`, `dark`, `auto`, `system` (типово `'light'`) | Тема; `auto` вмикає темну тему з **20:00 до 07:00**. |
+| `bibleBookmarkRef`, `bibleBookmarkLang` | Рядок / код мови | Застарілі ключі одиночної закладки. |
+
+### Великі ключі (`LARGE_KEYS`, без cookie)
+- `lastSearchResults` — HTML останніх результатів пошуку.
+- `clickedRefs` — переглянуті посилання з пошуку.
+- `appVersionText` — кешований рядок версії для «Про програму».
+- `bibleReadingPlans` — власні та імпортовані плани читання.
+- `activeReadingPlan` — об’єкт активного плану (`planId`, `startDate`, `bannerVisible`, `bannerDay`, `bannerPart`, `completedDays`, `companionEnabled`, `lastCompanionDate`).
+- `searchFontSize` — резервний ключ розміру шрифту пошуку.
+- `recentBibleViews` — історія переглядів.
+- `bibleBookmarks` — масив закладок.
+
+---
+
+## URL-параметри та версіонування
+
+- **`reader.html?ref=<посилання>&lang=<код_мови>`** — відкриває вказаний уривок в активній панелі (або в першій при увімкненій синхронізації).
+- **Версія програми**: оновлюється одночасно в `sw.js` (`CACHE_NAME = 'biblers-vX.Y.Z'`) та `package.json` (`"version": "X.Y.Z"`). `displayVersion()` у `reader.html` через `1500` мс після завантаження робить `fetch('sw.js?_=' + Date.now(), { cache: 'no-store' })` і дістає числову частину регулярним виразом `/biblers-v(\d+\.\d+(?:\.\d+)?)/i` (без префікса `v`).
 
 ---
 
 ## Відомі обмеження та «граблі»
 
-- **Квота `localStorage` для `lastSearchResults`**: дуже широкі пошукові запити генерують великий HTML; при перевищенні квоти запис у `localStorage` може тихо ігноруватися (`try/catch`).
-- **Незахищений збій офлайн-JSON**: якщо `DATA_ASSETS` ще не закешовано і мережа недоступна, `sw.js` повертає порожній JSON `{}` зі статусом `200`, щоб не зламати ініціалізацію, тому переклад виглядатиме порожнім до появи мережі.
-- **Затримка оновлення версії у «Про програму»**: спочатку показується кешоване `localStorage.appVersionText` (із примусовим прибиранням ведучого `v`), а свіжа версія з `sw.js` підтягується через `1500` мс.
-- **Очищення `LEGACY_DELETABLE_KEYS`**: при видаленні пошукових результатів, закладок або активного плану ключ потрібно прибирати через API стану, інакше інші сховища (`IndexedDB`, `OPFS`, `CacheStorage`) можуть відновити старе значення при наступному завантаженні.
-- **Відмінності поведінки OPFS і Persistent Storage**: не всі браузери й не всі iframe-середовища підтримують OPFS або видають постійну квоту — у такому разі `state-store.js` мовчки деградує до доступних сховищ.
+- **Оновлення `CACHE_NAME`**: зміна HTML/JS або ресурсів без зміни `CACHE_NAME` у `sw.js` може лишати у клієнтів старий кеш до фонової ревалідації або примусового оновлення.
+- **Квота `localStorage`**: дуже великий HTML у `lastSearchResults` може перевищити ліміт квоти — запис тихо ігнорується (`try/catch`).
+- **Порожній JSON в офлайні**: якщо `DATA_ASSETS` ще не закешовано й немає мережі, `sw.js` повертає `{}` зі статусом `200`, щоб не зламати запуск.
+- **Затримка показу нової версії**: у «Про програму» спершу показується кешоване `appVersionText` (із прибиранням ведучого `v`), а свіже значення зчитується через `1500` мс.
+- **Видалення `LEGACY_DELETABLE_KEYS`**: при видаленні пошуку, закладок чи активного плану ключ треба чистити через API `state-store.js`, інакше резервні сховища відновлять старе значення.
+- **Підтримка OPFS / Persistent Storage**: залежить від браузера та iframe-контексту; за відсутності підтримки `state-store.js` деградує до доступних сховищ.
