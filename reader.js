@@ -11,6 +11,12 @@ const LANG_CONFIG = {
         loadError: 'Помилка завантаження тексту.',
         copied: 'Текст скопійовано!',
         shareTitle: 'Біблія',
+        verseActionCopy: 'Копіювати',
+        verseActionBookmark: 'Зробити закладку',
+        verseActionPaint: 'Зафарбувати',
+        verseActionShare: 'Надіслати',
+        verseActionClearColor: 'Прибрати колір',
+        bookmarkAdded: 'Закладку додано!',
         prevTitle: 'Попередній розділ',
         nextTitle: 'Наступний розділ',
         searchTitle: 'Перейти до пошуку',
@@ -27,6 +33,11 @@ const LANG_CONFIG = {
         nightModeLight: 'Світла',
         nightModeAuto: 'Автоматично',
         nightModeSystem: 'Як у пристрої',
+        toolbarPosBtnText: 'Панель керування',
+        toolbarPosTitle: 'Положення панелі керування',
+        toolbarPosTop: 'Вгорі',
+        toolbarPosBottom: 'Внизу',
+        toolbarPosLeft: 'Ліворуч',
         syncParallelText: 'Синхронізувати тексти',
         syncParallelTitle: 'Синхронізувати тексти для паралельного читання',
         aboutBtnText: 'Про програму',
@@ -136,6 +147,12 @@ const LANG_CONFIG = {
         loadError: 'Ошибка загрузки текста.',
         copied: 'Текст скопирован!',
         shareTitle: 'Библия',
+        verseActionCopy: 'Копировать',
+        verseActionBookmark: 'Сделать закладку',
+        verseActionPaint: 'Закрасить',
+        verseActionShare: 'Отправить',
+        verseActionClearColor: 'Убрать цвет',
+        bookmarkAdded: 'Закладка добавлена!',
         prevTitle: 'Предыдущая глава',
         nextTitle: 'Следующая глава',
         searchTitle: 'Перейти к поиску',
@@ -152,6 +169,11 @@ const LANG_CONFIG = {
         nightModeLight: 'Светлая',
         nightModeAuto: 'Автоматически',
         nightModeSystem: 'Как в устройстве',
+        toolbarPosBtnText: 'Панель управления',
+        toolbarPosTitle: 'Положение панели управления',
+        toolbarPosTop: 'Вверху',
+        toolbarPosBottom: 'Внизу',
+        toolbarPosLeft: 'Слева',
         syncParallelText: 'Синхронизировать тексты',
         syncParallelTitle: 'Синхронизировать тексты для параллельного чтения',
         aboutBtnText: 'О программе',
@@ -261,6 +283,12 @@ const LANG_CONFIG = {
         loadError: 'Error loading text.',
         copied: 'Text copied!',
         shareTitle: 'Bible',
+        verseActionCopy: 'Copy',
+        verseActionBookmark: 'Add bookmark',
+        verseActionPaint: 'Highlight',
+        verseActionShare: 'Share',
+        verseActionClearColor: 'Remove color',
+        bookmarkAdded: 'Bookmark added!',
         prevTitle: 'Previous chapter',
         nextTitle: 'Next chapter',
         searchTitle: 'Go to search',
@@ -277,6 +305,11 @@ const LANG_CONFIG = {
         nightModeLight: 'Light',
         nightModeAuto: 'Automatic',
         nightModeSystem: 'Device setting',
+        toolbarPosBtnText: 'Toolbar position',
+        toolbarPosTitle: 'Choose toolbar position',
+        toolbarPosTop: 'Top',
+        toolbarPosBottom: 'Bottom',
+        toolbarPosLeft: 'Left',
         syncParallelText: 'Sync parallel texts',
         syncParallelTitle: 'Synchronize texts for parallel reading',
         aboutBtnText: 'About',
@@ -386,6 +419,12 @@ const LANG_CONFIG = {
         loadError: 'Error al cargar el texto.',
         copied: '¡Texto copiado!',
         shareTitle: 'Biblia',
+        verseActionCopy: 'Copiar',
+        verseActionBookmark: 'Añadir marcador',
+        verseActionPaint: 'Resaltar',
+        verseActionShare: 'Compartir',
+        verseActionClearColor: 'Quitar color',
+        bookmarkAdded: '¡Marcador añadido!',
         prevTitle: 'Capítulo anterior',
         nextTitle: 'Capítulo siguiente',
         searchTitle: 'Ir a la búsqueda',
@@ -402,6 +441,11 @@ const LANG_CONFIG = {
         nightModeLight: 'Claro',
         nightModeAuto: 'Automático',
         nightModeSystem: 'Como el dispositivo',
+        toolbarPosBtnText: 'Barra de control',
+        toolbarPosTitle: 'Posición de la barra',
+        toolbarPosTop: 'Arriba',
+        toolbarPosBottom: 'Abajo',
+        toolbarPosLeft: 'Izquierda',
         syncParallelText: 'Sincronizar textos',
         syncParallelTitle: 'Sincronizar textos para lectura paralela',
         aboutBtnText: 'Acerca de',
@@ -511,6 +555,12 @@ const LANG_CONFIG = {
         loadError: 'Błąd ładowania tekstu.',
         copied: 'Tekst skopiowany!',
         shareTitle: 'Biblia',
+        verseActionCopy: 'Kopiuj',
+        verseActionBookmark: 'Dodaj zakładkę',
+        verseActionPaint: 'Zakreśl',
+        verseActionShare: 'Wyślij',
+        verseActionClearColor: 'Usuń kolor',
+        bookmarkAdded: 'Zakładka dodana!',
         prevTitle: 'Poprzedni rozdział',
         nextTitle: 'Następny rozdział',
         searchTitle: 'Przejdź do wyszukiwania',
@@ -527,6 +577,11 @@ const LANG_CONFIG = {
         nightModeLight: 'Jasny',
         nightModeAuto: 'Automatycznie',
         nightModeSystem: 'Jak w urządzeniu',
+        toolbarPosBtnText: 'Pasek sterowania',
+        toolbarPosTitle: 'Położenie paska',
+        toolbarPosTop: 'Na górze',
+        toolbarPosBottom: 'Na dole',
+        toolbarPosLeft: 'Po lewej',
         syncParallelText: 'Synchronizuj teksty',
         syncParallelTitle: 'Synchronizuj teksty do czytania równoległego',
         aboutBtnText: 'O programie',
@@ -909,6 +964,8 @@ const uiLangBtn = document.getElementById('uiLangBtn');
 const uiLangList = document.getElementById('uiLangList');
 const nightModeBtn = document.getElementById('nightModeBtn');
 const nightModeSublist = document.getElementById('nightModeSublist');
+const toolbarPosBtn = document.getElementById('toolbarPosBtn');
+const toolbarPosSublist = document.getElementById('toolbarPosSublist');
 const syncParallelLabel = document.getElementById('syncParallelLabel');
 const syncParallelText = document.getElementById('syncParallelText');
 const syncParallelCheckbox = document.getElementById('syncParallelCheckbox');
@@ -1203,6 +1260,23 @@ function applyReaderUILanguage(uiCode) {
             btn.classList.toggle('active', m === activeNightMode);
         });
     }
+    if (toolbarPosBtn) {
+        toolbarPosBtn.innerText = uiCfg.toolbarPosBtnText;
+        toolbarPosBtn.title = uiCfg.toolbarPosTitle;
+    }
+    if (toolbarPosSublist) {
+        const posLabels = {
+            top: uiCfg.toolbarPosTop,
+            bottom: uiCfg.toolbarPosBottom,
+            left: uiCfg.toolbarPosLeft
+        };
+        const activeToolbarPos = getToolbarPosition();
+        toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            const p = btn.dataset.toolbarpos;
+            if (posLabels[p]) btn.innerText = posLabels[p];
+            btn.classList.toggle('active', p === activeToolbarPos);
+        });
+    }
     if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
     if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
     if (readTodayBtn) readTodayBtn.innerText = uiCfg.readTodayText;
@@ -1271,6 +1345,7 @@ function applyReaderUILanguage(uiCode) {
     if (bookmarkModalQuestion) bookmarkModalQuestion.innerText = uiCfg.bookmarkQuestion;
     if (bookmarkYesBtn) bookmarkYesBtn.innerText = uiCfg.bookmarkYes;
     if (bookmarkNoBtn) bookmarkNoBtn.innerText = uiCfg.bookmarkNo;
+    if (typeof syncVerseActionLabels === 'function') syncVerseActionLabels();
     syncBookmarkUI();
     syncReadingPlanUI();
     if (isOpenPlanModalOpen()) renderOpenPlanModal();
@@ -1432,6 +1507,25 @@ function syncActiveHeaderText() {
     refHeaderEl.innerText = getActiveHeaderRefText();
 }
 
+function syncMobileParallelArrowsPosition() {
+    const rootStyle = document.documentElement.style;
+    if (!document.body.classList.contains('parallel-mode')) {
+        rootStyle.removeProperty('--parallel-divider-y');
+        return;
+    }
+    const divider = document.getElementById('parallelDivider');
+    if (!divider) {
+        rootStyle.removeProperty('--parallel-divider-y');
+        return;
+    }
+    const rect = divider.getBoundingClientRect();
+    if (rect.height > 0 && rect.width > 0) {
+        rootStyle.setProperty('--parallel-divider-y', `${(rect.top + rect.height / 2).toFixed(2)}px`);
+    } else {
+        rootStyle.removeProperty('--parallel-divider-y');
+    }
+}
+
 function syncActivePaneVisuals() {
     const pane1 = document.getElementById('parallelPane1');
     const pane2 = document.getElementById('parallelPane2');
@@ -1441,6 +1535,7 @@ function syncActivePaneVisuals() {
     if (pane1) pane1.classList.toggle('active-pane', independent && active === 'pane1');
     if (pane2) pane2.classList.toggle('active-pane', independent && active === 'pane2');
     if (divider) divider.classList.toggle('active-pane', independent && active === 'pane2');
+    syncMobileParallelArrowsPosition();
 }
 
 function setActiveParallelPane(pane) {
@@ -1485,7 +1580,98 @@ function syncParallelUIState() {
     syncActivePaneVisuals();
 }
 
-// 7. ПОДІЛИТИСЯ / СКОПІЮВАТИ ВІРШ ПО ДОВГОМУ НАТИСКАННЮ
+// 7. МЕНЮ ДІЙ ПО ДОВГОМУ НАТИСКАННЮ (КОПІЮВАТИ, ЗАКЛАДКА, ЗАФАРБУВАТИ, НАДІСЛАТИ)
+const VERSE_COLORS_KEY = 'bibleVerseColors';
+const VERSE_COLOR_KEYS = ['yellow', 'green', 'blue', 'pink', 'lavender'];
+let verseColorsMap = {};
+
+function loadVerseColorsState() {
+    try {
+        const raw = localStorage.getItem(VERSE_COLORS_KEY);
+        if (!raw) {
+            verseColorsMap = {};
+            return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            const clean = {};
+            for (const [k, v] of Object.entries(parsed)) {
+                if (typeof v === 'string' && VERSE_COLOR_KEYS.includes(v)) {
+                    clean[k] = v;
+                }
+            }
+            verseColorsMap = clean;
+        } else {
+            verseColorsMap = {};
+        }
+    } catch (e) {
+        verseColorsMap = {};
+    }
+}
+
+function saveVerseColorsState() {
+    try {
+        const serialized = JSON.stringify(verseColorsMap);
+        if (serialized === '{}') {
+            localStorage.removeItem(VERSE_COLORS_KEY);
+        } else {
+            localStorage.setItem(VERSE_COLORS_KEY, serialized);
+        }
+    } catch (e) {}
+    if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
+        try { window.AppStateStore.persistNow(); } catch (e) {}
+    }
+}
+
+function getCanonicalVerseColorKey(bName, chapStr, vNum) {
+    if (!bName) return '';
+    const bookIdx = typeof getBookIndexByName === 'function' ? getBookIndexByName(bName) : -1;
+    if (bookIdx < 0) return '';
+    const chapInt = parseInt(chapStr, 10);
+    const vInt = parseInt(vNum, 10);
+    if (!Number.isFinite(chapInt) || !Number.isFinite(vInt)) return '';
+    return `${bookIdx}:${chapInt}:${vInt}`;
+}
+
+function getVerseHighlightColor(bName, chapStr, vNum) {
+    const key = getCanonicalVerseColorKey(bName, chapStr, vNum);
+    return key ? (verseColorsMap[key] || '') : '';
+}
+
+function applyVerseColorClass(el, color) {
+    for (const c of VERSE_COLOR_KEYS) {
+        el.classList.remove(`vc-${c}`);
+    }
+    if (color && VERSE_COLOR_KEYS.includes(color)) {
+        el.classList.add(`vc-${color}`);
+    }
+}
+
+function applyVerseColorsToDOM() {
+    if (!readerLayoutEl) return;
+    const items = readerLayoutEl.querySelectorAll('.verse-item');
+    items.forEach((item) => {
+        const b = item.dataset.book || bookName;
+        const ch = item.dataset.chap || chapterNum;
+        const vn = item.dataset.vnum;
+        applyVerseColorClass(item, getVerseHighlightColor(b, ch, vn));
+    });
+}
+
+function setVerseHighlightColor(bName, chapStr, vNum, color) {
+    const key = getCanonicalVerseColorKey(bName, chapStr, vNum);
+    if (!key) return;
+    if (color && VERSE_COLOR_KEYS.includes(color)) {
+        verseColorsMap[key] = color;
+    } else {
+        delete verseColorsMap[key];
+    }
+    saveVerseColorsState();
+    applyVerseColorsToDOM();
+}
+
+loadVerseColorsState();
+
 let copiedNoticeTimer = null;
 function showCopiedNotice(message) {
     if (!refHeaderEl) return;
@@ -1497,8 +1683,34 @@ function showCopiedNotice(message) {
     }, 1500);
 }
 
+async function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch (err) {}
+    }
+    try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+    } catch (err) {
+        return false;
+    }
+}
+
 async function shareVerse(text, ref) {
-    const uiCfg = LANG_CONFIG[window.currentUILang];
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
     const shareText = `«${text}» (${ref})\n\n`;
     if (navigator.share) {
         try {
@@ -1508,14 +1720,220 @@ async function shareVerse(text, ref) {
             return err && err.name === 'AbortError' ? 'cancelled' : 'error';
         }
     } else {
-        try {
-            await navigator.clipboard.writeText(shareText);
+        const ok = await copyTextToClipboard(shareText);
+        if (ok) {
             showCopiedNotice(uiCfg.copied);
             return 'copied';
-        } catch (err) {
-            return 'error';
+        }
+        return 'error';
+    }
+}
+
+const verseActionModal = document.getElementById('verseActionModal');
+const verseActionRefEl = document.getElementById('verseActionRef');
+const verseActionCloseBtn = document.getElementById('verseActionCloseBtn');
+const verseActionCopyBtn = document.getElementById('verseActionCopyBtn');
+const verseActionCopyLabel = document.getElementById('verseActionCopyLabel');
+const verseActionBookmarkBtn = document.getElementById('verseActionBookmarkBtn');
+const verseActionBookmarkLabel = document.getElementById('verseActionBookmarkLabel');
+const verseActionPaintBtn = document.getElementById('verseActionPaintBtn');
+const verseActionPaintLabel = document.getElementById('verseActionPaintLabel');
+const verseColorDotPreview = document.getElementById('verseColorDotPreview');
+const verseColorRow = document.getElementById('verseColorRow');
+const verseColorClearBtn = document.getElementById('verseColorClearBtn');
+const verseActionShareBtn = document.getElementById('verseActionShareBtn');
+const verseActionShareLabel = document.getElementById('verseActionShareLabel');
+const verseColorSwatches = verseActionModal ? Array.from(verseActionModal.querySelectorAll('.verse-color-swatch')) : [];
+
+const sharedFlashTimers = new WeakMap();
+let activeVerseAction = null;
+
+function clearSharedFlashTimer(el) {
+    if (!el) return;
+    const timerId = sharedFlashTimers.get(el);
+    if (timerId) {
+        clearTimeout(timerId);
+        sharedFlashTimers.delete(el);
+    }
+}
+
+function scheduleSharedFlashFade(el, delayMs) {
+    if (!el) return;
+    clearSharedFlashTimer(el);
+    const timerId = setTimeout(() => {
+        sharedFlashTimers.delete(el);
+        el.classList.remove('shared-flash');
+    }, delayMs);
+    sharedFlashTimers.set(el, timerId);
+}
+
+function syncVerseActionLabels() {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (verseActionCopyLabel) verseActionCopyLabel.textContent = uiCfg.verseActionCopy || 'Копіювати';
+    if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Зробити закладку';
+    if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Зафарбувати';
+    if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
+    if (verseActionCloseBtn) verseActionCloseBtn.setAttribute('aria-label', uiCfg.closeLabel || 'Закрити');
+    if (verseColorClearBtn) {
+        const clearLabel = uiCfg.verseActionClearColor || 'Прибрати колір';
+        verseColorClearBtn.setAttribute('aria-label', clearLabel);
+        verseColorClearBtn.title = clearLabel;
+    }
+}
+
+function isVerseActionModalOpen() {
+    return Boolean(verseActionModal && verseActionModal.style.display === 'flex');
+}
+
+function syncVerseActionColorUI(activeColor) {
+    let previewSwatch = null;
+    verseColorSwatches.forEach((swatch) => {
+        const isActive = Boolean(activeColor && swatch.dataset.color === activeColor);
+        swatch.classList.toggle('active', isActive);
+        swatch.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) previewSwatch = swatch;
+    });
+    if (verseColorDotPreview) {
+        if (previewSwatch) {
+            verseColorDotPreview.style.backgroundColor = getComputedStyle(previewSwatch).backgroundColor;
+            verseColorDotPreview.classList.add('visible');
+        } else {
+            verseColorDotPreview.style.backgroundColor = '';
+            verseColorDotPreview.classList.remove('visible');
         }
     }
+}
+
+function closeVerseActionModal(fadeDelayMs = 280) {
+    if (!verseActionModal) return;
+    const prevEl = activeVerseAction ? activeVerseAction.el : null;
+    verseActionModal.style.display = 'none';
+    if (verseColorRow) verseColorRow.classList.remove('open');
+    if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
+    activeVerseAction = null;
+    if (prevEl && fadeDelayMs !== null) {
+        scheduleSharedFlashFade(prevEl, fadeDelayMs);
+    }
+}
+
+function openVerseActionModal(item) {
+    if (!verseActionModal || !item) return;
+    const key = item.dataset.key;
+    const vNum = item.dataset.vnum;
+    const itemLang = item.dataset.lang || currentLang;
+    const itemBook = item.dataset.book || bookName;
+    const itemChap = item.dataset.chap || chapterNum;
+    const data = bibleDataCache[itemLang];
+    const verseText = (key && data && data[key]) ? data[key] : '';
+    if (!itemBook || !itemChap || !vNum) return;
+
+    if (activeVerseAction && activeVerseAction.el && activeVerseAction.el !== item) {
+        scheduleSharedFlashFade(activeVerseAction.el, 120);
+    }
+    closeAllMenus();
+    syncVerseActionLabels();
+    try {
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+    } catch (err) {}
+
+    clearSharedFlashTimer(item);
+    item.classList.remove('pressing');
+    item.classList.add('shared-flash');
+
+    const ref = `${itemBook} ${itemChap}:${vNum}`;
+    const uiBook = getTranslatedBookName(itemBook, window.currentUILang) || itemBook;
+    if (verseActionRefEl) {
+        verseActionRefEl.textContent = `${uiBook} ${itemChap}:${vNum}`;
+    }
+
+    if (verseColorRow) verseColorRow.classList.remove('open');
+    if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
+
+    activeVerseAction = {
+        el: item,
+        lang: itemLang,
+        book: itemBook,
+        chap: itemChap,
+        vnum: vNum,
+        text: verseText,
+        ref
+    };
+
+    const currentColor = getVerseHighlightColor(itemBook, itemChap, vNum);
+    verseActionModal.style.display = 'flex';
+    syncVerseActionColorUI(currentColor);
+}
+
+if (verseActionModal) {
+    verseActionModal.addEventListener('click', (e) => {
+        if (e.target === verseActionModal) {
+            closeVerseActionModal(280);
+        }
+    });
+}
+if (verseActionCloseBtn) {
+    verseActionCloseBtn.addEventListener('click', () => closeVerseActionModal(280));
+}
+if (verseActionCopyBtn) {
+    verseActionCopyBtn.addEventListener('click', async () => {
+        if (!activeVerseAction) return;
+        const { text, ref } = activeVerseAction;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const copyStr = text ? `«${text}» (${ref})\n\n` : `${ref}`;
+        const ok = await copyTextToClipboard(copyStr);
+        if (ok) showCopiedNotice(uiCfg.copied);
+        closeVerseActionModal(450);
+    });
+}
+if (verseActionBookmarkBtn) {
+    verseActionBookmarkBtn.addEventListener('click', () => {
+        if (!activeVerseAction) return;
+        const { ref, lang } = activeVerseAction;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        addBookmarkEntry(ref, lang);
+        showCopiedNotice(uiCfg.bookmarkAdded || 'Закладку додано!');
+        closeVerseActionModal(450);
+    });
+}
+if (verseActionPaintBtn && verseColorRow) {
+    verseActionPaintBtn.addEventListener('click', () => {
+        const willOpen = !verseColorRow.classList.contains('open');
+        verseColorRow.classList.toggle('open', willOpen);
+        verseActionPaintBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+}
+verseColorSwatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+        if (!activeVerseAction) return;
+        const color = swatch.dataset.color || '';
+        const { book, chap, vnum } = activeVerseAction;
+        setVerseHighlightColor(book, chap, vnum, color);
+        syncVerseActionColorUI(color);
+        closeVerseActionModal(180);
+    });
+});
+if (verseColorClearBtn) {
+    verseColorClearBtn.addEventListener('click', () => {
+        if (!activeVerseAction) return;
+        const { book, chap, vnum } = activeVerseAction;
+        setVerseHighlightColor(book, chap, vnum, '');
+        syncVerseActionColorUI('');
+        closeVerseActionModal(180);
+    });
+}
+if (verseActionShareBtn) {
+    verseActionShareBtn.addEventListener('click', async () => {
+        if (!activeVerseAction) return;
+        const { el, text, ref } = activeVerseAction;
+        closeVerseActionModal(null);
+        if (text) {
+            const outcome = await shareVerse(text, ref);
+            scheduleSharedFlashFade(el, outcome === 'copied' ? 450 : 280);
+        } else {
+            scheduleSharedFlashFade(el, 280);
+        }
+    });
 }
 
 if (readerLayoutEl) {
@@ -1524,24 +1942,7 @@ if (readerLayoutEl) {
     let activePressEl = null;
     let pressStartX = 0;
     let pressStartY = 0;
-    const sharedFlashTimers = new WeakMap();
-
-    const clearSharedFlashTimer = (el) => {
-        const timerId = sharedFlashTimers.get(el);
-        if (timerId) {
-            clearTimeout(timerId);
-            sharedFlashTimers.delete(el);
-        }
-    };
-
-    const scheduleSharedFlashFade = (el, delayMs) => {
-        clearSharedFlashTimer(el);
-        const timerId = setTimeout(() => {
-            sharedFlashTimers.delete(el);
-            el.classList.remove('shared-flash');
-        }, delayMs);
-        sharedFlashTimers.set(el, timerId);
-    };
+    let longPressTriggered = false;
 
     const cancelVersePress = () => {
         if (pressTimer) {
@@ -1559,9 +1960,12 @@ if (readerLayoutEl) {
     };
 
     const startVersePress = (e) => {
+        if (e.type === 'mousedown' && e.button !== 0) return;
+        if (isVerseActionModalOpen() || isNavModalOpen() || isBookmarkModalOpen()) return;
         const item = e.target.closest('.verse-item');
         if (!item || !readerLayoutEl.contains(item)) return;
         cancelVersePress();
+        longPressTriggered = false;
         activePressEl = item;
         if (e.touches && e.touches[0]) {
             pressStartX = e.touches[0].clientX;
@@ -1573,30 +1977,17 @@ if (readerLayoutEl) {
                 item.classList.add('pressing');
             }
         }, 110);
-        pressTimer = setTimeout(async () => {
+        pressTimer = setTimeout(() => {
             pressTimer = null;
             if (pressVisualTimer) {
                 clearTimeout(pressVisualTimer);
                 pressVisualTimer = null;
             }
-            const key = item.dataset.key;
-            const vNum = item.dataset.vnum;
-            const itemLang = item.dataset.lang || currentLang;
-            const itemBook = item.dataset.book || bookName;
-            const itemChap = item.dataset.chap || chapterNum;
-            const data = bibleDataCache[itemLang];
+            longPressTriggered = true;
             if (navigator.vibrate) navigator.vibrate(40);
-            clearSharedFlashTimer(item);
-            item.classList.remove('pressing');
-            item.classList.add('shared-flash');
             activePressEl = null;
-            if (key && data && data[key]) {
-                const outcome = await shareVerse(data[key], `${itemBook} ${itemChap}:${vNum}`);
-                scheduleSharedFlashFade(item, outcome === 'copied' ? 500 : 280);
-            } else {
-                scheduleSharedFlashFade(item, 400);
-            }
-        }, 800);
+            openVerseActionModal(item);
+        }, 700);
     };
 
     readerLayoutEl.addEventListener('touchstart', startVersePress, { passive: true });
@@ -1611,6 +2002,12 @@ if (readerLayoutEl) {
     readerLayoutEl.addEventListener('mousedown', startVersePress);
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
+    readerLayoutEl.addEventListener('contextmenu', (e) => {
+        const item = e.target.closest('.verse-item');
+        if (item && readerLayoutEl.contains(item)) {
+            e.preventDefault();
+        }
+    });
 
     // Подвійний тап для додавання закладки
     let lastTouchTime = 0;
@@ -1619,9 +2016,15 @@ if (readerLayoutEl) {
     let lastTouchY = 0;
 
     readerLayoutEl.addEventListener('touchend', (e) => {
+        if (longPressTriggered) {
+            longPressTriggered = false;
+            lastTouchTime = 0;
+            lastTouchKey = '';
+            return;
+        }
         const item = e.target.closest('.verse-item');
         if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
-        if (isNavModalOpen() || isBookmarkModalOpen()) return;
+        if (isNavModalOpen() || isBookmarkModalOpen() || isVerseActionModalOpen()) return;
 
         const now = Date.now();
         const key = item.dataset.key || '';
@@ -1664,9 +2067,15 @@ if (readerLayoutEl) {
         readerLayoutEl.addEventListener('pointerup', (e) => {
             if (e.pointerType === 'touch') return; // вже оброблено в touchend
             if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (longPressTriggered) {
+                longPressTriggered = false;
+                lastPointerTime = 0;
+                lastPointerKey = '';
+                return;
+            }
             const item = e.target.closest('.verse-item');
             if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
-            if (isNavModalOpen() || isBookmarkModalOpen()) return;
+            if (isNavModalOpen() || isBookmarkModalOpen() || isVerseActionModalOpen()) return;
 
             const now = Date.now();
             const key = item.dataset.key || '';
@@ -1702,7 +2111,11 @@ if (readerLayoutEl) {
 function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted, isTarget) {
     const div = document.createElement('div');
     const isPlanToday = isVerseInTodayPlan(bName, chapStr, vNum);
-    div.className = 'verse-item' + (isPlanToday ? ' plan-today-verse' : '') + (isHighlighted ? ' highlight' : '');
+    const savedColor = getVerseHighlightColor(bName, chapStr, vNum);
+    div.className = 'verse-item'
+        + (isPlanToday ? ' plan-today-verse' : '')
+        + (isHighlighted ? ' highlight' : '')
+        + (savedColor ? ` vc-${savedColor}` : '');
     div.dataset.key = `${bName} ${chapStr}:${vNum}`;
     div.dataset.vnum = String(vNum);
     div.dataset.lang = langCode;
@@ -2218,6 +2631,7 @@ function renderAll() {
 
                 applyInitialPaneScroll();
                 syncActivePaneVisuals();
+                requestAnimationFrame(syncMobileParallelArrowsPosition);
                 hasRenderedChapterOnce = true;
                 if (animDir1) playTransitionAnim(pane1, animDir1);
                 if (animDir2) playTransitionAnim(pane2, animDir2);
@@ -2324,6 +2738,8 @@ function closeAppMenu() {
     if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
     if (nightModeSublist) nightModeSublist.classList.remove('open');
     if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+    if (toolbarPosSublist) toolbarPosSublist.classList.remove('open');
+    if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -2352,6 +2768,25 @@ function syncNightModeMenuUI() {
     });
 }
 
+const TOOLBAR_POS_KEY = 'toolbarPosition';
+function getToolbarPosition() {
+    const raw = localStorage.getItem(TOOLBAR_POS_KEY) || document.documentElement.dataset.toolbarPos || 'top';
+    return (raw === 'bottom' || raw === 'left' || raw === 'top') ? raw : 'top';
+}
+function applyToolbarPosition(pos) {
+    const valid = (pos === 'bottom' || pos === 'left' || pos === 'top') ? pos : 'top';
+    document.documentElement.dataset.toolbarPos = valid;
+    syncToolbarPosMenuUI();
+    requestAnimationFrame(syncMobileParallelArrowsPosition);
+}
+function syncToolbarPosMenuUI() {
+    if (!toolbarPosSublist) return;
+    const activePos = getToolbarPosition();
+    toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.toolbarpos === activePos);
+    });
+}
+
 if (menuBtn && appMenu) {
     menuBtn.onclick = (e) => {
         e.stopPropagation();
@@ -2371,6 +2806,10 @@ if (menuBtn && appMenu) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
             }
+            if (toolbarPosSublist) {
+                toolbarPosSublist.classList.remove('open');
+                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     appMenu.addEventListener('click', (e) => e.stopPropagation());
@@ -2388,6 +2827,10 @@ if (readingPlanBtn && readingPlanSublist) {
             if (nightModeSublist) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (toolbarPosSublist) {
+                toolbarPosSublist.classList.remove('open');
+                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
             }
         }
     };
@@ -2490,6 +2933,10 @@ if (uiLangBtn && uiLangList) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
             }
+            if (toolbarPosSublist) {
+                toolbarPosSublist.classList.remove('open');
+                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -2517,6 +2964,10 @@ if (nightModeBtn && nightModeSublist) {
                 uiLangList.classList.remove('open');
                 if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
             }
+            if (toolbarPosSublist) {
+                toolbarPosSublist.classList.remove('open');
+                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -2534,6 +2985,38 @@ if (nightModeBtn && nightModeSublist) {
         };
     });
     syncNightModeMenuUI();
+}
+
+if (toolbarPosBtn && toolbarPosSublist) {
+    toolbarPosBtn.onclick = () => {
+        const isOpen = toolbarPosSublist.classList.toggle('open');
+        toolbarPosBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+            if (readingPlanSublist) {
+                readingPlanSublist.classList.remove('open');
+                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (uiLangList) {
+                uiLangList.classList.remove('open');
+                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (nightModeSublist) {
+                nightModeSublist.classList.remove('open');
+                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    };
+    toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.onclick = () => {
+            const pos = btn.dataset.toolbarpos || 'top';
+            const validPos = (pos === 'bottom' || pos === 'left' || pos === 'top') ? pos : 'top';
+            localStorage.setItem(TOOLBAR_POS_KEY, validPos);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            applyToolbarPosition(validPos);
+            closeAppMenu();
+        };
+    });
+    applyToolbarPosition(getToolbarPosition());
 }
 
 if (syncParallelCheckbox) {
@@ -3053,6 +3536,10 @@ document.addEventListener('keydown', (e) => {
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
     if (helpModalEl && helpModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
+    if (isVerseActionModalOpen()) {
+        if (e.key === 'Escape') closeVerseActionModal(280);
+        return;
+    }
     if (isStartPlanModalOpen()) {
         if (e.key === 'Escape') closeStartPlanModal();
         return;
@@ -3168,6 +3655,7 @@ const handleViewportOrientationChange = () => {
         renderAll();
     } else {
         prevPortraitParallel = nextPortraitParallel;
+        syncMobileParallelArrowsPosition();
     }
 };
 if (portraitMobileMQ) {
@@ -3178,6 +3666,9 @@ if (portraitMobileMQ) {
     }
 }
 window.addEventListener('resize', handleViewportOrientationChange);
+if (window.visualViewport && window.visualViewport.addEventListener) {
+    window.visualViewport.addEventListener('resize', syncMobileParallelArrowsPosition);
+}
 window.addEventListener('orientationchange', () => {
     setTimeout(handleViewportOrientationChange, 60);
     setTimeout(handleViewportOrientationChange, 220);
@@ -3216,6 +3707,9 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         if (keys.has('nightMode')) {
             if (window.BibleTheme) window.BibleTheme.refresh();
             syncNightModeMenuUI();
+        }
+        if (keys.has('toolbarPosition')) {
+            applyToolbarPosition(getToolbarPosition());
         }
         if (keys.has('parallelMode')) {
             parallelMode = localStorage.getItem('parallelMode') === '1';
@@ -3263,6 +3757,10 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             loadBookmarksState();
             syncBookmarkUI();
             if (isBookmarksModalOpen()) renderBookmarksModal();
+        }
+        if (keys.has(VERSE_COLORS_KEY)) {
+            loadVerseColorsState();
+            applyVerseColorsToDOM();
         }
         if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
             loadReadingPlansState();

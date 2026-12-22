@@ -35,7 +35,8 @@
         'bibleBookmarkRef',
         'bibleBookmarkLang',
         'nightMode',
-        'activeParallelPane'
+        'activeParallelPane',
+        'toolbarPosition'
     ];
 
     const LARGE_KEYS = [
@@ -46,7 +47,8 @@
         'activeReadingPlan',
         'searchFontSize',
         'recentBibleViews',
-        'bibleBookmarks'
+        'bibleBookmarks',
+        'bibleVerseColors'
     ];
 
     const ALL_KEYS = SMALL_KEYS.concat(LARGE_KEYS);

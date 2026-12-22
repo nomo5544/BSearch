@@ -27,6 +27,16 @@
         window.__deferredInstallPrompt = e;
         window.dispatchEvent(new CustomEvent('pwa-prompt-ready'));
       });
+      (function () {
+        try {
+          var pos = localStorage.getItem('toolbarPosition');
+          if (pos === 'bottom' || pos === 'left' || pos === 'top') {
+            document.documentElement.dataset.toolbarPos = pos;
+          } else {
+            document.documentElement.dataset.toolbarPos = 'top';
+          }
+        } catch (e) {}
+      })();
     </script>
     <style>
         :root {
@@ -541,7 +551,7 @@
             line-height: var(--line-height);
             border-radius: 4px;
             display: block;
-            transition: background-color 0.85s ease;
+            transition: background-color 0.85s ease, box-shadow 0.85s ease;
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
@@ -559,12 +569,14 @@
 
         .verse-item.pressing {
             background-color: rgba(242, 222, 108, 0.3) !important;
-            transition: background-color 0.55s ease;
+            box-shadow: inset 0 0 0 1px rgba(196, 174, 72, 0.45);
+            transition: background-color 0.55s ease, box-shadow 0.55s ease;
         }
 
         .verse-item.shared-flash {
             background-color: rgba(242, 222, 108, 0.56) !important;
-            transition: background-color 0.12s ease;
+            box-shadow: inset 0 0 0 1px rgba(186, 162, 58, 0.65);
+            transition: background-color 0.12s ease, box-shadow 0.12s ease;
         }
 
         .verse-item.plan-today-verse {
@@ -575,6 +587,12 @@
             background-color: #F4F1DE;
             border-radius: 4px;
         }
+
+        .verse-item.vc-yellow { background-color: #FFF3B0; }
+        .verse-item.vc-green { background-color: #DCF2DC; }
+        .verse-item.vc-blue { background-color: #DCEEFF; }
+        .verse-item.vc-pink { background-color: #FCE0E8; }
+        .verse-item.vc-lavender { background-color: #EAE0FA; }
 
         .today-reading-popup {
             position: fixed;
@@ -1004,6 +1022,165 @@
         #bookmarkYesBtn:hover {
             background-color: #187bcd !important;
             border-color: #187bcd !important;
+        }
+
+        /* Меню дій при довгому натисканні на вірш */
+        #verseActionModal {
+            z-index: 3300;
+        }
+        .verse-action-card {
+            max-width: 280px;
+            padding: 12px 12px 14px;
+            border: 1px solid #e0e0e0;
+        }
+        .verse-action-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 4px 10px;
+            border-bottom: 1px solid #ececec;
+            margin-bottom: 8px;
+        }
+        .verse-action-ref {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a1a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .verse-action-close {
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 18px;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-action-close:hover {
+            background: #f0f0f0;
+            color: #1a1a1a;
+        }
+        .verse-action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .verse-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .verse-action-btn:hover {
+            background: #f2f4f7;
+            border-color: #e2e6ec;
+        }
+        .verse-action-btn:active {
+            background: #e6eaf0;
+        }
+        .verse-action-btn[aria-expanded="true"] {
+            background: #f2f4f7;
+            border-color: #d8dee6;
+        }
+        .verse-action-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: #4a5568;
+        }
+        .verse-action-label {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .verse-color-dot-preview {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            flex-shrink: 0;
+            display: none;
+        }
+        .verse-color-dot-preview.visible {
+            display: inline-block;
+        }
+        .verse-color-row {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 8px 6px;
+            margin: 2px 0 4px;
+            background: #f7f8fa;
+            border: 1px solid #e6e8ec;
+            border-radius: 10px;
+        }
+        .verse-color-row.open {
+            display: flex;
+        }
+        .verse-color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .verse-color-swatch:hover {
+            transform: scale(1.08);
+        }
+        .verse-color-swatch.active {
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.28);
+        }
+        .verse-color-swatch[data-color="yellow"] { background-color: #FFF3B0; }
+        .verse-color-swatch[data-color="green"] { background-color: #DCF2DC; }
+        .verse-color-swatch[data-color="blue"] { background-color: #DCEEFF; }
+        .verse-color-swatch[data-color="pink"] { background-color: #FCE0E8; }
+        .verse-color-swatch[data-color="lavender"] { background-color: #EAE0FA; }
+        .verse-color-clear {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px dashed #9aa3b2;
+            background: #ffffff;
+            color: #555;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-color-clear:hover {
+            background: #f0f0f0;
+            border-color: #666;
+            color: #1a1a1a;
         }
 
         .about-modal-card {
@@ -2077,7 +2254,9 @@
         @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
             #prevBtn, #nextBtn {
                 position: fixed;
-                bottom: 6px;
+                top: var(--parallel-divider-y, calc(50vh + 29px));
+                top: var(--parallel-divider-y, calc(50dvh + 29px));
+                bottom: auto;
                 width: 30px;
                 height: 30px;
                 z-index: 1200;
@@ -2088,7 +2267,7 @@
                 padding: 0;
                 overflow: visible;
                 color: #1a1a1a;
-                transform: translateZ(0);
+                transform: translateY(-50%) translateZ(0);
                 filter: drop-shadow(0 0 2px var(--bg-color))
                         drop-shadow(0 0 6px var(--bg-color));
             }
@@ -2177,7 +2356,6 @@
                 width: 26px;
                 height: 26px;
                 font-size: 17px;
-                bottom: 6px;
             }
             #prevBtn { left: 11px; }
             #nextBtn { right: 11px; }
@@ -2203,7 +2381,6 @@
                 width: 24px;
                 height: 24px;
                 font-size: 15px;
-                bottom: 6px;
             }
             #prevBtn { left: 9px; }
             #nextBtn { right: 9px; }
@@ -2248,6 +2425,250 @@
         @media (max-width: 440px) {
             #recentHistoryModal, #bookmarksModal { padding-top: 51px; }
             #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); }
+        }
+
+        /* Положення панелі керування: внизу (усі пристрої) та ліворуч (десктоп і планшет) */
+        html[data-toolbar-pos="bottom"] .header {
+            position: fixed;
+            top: auto;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: calc(57px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            box-sizing: border-box;
+            border-bottom: none;
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+        }
+        html[data-toolbar-pos="bottom"] .app-menu,
+        html[data-toolbar-pos="bottom"] .lang-menu {
+            top: auto;
+            bottom: calc(100% + 6px);
+        }
+        html[data-toolbar-pos="bottom"] #reader-layout {
+            padding-top: 14px;
+            padding-bottom: calc(50vh + 57px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(50dvh + 57px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-pos="bottom"] #reader-layout.async-panes {
+            padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-pos="bottom"] #todayReadingPopup {
+            top: 12px;
+        }
+        html[data-toolbar-pos="bottom"] #installBanner {
+            bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-pos="bottom"] #recentHistoryModal,
+        html[data-toolbar-pos="bottom"] #bookmarksModal {
+            align-items: flex-end;
+            padding-top: 12px;
+            padding-bottom: calc(63px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-pos="bottom"] #recentHistoryModal .nav-modal,
+        html[data-toolbar-pos="bottom"] #bookmarksModal .nav-modal {
+            max-height: calc(100vh - 76px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-pos="bottom"].dark-theme .header {
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+        }
+        html[data-toolbar-pos="bottom"].paper-theme .header {
+            box-shadow: 0 -2px 6px rgba(50, 46, 30, 0.06);
+        }
+
+        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            .toolbar-pos-left-opt {
+                display: none !important;
+            }
+            html[data-toolbar-pos="bottom"] #prevBtn,
+            html[data-toolbar-pos="bottom"] #nextBtn {
+                top: var(--parallel-divider-y, calc(50vh - 29px - env(safe-area-inset-bottom, 0px) * 0.5));
+                top: var(--parallel-divider-y, calc(50dvh - 29px - env(safe-area-inset-bottom, 0px) * 0.5));
+            }
+        }
+        @media (max-width: 768px) and (orientation: portrait) {
+            html[data-toolbar-pos="bottom"] #reader-layout.async-panes {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            html[data-toolbar-pos="bottom"] .parallel-async-grid {
+                height: calc(100vh - 58px - env(safe-area-inset-bottom, 0px));
+                height: calc(100dvh - 58px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+
+        @media (min-width: 768px) {
+            html[data-toolbar-pos="left"] body {
+                padding-left: 64px;
+                box-sizing: border-box;
+            }
+            html[data-toolbar-pos="left"] .header {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: auto;
+                width: 64px;
+                height: 100vh;
+                height: 100dvh;
+                border-bottom: none;
+                border-right: 1px solid var(--border-color);
+                box-shadow: 2px 0 6px rgba(0,0,0,0.05);
+            }
+            html[data-toolbar-pos="left"] .top-bar {
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 8px;
+                width: 100%;
+                height: 100%;
+                padding: 10px 0;
+                overflow: visible;
+            }
+            html[data-toolbar-pos="left"] .ref-header {
+                flex: 1 1 auto;
+                width: 40px;
+                height: auto;
+                min-height: 72px;
+                line-height: 1;
+                padding: 10px 0;
+                font-size: 14px;
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            html[data-toolbar-pos="left"] .app-menu {
+                top: 0;
+                bottom: auto;
+                left: calc(100% + 18px);
+                right: auto;
+                max-height: calc(100vh - 20px);
+                max-height: calc(100dvh - 20px);
+            }
+            html[data-toolbar-pos="left"] .lang-menu {
+                top: auto;
+                bottom: 0;
+                left: calc(100% + 18px);
+                right: auto;
+            }
+            html[data-toolbar-pos="left"] #reader-layout {
+                padding-top: 16px;
+            }
+            html[data-toolbar-pos="left"] .parallel-pane {
+                max-height: calc(100vh - 30px);
+                max-height: calc(100dvh - 30px);
+            }
+            html[data-toolbar-pos="left"] #todayReadingPopup {
+                top: 12px;
+                left: 78px;
+            }
+            html[data-toolbar-pos="left"] #recentHistoryModal,
+            html[data-toolbar-pos="left"] #bookmarksModal {
+                padding-top: 14px;
+                padding-left: 76px;
+                justify-content: flex-start;
+            }
+            html[data-toolbar-pos="left"] #recentHistoryModal .nav-modal,
+            html[data-toolbar-pos="left"] #bookmarksModal .nav-modal {
+                max-height: calc(100vh - 28px);
+                max-height: calc(100dvh - 28px);
+            }
+            html[data-toolbar-pos="left"] #installBanner {
+                left: calc(50% + 32px);
+                max-width: calc(100vw - 104px);
+            }
+            html[data-toolbar-pos="left"].dark-theme .header {
+                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35);
+            }
+            html[data-toolbar-pos="left"].paper-theme .header {
+                box-shadow: 2px 0 6px rgba(50, 46, 30, 0.06);
+            }
+        }
+        @media (min-width: 768px) and (max-height: 600px) {
+            html[data-toolbar-pos="left"] .top-bar {
+                gap: 4px;
+                padding: 6px 0;
+            }
+            html[data-toolbar-pos="left"] .btn-ui,
+            html[data-toolbar-pos="left"] .lang-button {
+                width: 36px;
+                height: 36px;
+            }
+            html[data-toolbar-pos="left"] #menuBtn { font-size: 30px; }
+            html[data-toolbar-pos="left"] #prevBtn,
+            html[data-toolbar-pos="left"] #nextBtn { font-size: 20px; }
+            html[data-toolbar-pos="left"] #bookmarkBtn svg { width: 28px; height: 28px; }
+            html[data-toolbar-pos="left"] .ref-header {
+                width: 36px;
+                min-height: 44px;
+                padding: 6px 0;
+                font-size: 12px;
+            }
+            html[data-toolbar-pos="left"] .app-menu,
+            html[data-toolbar-pos="left"] .lang-menu {
+                left: calc(100% + 20px);
+            }
+        }
+        /* На мобільних у горизонтальному положенні (height <= 500px, width >= 768px) ліва панель не застосовується */
+        @media (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            html[data-toolbar-pos="left"] body {
+                padding-left: 0;
+            }
+            html[data-toolbar-pos="left"] .header {
+                position: sticky;
+                top: 0;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                width: 100%;
+                height: 57px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            html[data-toolbar-pos="left"] .top-bar {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 6px;
+                padding: 0 7px;
+            }
+            html[data-toolbar-pos="left"] .ref-header {
+                width: auto;
+                height: 40px;
+                min-height: 0;
+                padding: 0 10px;
+                font-size: 17px;
+                writing-mode: horizontal-tb;
+                transform: none;
+                line-height: 38px;
+            }
+            html[data-toolbar-pos="left"] .app-menu {
+                top: calc(100% + 6px);
+                left: 0;
+                max-height: calc(100dvh - 70px);
+            }
+            html[data-toolbar-pos="left"] .lang-menu {
+                top: calc(100% + 6px);
+                bottom: auto;
+                left: auto;
+                right: 0;
+            }
+            html[data-toolbar-pos="left"] #todayReadingPopup {
+                top: 62px;
+                left: 14px;
+            }
+            html[data-toolbar-pos="left"] #recentHistoryModal,
+            html[data-toolbar-pos="left"] #bookmarksModal {
+                padding-top: 53px;
+                padding-left: 14px;
+                justify-content: center;
+            }
+            html[data-toolbar-pos="left"] #installBanner {
+                left: 50%;
+            }
         }
 
         /* Нічний режим */
@@ -2392,14 +2813,21 @@
         html.dark-theme .highlight {
             background-color: #3d3417;
         }
+        html.dark-theme .verse-item.vc-yellow { background-color: #52461D; }
+        html.dark-theme .verse-item.vc-green { background-color: #24422C; }
+        html.dark-theme .verse-item.vc-blue { background-color: #1E3A54; }
+        html.dark-theme .verse-item.vc-pink { background-color: #4D2835; }
+        html.dark-theme .verse-item.vc-lavender { background-color: #3B2D4E; }
         html.dark-theme .verse-item.plan-today-verse {
             background-color: rgba(59, 158, 255, 0.14);
         }
         html.dark-theme .verse-item.pressing {
             background-color: rgba(242, 222, 108, 0.2) !important;
+            box-shadow: inset 0 0 0 1px rgba(242, 222, 108, 0.35);
         }
         html.dark-theme .verse-item.shared-flash {
             background-color: rgba(242, 222, 108, 0.34) !important;
+            box-shadow: inset 0 0 0 1px rgba(242, 222, 108, 0.55);
         }
         @media (max-width: 768px) and (orientation: portrait) {
             html.dark-theme .parallel-divider {
@@ -2557,6 +2985,65 @@
         html.dark-theme #aboutUpdateBtn:active,
         html.dark-theme #aboutHelpBtn:active {
             background-color: #333944 !important;
+        }
+        html.dark-theme .verse-action-card {
+            border-color: #2e333b;
+        }
+        html.dark-theme .verse-action-header {
+            border-bottom-color: #2e333b;
+        }
+        html.dark-theme .verse-action-ref {
+            color: #e4e6eb;
+        }
+        html.dark-theme .verse-action-close {
+            color: #9aa3b2;
+        }
+        html.dark-theme .verse-action-close:hover {
+            background: #2a2f38;
+            color: #e4e6eb;
+        }
+        html.dark-theme .verse-action-btn {
+            color: #e4e6eb;
+        }
+        html.dark-theme .verse-action-btn:hover,
+        html.dark-theme .verse-action-btn[aria-expanded="true"] {
+            background: #252930;
+            border-color: #383e48;
+        }
+        html.dark-theme .verse-action-btn:active {
+            background: #303640;
+        }
+        html.dark-theme .verse-action-icon {
+            color: #aeb6c2;
+        }
+        html.dark-theme .verse-color-row {
+            background: #14171c;
+            border-color: #2e333b;
+        }
+        html.dark-theme .verse-color-dot-preview {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        html.dark-theme .verse-color-swatch {
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        html.dark-theme .verse-color-swatch.active {
+            border-color: #6cb6ff;
+            box-shadow: 0 0 0 2px rgba(108, 182, 255, 0.35);
+        }
+        html.dark-theme .verse-color-swatch[data-color="yellow"] { background-color: #52461D; }
+        html.dark-theme .verse-color-swatch[data-color="green"] { background-color: #24422C; }
+        html.dark-theme .verse-color-swatch[data-color="blue"] { background-color: #1E3A54; }
+        html.dark-theme .verse-color-swatch[data-color="pink"] { background-color: #4D2835; }
+        html.dark-theme .verse-color-swatch[data-color="lavender"] { background-color: #3B2D4E; }
+        html.dark-theme .verse-color-clear {
+            background: #1b1e24;
+            border-color: #4b5362;
+            color: #c5ccd8;
+        }
+        html.dark-theme .verse-color-clear:hover {
+            background: #2a2f38;
+            border-color: #6e7788;
+            color: #ffffff;
         }
         html.dark-theme #bookmarkModalRef,
         html.dark-theme #exportPlanModalName,
@@ -2934,14 +3421,21 @@
         html.paper-theme .highlight {
             background-color: #f2ebbf;
         }
+        html.paper-theme .verse-item.vc-yellow { background-color: #EFE39C; }
+        html.paper-theme .verse-item.vc-green { background-color: #D8E8C8; }
+        html.paper-theme .verse-item.vc-blue { background-color: #D6E5EB; }
+        html.paper-theme .verse-item.vc-pink { background-color: #EFE0D8; }
+        html.paper-theme .verse-item.vc-lavender { background-color: #E4DCE8; }
         html.paper-theme .verse-item.plan-today-verse {
             background-color: rgba(124, 85, 45, 0.08);
         }
         html.paper-theme .verse-item.pressing {
             background-color: rgba(220, 200, 102, 0.24) !important;
+            box-shadow: inset 0 0 0 1px rgba(172, 150, 68, 0.42);
         }
         html.paper-theme .verse-item.shared-flash {
             background-color: rgba(220, 200, 102, 0.42) !important;
+            box-shadow: inset 0 0 0 1px rgba(162, 138, 56, 0.6);
         }
         @media (max-width: 768px) and (orientation: portrait) {
             html.paper-theme .parallel-divider {
@@ -3097,6 +3591,62 @@
         html.paper-theme #aboutUpdateBtn:active,
         html.paper-theme #aboutHelpBtn:active {
             background-color: #dedec8 !important;
+        }
+        html.paper-theme .verse-action-card {
+            border-color: #dcdcc8;
+        }
+        html.paper-theme .verse-action-header {
+            border-bottom-color: #e2e2ce;
+        }
+        html.paper-theme .verse-action-ref {
+            color: #24211a;
+        }
+        html.paper-theme .verse-action-close {
+            color: #666152;
+        }
+        html.paper-theme .verse-action-close:hover {
+            background: #ececd9;
+            color: #24211a;
+        }
+        html.paper-theme .verse-action-btn {
+            color: #24211a;
+        }
+        html.paper-theme .verse-action-btn:hover,
+        html.paper-theme .verse-action-btn[aria-expanded="true"] {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+        }
+        html.paper-theme .verse-action-btn:active {
+            background: #e6e6d2;
+        }
+        html.paper-theme .verse-action-icon {
+            color: #5e5745;
+        }
+        html.paper-theme .verse-color-row {
+            background: #f5f5e6;
+            border-color: #dcdcc6;
+        }
+        html.paper-theme .verse-color-swatch {
+            border-color: rgba(36, 33, 26, 0.2);
+        }
+        html.paper-theme .verse-color-swatch.active {
+            border-color: #7c552d;
+            box-shadow: 0 0 0 2px rgba(124, 85, 45, 0.28);
+        }
+        html.paper-theme .verse-color-swatch[data-color="yellow"] { background-color: #EFE39C; }
+        html.paper-theme .verse-color-swatch[data-color="green"] { background-color: #D8E8C8; }
+        html.paper-theme .verse-color-swatch[data-color="blue"] { background-color: #D6E5EB; }
+        html.paper-theme .verse-color-swatch[data-color="pink"] { background-color: #EFE0D8; }
+        html.paper-theme .verse-color-swatch[data-color="lavender"] { background-color: #E4DCE8; }
+        html.paper-theme .verse-color-clear {
+            background: #fcfcf2;
+            border-color: #b4af96;
+            color: #575244;
+        }
+        html.paper-theme .verse-color-clear:hover {
+            background: #ececd9;
+            border-color: #7c552d;
+            color: #24211a;
         }
         html.paper-theme #bookmarkModalRef,
         html.paper-theme #exportPlanModalName,
@@ -3373,6 +3923,12 @@
                         <button type="button" class="app-menu-subbtn" data-nightmode="dark" role="menuitem">Темна</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="auto" role="menuitem">Автоматично</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="system" role="menuitem">Як у пристрої</button>
+                    </div>
+                    <button type="button" id="toolbarPosBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Положення панелі керування">Панель керування</button>
+                    <div id="toolbarPosSublist" class="app-menu-sublist" role="menu">
+                        <button type="button" class="app-menu-subbtn" data-toolbarpos="top" role="menuitem">Вгорі</button>
+                        <button type="button" class="app-menu-subbtn" data-toolbarpos="bottom" role="menuitem">Внизу</button>
+                        <button type="button" class="app-menu-subbtn toolbar-pos-left-opt" data-toolbarpos="left" role="menuitem">Ліворуч</button>
                     </div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
@@ -3674,6 +4230,57 @@
         </div>
     </div>
 
+    <!-- Модальне вікно дій над віршем (довге натискання) -->
+    <div id="verseActionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="verseActionRef" style="display: none;">
+        <div class="modal-card verse-action-card">
+            <div class="verse-action-header">
+                <div id="verseActionRef" class="verse-action-ref"></div>
+                <button type="button" id="verseActionCloseBtn" class="verse-action-close" aria-label="Закрити">✕</button>
+            </div>
+            <div class="verse-action-list">
+                <button type="button" id="verseActionCopyBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="verseActionCopyLabel" class="verse-action-label">Копіювати</span>
+                </button>
+                <button type="button" id="verseActionBookmarkBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span id="verseActionBookmarkLabel" class="verse-action-label">Зробити закладку</span>
+                </button>
+                <button type="button" id="verseActionPaintBtn" class="verse-action-btn" aria-expanded="false" aria-controls="verseColorRow">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span id="verseActionPaintLabel" class="verse-action-label">Зафарбувати</span>
+                    <span id="verseColorDotPreview" class="verse-color-dot-preview" aria-hidden="true"></span>
+                </button>
+                <div id="verseColorRow" class="verse-color-row" role="group">
+                    <button type="button" class="verse-color-swatch" data-color="yellow" aria-label="Yellow"></button>
+                    <button type="button" class="verse-color-swatch" data-color="green" aria-label="Green"></button>
+                    <button type="button" class="verse-color-swatch" data-color="blue" aria-label="Blue"></button>
+                    <button type="button" class="verse-color-swatch" data-color="pink" aria-label="Pink"></button>
+                    <button type="button" class="verse-color-swatch" data-color="lavender" aria-label="Lavender"></button>
+                    <button type="button" id="verseColorClearBtn" class="verse-color-clear" aria-label="Прибрати колір" title="Прибрати колір">✕</button>
+                </div>
+                <button type="button" id="verseActionShareBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span id="verseActionShareLabel" class="verse-action-label">Надіслати</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="installBanner" style="display: none;">
         <button type="button" id="installAppBtn">Встановити додаток</button>
         <button type="button" id="dismissInstallBtn" aria-label="Закрити">✕</button>
@@ -3731,7 +4338,7 @@
           helpSections: [
             {
               title: 'Читання та навігація',
-              text: 'Натисніть на заголовок угорі, щоб вибрати книгу, розділ і вірш. Гортайте розділи кнопками ◄ / ► (на телефоні — кутові стрілки внизу), свайпами вліво чи вправо або стрілками клавіатури.\n\nТривале натискання на вірш дозволяє скопіювати його або поділитися ним. Подвійний тап по віршу додає закладку (до 10 закладок): один тап по кнопці закладки вгорі перемикає їх по колу, а подвійний тап або пункт «Закладки» в меню відкриває повний список. «Історія» зберігає вкладки «Сьогодні» (до 50 переглядів) та «Раніше» (до 100).'
+              text: 'Натисніть на заголовок угорі, щоб вибрати книгу, розділ і вірш. Гортайте розділи кнопками ◄ / ► (на телефоні — бічні стрілки по центру, а в режимі розділеного екрана — на лінії розділу), свайпами вліво чи вправо або стрілками клавіатури.\n\nТривале натискання на вірш відкриває меню дій: скопіювати, зробити закладку, зафарбувати кольором (підсвітка зберігається для всіх перекладів) або надіслати. Подвійний тап по віршу також додає закладку (до 10 закладок): один тап по кнопці закладки вгорі перемикає їх по колу, а подвійний тап або пункт «Закладки» в меню відкриває повний список. «Історія» зберігає вкладки «Сьогодні» (до 50 переглядів) та «Раніше» (до 100).'
             },
             {
               title: 'Паралельне читання (⇄)',
@@ -3747,7 +4354,7 @@
             },
             {
               title: 'Налаштування та оформлення',
-              text: 'У меню (≡) доступні спільний для читання й пошуку розмір шрифту (14–40), вибір мови інтерфейсу (UA, RU, EN, ES, PL) і п’ять режимів теми: «Світла», «Папір», «Темна», «Автоматично» (темна з 20:00 до 07:00) та «Як у пристрої».\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
+              text: 'У меню (≡) доступні спільний для читання й пошуку розмір шрифту (14–40), вибір мови інтерфейсу (UA, RU, EN, ES, PL), п’ять режимів теми («Світла», «Папір», «Темна», «Автоматично» — темна з 20:00 до 07:00, та «Як у пристрої») і положення панелі керування (вгорі, внизу або ліворуч на комп’ютері та планшеті; вгорі або внизу на телефоні).\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
             },
             {
               title: 'Особливості та обмеження',
@@ -3768,7 +4375,7 @@
           helpSections: [
             {
               title: 'Чтение и навигация',
-              text: 'Нажмите на заголовок вверху, чтобы выбрать книгу, главу и стих. Перелистывайте главы кнопками ◄ / ► (на телефоне — угловые стрелки внизу), свайпами или стрелками клавиатуры.\n\nДолгое нажатие на стих позволяет скопировать его или поделиться им. Двойной тап добавляет закладку (до 10): одно нажатие на кнопку закладки сверху переключает их по кругу, двойной тап или пункт «Закладки» в меню открывает весь список. «История» хранит вкладки «Сегодня» (до 50) и «Ранее» (до 100).'
+              text: 'Нажмите на заголовок вверху, чтобы выбрать книгу, главу и стих. Перелистывайте главы кнопками ◄ / ► (на телефоне — боковые стрелки по центру, а в режиме разделённого экрана — на линии раздела), свайпами или стрелками клавиатуры.\n\nДолгое нажатие на стих открывает меню действий: скопировать, сделать закладку, закрасить цветом (подсветка сохраняется для всех переводов) или отправить. Двойной тап также добавляет закладку (до 10): одно нажатие на кнопку закладки сверху переключает их по кругу, двойной тап или пункт «Закладки» в меню открывает весь список. «История» хранит вкладки «Сегодня» (до 50) и «Ранее» (до 100).'
             },
             {
               title: 'Параллельное чтение (⇄)',
@@ -3784,7 +4391,7 @@
             },
             {
               title: 'Настройки и оформление',
-              text: 'В меню (≡) доступны общий для чтения и поиска размер шрифта (14–40), язык интерфейса (UA, RU, EN, ES, PL) и пять тем: «Светлая», «Бумага», «Тёмная», «Автоматически» (тёмная с 20:00 до 07:00) и «Как в устройстве».\n\nПриложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
+              text: 'В меню (≡) доступны общий для чтения и поиска размер шрифта (14–40), язык интерфейса (UA, RU, EN, ES, PL), пять тем («Светлая», «Бумага», «Тёмная», «Автоматически» — тёмная с 20:00 до 07:00, и «Как в устройстве») и положение панели управления (вверху, внизу или слева на компьютере и планшете; вверху или внизу на телефоне).\n\nПриложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
             },
             {
               title: 'Особенности и ограничения',
@@ -3805,7 +4412,7 @@
           helpSections: [
             {
               title: 'Reading & Navigation',
-              text: 'Tap the top header to choose a book, chapter, and verse. Turn chapters using ◄ / ► (corner chevrons on mobile), left/right swipes, or arrow keys.\n\nPress and hold a verse to copy or share it. Double-tap a verse to bookmark it (up to 10): a single tap on the top bookmark button cycles through them in a loop, while a double-tap or "Bookmarks" in the menu opens the full list. "History" stores "Today" (up to 50) and "Earlier" (up to 100).'
+              text: 'Tap the top header to choose a book, chapter, and verse. Turn chapters using ◄ / ► (centered side chevrons on mobile, or on the divider line in split-screen mode), left/right swipes, or arrow keys.\n\nPress and hold a verse to open the action menu: copy, add a bookmark, highlight with a color (saved across all translations), or share. Double-tap also bookmarks a verse (up to 10): a single tap on the top bookmark button cycles through them in a loop, while a double-tap or "Bookmarks" in the menu opens the full list. "History" stores "Today" (up to 50) and "Earlier" (up to 100).'
             },
             {
               title: 'Parallel Reading (⇄)',
@@ -3821,7 +4428,7 @@
             },
             {
               title: 'Settings & Appearance',
-              text: 'In Menu (≡), adjust the shared font size (14–40), switch UI language (UA, RU, EN, ES, PL), and pick a theme: "Light", "Paper", "Dark", "Automatic" (dark from 20:00 to 07:00), or "Device setting".\n\nYou can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
+              text: 'In Menu (≡), adjust the shared font size (14–40), switch UI language (UA, RU, EN, ES, PL), pick a theme ("Light", "Paper", "Dark", "Automatic" — dark from 20:00 to 07:00, or "Device setting"), and choose the toolbar position (top, bottom, or left on desktop and tablet; top or bottom on mobile).\n\nYou can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
             },
             {
               title: 'Notes & Limitations',
@@ -3842,7 +4449,7 @@
           helpSections: [
             {
               title: 'Lectura y navegación',
-              text: 'Toca el encabezado superior para elegir libro, capítulo y versículo. Cambia de capítulo con ◄ / ► (flechas en las esquinas en móvil), deslizando el dedo o con las flechas del teclado.\n\nMantén pulsado un versículo para copiarlo o compartirlo. Toca dos veces un versículo para guardarlo como marcador (hasta 10): un toque en el botón superior alterna entre ellos en círculo, y un doble toque o «Marcadores» en el menú abre la lista completa. «Historial» guarda «Hoy» (hasta 50) y «Antes» (hasta 100).'
+              text: 'Toca el encabezado superior para elegir libro, capítulo y versículo. Cambia de capítulo con ◄ / ► (flechas laterales centradas en móvil, o sobre la línea divisoria en pantalla dividida), deslizando el dedo o con las flechas del teclado.\n\nMantén pulsado un versículo para abrir el menú de acciones: copiar, añadir marcador, resaltar con un color (se guarda en todas las traducciones) o compartir. Tocar dos veces también añade un marcador (hasta 10): un toque en el botón superior alterna entre ellos en círculo, y un doble toque o «Marcadores» en el menú abre la lista completa. «Historial» guarda «Hoy» (hasta 50) y «Antes» (hasta 100).'
             },
             {
               title: 'Lectura paralela (⇄)',
@@ -3858,7 +4465,7 @@
             },
             {
               title: 'Ajustes y apariencia',
-              text: 'En Menú (≡) cambia el tamaño de fuente compartido (14–40), el idioma de interfaz (UA, RU, EN, ES, PL) y el tema: «Claro», «Papel», «Oscuro», «Automático» (oscuro de 20:00 a 07:00) o «Como el dispositivo».\n\nPuedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
+              text: 'En Menú (≡) cambia el tamaño de fuente compartido (14–40), el idioma de interfaz (UA, RU, EN, ES, PL), el tema («Claro», «Papel», «Oscuro», «Automático» — oscuro de 20:00 a 07:00, o «Como el dispositivo») y la posición de la barra de control (arriba, abajo o izquierda en ordenador y tableta; arriba o abajo en móvil).\n\nPuedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
             },
             {
               title: 'Características y limitaciones',
@@ -3879,7 +4486,7 @@
           helpSections: [
             {
               title: 'Czytanie i nawigacja',
-              text: 'Dotknij górnego nagłówka, aby wybrać księgę, rozdział i werset. Przełączaj rozdziały przyciskami ◄ / ► (na telefonie strzałkami w rogach), gestem przesunięcia lub strzałkami klawiatury.\n\nPrzytrzymanie wersetu pozwala go skopiować lub udostępnić. Podwójne dotknięcie dodaje zakładkę (do 10): pojedyncze dotknięcie przycisku zakładki przełącza je w pętli, a podwójne lub «Zakładki» w menu otwiera pełną listę. «Historia» przechowuje «Dzisiaj» (do 50) oraz «Wcześniej» (do 100).'
+              text: 'Dotknij górnego nagłówka, aby wybrać księgę, rozdział i werset. Przełączaj rozdziały przyciskami ◄ / ► (na telefonie bocznymi strzałkami pośrodku, a w trybie podzielonego ekranu na linii podziału), gestem przesunięcia lub strzałkami klawiatury.\n\nPrzytrzymanie wersetu otwiera menu działań: kopiuj, dodaj zakładkę, zakreśl kolorem (zapisywane dla wszystkich przekładów) lub wyślij. Podwójne dotknięcie również dodaje zakładkę (do 10): pojedyncze dotknięcie przycisku zakładki przełącza je w pętli, a podwójne lub «Zakładki» w menu otwiera pełną listę. «Historia» przechowuje «Dzisiaj» (do 50) oraz «Wcześniej» (do 100).'
             },
             {
               title: 'Czytanie równoległe (⇄)',
@@ -3895,7 +4502,7 @@
             },
             {
               title: 'Ustawienia i wygląd',
-              text: 'W Menu (≡) dostępne są wspólny rozmiar czcionki (14–40), język interfejsu (UA, RU, EN, ES, PL) oraz pięć motywów: «Jasny», «Papier», «Ciemny», «Automatycznie» (ciemny od 20:00 do 07:00) i «Jak w urządzeniu».\n\nAplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
+              text: 'W Menu (≡) dostępne są wspólny rozmiar czcionki (14–40), język interfejsu (UA, RU, EN, ES, PL), pięć motywów («Jasny», «Papier», «Ciemny», «Automatycznie» — ciemny od 20:00 do 07:00, i «Jak w urządzeniu») oraz położenie paska sterowania (na górze, na dole lub po lewej na komputerze i tablecie; na górze lub na dole na telefonie).\n\nAplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
             },
             {
               title: 'Cechy i ograniczenia',
