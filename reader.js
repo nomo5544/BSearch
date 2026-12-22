@@ -1501,13 +1501,20 @@ async function shareVerse(text, ref) {
     const uiCfg = LANG_CONFIG[window.currentUILang];
     const shareText = `«${text}» (${ref})\n\n`;
     if (navigator.share) {
-        try { await navigator.share({ title: uiCfg.shareTitle, text: shareText }); }
-        catch (err) {}
+        try {
+            await navigator.share({ title: uiCfg.shareTitle, text: shareText });
+            return 'shared';
+        } catch (err) {
+            return err && err.name === 'AbortError' ? 'cancelled' : 'error';
+        }
     } else {
         try {
             await navigator.clipboard.writeText(shareText);
             showCopiedNotice(uiCfg.copied);
-        } catch (err) {}
+            return 'copied';
+        } catch (err) {
+            return 'error';
+        }
     }
 }
 
@@ -1517,6 +1524,24 @@ if (readerLayoutEl) {
     let activePressEl = null;
     let pressStartX = 0;
     let pressStartY = 0;
+    const sharedFlashTimers = new WeakMap();
+
+    const clearSharedFlashTimer = (el) => {
+        const timerId = sharedFlashTimers.get(el);
+        if (timerId) {
+            clearTimeout(timerId);
+            sharedFlashTimers.delete(el);
+        }
+    };
+
+    const scheduleSharedFlashFade = (el, delayMs) => {
+        clearSharedFlashTimer(el);
+        const timerId = setTimeout(() => {
+            sharedFlashTimers.delete(el);
+            el.classList.remove('shared-flash');
+        }, delayMs);
+        sharedFlashTimers.set(el, timerId);
+    };
 
     const cancelVersePress = () => {
         if (pressTimer) {
@@ -1548,7 +1573,7 @@ if (readerLayoutEl) {
                 item.classList.add('pressing');
             }
         }, 110);
-        pressTimer = setTimeout(() => {
+        pressTimer = setTimeout(async () => {
             pressTimer = null;
             if (pressVisualTimer) {
                 clearTimeout(pressVisualTimer);
@@ -1561,13 +1586,16 @@ if (readerLayoutEl) {
             const itemChap = item.dataset.chap || chapterNum;
             const data = bibleDataCache[itemLang];
             if (navigator.vibrate) navigator.vibrate(40);
+            clearSharedFlashTimer(item);
             item.classList.remove('pressing');
             item.classList.add('shared-flash');
             activePressEl = null;
             if (key && data && data[key]) {
-                shareVerse(data[key], `${itemBook} ${itemChap}:${vNum}`);
+                const outcome = await shareVerse(data[key], `${itemBook} ${itemChap}:${vNum}`);
+                scheduleSharedFlashFade(item, outcome === 'copied' ? 500 : 280);
+            } else {
+                scheduleSharedFlashFade(item, 400);
             }
-            setTimeout(() => item.classList.remove('shared-flash'), 1000);
         }, 800);
     };
 
