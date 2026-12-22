@@ -39,7 +39,7 @@
             --btn-active-bg: #c8c8c8;
             --btn-active-border: #9a9a9a;
             --line-height: 1.3;
-            --verse-spacing: 2px;
+            --verse-spacing: 0.25em;
         }
 
 
@@ -54,7 +54,7 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            font-family: 'Georgia', 'Times New Roman', serif;
+            font-family: 'Georgia', 'Noto Serif', 'Times New Roman', serif;
             color: var(--text-color);
             line-height: var(--line-height);
             background-color: var(--bg-color);
@@ -534,10 +534,12 @@
         /* Стилі віршів (звичайний режим) */
         .verse-item {
             margin-bottom: var(--verse-spacing);
+            padding: 4px 8px 6px;
+            font-family: 'Georgia', 'Noto Serif', 'Times New Roman', serif;
             font-size: var(--verse-font-size, 22px);
-            text-align: justify;
+            text-align: left;
             line-height: var(--line-height);
-            border-radius: 4px;
+            border-radius: 6px;
             display: block;
             transition: background-color 0.6s ease;
             -webkit-touch-callout: none;
@@ -570,8 +572,8 @@
         }
 
         .highlight {
-            background-color: #FFFACD;
-            border-radius: 4px;
+            background-color: #F4F1DE;
+            border-radius: 6px;
         }
 
         .today-reading-popup {
@@ -626,7 +628,7 @@
 
         .parallel-row .verse-item {
             margin-bottom: 0;
-            padding: 2px 4px;
+            padding: 4px 6px 6px;
         }
 
         .parallel-async-grid {
@@ -982,7 +984,7 @@
             font-family: Arial, sans-serif;
             color: #1a1a1a;
         }
-        #aboutUpdateBtn, #closeInstallModalBtn, #bookmarkYesBtn, #bookmarkNoBtn {
+        #aboutUpdateBtn, #aboutHelpBtn, #closeInstallModalBtn, #bookmarkYesBtn, #bookmarkNoBtn {
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
         #closeInstallModalBtn:hover, #bookmarkNoBtn:hover {
@@ -992,11 +994,11 @@
         #closeInstallModalBtn:active, #bookmarkNoBtn:active {
             background-color: #dcdcdc !important;
         }
-        #aboutUpdateBtn:hover {
+        #aboutUpdateBtn:hover, #aboutHelpBtn:hover {
             background-color: #f0f0f0 !important;
             border-color: #b8b8b8 !important;
         }
-        #aboutUpdateBtn:active {
+        #aboutUpdateBtn:active, #aboutHelpBtn:active {
             background-color: #e4e4e4 !important;
         }
         #bookmarkYesBtn:hover {
@@ -1032,7 +1034,8 @@
             font-weight: 600;
             text-align: center;
         }
-        #closeAboutModalBtn {
+        #closeAboutModalBtn,
+        #closeHelpModalBtn {
             width: 28px;
             height: 28px;
             border: none;
@@ -1048,7 +1051,8 @@
             flex-shrink: 0;
             transition: color 0.15s ease;
         }
-        #closeAboutModalBtn:hover {
+        #closeAboutModalBtn:hover,
+        #closeHelpModalBtn:hover {
             color: #1a1a1a;
         }
         .about-modal-body {
@@ -1096,17 +1100,25 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 6px 16px 14px;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            padding: 8px 16px 14px;
             background: transparent;
             flex-shrink: 0;
+        }
+        .about-footer-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
         }
         .about-version-text {
             font-size: 13px;
             color: #555;
             white-space: nowrap;
         }
-        #aboutUpdateBtn {
+        #aboutUpdateBtn,
+        #aboutHelpBtn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1121,9 +1133,9 @@
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            margin-left: auto;
         }
-        #aboutUpdateBtn svg {
+        #aboutUpdateBtn svg,
+        #aboutHelpBtn svg {
             display: block;
             width: 16px;
             height: 16px;
@@ -1132,6 +1144,15 @@
         #aboutUpdateBtn:disabled {
             opacity: 0.55;
             cursor: default;
+        }
+        .help-modal-card {
+            max-width: 560px;
+        }
+        .help-modal-body {
+            padding: 4px 16px 16px;
+        }
+        .help-section-block + .help-section-block {
+            margin-top: 10px;
         }
 
         /* Вікна плану читання */
@@ -2038,11 +2059,11 @@
 
         @media (max-width: 768px) {
             body {
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                font-family: 'Georgia', 'Noto Serif', 'Times New Roman', serif;
             }
             .verse-item {
                 font-size: var(--verse-font-size, 19px);
-                line-height: 1.25;
+                line-height: 1.3;
                 margin-bottom: var(--verse-spacing);
             }
             .ref-header { font-size: 14px; padding: 0 6px; }
@@ -2496,11 +2517,13 @@
             border-color: var(--accent-color);
         }
         html.dark-theme #closeAboutModalBtn,
+        html.dark-theme #closeHelpModalBtn,
         html.dark-theme .plan-modal-close,
         html.dark-theme .export-plan-close {
             color: #9aa3b2;
         }
         html.dark-theme #closeAboutModalBtn:hover,
+        html.dark-theme #closeHelpModalBtn:hover,
         html.dark-theme .plan-modal-close:hover,
         html.dark-theme .export-plan-close:hover {
             color: #e4e6eb;
@@ -2521,15 +2544,18 @@
         html.dark-theme .about-version-text {
             color: #9aa3b2;
         }
-        html.dark-theme #aboutUpdateBtn {
+        html.dark-theme #aboutUpdateBtn,
+        html.dark-theme #aboutHelpBtn {
             border-color: #3e4550;
             color: #e4e6eb;
         }
-        html.dark-theme #aboutUpdateBtn:hover {
+        html.dark-theme #aboutUpdateBtn:hover,
+        html.dark-theme #aboutHelpBtn:hover {
             background-color: #2a2f38 !important;
             border-color: #4f5765 !important;
         }
-        html.dark-theme #aboutUpdateBtn:active {
+        html.dark-theme #aboutUpdateBtn:active,
+        html.dark-theme #aboutHelpBtn:active {
             background-color: #333944 !important;
         }
         html.dark-theme #bookmarkModalRef,
@@ -2765,6 +2791,546 @@
             color: #9aa3b2;
             border-left-color: #2e333b;
         }
+
+        /* Тема «Папір» */
+        html.paper-theme {
+            --bg-color: #fffff0;
+            --header-bg: #f5f5e6;
+            --border-color: #dcdcc8;
+            --accent-color: #7c552d;
+            --text-color: #24211a;
+            --btn-bg: #efefdf;
+            --btn-active-bg: #dadac4;
+            --btn-active-border: #a8a88d;
+        }
+        html.paper-theme .header {
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.06);
+        }
+        html.paper-theme .btn-ui,
+        html.paper-theme .lang-button {
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .btn-ui:hover,
+        html.paper-theme .lang-button:hover {
+            background-color: #e6e6d3;
+            border-color: #c2c2aa;
+        }
+        html.paper-theme .btn-ui:active,
+        html.paper-theme .lang-button:active,
+        html.paper-theme .btn-ui[aria-expanded="true"],
+        html.paper-theme .lang-button[aria-expanded="true"] {
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+        }
+        html.paper-theme #prevBtn:disabled,
+        html.paper-theme #nextBtn:disabled {
+            color: rgba(36, 33, 26, 0.28);
+        }
+        html.paper-theme #bookmarkBtn.active,
+        html.paper-theme #parallelBtn.active {
+            background: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+            color: var(--text-color);
+        }
+        html.paper-theme #bookmarkBtn.active:hover,
+        html.paper-theme #parallelBtn.active:hover {
+            background: #ceceb6;
+            border-color: #9a9a7f;
+        }
+        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            html.paper-theme #prevBtn,
+            html.paper-theme #nextBtn {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                color: #24211a;
+            }
+            html.paper-theme #prevBtn:hover,
+            html.paper-theme #nextBtn:hover,
+            html.paper-theme #prevBtn:active,
+            html.paper-theme #nextBtn:active {
+                background-color: transparent;
+                border-color: transparent;
+            }
+            html.paper-theme #prevBtn:disabled,
+            html.paper-theme #nextBtn:disabled {
+                color: rgba(36, 33, 26, 0.28);
+            }
+        }
+        html.paper-theme .app-menu,
+        html.paper-theme .lang-menu {
+            background: #fcfcf2;
+            border-color: #d6d6c0;
+            box-shadow: 0 4px 16px rgba(50, 46, 30, 0.14);
+        }
+        html.paper-theme .app-menu-btn,
+        html.paper-theme .app-menu-item-range,
+        html.paper-theme .app-menu-item-check,
+        html.paper-theme .app-menu-subbtn {
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .app-menu-btn:hover,
+        html.paper-theme .app-menu-item-check:hover,
+        html.paper-theme .app-menu-subbtn:hover {
+            background-color: #ececd9;
+            border-color: #c2c2aa;
+        }
+        html.paper-theme .app-menu-btn:active,
+        html.paper-theme .app-menu-btn[aria-expanded="true"],
+        html.paper-theme .app-menu-subbtn:active {
+            background-color: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+        }
+        html.paper-theme .app-menu-item-check input[type="checkbox"] {
+            background: #fffff5;
+            border-color: #a8a88d;
+        }
+        html.paper-theme .app-menu-item-check input[type="checkbox"]:checked::after {
+            border-color: #24211a;
+        }
+        html.paper-theme .app-menu-range-row input[type="range"]::-webkit-slider-runnable-track {
+            background: linear-gradient(to right, #9e815c 0%, #9e815c var(--range-pct), #e6e6d3 var(--range-pct), #e6e6d3 100%);
+            border-color: #a8a88d;
+        }
+        html.paper-theme .app-menu-range-row input[type="range"]::-webkit-slider-thumb {
+            background: #8a6439;
+            border-color: #684623;
+        }
+        html.paper-theme .app-menu-range-row input[type="range"]::-moz-range-track {
+            background: linear-gradient(to right, #9e815c 0%, #9e815c var(--range-pct), #e6e6d3 var(--range-pct), #e6e6d3 100%);
+            border-color: #a8a88d;
+        }
+        html.paper-theme .app-menu-range-row input[type="range"]::-moz-range-thumb {
+            background: #8a6439;
+            border-color: #684623;
+        }
+        html.paper-theme .app-menu-btn:disabled {
+            color: rgba(36, 33, 26, 0.34);
+        }
+        html.paper-theme .app-menu-range-val {
+            color: #666152;
+        }
+        html.paper-theme .app-menu-sublist {
+            background: #f2f2e2;
+            border-color: #dcdcc8;
+        }
+        html.paper-theme .app-menu-subbtn.active {
+            background: var(--btn-active-bg);
+            border-color: var(--btn-active-border);
+            color: var(--text-color);
+        }
+        html.paper-theme .lang-option {
+            color: #24211a;
+        }
+        html.paper-theme .lang-option:hover {
+            background: #efefde;
+        }
+        html.paper-theme .verse-num {
+            color: #6e6754;
+            opacity: 0.72;
+        }
+        html.paper-theme .highlight {
+            background-color: #f2ebbf;
+        }
+        html.paper-theme .verse-item.plan-today-verse {
+            background-color: rgba(124, 85, 45, 0.08);
+        }
+        html.paper-theme .verse-item.pressing {
+            background-color: rgba(218, 178, 48, 0.24) !important;
+        }
+        html.paper-theme .verse-item.shared-flash {
+            background-color: rgba(218, 178, 48, 0.44) !important;
+        }
+        @media (max-width: 768px) and (orientation: portrait) {
+            html.paper-theme .parallel-divider {
+                background-color: #dcdcc8;
+            }
+            html.paper-theme body.independent-parallel .parallel-divider.active-pane {
+                background-color: var(--accent-color);
+            }
+        }
+        html.paper-theme .today-reading-popup {
+            background: rgba(252, 252, 242, 0.97);
+            border-color: #d6d0b4;
+            color: #24211a;
+            box-shadow: 0 4px 14px rgba(50, 46, 30, 0.13);
+        }
+        html.paper-theme .today-reading-popup:hover {
+            background: #f5f5e6;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .today-reading-meta {
+            color: #7c552d;
+        }
+        html.paper-theme .today-reading-text {
+            color: #24211a;
+        }
+        html.paper-theme .nav-modal-backdrop,
+        html.paper-theme .modal-overlay {
+            background: rgba(36, 33, 26, 0.4);
+        }
+        html.paper-theme .nav-modal,
+        html.paper-theme .modal-card {
+            background: #fcfcf2;
+            color: #24211a;
+            border: 1px solid #dcdcc8;
+            box-shadow: 0 12px 32px rgba(50, 46, 30, 0.2);
+        }
+        html.paper-theme .nav-modal-header,
+        html.paper-theme #openPlanModal .nav-modal-header,
+        html.paper-theme #createPlanModal .nav-modal-header {
+            background: transparent;
+            border-bottom: none;
+        }
+        html.paper-theme .nav-modal-icon-btn {
+            border: none;
+            background: transparent;
+            color: #666152;
+        }
+        html.paper-theme .nav-modal-icon-btn:hover {
+            background-color: transparent;
+            color: #24211a;
+        }
+        html.paper-theme .nav-section-label {
+            color: #666152;
+        }
+        html.paper-theme .recent-history-item,
+        html.paper-theme .recent-history-del-btn {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .recent-history-del-btn {
+            color: #666152;
+        }
+        html.paper-theme .recent-history-item:hover {
+            background: #e8e8d4;
+            border-color: #bfbfa5;
+        }
+        html.paper-theme .recent-history-del-btn:hover {
+            background: #f7e6e0;
+            border-color: #cfa092;
+            color: #8c3024;
+        }
+        html.paper-theme .recent-history-item:active {
+            background: #dedec8;
+        }
+        html.paper-theme .recent-history-lang {
+            color: #575244;
+            background: #fcfcf2;
+            border-color: #d2d2bc;
+        }
+        html.paper-theme .history-tabs {
+            border-bottom-color: #dcdcc8;
+        }
+        html.paper-theme .history-tab-btn {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+            color: #575244;
+        }
+        html.paper-theme .history-tab-btn:hover {
+            background: #e8e8d4;
+            border-color: #bfbfa5;
+        }
+        html.paper-theme .history-tab-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme .recent-history-empty {
+            color: #666152;
+        }
+        html.paper-theme .nav-grid-btn {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .nav-grid-btn:hover {
+            background: #e8e8d4;
+            border-color: #bfbfa5;
+        }
+        html.paper-theme .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #fffff8;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme #closeAboutModalBtn,
+        html.paper-theme #closeHelpModalBtn,
+        html.paper-theme .plan-modal-close,
+        html.paper-theme .export-plan-close {
+            color: #666152;
+        }
+        html.paper-theme #closeAboutModalBtn:hover,
+        html.paper-theme #closeHelpModalBtn:hover,
+        html.paper-theme .plan-modal-close:hover,
+        html.paper-theme .export-plan-close:hover {
+            color: #24211a;
+        }
+        html.paper-theme .about-desc-block,
+        html.paper-theme .about-plan-block {
+            background: #f5f5e6;
+            border-color: #dcdcc6;
+        }
+        html.paper-theme .about-desc-text,
+        html.paper-theme .about-plan-text {
+            color: #24211a;
+        }
+        html.paper-theme .about-plan-title {
+            color: #7c552d;
+        }
+        html.paper-theme .about-author-text,
+        html.paper-theme .about-version-text {
+            color: #666152;
+        }
+        html.paper-theme #aboutUpdateBtn,
+        html.paper-theme #aboutHelpBtn {
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme #aboutUpdateBtn:hover,
+        html.paper-theme #aboutHelpBtn:hover {
+            background-color: #ececd9 !important;
+            border-color: #bfbfa5 !important;
+        }
+        html.paper-theme #aboutUpdateBtn:active,
+        html.paper-theme #aboutHelpBtn:active {
+            background-color: #dedec8 !important;
+        }
+        html.paper-theme #bookmarkModalRef,
+        html.paper-theme #exportPlanModalName,
+        html.paper-theme #deletePlanModalName,
+        html.paper-theme #finishPlanModalName,
+        html.paper-theme #startPlanModalName,
+        html.paper-theme #startPlanModalWarning {
+            color: #575244 !important;
+        }
+        html.paper-theme #closeInstallModalBtn,
+        html.paper-theme #bookmarkNoBtn {
+            border-color: #d2d2bc !important;
+            color: #24211a !important;
+        }
+        html.paper-theme #closeInstallModalBtn:hover,
+        html.paper-theme #bookmarkNoBtn:hover {
+            background-color: #e6e6d3 !important;
+            border-color: #bfbfa5 !important;
+        }
+        html.paper-theme #bookmarkYesBtn:hover {
+            background-color: #684623 !important;
+            border-color: #684623 !important;
+        }
+        html.paper-theme .plan-preview-box {
+            background: #f5f5e6;
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .plan-section-heading {
+            color: #7c552d;
+        }
+        html.paper-theme .plan-section-empty {
+            color: #666152;
+        }
+        html.paper-theme .plan-card {
+            background: #f2f2e2;
+            border-color: #d8d8c2;
+        }
+        html.paper-theme .plan-card:hover {
+            background: #ececd9;
+            border-color: #bebea1;
+        }
+        html.paper-theme .plan-card.selected {
+            background: #efefde;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .plan-short-badge {
+            background: #e6e6d3;
+            color: #24211a;
+        }
+        html.paper-theme .plan-card.selected .plan-short-badge {
+            background: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme .plan-active-tag {
+            background: #e5edd3;
+            color: #3b5323;
+        }
+        html.paper-theme .plan-card-title {
+            color: #24211a;
+        }
+        html.paper-theme .plan-card-sub {
+            color: #666152;
+        }
+        html.paper-theme .plan-companion-toggle {
+            background: #eef3e2;
+            border-color: #b4c295;
+            color: #3b5323;
+        }
+        html.paper-theme .plan-progress-summary {
+            border-bottom-color: #dcdcc8;
+        }
+        html.paper-theme .plan-progress-plan-name {
+            color: #24211a;
+        }
+        html.paper-theme .plan-progress-stats {
+            color: #7c552d;
+        }
+        html.paper-theme .plan-progress-bar-track {
+            background: #e6e6d3;
+        }
+        html.paper-theme .plan-progress-row {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .plan-progress-row:hover {
+            background: #e8e8d4;
+            border-color: #bebea1;
+        }
+        html.paper-theme .plan-progress-row.is-completed {
+            background: #eef3e2;
+            border-color: #b4c295;
+        }
+        html.paper-theme .plan-progress-row.is-missed {
+            background: #f7f0df;
+            border-color: #d1b98f;
+        }
+        html.paper-theme .plan-progress-row.is-today {
+            background: #fafae8;
+            border-color: #5c5440;
+            box-shadow: inset 0 0 0 0.5px #5c5440;
+        }
+        html.paper-theme .plan-progress-row.is-today.is-completed {
+            background: #eef3e2;
+            border-color: #5c5440;
+            box-shadow: inset 0 0 0 0.5px #5c5440;
+        }
+        html.paper-theme .plan-progress-date {
+            color: #24211a;
+        }
+        html.paper-theme .plan-progress-meta {
+            color: #666152;
+        }
+        html.paper-theme .plan-progress-row.is-today .plan-progress-date {
+            color: #1c1912;
+        }
+        html.paper-theme .plan-progress-row.is-completed .plan-progress-date,
+        html.paper-theme .plan-progress-row.is-completed .plan-progress-meta {
+            color: #3b5323;
+        }
+        html.paper-theme .plan-progress-passage {
+            color: #24211a;
+        }
+        html.paper-theme .plan-progress-row.is-completed .plan-progress-passage {
+            color: #3c4f2b;
+        }
+        html.paper-theme .plan-export-btn,
+        html.paper-theme .plan-delete-btn {
+            background: #efefdf;
+            border-color: #d2d2bc;
+            color: #575244;
+        }
+        html.paper-theme .plan-export-btn:hover {
+            background: #ececd9;
+            border-color: #9e835c;
+            color: #6b4520;
+        }
+        html.paper-theme .plan-delete-btn:hover {
+            background: #f7e6e0;
+            border-color: #cfa092;
+            color: #8c3024;
+        }
+        html.paper-theme .plan-import-box {
+            border-color: #d2d2bc;
+        }
+        html.paper-theme .plan-import-label {
+            color: #24211a;
+        }
+        html.paper-theme .plan-import-btn {
+            background: #f2f2e2;
+            border-color: #d2d2bc;
+            color: #7c552d;
+        }
+        html.paper-theme .plan-import-btn:hover {
+            background: #e8e8d4;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .plan-divider {
+            color: #666152;
+        }
+        html.paper-theme .plan-divider::before,
+        html.paper-theme .plan-divider::after {
+            background: #dcdcc8;
+        }
+        html.paper-theme .plan-form-label,
+        html.paper-theme .plan-days-inline-label {
+            color: #575244;
+        }
+        html.paper-theme .plan-input {
+            background: #fffff5;
+            border-color: #d2d2bc;
+            color: #24211a;
+            color-scheme: light;
+        }
+        html.paper-theme .plan-input::placeholder {
+            color: #888270;
+        }
+        html.paper-theme .plan-opt-btn,
+        html.paper-theme .plan-preset-btn,
+        html.paper-theme .plan-book-chip,
+        html.paper-theme .plan-parallel-toggle,
+        html.paper-theme .plan-btn-secondary,
+        html.paper-theme .export-choice-btn {
+            background: #f2f2e2;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .plan-opt-btn:hover,
+        html.paper-theme .plan-preset-btn:hover,
+        html.paper-theme .plan-book-chip:hover,
+        html.paper-theme .plan-btn-secondary:hover {
+            background: #e8e8d4;
+            border-color: #bebea1;
+        }
+        html.paper-theme .export-choice-btn:hover {
+            background: #ececd9;
+            border-color: var(--accent-color);
+            color: #7c552d;
+        }
+        html.paper-theme .plan-opt-btn.active,
+        html.paper-theme .plan-preset-btn.active,
+        html.paper-theme .plan-book-chip.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme .plan-btn-primary:hover {
+            background: #684623;
+            border-color: #684623;
+        }
+        html.paper-theme .plan-btn-secondary:disabled {
+            color: rgba(36, 33, 26, 0.34);
+        }
+        html.paper-theme .plan-form-error {
+            color: #8c3024;
+        }
+        html.paper-theme #installBanner {
+            background: rgba(252, 252, 242, 0.96);
+            border-color: #d6d6c0;
+            box-shadow: 0 3px 14px rgba(50, 46, 30, 0.13);
+        }
+        html.paper-theme #installAppBtn {
+            color: #24211a;
+        }
+        html.paper-theme #installAppBtn:hover,
+        html.paper-theme #dismissInstallBtn:hover {
+            background: #ececd9;
+            color: #24211a;
+        }
+        html.paper-theme #dismissInstallBtn {
+            color: #666152;
+            border-left-color: #dcdcc8;
+        }
     </style>
 </head>
 <body>
@@ -2803,6 +3369,7 @@
                     <button type="button" id="nightModeBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вибрати тему">Тема</button>
                     <div id="nightModeSublist" class="app-menu-sublist" role="menu">
                         <button type="button" class="app-menu-subbtn" data-nightmode="light" role="menuitem">Світла</button>
+                        <button type="button" class="app-menu-subbtn" data-nightmode="paper" role="menuitem">Папір</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="dark" role="menuitem">Темна</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="auto" role="menuitem">Автоматично</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="system" role="menuitem">Як у пристрої</button>
@@ -2906,24 +3473,41 @@
                 <div class="about-desc-block">
                     <div id="aboutModalDesc" class="about-desc-text"></div>
                 </div>
-                <div class="about-plan-block">
-                    <div id="aboutPlanTitle" class="about-plan-title">Плани читання</div>
-                    <div id="aboutPlanDesc" class="about-plan-text"></div>
-                </div>
                 <div id="aboutModalAuthor" class="about-author-text"></div>
             </div>
             <div class="about-modal-footer">
                 <div id="aboutModalVersion" class="about-version-text">Версія: <span id="aboutVersionVal">...</span></div>
-                <button type="button" id="aboutUpdateBtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/>
-                        <polyline points="3 3 3 8 8 8"/>
-                        <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/>
-                        <polyline points="16 16 21 16 21 21"/>
-                    </svg>
-                    <span id="aboutUpdateLabel">Оновити</span>
-                </button>
+                <div class="about-footer-actions">
+                    <button type="button" id="aboutHelpBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M9.4 9.3a2.6 2.6 0 0 1 5.1.8c0 1.7-2.5 2.1-2.5 3.6"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span id="aboutHelpLabel">Довідка</span>
+                    </button>
+                    <button type="button" id="aboutUpdateBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/>
+                            <polyline points="3 3 3 8 8 8"/>
+                            <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/>
+                            <polyline points="16 16 21 16 21 21"/>
+                        </svg>
+                        <span id="aboutUpdateLabel">Оновити</span>
+                    </button>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="modal-card about-modal-card help-modal-card">
+            <div class="about-modal-header">
+                <div class="about-header-spacer" aria-hidden="true"></div>
+                <div id="helpModalTitle" class="about-modal-title">Довідка</div>
+                <button type="button" id="closeHelpModalBtn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="helpModalBody" class="about-modal-body help-modal-body"></div>
         </div>
     </div>
 
@@ -3136,58 +3720,188 @@
       const ABOUT_I18N = {
         ukr: {
           title: 'Про програму',
-          desc: '«Bible Read and Search» (BibleRS) — додаток для швидкого пошуку, читання та дослідження Святого Письма п’ятьма мовами (UA, RU, EN, ES, PL) з офлайн-доступом, збереженням стану та можливістю встановлення на пристрій.\n\nПошук (🔍): шукайте точні (📚) та часткові збіги слів і фраз, відкривайте біблійні посилання напряму, обмежуйте діапазон пошуку книгами чи завітами («Старий Завіт» / «Новий Завіт»), повертайтеся до читання (📖), очищайте результати натисканням на лічильник (або клавішею Esc) і копіюйте знайдені посилання (📝).\n\nЧитання, закладки та історія: натисніть на заголовок у верхній панелі, щоб вибрати книгу, розділ і вірш; гортайте розділи кнопками навігації (◄ / ►, на телефоні — кутові стрілки внизу), свайпами чи стрілками клавіатури. Тривале натискання на вірш дозволяє поділитися ним або скопіювати його. Подвійний тап по віршу додає закладку (зберігається до 10 закладок): коротке натискання кнопки закладки на верхній панелі по черзі перемикає закладки по колу, а подвійний тап по ній або кнопка «Закладки» в меню відкриває повний список для переходу чи видалення. Кнопка «Історія» в меню відкриває вікно з вкладками «Сьогодні» (до 50 переглядів) та «Раніше» (до 100 переглядів) і дозволяє повернутися до будь-якого з них.\n\nПаралельне читання (⇄): у горизонтальному вигляді переклади відображаються поруч, у вертикальному мобільному — один над одним із розділювальною лінією. Коли опція «Синхронізувати тексти» в меню увімкнена, обидва тексти прокручуються та гортаються разом; коли вимкнена — кожне вікно працює незалежно: активне вікно позначається кольоровою лінією зверху, заголовок і кнопки переходу керують саме ним, а пошук, історія та закладки відкривають уривок у вибране активне вікно.\n\nНалаштування, тема та оновлення: у меню (≡) змінюйте розмір шрифту (спільний для читання й пошуку), мову інтерфейсу та «Тема» («Світла», «Темна», «Автоматично» або «Як у пристрої»). Для примусового оновлення кешованих файлів і даних скористайтеся кнопкою «Оновити» внизу цього вікна.',
-          planTitle: 'Плани читання',
-          planDesc: 'Створення плану: відкрийте меню (≡) → «План читання» → «Створити план». Завантажте готовий план із файлу (.json) або створіть вручну: вкажіть коротку й повну назву, оберіть «Річний план» (365 днів) чи введіть потрібну кількість днів, виберіть «Дата початку» або «Без дати», позначте книги для читання та за потреби увімкніть «Паралельне читання» для вибору другого ряду книг.\n\nКористування планом: у «План читання» → «Відкрити план» виберіть план із розділів «Загальні», «Мої плани» або «Завантажені» та натисніть «Почати план» (або «Завершити план»). Власні й завантажені плани можна видаляти, а будь-який план — вивантажити у форматі програми (.json) або як PDF-розклад за місяцями (.pdf). Після запуску в меню активується кнопка «Читати сьогодні», а у верхній частині екрана з’являється вікно з уривком і підсвіткою віршів; натисніть на нього після прочитання, щоб відмітити день як прочитаний і приховати підсвітку. Позначка «Супровід» на картці активного плану автоматично відкриває уривок на сьогодні при першому запуску програми в цей день.\n\nПрогрес читання: кнопка «Прогрес» у підменю «План читання» відкриває вікно з прогресом виконання плану читання. Тут можна відстежувати прочитані дні, відкривати уривки пропущених днів і за потреби знімати позначку про прочитання.',
-          author: 'Автор: Олег Лозінський',
+          desc: '«Bible Read and Search» (BibleRS) створено з простою метою: щоб Святе Письмо завжди було поруч — у спокійному, чистому й зосередженому просторі без реклами та зайвого шуму.\n\nПрограма допомагає не просто швидко знаходити потрібний вірш, а й щодня повертатися до читання, порівнювати переклади п’ятьма мовами (UA, RU, EN, ES, PL) і роздумувати над Словом навіть там, де немає зв’язку.',
+          author: 'Творча ідея: Олег Лозінський',
           versionLabel: 'Версія:',
+          help: 'Довідка',
+          helpTitle: 'Довідка',
           close: 'Закрити',
           update: 'Оновити',
-          updating: 'Оновлення...'
+          updating: 'Оновлення...',
+          helpSections: [
+            {
+              title: 'Читання та навігація',
+              text: 'Натисніть на заголовок угорі, щоб вибрати книгу, розділ і вірш. Гортайте розділи кнопками ◄ / ► (на телефоні — кутові стрілки внизу), свайпами вліво чи вправо або стрілками клавіатури.\n\nТривале натискання на вірш дозволяє скопіювати його або поділитися ним. Подвійний тап по віршу додає закладку (до 10 закладок): один тап по кнопці закладки вгорі перемикає їх по колу, а подвійний тап або пункт «Закладки» в меню відкриває повний список. «Історія» зберігає вкладки «Сьогодні» (до 50 переглядів) та «Раніше» (до 100).'
+            },
+            {
+              title: 'Паралельне читання (⇄)',
+              text: 'На широких екранах переклади показуються поруч, на вузьких — один над одним із розділювальною лінією. Коли опція «Синхронізувати тексти» в меню увімкнена, обидві панелі прокручуються та гортаються разом; коли вимкнена — кожна працює незалежно, а активна панель позначається кольоровою лінією зверху.\n\nПодвійний клік (тап) на активній кнопці ⇄ міняє мови обох перекладів місцями.'
+            },
+            {
+              title: 'Пошук та ШІ-асистент',
+              text: 'Шукайте часткові або точні (📚) збіги слів і фраз, вводьте біблійні посилання напряму, фільтруйте книги чи завіти, копіюйте всі знайдені посилання (📝) та очищайте результати натисканням на лічильник або клавішею Esc. Уже відкриті посилання позначаються візуально.\n\nКнопка «асистент» праворуч від копіювання відкриває вікно запиту довільною мовою й повертає лише реальні посилання з текстом поточного перекладу та підсвіченими ключовими словами.'
+            },
+            {
+              title: 'Плани читання',
+              text: 'У меню (≡) → «План читання» → «Відкрити план» доступні 6 готових планів (включно з пороздільним хронологічним планом на 365 днів, де книга Йова стоїть між Буття 11 і 12, Євангелії узгоджені за подіями, а послання вплетені в Дії). Перед запуском показується підтвердження, оскільки новий план замінює активний.\n\nМожна створювати власні плани на 1–1095 днів (1 або 2 паралельні треки), вмикати «Супровід» (авто-відкриття сьогоднішнього уривку раз на день), відстежувати дні у вікні «Прогрес», експортувати й імпортувати JSON або зберігати розклад у PDF.'
+            },
+            {
+              title: 'Налаштування та оформлення',
+              text: 'У меню (≡) доступні спільний для читання й пошуку розмір шрифту (14–40), вибір мови інтерфейсу (UA, RU, EN, ES, PL) і п’ять режимів теми: «Світла», «Папір», «Темна», «Автоматично» (темна з 20:00 до 07:00) та «Як у пристрої».\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
+            },
+            {
+              title: 'Особливості та обмеження',
+              text: 'Усі налаштування, закладки, історія та плани зберігаються локально на пристрої без хмарної синхронізації (перенести плани між пристроями можна через JSON).\n\nЧитання та звичайний пошук працюють повністю офлайн після завантаження перекладу. ШІ-асистент потребує інтернет-з’єднання та активного сервера (без мережі або на статичному хостингу виводиться повідомлення про обмеження). Для першої офлайн-генерації PDF потрібні заздалегідь закешовані шрифти й бібліотеки.'
+            }
+          ]
         },
         ru: {
           title: 'О программе',
-          desc: '«Bible Read and Search» (BibleRS) — приложение для удобного поиска, чтения и изучения Писания на пяти языках (UA, RU, EN, ES, PL) с офлайн-доступом, сохранением состояния и возможностью установки на устройство.\n\nПоиск (🔍): ищите точные (📚) и частичные совпадения слов и фраз, переходите напрямую по библейским ссылкам, ограничивайте область поиска книгами или заветами, возвращайтесь к чтению (📖), очищайте результаты нажатием на счётчик (или клавишей Esc) и копируйте найденные ссылки (📝).\n\nЧтение, закладки и история: нажмите на заголовок в верхней панели, чтобы выбрать книгу, главу и стих; перелистывайте главы кнопками навигации (◄ / ►, на телефоне — угловые стрелки внизу), свайпами или стрелками клавиатуры. Долгое нажатие позволяет поделиться стихом или скопировать его. Двойное нажатие по стиху добавляет закладку (хранится до 10 закладок): короткое нажатие кнопки закладки на верхней панели по очереди переключает закладки по кругу, а двойной тап по ней или кнопка «Закладки» в меню открывает весь список для перехода или удаления. Кнопка «История» в меню открывает окно с вкладками «Сегодня» (до 50 просмотров) и «Ранее» (до 100 просмотров) и позволяет вернуться к любому из них.\n\nПараллельное чтение (⇄): в горизонтальном виде переводы отображаются рядом, в вертикальном мобильном — друг над другом с разделительной линией. Когда опция «Синхронизировать тексты» в меню включена, оба текста прокручиваются и перелистываются вместе; когда выключена — каждое окно работает независимо: активное окно отмечается цветной линией сверху, заголовок и кнопки перехода управляют именно им, а поиск, история и закладки открывают отрывок в активном окне.\n\nНастройки, тема и обновление: в меню (≡) настраивайте размер шрифта (единый для чтения и поиска), язык интерфейса и «Тема» («Светлая», «Тёмная», «Автоматически» или «Как в устройстве»). Для принудительного обновления кешированных файлов и данных нажмите «Обновить» внизу этого окна.',
-          planTitle: 'Планы чтения',
-          planDesc: 'Создание плана: откройте меню (≡) → «План чтения» → «Создать план». Загрузите готовый план из файла (.json) или создайте вручную: укажите короткое и полное название, выберите «Годовой план» (365 дней) или введите нужное количество дней, выберите «Дата начала» или «Без даты», отметьте книги и при желании включите «Параллельное чтение» для второго списка книг.\n\nИспользование плана: в «План чтения» → «Открыть план» выберите план из разделов «Общие», «Мои планы» или «Загруженные» и нажмите «Начать план» (или «Завершить план»). Свои и загруженные планы можно удалять, а любой план — выгрузить в формате приложения (.json) или как PDF-расписание по месяцам (.pdf). После запуска в меню становится активной кнопка «Читать сегодня», а в верхней части экрана появляется окно с отрывком и подсветкой стихов; нажмите на него после чтения, чтобы отметить день прочитанным и скрыть подсветку. Отметка «Сопровождение» на карточке активного плана автоматически открывает отрывок на сегодня при первом запуске программы в этот день.\n\nПрогресс чтения: кнопка «Прогресс» в подменю «План чтения» открывает окно с прогрессом выполнения плана чтения. Здесь можно отслеживать прочитанные дни, открывать отрывки пропущенных дней и при необходимости снимать отметку о прочтении.',
-          author: 'Автор: Олег Лозинский',
+          desc: '«Bible Read and Search» (BibleRS) создана с простой целью: чтобы Священное Писание всегда было рядом — в спокойном, чистом и сосредоточенном пространстве без рекламы и лишнего шума.\n\nПриложение помогает не просто быстро находить нужный стих, но и ежедневно возвращаться к чтению, сравнивать переводы на пяти языках (UA, RU, EN, ES, PL) и размышлять над Словом даже без подключения к сети.',
+          author: 'Творческая идея: Олег Лозинский',
           versionLabel: 'Версия:',
+          help: 'Справка',
+          helpTitle: 'Справка',
           close: 'Закрыть',
           update: 'Обновить',
-          updating: 'Обновление...'
+          updating: 'Обновление...',
+          helpSections: [
+            {
+              title: 'Чтение и навигация',
+              text: 'Нажмите на заголовок вверху, чтобы выбрать книгу, главу и стих. Перелистывайте главы кнопками ◄ / ► (на телефоне — угловые стрелки внизу), свайпами или стрелками клавиатуры.\n\nДолгое нажатие на стих позволяет скопировать его или поделиться им. Двойной тап добавляет закладку (до 10): одно нажатие на кнопку закладки сверху переключает их по кругу, двойной тап или пункт «Закладки» в меню открывает весь список. «История» хранит вкладки «Сегодня» (до 50) и «Ранее» (до 100).'
+            },
+            {
+              title: 'Параллельное чтение (⇄)',
+              text: 'На широких экранах переводы располагаются рядом, на узких — друг над другом с линией разделения. При включённой опции «Синхронизировать тексты» панели прокручиваются и листаются вместе; при выключенной — работают независимо, а активная панель отмечается цветной линией сверху.\n\nДвойной клик (тап) по активной кнопке ⇄ меняет языки переводов местами.'
+            },
+            {
+              title: 'Поиск и ИИ-ассистент',
+              text: 'Ищите частичные или точные (📚) совпадения, открывайте ссылки напрямую, фильтруйте книги и заветы, копируйте найденные ссылки (📝) и очищайте результаты кликом по счётчику или клавишей Esc. Уже открытые ссылки отмечаются визуально.\n\nКнопка «ассистент» справа от копирования открывает окно запроса на любом языке и возвращает только реальные ссылки с текстом текущего перевода и подсвеченными ключевыми словами.'
+            },
+            {
+              title: 'Планы чтения',
+              text: 'В меню (≡) → «План чтения» → «Открыть план» доступны 6 готовых планов (включая хронологический по главам на 365 дней: Иов между Бытие 11 и 12, согласованные Евангелия и послания, вплетённые в Деяния). Перед запуском запрашивается подтверждение, так как новый план заменяет активный.\n\nМожно создавать свои планы на 1–1095 дней (1 или 2 трека), включать «Сопровождение» (автооткрытие отрывка на сегодня раз в день), следить за днями в «Прогресс», экспортировать и импортировать JSON или сохранять расписание в PDF.'
+            },
+            {
+              title: 'Настройки и оформление',
+              text: 'В меню (≡) доступны общий для чтения и поиска размер шрифта (14–40), язык интерфейса (UA, RU, EN, ES, PL) и пять тем: «Светлая», «Бумага», «Тёмная», «Автоматически» (тёмная с 20:00 до 07:00) и «Как в устройстве».\n\nПриложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
+            },
+            {
+              title: 'Особенности и ограничения',
+              text: 'Все настройки, закладки, история и планы хранятся локально на устройстве без облачной синхронизации (планы переносятся через JSON).\n\nЧтение и обычный поиск полностью работают офлайн после загрузки перевода. ИИ-ассистент требует интернета и активного сервера (без сети или на статическом хостинге показывается сообщение об ограничении). Для первого офлайн-экспорта PDF нужны заранее закешированные шрифты и библиотеки.'
+            }
+          ]
         },
         en: {
           title: 'About',
-          desc: '"Bible Read and Search" (BibleRS) — an app for searching, reading, and studying Scripture in five languages (UA, RU, EN, ES, PL) with offline access, saved state persistence, and optional device installation.\n\nSearch (🔍): search exact (📚) or partial words and phrases, jump straight to Bible references, filter by selected books or testaments, return to the reader (📖), tap the result counter (or press Esc) to clear, and copy matched references (📝).\n\nReading, bookmarks & history: tap the header in the top bar to pick a book, chapter, and verse; turn chapters with navigation buttons (◄ / ►, or bottom corner chevrons on mobile), swipes, or arrow keys. Press and hold a verse to share or copy it. Double-tap a verse to add a bookmark (up to 10 bookmarks are stored): a single tap on the top-bar bookmark button cycles through saved bookmarks in a loop, while double-tapping it or choosing "Bookmarks" in the menu opens the full list to jump or delete. "History" in the menu opens two tabs — "Today" (up to 50 passages) and "Earlier" (up to 100 passages) — so you can return to any previously viewed passage.\n\nParallel reading (⇄): translations appear side by side in horizontal view and stacked with a dividing line in vertical mobile view. When "Sync parallel texts" in the menu is enabled, both panes scroll and turn chapters together; when disabled, each pane scrolls and navigates independently — the active pane is marked by a colored line at its top, header and navigation controls follow it, and Search, History, and Bookmarks open passages in whichever pane is active.\n\nSettings, theme & updates: in Menu (≡), adjust font size (shared across reader and search), switch interface language, and choose "Theme" ("Light", "Dark", "Automatic", or "Device setting"). Tap "Update" at the bottom of this window to force-refresh cached files and data.',
-          planTitle: 'Reading Plans',
-          planDesc: 'Creating a plan: open Menu (≡) → "Reading plan" → "Create plan". Load a plan from a (.json) file or create one manually: enter short and full names, tap "Yearly plan" (365 days) or enter the desired number of days, pick "Start date" or "No date", select books to read, and optionally enable "Parallel reading" to pick a second track.\n\nUsing a plan: in "Reading plan" → "Open plan", choose a plan under "General", "My Plans", or "Imported" and tap "Start plan" (or "Finish plan"). Custom and imported plans can be deleted, and any plan can be exported as app JSON (.json) or a monthly PDF schedule (.pdf). Once started, "Read today" activates in the menu, and a floating card with today’s passage and verse highlighting appears near the top; tap it when finished to mark the day as read and hide the highlight. The "Companion" option on the active plan card automatically opens today’s reading on the first launch of each day.\n\nReading progress: the "Progress" button in the "Reading plan" submenu opens a window showing your reading plan progress. Here you can keep track of completed days, open missed passages, and unmark days if needed.',
-          author: 'Author: Oleh Lozinskyi',
+          desc: '"Bible Read and Search" (BibleRS) was created with a simple purpose: to keep Scripture always close at hand—in a calm, clean, focused space free from ads and distractions.\n\nThe app helps you not only find a verse quickly, but also return to daily reading, compare translations across five languages (UA, RU, EN, ES, PL), and reflect on the Word even offline.',
+          author: 'Creative idea: Oleh Lozinskyi',
           versionLabel: 'Version:',
+          help: 'Help',
+          helpTitle: 'Help',
           close: 'Close',
           update: 'Update',
-          updating: 'Updating...'
+          updating: 'Updating...',
+          helpSections: [
+            {
+              title: 'Reading & Navigation',
+              text: 'Tap the top header to choose a book, chapter, and verse. Turn chapters using ◄ / ► (corner chevrons on mobile), left/right swipes, or arrow keys.\n\nPress and hold a verse to copy or share it. Double-tap a verse to bookmark it (up to 10): a single tap on the top bookmark button cycles through them in a loop, while a double-tap or "Bookmarks" in the menu opens the full list. "History" stores "Today" (up to 50) and "Earlier" (up to 100).'
+            },
+            {
+              title: 'Parallel Reading (⇄)',
+              text: 'On wide screens translations appear side by side; on narrow screens they stack with a divider. With "Sync parallel texts" enabled, both panes scroll and navigate together; when disabled, each works independently and the active pane is highlighted by a top line.\n\nDouble-click (double-tap) the active ⇄ button to swap both translation languages.'
+            },
+            {
+              title: 'Search & AI Assistant',
+              text: 'Search partial or exact (📚) matches, jump directly to references, filter by books or testaments, copy all matched references (📝), and clear results by tapping the counter or pressing Esc. Previously opened links are marked visually.\n\nThe "assistant" button next to copy opens a natural-language query box and returns only real Bible references with text from the loaded translation and highlighted keywords.'
+            },
+            {
+              title: 'Reading Plans',
+              text: 'Open Menu (≡) → "Reading plan" → "Open plan" for 6 built-in plans (including a 365-day chapter-level chronological plan placing Job between Genesis 11 and 12, harmonized Gospels, and epistles interleaved with Acts). A confirmation dialog warns before replacing an active plan.\n\nYou can create custom plans (1–1095 days, 1 or 2 parallel tracks), enable "Companion" (auto-opens today’s passage once per day), track days in "Progress", export/import JSON, or generate a printable PDF schedule.'
+            },
+            {
+              title: 'Settings & Appearance',
+              text: 'In Menu (≡), adjust the shared font size (14–40), switch UI language (UA, RU, EN, ES, PL), and pick a theme: "Light", "Paper", "Dark", "Automatic" (dark from 20:00 to 07:00), or "Device setting".\n\nYou can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
+            },
+            {
+              title: 'Notes & Limitations',
+              text: 'All settings, bookmarks, history, and plans are stored locally on your device with no cloud sync (reading plans can be moved via JSON).\n\nReading and regular search work completely offline once a translation is cached. The AI assistant requires an internet connection and an active server (a limitation notice is shown offline or on static hosting). First offline PDF export requires fonts and PDF libraries to be cached.'
+            }
+          ]
         },
         es: {
           title: 'Acerca de',
-          desc: '«Bible Read and Search» (BibleRS) — aplicación para buscar, leer y estudiar las Escrituras en cinco idiomas (UA, RU, EN, ES, PL) con acceso sin conexión, guardado del estado e instalación opcional en el dispositivo.\n\nBúsqueda (🔍): busca coincidencias exactas (📚) o parciales de palabras y frases, abre citas bíblicas directamente, filtra por libros o testamentos, vuelve a la lectura (📖), toca el contador (o pulsa Esc) para limpiar resultados y copia las referencias encontradas (📝).\n\nLectura, marcadores e historial: toca el encabezado superior para elegir libro, capítulo y versículo; cambia de capítulo con los botones de navegación (◄ / ►, o flechas en las esquinas inferiores en móvil), deslizando el dedo o con las flechas del teclado. Mantén pulsado un versículo para compartirlo o copiarlo. Toca dos veces un versículo para añadir un marcador (se guardan hasta 10): un toque en el botón de marcador arriba alterna entre los marcadores guardados en círculo, y un doble toque en él o «Marcadores» en el menú abre la lista completa para ir o eliminar. «Historial» en el menú abre las pestañas «Hoy» (hasta 50 pasajes) y «Antes» (hasta 100 pasajes) para volver a cualquiera de ellos.\n\nLectura paralela (⇄): en vista horizontal las traducciones se muestran lado a lado y en móvil vertical una sobre otra con una línea divisoria. Con «Sincronizar textos» activado en el menú, ambos textos se desplazan y avanzan juntos; al desactivarlo, cada ventana funciona de forma independiente: la ventana activa se indica con una línea de color arriba, el encabezado y los botones la siguen, y Búsqueda, Historial y Marcadores abren el pasaje en esa ventana.\n\nAjustes, tema y actualización: en Menú (≡) ajusta el tamaño de fuente (común para lectura y búsqueda), cambia el idioma de interfaz y elige «Tema» («Claro», «Oscuro», «Automático» o «Como el dispositivo»). Usa el botón «Actualizar» abajo para recargar la caché y los datos.',
-          planTitle: 'Planes de lectura',
-          planDesc: 'Crear un plan: abre Menú (≡) → «Plan de lectura» → «Crear plan». Carga un plan desde archivo (.json) o créalo manualmente: escribe un nombre corto y completo, elige «Plan anual» (365 días) o indica la cantidad de días, selecciona «Fecha de inicio» o «Sin fecha», marca los libros y, si lo deseas, activa «Lectura paralela» para elegir un segundo bloque de libros.\n\nUsar un plan: en «Plan de lectura» → «Abrir plan», elige un plan de «Generales», «Mis planes» o «Importados» y pulsa «Iniciar plan» (o «Finalizar plan»). Los planes propios e importados se pueden eliminar, y cualquier plan se exporta en JSON (.json) o en horario PDF mensual (.pdf). Al iniciarlo, se activa «Leer hoy» en el menú y aparece una tarjeta arriba con el pasaje resaltado; tócala al terminar para marcar el día como leído y ocultar el resaltado. La opción «Acompañamiento» en la tarjeta del plan activo abre automáticamente la lectura de hoy en el primer inicio de cada día.\n\nProgreso de lectura: el botón «Progreso» del submenú «Plan de lectura» abre una ventana con el progreso del plan de lectura. Desde allí puedes seguir los días completados, abrir pasajes pendientes y desmarcar un día si hace falta.',
-          author: 'Autor: Oleh Lozinskyi',
+          desc: '«Bible Read and Search» (BibleRS) nació con un propósito sencillo: mantener las Escrituras siempre cerca, en un espacio tranquilo, limpio y enfocado, sin anuncios ni distracciones.\n\nLa aplicación ayuda no solo a encontrar rápido un versículo, sino también a volver cada día a la lectura, comparar traducciones en cinco idiomas (UA, RU, EN, ES, PL) y meditar en la Palabra incluso sin conexión.',
+          author: 'Idea creativa: Oleh Lozinskyi',
           versionLabel: 'Versión:',
+          help: 'Ayuda',
+          helpTitle: 'Ayuda',
           close: 'Cerrar',
           update: 'Actualizar',
-          updating: 'Actualizando...'
+          updating: 'Actualizando...',
+          helpSections: [
+            {
+              title: 'Lectura y navegación',
+              text: 'Toca el encabezado superior para elegir libro, capítulo y versículo. Cambia de capítulo con ◄ / ► (flechas en las esquinas en móvil), deslizando el dedo o con las flechas del teclado.\n\nMantén pulsado un versículo para copiarlo o compartirlo. Toca dos veces un versículo para guardarlo como marcador (hasta 10): un toque en el botón superior alterna entre ellos en círculo, y un doble toque o «Marcadores» en el menú abre la lista completa. «Historial» guarda «Hoy» (hasta 50) y «Antes» (hasta 100).'
+            },
+            {
+              title: 'Lectura paralela (⇄)',
+              text: 'En pantallas anchas las traducciones se muestran lado a lado; en móvil se apilan con una línea divisoria. Con «Sincronizar textos» activado se desplazan juntas; al desactivarlo cada panel es independiente y el activo lleva una línea superior de color.\n\nUn doble clic (doble toque) en el botón ⇄ activo intercambia los idiomas de ambos paneles.'
+            },
+            {
+              title: 'Búsqueda y asistente de IA',
+              text: 'Busca coincidencias parciales o exactas (📚), abre citas directamente, filtra por libros o testamentos, copia las referencias encontradas (📝) y limpia tocando el contador o pulsando Esc. Las referencias ya abiertas se marcan visualmente.\n\nEl botón «asistente» junto a copiar abre un cuadro de consulta en lenguaje natural y devuelve solo referencias reales con el texto de la traducción actual y palabras clave resaltadas.'
+            },
+            {
+              title: 'Planes de lectura',
+              text: 'En Menú (≡) → «Plan de lectura» → «Abrir plan» hay 6 planes integrados (incluido el plan cronológico por capítulos de 365 días: Job entre Génesis 11 y 12, Evangelios armonizados y epístolas intercaladas en Hechos). Se pide confirmación antes de reemplazar un plan activo.\n\nPuedes crear planes propios (1–1095 días, 1 o 2 bloques), activar «Acompañamiento» (abre la lectura de hoy una vez al día), seguir días en «Progreso», exportar/importar JSON o generar un horario PDF.'
+            },
+            {
+              title: 'Ajustes y apariencia',
+              text: 'En Menú (≡) cambia el tamaño de fuente compartido (14–40), el idioma de interfaz (UA, RU, EN, ES, PL) y el tema: «Claro», «Papel», «Oscuro», «Automático» (oscuro de 20:00 a 07:00) o «Como el dispositivo».\n\nPuedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
+            },
+            {
+              title: 'Características y limitaciones',
+              text: 'Todos los ajustes, marcadores, historial y planes se guardan localmente sin sincronización en la nube (los planes se transfieren en JSON).\n\nLa lectura y la búsqueda normal funcionan totalmente sin conexión una vez descargada la traducción. El asistente de IA requiere internet y servidor activo (en modo offline o hosting estático se muestra un aviso). La primera exportación PDF sin conexión requiere que fuentes y librerías ya estén en caché.'
+            }
+          ]
         },
         pl: {
           title: 'O programie',
-          desc: '«Bible Read and Search» (BibleRS) — aplikacja do wyszukiwania, czytania i studiowania Pisma Świętego w pięciu językach (UA, RU, EN, ES, PL) z dostępem offline, zapisywaniem stanu oraz możliwością instalacji na urządzeniu.\n\nWyszukiwanie (🔍): szukaj dokładnych (📚) i częściowych dopasowań słów oraz fraz, otwieraj odnośniki biblijne, zawężaj zakres do ksiąg lub testamentów, wracaj do czytania (📖), dotknij licznika wyników (lub naciśnij Esc), aby wyczyścić, i kopiuj znalezione odnośniki (📝).\n\nCzytanie, zakładki i historia: dotknij nagłówka na górnym pasku, aby wybrać księgę, rozdział i werset; przełączaj rozdziały przyciskami (◄ / ►, na telefonie strzałkami w dolnych rogach), gestem przesunięcia lub strzałkami klawiatury. Dłuższe przytrzymanie pozwala udostępnić lub skopiować werset. Podwójne dotknięcie wersetu dodaje zakładkę (zapisuje się do 10 zakładek): pojedyncze dotknięcie przycisku zakładki na pasku przełącza kolejno zakładki w pętli, a podwójne dotknięcie tego przycisku lub «Zakładki» w menu otwiera pełną listę do przejścia lub usunięcia. Przycisk «Historia» w menu otwiera dwie zakładki — «Dzisiaj» (do 50 fragmentów) oraz «Wcześniej» (do 100 fragmentów), pozwalając szybko do nich wrócić.\n\nCzytanie równoległe (⇄): w widoku poziomym tłumaczenia są obok siebie, a w pionowym widoku mobilnym jedno nad drugim z linią podziału. Gdy opcja «Synchronizuj teksty» w menu jest włączona, oba okna przewijają się i przełączają razem; po jej wyłączeniu każde okno działa niezależnie — aktywne okno ma kolorową linię u góry, nagłówek i nawigacja obsługują właśnie je, a wyszukiwanie, historia i zakładki otwierają fragment w aktywnym oknie.\n\nUstawienia, motyw i aktualizacja: w Menu (≡) zmieniaj rozmiar czcionki (wspólny dla czytania i wyszukiwania), język interfejsu oraz «Motyw» («Jasny», «Ciemny», «Automatycznie» lub «Jak w urządzeniu»). Przycisk «Aktualizuj» na dole okna wymusza odświeżenie pamięci podręcznej i danych.',
-          planTitle: 'Plany czytania',
-          planDesc: 'Tworzenie planu: otwórz Menu (≡) → «Plan czytania» → «Utwórz plan». Wczytaj plan z pliku (.json) lub utwórz ręcznie: wpisz krótką i pełną nazwę, wybierz «Plan roczny» (365 dni) albo podaj liczbę dni, ustaw «Data rozpoczęcia» lub «Bez daty», zaznacz księgi i opcjonalnie włącz «Czytanie równoległe», aby wybrać drugi zestaw ksiąg.\n\nKorzystanie z planu: w «Plan czytania» → «Otwórz plan» wybierz plan z sekcji «Ogólne», «Moje plany» lub «Wczytane» i kliknij «Rozpocznij plan» (lub «Zakończ plan»). Własne i wczytane plany można usuwać, a każdy plan wyeksportować jako JSON (.json) lub miesięczny harmonogram PDF (.pdf). Po uruchomieniu w menu aktywuje się «Czytaj dzisiaj», a u góry ekranu pojawia się okienko z zakresem i podświetleniem wersetów; dotknij je po przeczytaniu, aby oznaczyć dzień jako przeczytany i ukryć podświetlenie. Opcja «Towarzyszenie» na karcie aktywnego planu automatycznie otwiera dzisiejszy fragment przy pierwszym uruchomieniu aplikacji w danym dniu.\n\nPostęp czytania: przycisk «Postęp» w podmenu «Plan czytania» otwiera okno z postępem realizacji planu czytania. Możesz w nim śledzić przeczytane dni, otwierać pominięte fragmenty i w razie potrzeby usuwać oznaczenie.',
-          author: 'Autor: Oleh Lozinskyi',
+          desc: '«Bible Read and Search» (BibleRS) powstała z prostym celem: aby Pismo Święte zawsze było blisko — w spokojnej, przejrzystej i skupionej przestrzeni bez reklam i zbędnego szumu.\n\nAplikacja pomaga nie tylko szybko odnaleźć werset, ale też wracać każdego dnia do czytania, porównywać przekłady w pięciu językach (UA, RU, EN, ES, PL) i rozważać Słowo nawet bez dostępu do internetu.',
+          author: 'Pomysł twórczy: Oleh Lozinskyi',
           versionLabel: 'Wersja:',
+          help: 'Pomoc',
+          helpTitle: 'Pomoc',
           close: 'Zamknij',
           update: 'Aktualizuj',
-          updating: 'Aktualizowanie...'
+          updating: 'Aktualizowanie...',
+          helpSections: [
+            {
+              title: 'Czytanie i nawigacja',
+              text: 'Dotknij górnego nagłówka, aby wybrać księgę, rozdział i werset. Przełączaj rozdziały przyciskami ◄ / ► (na telefonie strzałkami w rogach), gestem przesunięcia lub strzałkami klawiatury.\n\nPrzytrzymanie wersetu pozwala go skopiować lub udostępnić. Podwójne dotknięcie dodaje zakładkę (do 10): pojedyncze dotknięcie przycisku zakładki przełącza je w pętli, a podwójne lub «Zakładki» w menu otwiera pełną listę. «Historia» przechowuje «Dzisiaj» (do 50) oraz «Wcześniej» (do 100).'
+            },
+            {
+              title: 'Czytanie równoległe (⇄)',
+              text: 'Na szerokich ekranach tłumaczenia są obok siebie, a na wąskich jedno nad drugim z linią podziału. Gdy «Synchronizuj teksty» jest włączone, okna przewijają się razem; po wyłączeniu działają niezależnie, a aktywne okno ma kolorową linię u góry.\n\nPodwójne kliknięcie (tapnięcie) aktywnego przycisku ⇄ zamienia języki obu przekładów miejscami.'
+            },
+            {
+              title: 'Wyszukiwanie i asystent AI',
+              text: 'Szukaj dopasowań częściowych lub dokładnych (📚), otwieraj odnośniki bezpośrednio, filtruj księgi i testamenty, kopiuj znalezione odnośniki (📝) oraz czyść wyniki dotknięciem licznika lub klawiszem Esc. Otwarte już odnośniki są wizualnie oznaczone.\n\nPrzycisk «asystent» obok kopiowania otwiera okno zapytania i zwraca wyłącznie prawdziwe odnośniki z tekstem bieżącego przekładu oraz podświetlonymi słowami kluczowymi.'
+            },
+            {
+              title: 'Plany czytania',
+              text: 'W Menu (≡) → «Plan czytania» → «Otwórz plan» znajduje się 6 gotowych planów (w tym chronologiczny plan 365 dni według rozdziałów: Księga Hioba między Rdz 11 i 12, uzgodnione Ewangelie oraz listy wplecione w Dzieje Apostolskie). Przed uruchomieniem pojawia się potwierdzenie, ponieważ nowy plan zastępuje aktywny.\n\nMożesz tworzyć własne plany na 1–1095 dni (1 lub 2 zestawy), włączać «Towarzyszenie» (otwiera dzisiejszy fragment raz dziennie), śledzić postępy w «Postęp», eksportować/importować JSON lub zapisywać harmonogram PDF.'
+            },
+            {
+              title: 'Ustawienia i wygląd',
+              text: 'W Menu (≡) dostępne są wspólny rozmiar czcionki (14–40), język interfejsu (UA, RU, EN, ES, PL) oraz pięć motywów: «Jasny», «Papier», «Ciemny», «Automatycznie» (ciemny od 20:00 do 07:00) i «Jak w urządzeniu».\n\nAplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
+            },
+            {
+              title: 'Cechy i ograniczenia',
+              text: 'Wszystkie ustawienia, zakładki, historia i plany są zapisywane lokalnie bez synchronizacji w chmurze (plany można przenosić przez JSON).\n\nCzytanie i zwykłe wyszukiwanie działają w pełni offline po pobraniu przekładu. Asystent AI wymaga internetu i aktywnego serwera (bez sieci lub na hostingu statycznym wyświetlany jest komunikat o ograniczeniu). Pierwszy eksport PDF offline wymaga wcześniejszego zapisania czcionek i bibliotek w pamięci podręcznej.'
+            }
+          ]
         }
       };
 
@@ -3209,31 +3923,70 @@
         });
       }
 
+      function renderHelpSections(container, sections) {
+        if (!container) return;
+        container.textContent = '';
+        (Array.isArray(sections) ? sections : []).forEach((sec) => {
+          if (!sec || !sec.title) return;
+          const block = document.createElement('div');
+          block.className = 'about-plan-block help-section-block';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'about-plan-title';
+          titleEl.textContent = sec.title;
+          const textEl = document.createElement('div');
+          textEl.className = 'about-plan-text';
+          renderAboutParagraphs(textEl, sec.text);
+          block.appendChild(titleEl);
+          block.appendChild(textEl);
+          container.appendChild(block);
+        });
+      }
+
       (function initAboutModal() {
         const aboutModal = document.getElementById('aboutModal');
         const aboutTitle = document.getElementById('aboutModalTitle');
         const aboutDesc = document.getElementById('aboutModalDesc');
-        const aboutPlanTitle = document.getElementById('aboutPlanTitle');
-        const aboutPlanDesc = document.getElementById('aboutPlanDesc');
         const aboutAuthor = document.getElementById('aboutModalAuthor');
         const aboutVersion = document.getElementById('aboutModalVersion');
         const closeBtn = document.getElementById('closeAboutModalBtn');
+        const helpBtn = document.getElementById('aboutHelpBtn');
+        const helpLabel = document.getElementById('aboutHelpLabel');
         const updateBtn = document.getElementById('aboutUpdateBtn');
         const updateLabel = document.getElementById('aboutUpdateLabel');
+
+        const helpModal = document.getElementById('helpModal');
+        const helpModalTitle = document.getElementById('helpModalTitle');
+        const helpModalBody = document.getElementById('helpModalBody');
+        const closeHelpBtn = document.getElementById('closeHelpModalBtn');
 
         window.updateAboutUI = function(langCode) {
           const t = ABOUT_I18N[langCode] || ABOUT_I18N.ukr;
           const ver = window.__appVersionText || '...';
           if (aboutTitle) aboutTitle.innerText = t.title;
           renderAboutParagraphs(aboutDesc, t.desc);
-          if (aboutPlanTitle) aboutPlanTitle.innerText = t.planTitle;
-          renderAboutParagraphs(aboutPlanDesc, t.planDesc);
           if (aboutAuthor) aboutAuthor.innerText = t.author;
-          if (aboutVersion) aboutVersion.innerHTML = `${t.versionLabel} <span id="aboutVersionVal">${ver}</span>`;
+          if (aboutVersion) {
+            aboutVersion.textContent = '';
+            aboutVersion.appendChild(document.createTextNode(t.versionLabel + ' '));
+            const verSpan = document.createElement('span');
+            verSpan.id = 'aboutVersionVal';
+            verSpan.textContent = ver;
+            aboutVersion.appendChild(verSpan);
+          }
           if (closeBtn) {
             closeBtn.title = t.close;
             closeBtn.setAttribute('aria-label', t.close);
           }
+          if (helpBtn) {
+            helpBtn.title = t.help;
+            if (helpLabel) helpLabel.innerText = t.help;
+          }
+          if (helpModalTitle) helpModalTitle.innerText = t.helpTitle || t.help;
+          if (closeHelpBtn) {
+            closeHelpBtn.title = t.close;
+            closeHelpBtn.setAttribute('aria-label', t.close);
+          }
+          renderHelpSections(helpModalBody, t.helpSections);
           if (updateBtn) {
             updateBtn.title = t.update;
             if (!updateBtn.disabled && updateLabel) updateLabel.innerText = t.update;
@@ -3244,6 +3997,7 @@
           if (!aboutModal) return;
           window.updateAboutUI(getActiveUILang());
           if (closeBtn) closeBtn.disabled = false;
+          if (helpBtn) helpBtn.disabled = false;
           if (updateBtn) updateBtn.disabled = false;
           const bodyEl = aboutModal.querySelector('.about-modal-body');
           if (bodyEl) bodyEl.scrollTop = 0;
@@ -3254,21 +4008,44 @@
           if (aboutModal) aboutModal.style.display = 'none';
         };
 
+        const openHelpModal = () => {
+          if (!helpModal) return;
+          window.updateAboutUI(getActiveUILang());
+          if (helpModalBody) helpModalBody.scrollTop = 0;
+          helpModal.style.display = 'flex';
+        };
+
+        const closeHelpModal = () => {
+          if (helpModal) helpModal.style.display = 'none';
+        };
+
         if (closeBtn) closeBtn.addEventListener('click', closeAboutModal);
+        if (helpBtn) helpBtn.addEventListener('click', openHelpModal);
+        if (closeHelpBtn) closeHelpBtn.addEventListener('click', closeHelpModal);
         if (aboutModal) {
           aboutModal.addEventListener('click', (e) => {
             if (e.target === aboutModal) closeAboutModal();
           });
         }
+        if (helpModal) {
+          helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) closeHelpModal();
+          });
+        }
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && aboutModal && aboutModal.style.display === 'flex') {
-            closeAboutModal();
+          if (e.key === 'Escape') {
+            if (helpModal && helpModal.style.display === 'flex') {
+              closeHelpModal();
+            } else if (aboutModal && aboutModal.style.display === 'flex') {
+              closeAboutModal();
+            }
           }
         });
         if (updateBtn) {
           updateBtn.addEventListener('click', async () => {
             const t = ABOUT_I18N[getActiveUILang()] || ABOUT_I18N.ukr;
             updateBtn.disabled = true;
+            if (helpBtn) helpBtn.disabled = true;
             if (closeBtn) closeBtn.disabled = true;
             if (updateLabel) updateLabel.innerText = t.updating;
             await clearAppCacheAndReload();

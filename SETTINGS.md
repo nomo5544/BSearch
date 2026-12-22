@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.25.296** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.27.4** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
@@ -15,7 +15,7 @@
 5. **OPFS** — файл `bible_searcher_state.json` (де підтримується).
 6. **Persistent Storage API** — запит на постійну квоту зберігання.
 
-Менеджер теми (`window.BibleTheme`) синхронізує клас `dark-theme` на `<html>` у `reader.html` та `search.html`.
+Менеджер теми (`window.BibleTheme`) синхронізує класи `dark-theme` та `paper-theme` на `<html>` у `reader.html` та `search.html`.
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.25.296'` (при зміні видаляє старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.27.4'` (при зміні видаляє старі кеші коду під час `activate`) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
 | `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
 | `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
@@ -77,7 +77,7 @@
 | `searchRangeBooks` | JSON-масив індексів `0..65` | Фільтр книг (у cookie стискається через `encodeRangeHex` у 3×24-бітний hex або `'all'`). |
 | `uiLang` | `ukr`, `ru`, `en`, `es`, `pl` (типово `'ukr'`) | Мова інтерфейсу. |
 | `readerFontSize` | `14`..`40` (типово `22`) | Єдиний розмір шрифту читання та пошуку. |
-| `nightMode` | `light`, `dark`, `auto`, `system` (типово `'light'`) | Тема; `auto` вмикає темну тему з **20:00 до 07:00**. |
+| `nightMode` | `light`, `paper`, `dark`, `auto`, `system` (типово `'light'`) | Тема; `paper` вмикає теплу паперову тему, `auto` — темну тему з **20:00 до 07:00**. |
 | `bibleBookmarkRef`, `bibleBookmarkLang` | Рядок / код мови | Застарілі ключі одиночної закладки. |
 
 ### Великі ключі (`LARGE_KEYS`, без cookie)

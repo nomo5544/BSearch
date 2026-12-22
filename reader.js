@@ -23,6 +23,7 @@ const LANG_CONFIG = {
         nightModeBtnText: 'Тема',
         nightModeTitle: 'Вибрати тему',
         nightModeDark: 'Темна',
+        nightModePaper: 'Папір',
         nightModeLight: 'Світла',
         nightModeAuto: 'Автоматично',
         nightModeSystem: 'Як у пристрої',
@@ -147,6 +148,7 @@ const LANG_CONFIG = {
         nightModeBtnText: 'Тема',
         nightModeTitle: 'Выбрать тему',
         nightModeDark: 'Тёмная',
+        nightModePaper: 'Бумага',
         nightModeLight: 'Светлая',
         nightModeAuto: 'Автоматически',
         nightModeSystem: 'Как в устройстве',
@@ -271,6 +273,7 @@ const LANG_CONFIG = {
         nightModeBtnText: 'Theme',
         nightModeTitle: 'Choose theme',
         nightModeDark: 'Dark',
+        nightModePaper: 'Paper',
         nightModeLight: 'Light',
         nightModeAuto: 'Automatic',
         nightModeSystem: 'Device setting',
@@ -395,6 +398,7 @@ const LANG_CONFIG = {
         nightModeBtnText: 'Tema',
         nightModeTitle: 'Elegir tema',
         nightModeDark: 'Oscuro',
+        nightModePaper: 'Papel',
         nightModeLight: 'Claro',
         nightModeAuto: 'Automático',
         nightModeSystem: 'Como el dispositivo',
@@ -519,6 +523,7 @@ const LANG_CONFIG = {
         nightModeBtnText: 'Motyw',
         nightModeTitle: 'Wybierz motyw',
         nightModeDark: 'Ciemny',
+        nightModePaper: 'Papier',
         nightModeLight: 'Jasny',
         nightModeAuto: 'Automatycznie',
         nightModeSystem: 'Jak w urządzeniu',
@@ -1186,6 +1191,7 @@ function applyReaderUILanguage(uiCode) {
     if (nightModeSublist) {
         const modeLabels = {
             dark: uiCfg.nightModeDark,
+            paper: uiCfg.nightModePaper,
             light: uiCfg.nightModeLight,
             auto: uiCfg.nightModeAuto,
             system: uiCfg.nightModeSystem
@@ -3014,8 +3020,10 @@ if (nextBtn) nextBtn.onclick = () => navigateActivePane(1);
 
 document.addEventListener('keydown', (e) => {
     const aboutModalEl = document.getElementById('aboutModal');
+    const helpModalEl = document.getElementById('helpModal');
     const installGuideModalEl = document.getElementById('installGuideModal');
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
+    if (helpModalEl && helpModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
     if (isStartPlanModalOpen()) {
         if (e.key === 'Escape') closeStartPlanModal();

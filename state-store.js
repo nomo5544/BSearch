@@ -1019,8 +1019,8 @@
         flushAndNavigate
     };
 
-    // Менеджер теми (light | dark | auto | system)
-    const VALID_NIGHT_MODES = { light: true, dark: true, auto: true, system: true };
+    // Менеджер теми (light | paper | dark | auto | system)
+    const VALID_NIGHT_MODES = { light: true, paper: true, dark: true, auto: true, system: true };
 
     function normalizeNightMode(mode) {
         return VALID_NIGHT_MODES[mode] ? mode : 'light';
@@ -1039,32 +1039,40 @@
         }
     }
 
-    function resolveIsDark(mode) {
+    function resolveTheme(mode) {
         const m = normalizeNightMode(mode);
-        if (m === 'dark') return true;
-        if (m === 'auto') return isAutoNightHours();
-        if (m === 'system') return isSystemDark();
-        return false;
+        if (m === 'dark') return 'dark';
+        if (m === 'paper') return 'paper';
+        if (m === 'auto') return isAutoNightHours() ? 'dark' : 'light';
+        if (m === 'system') return isSystemDark() ? 'dark' : 'light';
+        return 'light';
+    }
+
+    function resolveIsDark(mode) {
+        return resolveTheme(mode) === 'dark';
     }
 
     let lastAppliedThemeKey = '';
     function applyNightTheme() {
         const mode = normalizeNightMode(safeLSGet('nightMode'));
-        const isDark = resolveIsDark(mode);
-        const themeKey = `${mode}:${isDark ? '1' : '0'}`;
+        const theme = resolveTheme(mode);
+        const isDark = theme === 'dark';
+        const isPaper = theme === 'paper';
+        const themeKey = `${mode}:${theme}`;
         if (themeKey === lastAppliedThemeKey) {
-            return { mode, isDark };
+            return { mode, isDark, theme };
         }
         lastAppliedThemeKey = themeKey;
         const root = global.document && global.document.documentElement;
         if (root) {
             root.classList.toggle('dark-theme', isDark);
+            root.classList.toggle('paper-theme', isPaper);
             root.style.colorScheme = isDark ? 'dark' : 'light';
         }
         if (global.document) {
             const metaTheme = global.document.querySelector('meta[name="theme-color"]');
             if (metaTheme) {
-                metaTheme.setAttribute('content', isDark ? '#1a1d22' : '#696969');
+                metaTheme.setAttribute('content', isDark ? '#1a1d22' : (isPaper ? '#e8e8d4' : '#696969'));
             }
             const metaApple = global.document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
             if (metaApple) {
@@ -1072,9 +1080,9 @@
             }
         }
         try {
-            global.dispatchEvent(new CustomEvent('bible-theme-change', { detail: { mode, isDark } }));
+            global.dispatchEvent(new CustomEvent('bible-theme-change', { detail: { mode, isDark, theme } }));
         } catch (e) {}
-        return { mode, isDark };
+        return { mode, isDark, theme };
     }
 
     let autoCheckTimer = null;
@@ -1118,6 +1126,7 @@
 
     global.BibleTheme = {
         getMode: () => normalizeNightMode(safeLSGet('nightMode')),
+        getTheme: () => resolveTheme(safeLSGet('nightMode')),
         isDark: () => resolveIsDark(safeLSGet('nightMode')),
         setMode: (nextMode) => {
             const normalized = normalizeNightMode(nextMode);

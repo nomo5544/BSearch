@@ -138,12 +138,17 @@
             border-color: var(--accent-color);
         }
         #assistantBtn {
-            width: auto;
-            padding: 0 10px;
-            font-size: 14px;
-            font-weight: 500;
+            width: 86px;
+            padding: 0 2px;
+            font-size: 17px;
+            font-weight: 400;
             white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: -0.01em;
             color: #1a1a1a;
+        }
+        html[lang="ru"] #assistantBtn {
+            letter-spacing: -0.03em;
         }
         #assistantBtn.offline {
             opacity: 0.7;
@@ -232,7 +237,7 @@
             color: #1a1a1a;
             border: 1px solid #ccc;
             border-radius: 8px;
-            font-size: 18px;
+            font-size: 17px;
             outline: none;
             box-sizing: border-box;
             font-family: Arial, sans-serif;
@@ -276,7 +281,7 @@
         mark {
             background-color: #FFFF99;
             color: #000;
-            padding: 0 2px;
+            padding: 1px 3px 2px;
             border-radius: 4px;
         }
 
@@ -561,10 +566,14 @@
             cursor: not-allowed;
         }
 
+        @media (max-width: 767px) {
+            #assistantBtn { width: auto; padding: 0 10px; font-size: 15px; }
+        }
+
         @media (max-width: 440px) {
             .top-bar { gap: 3px; padding: 0 4px; }
             .btn-ui, .lang-button, .toggle-label { width: 32px; height: 32px; }
-            #assistantBtn { width: auto; padding: 0 7px; font-size: 12px; }
+            #assistantBtn { width: auto; padding: 0 8px; font-size: 13px; }
             input#searchInput { height: 32px; font-size: 15px; padding: 0 7px; }
             #resultCount { font-size: 15px; }
             #copyRefsBtn { font-size: 17px; }
@@ -577,7 +586,7 @@
         @media (max-width: 360px) {
             .top-bar { gap: 2px; padding: 0 3px; }
             .btn-ui, .lang-button, .toggle-label { width: 29px; height: 32px; }
-            #assistantBtn { width: auto; padding: 0 5px; font-size: 11px; }
+            #assistantBtn { width: auto; padding: 0 6px; font-size: 12px; }
             input#searchInput { height: 32px; font-size: 14px; padding: 0 6px; }
             #resultCount { font-size: 13px; }
             #copyRefsBtn { font-size: 15px; }
@@ -758,6 +767,178 @@
         html.dark-theme .assistant-action-btn.primary:hover:not(:disabled) {
             background: #2b8be8;
             border-color: #2b8be8;
+        }
+
+        /* Тема «Папір» */
+        html.paper-theme {
+            --bg-color: #fffff0;
+            --header-bg: #f5f5e6;
+            --border-color: #dcdcc8;
+            --accent-color: #7c552d;
+            --btn-bg: #efefdf;
+        }
+        html.paper-theme body {
+            color: #24211a;
+            background-color: var(--bg-color);
+        }
+        html.paper-theme .header {
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.06);
+        }
+        html.paper-theme .btn-ui,
+        html.paper-theme .lang-button,
+        html.paper-theme .toggle-label {
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme #rangeBtn,
+        html.paper-theme #assistantBtn {
+            color: #24211a;
+        }
+        html.paper-theme .btn-ui:not(#resultCount):hover,
+        html.paper-theme #resultCount.active:hover,
+        html.paper-theme .lang-button:hover,
+        html.paper-theme .toggle-label:hover {
+            background-color: #e6e6d3;
+            border-color: #c2c2aa;
+        }
+        html.paper-theme .btn-ui:not(#resultCount):active,
+        html.paper-theme #resultCount.active:active,
+        html.paper-theme .lang-button:active,
+        html.paper-theme .toggle-label:active {
+            background-color: #dadac4;
+            border-color: #a8a88d;
+        }
+        html.paper-theme #rangeBtn.active,
+        html.paper-theme #exactMatch:checked + .toggle-label {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme #rangeBtn.active:hover,
+        html.paper-theme #exactMatch:checked + .toggle-label:hover {
+            background-color: #684623 !important;
+            border-color: #684623 !important;
+        }
+        html.paper-theme #copyRefsBtn.copied {
+            background: #efefde;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .lang-menu {
+            background: #fcfcf2;
+            border-color: #d6d6c0;
+            box-shadow: 0 4px 16px rgba(50, 46, 30, 0.14);
+        }
+        html.paper-theme .lang-option {
+            color: #24211a;
+        }
+        html.paper-theme .lang-option:hover {
+            background: #efefde;
+        }
+        html.paper-theme input#searchInput {
+            background: #fffff5;
+            color: #24211a;
+            border-color: #d2d2bc;
+            color-scheme: light;
+        }
+        html.paper-theme input#searchInput::placeholder {
+            color: #7c7766;
+        }
+        html.paper-theme input#searchInput:focus {
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .ref,
+        html.paper-theme #results a,
+        html.paper-theme #results a:visited {
+            color: #6e471f !important;
+        }
+        html.paper-theme .ref:hover,
+        html.paper-theme .ref.clicked,
+        html.paper-theme #results a:hover {
+            color: #8f5e2c !important;
+        }
+        html.paper-theme mark {
+            background-color: #f0e088;
+            color: #201d16;
+        }
+        html.paper-theme .nav-modal-backdrop {
+            background: rgba(36, 33, 26, 0.4);
+        }
+        html.paper-theme .nav-modal {
+            background: #fcfcf2;
+            color: #24211a;
+            border: 1px solid #dcdcc8;
+            box-shadow: 0 12px 32px rgba(50, 46, 30, 0.2);
+        }
+        html.paper-theme .nav-modal-header {
+            background: transparent;
+            border-bottom: none;
+        }
+        html.paper-theme .nav-modal-icon-btn {
+            border: none;
+            background: transparent;
+            color: #666152;
+        }
+        html.paper-theme .nav-modal-icon-btn:hover {
+            background-color: transparent;
+            color: #24211a;
+        }
+        html.paper-theme .nav-section-label {
+            color: #666152;
+        }
+        html.paper-theme .nav-grid-btn {
+            background: #f2f2e2;
+            border-color: #d6d6c0;
+            color: #24211a;
+        }
+        html.paper-theme .nav-grid-btn:hover {
+            background: #e8e8d4;
+            border-color: #bfbfa5;
+        }
+        html.paper-theme .nav-grid-btn.active {
+            background: var(--accent-color);
+            color: #fffff8;
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .nav-grid-btn.active:hover {
+            background: #684623;
+            border-color: #684623;
+        }
+        html.paper-theme .assistant-notice {
+            border-color: #cfbe82;
+            background: #f7f2d9;
+            color: #4f4018;
+        }
+        html.paper-theme .assistant-notice.error {
+            border-color: #cf9e92;
+            background: #f8e8e2;
+            color: #6e2a1f;
+        }
+        html.paper-theme .assistant-textarea {
+            background: #fffff5;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .assistant-textarea:disabled {
+            background: #efefde;
+            color: #7c7766;
+        }
+        html.paper-theme .assistant-action-btn {
+            background: #efefdf;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .assistant-action-btn:hover:not(:disabled) {
+            background: #e6e6d3;
+            border-color: #c2c2aa;
+        }
+        html.paper-theme .assistant-action-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme .assistant-action-btn.primary:hover:not(:disabled) {
+            background: #684623;
+            border-color: #684623;
         }
     </style>
 </head>
