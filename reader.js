@@ -12,8 +12,8 @@ const LANG_CONFIG = {
         copied: 'Текст скопійовано!',
         shareTitle: 'Біблія',
         verseActionCopy: 'Копіювати',
-        verseActionBookmark: 'Зробити закладку',
-        verseActionPaint: 'Зафарбувати',
+        verseActionBookmark: 'Закладка',
+        verseActionPaint: 'Колір',
         verseActionShare: 'Надіслати',
         verseActionClearColor: 'Прибрати колір',
         bookmarkAdded: 'Закладку додано!',
@@ -171,8 +171,8 @@ const LANG_CONFIG = {
         copied: 'Текст скопирован!',
         shareTitle: 'Библия',
         verseActionCopy: 'Копировать',
-        verseActionBookmark: 'Сделать закладку',
-        verseActionPaint: 'Закрасить',
+        verseActionBookmark: 'Закладка',
+        verseActionPaint: 'Цвет',
         verseActionShare: 'Отправить',
         verseActionClearColor: 'Убрать цвет',
         bookmarkAdded: 'Закладка добавлена!',
@@ -330,8 +330,8 @@ const LANG_CONFIG = {
         copied: 'Text copied!',
         shareTitle: 'Bible',
         verseActionCopy: 'Copy',
-        verseActionBookmark: 'Add bookmark',
-        verseActionPaint: 'Highlight',
+        verseActionBookmark: 'Bookmark',
+        verseActionPaint: 'Color',
         verseActionShare: 'Share',
         verseActionClearColor: 'Remove color',
         bookmarkAdded: 'Bookmark added!',
@@ -489,9 +489,9 @@ const LANG_CONFIG = {
         copied: '¡Texto copiado!',
         shareTitle: 'Biblia',
         verseActionCopy: 'Copiar',
-        verseActionBookmark: 'Añadir marcador',
-        verseActionPaint: 'Resaltar',
-        verseActionShare: 'Compartir',
+        verseActionBookmark: 'Marcador',
+        verseActionPaint: 'Color',
+        verseActionShare: 'Enviar',
         verseActionClearColor: 'Quitar color',
         bookmarkAdded: '¡Marcador añadido!',
         prevTitle: 'Capítulo anterior',
@@ -648,8 +648,8 @@ const LANG_CONFIG = {
         copied: 'Tekst skopiowany!',
         shareTitle: 'Biblia',
         verseActionCopy: 'Kopiuj',
-        verseActionBookmark: 'Dodaj zakładkę',
-        verseActionPaint: 'Zakreśl',
+        verseActionBookmark: 'Zakładka',
+        verseActionPaint: 'Kolor',
         verseActionShare: 'Wyślij',
         verseActionClearColor: 'Usuń kolor',
         bookmarkAdded: 'Zakładka dodana!',
@@ -2063,8 +2063,8 @@ function scheduleSharedFlashFade(el, delayMs) {
 function syncVerseActionLabels() {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
     if (verseActionCopyLabel) verseActionCopyLabel.textContent = uiCfg.verseActionCopy || 'Копіювати';
-    if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Зробити закладку';
-    if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Зафарбувати';
+    if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Закладка';
+    if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Колір';
     if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
     if (verseActionCloseBtn) verseActionCloseBtn.setAttribute('aria-label', uiCfg.closeLabel || 'Закрити');
     if (verseColorClearBtn) {
