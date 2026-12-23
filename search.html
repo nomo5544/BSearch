@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#696969">
+    <meta name="theme-color" content="#efefef">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -31,10 +31,10 @@
     <style>
         :root {
             --bg-color: #ffffff;
-            --header-bg: #f8f8f8;
-            --border-color: #ddd;
+            --header-bg: #efefef;
+            --border-color: #c8c8c8;
             --accent-color: #1E90FF;
-            --btn-bg: #ececec;
+            --btn-bg: #e3e3e3;
         }
 
 
@@ -84,7 +84,7 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
             height: 57px;
         }
 
@@ -107,7 +107,7 @@
             width: 40px;
             padding: 0;
             background: var(--btn-bg);
-            border: 1px solid #ccc;
+            border: 1px solid #c0c0c0;
             border-radius: 8px;
             cursor: pointer;
             flex-shrink: 0;
@@ -121,15 +121,15 @@
         #resultCount.active:hover,
         .lang-button:hover,
         .toggle-label:hover {
-            background-color: #e2e2e2;
-            border-color: #b8b8b8;
+            background-color: #d6d6d6;
+            border-color: #a8a8a8;
         }
 
         .btn-ui:not(#resultCount):active,
         #resultCount.active:active,
         .lang-button:active,
         .toggle-label:active {
-            background-color: #dcdcdc;
+            background-color: #cccccc;
         }
 
         #copyRefsBtn { font-size: 20px; }
@@ -599,22 +599,22 @@
         /* Нічний режим */
         html.dark-theme {
             --bg-color: #121417;
-            --header-bg: #1a1d22;
-            --border-color: #2e333b;
+            --header-bg: #1f242c;
+            --border-color: #3a414d;
             --accent-color: #3b9eff;
-            --btn-bg: #252930;
+            --btn-bg: #2b313c;
         }
         html.dark-theme body {
             color: #e4e6eb;
             background-color: var(--bg-color);
         }
         html.dark-theme .header {
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
         html.dark-theme .btn-ui,
         html.dark-theme .lang-button,
         html.dark-theme .toggle-label {
-            border-color: #3a404a;
+            border-color: #454d5c;
             color: #e4e6eb;
         }
         html.dark-theme #rangeBtn {
@@ -624,14 +624,14 @@
         html.dark-theme #resultCount.active:hover,
         html.dark-theme .lang-button:hover,
         html.dark-theme .toggle-label:hover {
-            background-color: #30353f;
-            border-color: #4f5765;
+            background-color: #363d4a;
+            border-color: #5b6578;
         }
         html.dark-theme .btn-ui:not(#resultCount):active,
         html.dark-theme #resultCount.active:active,
         html.dark-theme .lang-button:active,
         html.dark-theme .toggle-label:active {
-            background-color: #39404b;
+            background-color: #3f4756;
         }
         html.dark-theme #rangeBtn.active,
         html.dark-theme #exactMatch:checked + .toggle-label {
@@ -772,22 +772,22 @@
         /* Тема «Папір» */
         html.paper-theme {
             --bg-color: #fffff0;
-            --header-bg: #f5f5e6;
-            --border-color: #dcdcc8;
+            --header-bg: #ececd6;
+            --border-color: #c8c8ad;
             --accent-color: #7c552d;
-            --btn-bg: #efefdf;
+            --btn-bg: #e2e2c9;
         }
         html.paper-theme body {
             color: #24211a;
             background-color: var(--bg-color);
         }
         html.paper-theme .header {
-            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.06);
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.10);
         }
         html.paper-theme .btn-ui,
         html.paper-theme .lang-button,
         html.paper-theme .toggle-label {
-            border-color: #d2d2bc;
+            border-color: #c0c0a2;
             color: #24211a;
         }
         html.paper-theme #rangeBtn,
@@ -798,15 +798,15 @@
         html.paper-theme #resultCount.active:hover,
         html.paper-theme .lang-button:hover,
         html.paper-theme .toggle-label:hover {
-            background-color: #e6e6d3;
-            border-color: #c2c2aa;
+            background-color: #d6d6ba;
+            border-color: #b0b090;
         }
         html.paper-theme .btn-ui:not(#resultCount):active,
         html.paper-theme #resultCount.active:active,
         html.paper-theme .lang-button:active,
         html.paper-theme .toggle-label:active {
-            background-color: #dadac4;
-            border-color: #a8a88d;
+            background-color: #cbcbaf;
+            border-color: #9e9e82;
         }
         html.paper-theme #rangeBtn.active,
         html.paper-theme #exactMatch:checked + .toggle-label {

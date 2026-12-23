@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#696969">
+    <meta name="theme-color" content="#efefef">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,13 +41,13 @@
     <style>
         :root {
             --bg-color: #ffffff;
-            --header-bg: #f8f8f8;
-            --border-color: #ddd;
+            --header-bg: #efefef;
+            --border-color: #c8c8c8;
             --accent-color: #1E90FF;
             --text-color: #1a1a1a;
-            --btn-bg: #ececec;
-            --btn-active-bg: #c8c8c8;
-            --btn-active-border: #9a9a9a;
+            --btn-bg: #e3e3e3;
+            --btn-active-bg: #c6c6c6;
+            --btn-active-border: #929292;
             --line-height: 1.3;
             --verse-spacing: 0px;
         }
@@ -86,7 +86,7 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
             height: 57px;
         }
 
@@ -108,7 +108,7 @@
             height: 40px;
             width: 40px;
             background: var(--btn-bg);
-            border: 1px solid #ccc;
+            border: 1px solid #c0c0c0;
             border-radius: 8px;
             cursor: pointer;
             flex-shrink: 0;
@@ -122,8 +122,8 @@
         }
 
         .btn-ui:hover, .lang-button:hover {
-            background-color: #e2e2e2;
-            border-color: #b8b8b8;
+            background-color: #d6d6d6;
+            border-color: #a8a8a8;
         }
 
         .btn-ui:active, .lang-button:active,
@@ -596,10 +596,11 @@
 
         .today-reading-popup {
             position: fixed;
-            top: 62px;
-            left: 14px;
+            top: 64px;
+            left: auto;
+            right: 20px;
             z-index: 950;
-            max-width: min(320px, calc(100vw - 16px));
+            max-width: min(320px, calc(100vw - 20px));
             background: rgba(255, 255, 255, 0.97);
             border: 1px solid #bfd7f2;
             border-radius: 10px;
@@ -2439,7 +2440,7 @@
             box-sizing: border-box;
             border-bottom: none;
             border-top: 1px solid var(--border-color);
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.08);
         }
         html[data-toolbar-pos="bottom"] .app-menu,
         html[data-toolbar-pos="bottom"] .lang-menu {
@@ -2472,10 +2473,10 @@
             max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
         }
         html[data-toolbar-pos="bottom"].dark-theme .header {
-            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
         }
         html[data-toolbar-pos="bottom"].paper-theme .header {
-            box-shadow: 0 -2px 6px rgba(50, 46, 30, 0.06);
+            box-shadow: 0 -2px 6px rgba(50, 46, 30, 0.10);
         }
 
         @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
@@ -2515,7 +2516,7 @@
                 height: 100dvh;
                 border-bottom: none;
                 border-right: 1px solid var(--border-color);
-                box-shadow: 2px 0 6px rgba(0,0,0,0.05);
+                box-shadow: 2px 0 6px rgba(0,0,0,0.08);
             }
             html[data-toolbar-pos="left"] .top-bar {
                 flex-direction: column;
@@ -2564,7 +2565,8 @@
             }
             html[data-toolbar-pos="left"] #todayReadingPopup {
                 top: 12px;
-                left: 78px;
+                left: auto;
+                max-width: min(320px, calc(100vw - 88px));
             }
             html[data-toolbar-pos="left"] #recentHistoryModal,
             html[data-toolbar-pos="left"] #bookmarksModal {
@@ -2582,10 +2584,10 @@
                 max-width: calc(100vw - 104px);
             }
             html[data-toolbar-pos="left"].dark-theme .header {
-                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35);
+                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.45);
             }
             html[data-toolbar-pos="left"].paper-theme .header {
-                box-shadow: 2px 0 6px rgba(50, 46, 30, 0.06);
+                box-shadow: 2px 0 6px rgba(50, 46, 30, 0.10);
             }
         }
         @media (min-width: 768px) and (max-height: 600px) {
@@ -2657,8 +2659,8 @@
                 right: 0;
             }
             html[data-toolbar-pos="left"] #todayReadingPopup {
-                top: 62px;
-                left: 14px;
+                top: 64px;
+                left: auto;
             }
             html[data-toolbar-pos="left"] #recentHistoryModal,
             html[data-toolbar-pos="left"] #bookmarksModal {
@@ -2674,26 +2676,26 @@
         /* Нічний режим */
         html.dark-theme {
             --bg-color: #121417;
-            --header-bg: #1a1d22;
-            --border-color: #2e333b;
+            --header-bg: #1f242c;
+            --border-color: #3a414d;
             --accent-color: #3b9eff;
             --text-color: #e4e6eb;
-            --btn-bg: #252930;
-            --btn-active-bg: #414957;
-            --btn-active-border: #626e82;
+            --btn-bg: #2b313c;
+            --btn-active-bg: #465061;
+            --btn-active-border: #6b788e;
         }
         html.dark-theme .header {
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
         html.dark-theme .btn-ui,
         html.dark-theme .lang-button {
-            border-color: #3a404a;
+            border-color: #454d5c;
             color: #e4e6eb;
         }
         html.dark-theme .btn-ui:hover,
         html.dark-theme .lang-button:hover {
-            background-color: #30353f;
-            border-color: #4f5765;
+            background-color: #363d4a;
+            border-color: #5b6578;
         }
         html.dark-theme .btn-ui:active,
         html.dark-theme .lang-button:active,
@@ -3282,26 +3284,26 @@
         /* Тема «Папір» */
         html.paper-theme {
             --bg-color: #fffff0;
-            --header-bg: #f5f5e6;
-            --border-color: #dcdcc8;
+            --header-bg: #ececd6;
+            --border-color: #c8c8ad;
             --accent-color: #7c552d;
             --text-color: #24211a;
-            --btn-bg: #efefdf;
-            --btn-active-bg: #dadac4;
-            --btn-active-border: #a8a88d;
+            --btn-bg: #e2e2c9;
+            --btn-active-bg: #ceceb1;
+            --btn-active-border: #9e9e82;
         }
         html.paper-theme .header {
-            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.06);
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.10);
         }
         html.paper-theme .btn-ui,
         html.paper-theme .lang-button {
-            border-color: #d2d2bc;
+            border-color: #c0c0a2;
             color: #24211a;
         }
         html.paper-theme .btn-ui:hover,
         html.paper-theme .lang-button:hover {
-            background-color: #e6e6d3;
-            border-color: #c2c2aa;
+            background-color: #d6d6ba;
+            border-color: #b0b090;
         }
         html.paper-theme .btn-ui:active,
         html.paper-theme .lang-button:active,

@@ -1074,7 +1074,7 @@
         if (global.document) {
             const metaTheme = global.document.querySelector('meta[name="theme-color"]');
             if (metaTheme) {
-                metaTheme.setAttribute('content', isDark ? '#1a1d22' : (isPaper ? '#e8e8d4' : '#696969'));
+                metaTheme.setAttribute('content', isDark ? '#1f242c' : (isPaper ? '#ececd6' : '#efefef'));
             }
             const metaApple = global.document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
             if (metaApple) {

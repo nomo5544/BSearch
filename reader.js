@@ -1578,6 +1578,8 @@ function syncParallelUIState() {
         syncParallelCheckbox.checked = syncParallel;
     }
     syncActivePaneVisuals();
+    positionTodayReadingPopup();
+    requestAnimationFrame(positionTodayReadingPopup);
 }
 
 // 7. МЕНЮ ДІЙ ПО ДОВГОМУ НАТИСКАННЮ (КОПІЮВАТИ, ЗАКЛАДКА, ЗАФАРБУВАТИ, НАДІСЛАТИ)
@@ -2777,7 +2779,11 @@ function applyToolbarPosition(pos) {
     const valid = (pos === 'bottom' || pos === 'left' || pos === 'top') ? pos : 'top';
     document.documentElement.dataset.toolbarPos = valid;
     syncToolbarPosMenuUI();
-    requestAnimationFrame(syncMobileParallelArrowsPosition);
+    positionTodayReadingPopup();
+    requestAnimationFrame(() => {
+        syncMobileParallelArrowsPosition();
+        positionTodayReadingPopup();
+    });
 }
 function syncToolbarPosMenuUI() {
     if (!toolbarPosSublist) return;
@@ -4393,16 +4399,29 @@ function clearTodayHighlightDom() {
 
 function positionTodayReadingPopup() {
     if (!todayReadingPopup || todayReadingPopup.style.display === 'none') return;
-    if (!bookmarkBtn) return;
-    const rect = bookmarkBtn.getBoundingClientRect();
-    const topPos = Math.round(rect.bottom + 6);
+    const headerEl = document.querySelector('.header');
+    const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
+    const isTopHeader = Boolean(
+        headerRect &&
+        headerRect.height > 0 &&
+        headerRect.width > headerRect.height &&
+        headerRect.top < window.innerHeight / 2
+    );
+    const topPos = isTopHeader ? Math.round(headerRect.bottom + 6) : 12;
     todayReadingPopup.style.top = `${topPos}px`;
 
-    const popupWidth = todayReadingPopup.offsetWidth || 200;
-    const maxLeft = Math.max(8, window.innerWidth - popupWidth - 8);
-    const desiredLeft = Math.round(rect.left);
-    const clampedLeft = Math.min(maxLeft, Math.max(8, desiredLeft));
-    todayReadingPopup.style.left = `${clampedLeft}px`;
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const layoutRect = readerLayoutEl ? readerLayoutEl.getBoundingClientRect() : null;
+    const containerEl = (layoutRect && layoutRect.width > 0)
+        ? readerLayoutEl
+        : document.querySelector('.book-container');
+    const textRect = containerEl ? containerEl.getBoundingClientRect() : null;
+    const rightPos = textRect && textRect.width > 0
+        ? Math.max(8, Math.round(viewportWidth - textRect.right))
+        : 14;
+
+    todayReadingPopup.style.left = 'auto';
+    todayReadingPopup.style.right = `${rightPos}px`;
 }
 
 function syncReadingPlanUI() {
@@ -4458,6 +4477,7 @@ function syncReadingPlanUI() {
         : uiCfg.planPopupHint;
     todayReadingPopup.style.display = 'block';
     positionTodayReadingPopup();
+    requestAnimationFrame(positionTodayReadingPopup);
 }
 
 function markActivePlanDayCompleted(dayNum) {
