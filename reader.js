@@ -37,7 +37,7 @@ const LANG_CONFIG = {
         toolbarModeBtnText: 'Вигляд панелі',
         toolbarModeTitle: 'Вигляд панелі керування',
         toolbarModeSimple: 'Проста',
-        toolbarModeDetailed: 'Детальна',
+        toolbarModeDetailed: 'Розширена',
         simpleNavRead: 'Читати',
         simpleNavSearch: 'Пошук',
         simpleNavSaved: 'Вибране',
@@ -73,8 +73,13 @@ const LANG_CONFIG = {
         bookmarkReset: 'Скинути',
         readTodayText: 'Читати сьогодні',
         recentHistoryText: 'Історія',
+        historyTabLocal: 'Цей пристрій',
+        historyTabOthers: 'Інші пристрої',
         historyTabToday: 'Сьогодні',
         historyTabEarlier: 'Раніше',
+        historyEmptyLocal: 'На цьому пристрої ще немає переглядів',
+        historyEmptyOthers: 'На інших пристроях ще немає переглядів',
+        historyEmptyOthersSignIn: 'Увійдіть через Google, щоб бачити історію з інших пристроїв',
         historyEmptyToday: 'Сьогодні ще немає переглянутих уривків',
         historyEmptyEarlier: 'Немає раніших переглядів',
         bookmarksBtnText: 'Закладки',
@@ -192,7 +197,7 @@ const LANG_CONFIG = {
         toolbarModeBtnText: 'Вид панели',
         toolbarModeTitle: 'Вид панели управления',
         toolbarModeSimple: 'Простая',
-        toolbarModeDetailed: 'Детальная',
+        toolbarModeDetailed: 'Расширенная',
         simpleNavRead: 'Читать',
         simpleNavSearch: 'Поиск',
         simpleNavSaved: 'Избранное',
@@ -228,8 +233,13 @@ const LANG_CONFIG = {
         bookmarkReset: 'Сбросить',
         readTodayText: 'Читать сегодня',
         recentHistoryText: 'История',
+        historyTabLocal: 'Это устройство',
+        historyTabOthers: 'Другие устройства',
         historyTabToday: 'Сегодня',
         historyTabEarlier: 'Ранее',
+        historyEmptyLocal: 'На этом устройстве ещё нет просмотров',
+        historyEmptyOthers: 'На других устройствах ещё нет просмотров',
+        historyEmptyOthersSignIn: 'Войдите через Google, чтобы видеть историю с других устройств',
         historyEmptyToday: 'Сегодня ещё нет просмотренных отрывков',
         historyEmptyEarlier: 'Нет более ранних просмотров',
         bookmarksBtnText: 'Закладки',
@@ -347,7 +357,7 @@ const LANG_CONFIG = {
         toolbarModeBtnText: 'Toolbar layout',
         toolbarModeTitle: 'Toolbar layout mode',
         toolbarModeSimple: 'Simple',
-        toolbarModeDetailed: 'Detailed',
+        toolbarModeDetailed: 'Extended',
         simpleNavRead: 'Read',
         simpleNavSearch: 'Search',
         simpleNavSaved: 'Saved',
@@ -383,8 +393,13 @@ const LANG_CONFIG = {
         bookmarkReset: 'Reset',
         readTodayText: 'Read today',
         recentHistoryText: 'History',
+        historyTabLocal: 'This device',
+        historyTabOthers: 'Other devices',
         historyTabToday: 'Today',
         historyTabEarlier: 'Earlier',
+        historyEmptyLocal: 'No history on this device yet',
+        historyEmptyOthers: 'No history from other devices yet',
+        historyEmptyOthersSignIn: 'Sign in with Google to see history from other devices',
         historyEmptyToday: 'No passages viewed today yet',
         historyEmptyEarlier: 'No earlier history yet',
         bookmarksBtnText: 'Bookmarks',
@@ -502,7 +517,7 @@ const LANG_CONFIG = {
         toolbarModeBtnText: 'Vista del panel',
         toolbarModeTitle: 'Modo de la barra de control',
         toolbarModeSimple: 'Simple',
-        toolbarModeDetailed: 'Detallada',
+        toolbarModeDetailed: 'Extendida',
         simpleNavRead: 'Leer',
         simpleNavSearch: 'Buscar',
         simpleNavSaved: 'Favoritos',
@@ -538,8 +553,13 @@ const LANG_CONFIG = {
         bookmarkReset: 'Borrar',
         readTodayText: 'Leer hoy',
         recentHistoryText: 'Historial',
+        historyTabLocal: 'Este dispositivo',
+        historyTabOthers: 'Otros dispositivos',
         historyTabToday: 'Hoy',
         historyTabEarlier: 'Antes',
+        historyEmptyLocal: 'Aún no hay historial en este dispositivo',
+        historyEmptyOthers: 'Aún no hay historial de otros dispositivos',
+        historyEmptyOthersSignIn: 'Inicia sesión con Google para ver el historial de otros dispositivos',
         historyEmptyToday: 'Aún no hay pasajes vistos hoy',
         historyEmptyEarlier: 'No hay historial anterior',
         bookmarksBtnText: 'Marcadores',
@@ -657,7 +677,7 @@ const LANG_CONFIG = {
         toolbarModeBtnText: 'Widok panelu',
         toolbarModeTitle: 'Tryb paska sterowania',
         toolbarModeSimple: 'Prosty',
-        toolbarModeDetailed: 'Szczegółowy',
+        toolbarModeDetailed: 'Rozszerzony',
         simpleNavRead: 'Czytaj',
         simpleNavSearch: 'Szukaj',
         simpleNavSaved: 'Ulubione',
@@ -693,8 +713,13 @@ const LANG_CONFIG = {
         bookmarkReset: 'Resetuj',
         readTodayText: 'Czytaj dzisiaj',
         recentHistoryText: 'Historia',
+        historyTabLocal: 'To urządzenie',
+        historyTabOthers: 'Inne urządzenia',
         historyTabToday: 'Dzisiaj',
         historyTabEarlier: 'Wcześniej',
+        historyEmptyLocal: 'Brak historii na tym urządzeniu',
+        historyEmptyOthers: 'Brak historii z innych urządzeń',
+        historyEmptyOthersSignIn: 'Zaloguj się przez Google, aby zobaczyć historię z innych urządzeń',
         historyEmptyToday: 'Brak fragmentów otwartych dzisiaj',
         historyEmptyEarlier: 'Brak wcześniejszej historii',
         bookmarksBtnText: 'Zakładki',
@@ -1151,8 +1176,8 @@ const recentHistoryModal = document.getElementById('recentHistoryModal');
 const recentHistoryModalTitle = document.getElementById('recentHistoryModalTitle');
 const recentHistoryModalBody = document.getElementById('recentHistoryModalBody');
 const recentHistoryCloseBtn = document.getElementById('recentHistoryCloseBtn');
-const historyTabTodayBtn = document.getElementById('historyTabTodayBtn');
-const historyTabEarlierBtn = document.getElementById('historyTabEarlierBtn');
+const historyTabLocalBtn = document.getElementById('historyTabLocalBtn');
+const historyTabOthersBtn = document.getElementById('historyTabOthersBtn');
 
 const bookmarksModal = document.getElementById('bookmarksModal');
 const bookmarksModalTitle = document.getElementById('bookmarksModalTitle');
@@ -1160,11 +1185,32 @@ const bookmarksModalBody = document.getElementById('bookmarksModalBody');
 const bookmarksCloseBtn = document.getElementById('bookmarksCloseBtn');
 
 const RECENT_VIEWS_KEY = 'recentBibleViews';
+const DEVICE_ID_KEY = 'bsDeviceId';
 const MAX_HISTORY_TODAY = 50;
 const MAX_HISTORY_EARLIER = 100;
+const MAX_HISTORY_OTHERS = 150;
 let historyTodayList = [];
 let historyEarlierList = [];
-let activeHistoryTab = 'today';
+let historyOthersList = [];
+let activeHistoryTab = 'local';
+
+function getOrCreateReaderDeviceId() {
+    if (window.BibleCloudSync && typeof window.BibleCloudSync.getDeviceId === 'function') {
+        return window.BibleCloudSync.getDeviceId();
+    }
+    try {
+        let id = (localStorage.getItem(DEVICE_ID_KEY) || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+        if (id) return id;
+        const rand = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4));
+        id = ('d_' + rand).slice(0, 40);
+        localStorage.setItem(DEVICE_ID_KEY, id);
+        return id;
+    } catch (e) {
+        return 'd_local';
+    }
+}
 
 const BOOKMARKS_KEY = 'bibleBookmarks';
 const MAX_BOOKMARKS = 10;
@@ -3240,20 +3286,20 @@ if (recentHistoryModal) {
     });
 }
 
-if (historyTabTodayBtn) {
-    historyTabTodayBtn.onclick = () => {
-        if (activeHistoryTab === 'today') return;
-        activeHistoryTab = 'today';
+if (historyTabLocalBtn) {
+    historyTabLocalBtn.onclick = () => {
+        if (activeHistoryTab === 'local') return;
+        activeHistoryTab = 'local';
         syncHistoryTabsUI();
         renderRecentHistoryModal();
         if (recentHistoryModalBody) recentHistoryModalBody.scrollTop = 0;
     };
 }
 
-if (historyTabEarlierBtn) {
-    historyTabEarlierBtn.onclick = () => {
-        if (activeHistoryTab === 'earlier') return;
-        activeHistoryTab = 'earlier';
+if (historyTabOthersBtn) {
+    historyTabOthersBtn.onclick = () => {
+        if (activeHistoryTab === 'others') return;
+        activeHistoryTab = 'others';
         syncHistoryTabsUI();
         renderRecentHistoryModal();
         if (recentHistoryModalBody) recentHistoryModalBody.scrollTop = 0;
@@ -7211,23 +7257,28 @@ function rolloverHistoryIfNeeded() {
 
 function loadRecentViewsState() {
     try {
+        const myDeviceId = getOrCreateReaderDeviceId();
         const raw = localStorage.getItem(RECENT_VIEWS_KEY);
         if (!raw) {
             historyTodayList = [];
             historyEarlierList = [];
+            historyOthersList = [];
             return;
         }
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) {
             historyTodayList = [];
             historyEarlierList = [];
+            historyOthersList = [];
             return;
         }
         const todayKey = getHistoryDateKey(Date.now());
         const seenToday = new Set();
         const seenEarlier = new Set();
+        const seenOthers = new Set();
         const todayItems = [];
         const earlierItems = [];
+        const otherItems = [];
 
         const sorted = parsed.slice().sort((a, b) => (Number(b && b.ts) || 0) - (Number(a && a.ts) || 0));
 
@@ -7247,29 +7298,49 @@ function loadRecentViewsState() {
             if (!key) continue;
 
             const ts = Number(item.ts) || 0;
+            const rawDev = typeof item.deviceId === 'string' ? item.deviceId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) : '';
+            const isOther = Boolean(rawDev && rawDev !== myDeviceId);
+
+            if (isOther) {
+                if (seenOthers.has(key) || otherItems.length >= MAX_HISTORY_OTHERS) continue;
+                seenOthers.add(key);
+                otherItems.push({ ref: canonicalRef, lang, ts, deviceId: rawDev });
+                continue;
+            }
+
             const itemDay = getHistoryDateKey(ts);
             if (itemDay && itemDay === todayKey) {
                 if (seenToday.has(key) || todayItems.length >= MAX_HISTORY_TODAY) continue;
                 seenToday.add(key);
-                todayItems.push({ ref: canonicalRef, lang, ts });
+                todayItems.push({ ref: canonicalRef, lang, ts, deviceId: myDeviceId });
             } else {
                 if (seenEarlier.has(key) || earlierItems.length >= MAX_HISTORY_EARLIER) continue;
                 seenEarlier.add(key);
-                earlierItems.push({ ref: canonicalRef, lang, ts });
+                earlierItems.push({ ref: canonicalRef, lang, ts, deviceId: myDeviceId });
             }
         }
         historyTodayList = todayItems;
         historyEarlierList = earlierItems;
+        historyOthersList = otherItems;
     } catch (e) {
         historyTodayList = [];
         historyEarlierList = [];
+        historyOthersList = [];
     }
 }
 
 function saveRecentViewsState(skipPersist) {
     try {
+        const myDeviceId = getOrCreateReaderDeviceId();
         const combined = historyTodayList.slice(0, MAX_HISTORY_TODAY)
-            .concat(historyEarlierList.slice(0, MAX_HISTORY_EARLIER));
+            .concat(historyEarlierList.slice(0, MAX_HISTORY_EARLIER))
+            .map((item) => ({
+                ref: item.ref,
+                lang: item.lang,
+                ts: item.ts,
+                deviceId: item.deviceId || myDeviceId
+            }))
+            .concat(historyOthersList.slice(0, MAX_HISTORY_OTHERS));
         localStorage.setItem(RECENT_VIEWS_KEY, JSON.stringify(combined));
         if (!skipPersist && window.AppStateStore) {
             window.AppStateStore.schedulePersist(150);
@@ -7292,6 +7363,7 @@ function recordRecentView(refStr, langCode, skipPersist) {
     if (!targetKey) return;
 
     rolloverHistoryIfNeeded();
+    const myDeviceId = getOrCreateReaderDeviceId();
     const filteredToday = historyTodayList.filter(item => {
         const p = parseRefString(item.ref);
         return getRecentViewKey(p, item.lang) !== targetKey;
@@ -7299,7 +7371,8 @@ function recordRecentView(refStr, langCode, skipPersist) {
     filteredToday.unshift({
         ref: canonicalRef,
         lang,
-        ts: Date.now()
+        ts: Date.now(),
+        deviceId: myDeviceId
     });
     historyTodayList = filteredToday.slice(0, MAX_HISTORY_TODAY);
     saveRecentViewsState(skipPersist);
@@ -7319,34 +7392,21 @@ function closeRecentHistoryModal() {
 
 function syncHistoryTabsUI() {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    if (historyTabTodayBtn) {
-        historyTabTodayBtn.innerText = uiCfg.historyTabToday;
-        const isToday = activeHistoryTab !== 'earlier';
-        historyTabTodayBtn.classList.toggle('active', isToday);
-        historyTabTodayBtn.setAttribute('aria-selected', isToday ? 'true' : 'false');
+    if (historyTabLocalBtn) {
+        historyTabLocalBtn.innerText = uiCfg.historyTabLocal;
+        const isLocal = activeHistoryTab !== 'others';
+        historyTabLocalBtn.classList.toggle('active', isLocal);
+        historyTabLocalBtn.setAttribute('aria-selected', isLocal ? 'true' : 'false');
     }
-    if (historyTabEarlierBtn) {
-        historyTabEarlierBtn.innerText = uiCfg.historyTabEarlier;
-        const isEarlier = activeHistoryTab === 'earlier';
-        historyTabEarlierBtn.classList.toggle('active', isEarlier);
-        historyTabEarlierBtn.setAttribute('aria-selected', isEarlier ? 'true' : 'false');
+    if (historyTabOthersBtn) {
+        historyTabOthersBtn.innerText = uiCfg.historyTabOthers;
+        const isOthers = activeHistoryTab === 'others';
+        historyTabOthersBtn.classList.toggle('active', isOthers);
+        historyTabOthersBtn.setAttribute('aria-selected', isOthers ? 'true' : 'false');
     }
 }
 
-function renderRecentHistoryModal() {
-    if (!recentHistoryModalBody) return;
-    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    recentHistoryModalBody.innerHTML = '';
-
-    const items = activeHistoryTab === 'earlier' ? historyEarlierList : historyTodayList;
-    if (!items || items.length === 0) {
-        const emptyEl = document.createElement('div');
-        emptyEl.className = 'recent-history-empty';
-        emptyEl.innerText = activeHistoryTab === 'earlier' ? uiCfg.historyEmptyEarlier : uiCfg.historyEmptyToday;
-        recentHistoryModalBody.appendChild(emptyEl);
-        return;
-    }
-
+function buildHistoryListElement(items) {
     const listEl = document.createElement('div');
     listEl.className = 'recent-history-list';
 
@@ -7376,13 +7436,58 @@ function renderRecentHistoryModal() {
         listEl.appendChild(rowBtn);
     });
 
-    recentHistoryModalBody.appendChild(listEl);
+    return listEl;
+}
+
+function renderRecentHistoryModal() {
+    if (!recentHistoryModalBody) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    recentHistoryModalBody.innerHTML = '';
+
+    if (activeHistoryTab === 'others') {
+        if (!historyOthersList || historyOthersList.length === 0) {
+            const emptyEl = document.createElement('div');
+            emptyEl.className = 'recent-history-empty';
+            const signedIn = Boolean(window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function' && window.BibleCloudSync.getState().user);
+            emptyEl.innerText = signedIn ? uiCfg.historyEmptyOthers : uiCfg.historyEmptyOthersSignIn;
+            recentHistoryModalBody.appendChild(emptyEl);
+            return;
+        }
+        recentHistoryModalBody.appendChild(buildHistoryListElement(historyOthersList));
+        return;
+    }
+
+    const hasToday = historyTodayList && historyTodayList.length > 0;
+    const hasEarlier = historyEarlierList && historyEarlierList.length > 0;
+    if (!hasToday && !hasEarlier) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'recent-history-empty';
+        emptyEl.innerText = uiCfg.historyEmptyLocal;
+        recentHistoryModalBody.appendChild(emptyEl);
+        return;
+    }
+
+    if (hasToday) {
+        const todayHeader = document.createElement('div');
+        todayHeader.className = 'recent-history-section-label';
+        todayHeader.innerText = uiCfg.historyTabToday;
+        recentHistoryModalBody.appendChild(todayHeader);
+        recentHistoryModalBody.appendChild(buildHistoryListElement(historyTodayList));
+    }
+
+    if (hasEarlier) {
+        const earlierHeader = document.createElement('div');
+        earlierHeader.className = 'recent-history-section-label';
+        earlierHeader.innerText = uiCfg.historyTabEarlier;
+        recentHistoryModalBody.appendChild(earlierHeader);
+        recentHistoryModalBody.appendChild(buildHistoryListElement(historyEarlierList));
+    }
 }
 
 function openRecentHistoryModal() {
     if (!recentHistoryModal) return;
     closeAllMenus();
-    activeHistoryTab = 'today';
+    activeHistoryTab = 'local';
     loadRecentViewsState();
     syncHistoryTabsUI();
     renderRecentHistoryModal();
@@ -7684,11 +7789,71 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
 
 (function initCloudSyncUI() {
     const SYNC_UI_TEXT = {
-        ukr: { label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти', quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею' },
-        ru: { label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти', quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью' },
-        en: { label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out', quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection' },
-        es: { label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir', quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet' },
-        pl: { label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj', quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią' }
+        ukr: {
+            label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти',
+            quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
+            prefsBtn: 'Що синхронізувати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
+            groupData: 'Дані читання', groupSettings: 'Налаштування',
+            note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
+            cats: {
+                reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Підсвітки віршів',
+                history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
+                parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
+                fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
+            }
+        },
+        ru: {
+            label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти',
+            quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
+            prefsBtn: 'Что синхронизировать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
+            groupData: 'Данные чтения', groupSettings: 'Настройки',
+            note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
+            cats: {
+                reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Подсветки стихов',
+                history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
+                parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
+                fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
+            }
+        },
+        en: {
+            label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out',
+            quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
+            prefsBtn: 'What to sync', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
+            groupData: 'Reading data', groupSettings: 'Settings',
+            note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
+            cats: {
+                reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse highlights',
+                history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
+                parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
+                fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
+            }
+        },
+        es: {
+            label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
+            quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
+            prefsBtn: 'Qué sincronizar', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
+            groupData: 'Datos de lectura', groupSettings: 'Ajustes',
+            note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
+            cats: {
+                reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Resaltados',
+                history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
+                parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
+                fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
+            }
+        },
+        pl: {
+            label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
+            quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
+            prefsBtn: 'Co synchronizować', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
+            groupData: 'Dane czytania', groupSettings: 'Ustawienia',
+            note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
+            cats: {
+                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Zakreślenia wersetów',
+                history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
+                parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
+                fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'
+            }
+        }
     };
 
     const simpleSyncLabel = document.getElementById('simpleSyncLabel');
@@ -7698,18 +7863,51 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
     const simpleSyncSignOutBtn = document.getElementById('simpleSyncSignOutBtn');
     const simpleSyncEmail = document.getElementById('simpleSyncEmail');
     const simpleSyncHint = document.getElementById('simpleSyncHint');
+    const simpleSyncPrefsBtn = document.getElementById('simpleSyncPrefsBtn');
 
     const accountSyncBtn = document.getElementById('accountSyncBtn');
     const accountSyncSublist = document.getElementById('accountSyncSublist');
     const accountSyncEmail = document.getElementById('accountSyncEmail');
+    const accountSyncPrefsBtn = document.getElementById('accountSyncPrefsBtn');
     const accountSyncSignOutBtn = document.getElementById('accountSyncSignOutBtn');
     const accountSyncHint = document.getElementById('accountSyncHint');
 
-    let latestState = { ready: false, user: null, status: 'idle', errorCode: '' };
+    const syncPrefsModal = document.getElementById('syncPrefsModal');
+    const syncPrefsTitle = document.getElementById('syncPrefsTitle');
+    const syncPrefsAllBtn = document.getElementById('syncPrefsAllBtn');
+    const syncPrefsNoneBtn = document.getElementById('syncPrefsNoneBtn');
+    const syncPrefsGroupData = document.getElementById('syncPrefsGroupData');
+    const syncPrefsGroupSettings = document.getElementById('syncPrefsGroupSettings');
+    const syncPrefsNote = document.getElementById('syncPrefsNote');
+    const syncPrefsCloseBtn = document.getElementById('syncPrefsCloseBtn');
+    const syncPrefInputs = syncPrefsModal ? Array.from(syncPrefsModal.querySelectorAll('input[data-sync-cat]')) : [];
+
+    let latestState = { ready: false, user: null, status: 'idle', errorCode: '', syncPrefs: null };
 
     function getText() {
         const lang = normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr');
         return SYNC_UI_TEXT[lang] || SYNC_UI_TEXT.ukr;
+    }
+
+    function readCurrentPrefs() {
+        if (latestState && latestState.syncPrefs) return latestState.syncPrefs;
+        if (window.BibleCloudSync && typeof window.BibleCloudSync.getSyncPrefs === 'function') {
+            return window.BibleCloudSync.getSyncPrefs();
+        }
+        return {};
+    }
+
+    function openSyncPrefsModal() {
+        if (!syncPrefsModal) return;
+        if (typeof closeAppMenu === 'function') closeAppMenu();
+        if (typeof closeSimpleSheets === 'function') closeSimpleSheets();
+        renderSyncUI();
+        syncPrefsModal.classList.add('open');
+    }
+
+    function closeSyncPrefsModal() {
+        if (!syncPrefsModal) return;
+        syncPrefsModal.classList.remove('open');
     }
 
     function renderSyncUI(state) {
@@ -7726,6 +7924,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
         if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
         if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
+        if (simpleSyncPrefsBtn) simpleSyncPrefsBtn.textContent = t.prefsBtn;
         if (simpleSyncEmail) {
             simpleSyncEmail.textContent = emailText;
             simpleSyncEmail.title = emailText;
@@ -7746,10 +7945,32 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         }
         if (accountSyncEmail) accountSyncEmail.textContent = emailText;
+        if (accountSyncPrefsBtn) accountSyncPrefsBtn.textContent = t.prefsBtn;
         if (accountSyncSignOutBtn) accountSyncSignOutBtn.textContent = t.signOut;
         if (accountSyncHint) {
             accountSyncHint.textContent = hint;
             accountSyncHint.style.display = hint ? 'block' : 'none';
+        }
+
+        if (syncPrefsModal) {
+            if (syncPrefsTitle) syncPrefsTitle.textContent = t.prefsTitle;
+            if (syncPrefsAllBtn) syncPrefsAllBtn.textContent = t.all;
+            if (syncPrefsNoneBtn) syncPrefsNoneBtn.textContent = t.none;
+            if (syncPrefsGroupData) syncPrefsGroupData.textContent = t.groupData;
+            if (syncPrefsGroupSettings) syncPrefsGroupSettings.textContent = t.groupSettings;
+            if (syncPrefsNote) syncPrefsNote.textContent = t.note;
+            if (syncPrefsCloseBtn) syncPrefsCloseBtn.textContent = t.done;
+            const prefs = readCurrentPrefs();
+            syncPrefInputs.forEach((input) => {
+                const cat = input.getAttribute('data-sync-cat');
+                if (cat && Object.prototype.hasOwnProperty.call(prefs, cat)) {
+                    input.checked = Boolean(prefs[cat]);
+                }
+                const labelEl = syncPrefsModal.querySelector(`[data-sync-label="${cat}"]`);
+                if (labelEl && t.cats && t.cats[cat]) {
+                    labelEl.textContent = t.cats[cat];
+                }
+            });
         }
     }
 
@@ -7766,6 +7987,12 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
                 window.BibleCloudSync.signOut();
             }
         };
+    }
+    if (simpleSyncPrefsBtn) {
+        simpleSyncPrefsBtn.onclick = openSyncPrefsModal;
+    }
+    if (accountSyncPrefsBtn) {
+        accountSyncPrefsBtn.onclick = openSyncPrefsModal;
     }
     if (accountSyncBtn) {
         accountSyncBtn.onclick = () => {
@@ -7788,6 +8015,49 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         };
     }
+    if (syncPrefsCloseBtn) {
+        syncPrefsCloseBtn.onclick = closeSyncPrefsModal;
+    }
+    if (syncPrefsModal) {
+        syncPrefsModal.addEventListener('click', (e) => {
+            if (e.target === syncPrefsModal) closeSyncPrefsModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && syncPrefsModal && syncPrefsModal.classList.contains('open')) {
+            closeSyncPrefsModal();
+        }
+    });
+    syncPrefInputs.forEach((input) => {
+        input.addEventListener('change', () => {
+            const cat = input.getAttribute('data-sync-cat');
+            if (cat && window.BibleCloudSync && typeof window.BibleCloudSync.setSyncCategory === 'function') {
+                window.BibleCloudSync.setSyncCategory(cat, input.checked);
+            }
+        });
+    });
+    if (syncPrefsAllBtn) {
+        syncPrefsAllBtn.onclick = () => {
+            if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
+            const next = {};
+            syncPrefInputs.forEach((input) => {
+                const cat = input.getAttribute('data-sync-cat');
+                if (cat) next[cat] = true;
+            });
+            window.BibleCloudSync.setSyncPrefs(next);
+        };
+    }
+    if (syncPrefsNoneBtn) {
+        syncPrefsNoneBtn.onclick = () => {
+            if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
+            const next = {};
+            syncPrefInputs.forEach((input) => {
+                const cat = input.getAttribute('data-sync-cat');
+                if (cat) next[cat] = false;
+            });
+            window.BibleCloudSync.setSyncPrefs(next);
+        };
+    }
 
     window.addEventListener('bible-sync-state', (e) => {
         if (e && e.detail) renderSyncUI(e.detail);
@@ -7807,6 +8077,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         const keys = new Set(changedKeys);
         let needsRerender = false;
 
+        if (keys.has('toolbarMode') && typeof applyToolbarMode === 'function' && typeof getToolbarMode === 'function') {
+            applyToolbarMode(getToolbarMode());
+        }
         if (keys.has('readerFontSize') && fontSizeRange) {
             const restoredSize = localStorage.getItem('readerFontSize');
             if (restoredSize) applyReaderFontSize(restoredSize);

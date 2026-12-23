@@ -157,7 +157,7 @@
             simpleUiLangLabel: 'Мова меню',
             toolbarModeBtnText: 'Вигляд панелі',
             toolbarModeSimple: 'Проста',
-            toolbarModeDetailed: 'Детальна',
+            toolbarModeDetailed: 'Розширена',
             aboutBtnText: 'Про програму'
         },
         ru: {
@@ -227,7 +227,7 @@
             simpleUiLangLabel: 'Язык меню',
             toolbarModeBtnText: 'Вид панели',
             toolbarModeSimple: 'Простая',
-            toolbarModeDetailed: 'Детальная',
+            toolbarModeDetailed: 'Расширенная',
             aboutBtnText: 'О программе'
         },
         en: {
@@ -297,7 +297,7 @@
             simpleUiLangLabel: 'Menu language',
             toolbarModeBtnText: 'Toolbar layout',
             toolbarModeSimple: 'Simple',
-            toolbarModeDetailed: 'Detailed',
+            toolbarModeDetailed: 'Extended',
             aboutBtnText: 'About'
         },
         es: {
@@ -367,7 +367,7 @@
             simpleUiLangLabel: 'Idioma del menú',
             toolbarModeBtnText: 'Vista del panel',
             toolbarModeSimple: 'Simple',
-            toolbarModeDetailed: 'Detallada',
+            toolbarModeDetailed: 'Extendida',
             aboutBtnText: 'Acerca de'
         },
         pl: {
@@ -437,7 +437,7 @@
             simpleUiLangLabel: 'Język menu',
             toolbarModeBtnText: 'Widok panelu',
             toolbarModeSimple: 'Prosty',
-            toolbarModeDetailed: 'Szczegółowy',
+            toolbarModeDetailed: 'Rozszerzony',
             aboutBtnText: 'O programie'
         }
     };
@@ -2805,11 +2805,71 @@
 
     (function initCloudSyncUI() {
         const SYNC_UI_TEXT = {
-            ukr: { label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти', quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею' },
-            ru: { label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти', quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью' },
-            en: { label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out', quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection' },
-            es: { label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir', quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet' },
-            pl: { label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj', quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią' }
+            ukr: {
+                label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти',
+                quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
+                prefsBtn: 'Що синхронізувати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
+                groupData: 'Дані читання', groupSettings: 'Налаштування',
+                note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
+                cats: {
+                    reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Підсвітки віршів',
+                    history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
+                    parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
+                    fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
+                }
+            },
+            ru: {
+                label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти',
+                quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
+                prefsBtn: 'Что синхронизировать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
+                groupData: 'Данные чтения', groupSettings: 'Настройки',
+                note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
+                cats: {
+                    reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Подсветки стихов',
+                    history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
+                    parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
+                    fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
+                }
+            },
+            en: {
+                label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out',
+                quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
+                prefsBtn: 'What to sync', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
+                groupData: 'Reading data', groupSettings: 'Settings',
+                note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
+                cats: {
+                    reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse highlights',
+                    history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
+                    parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
+                    fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
+                }
+            },
+            es: {
+                label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
+                quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
+                prefsBtn: 'Qué sincronizar', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
+                groupData: 'Datos de lectura', groupSettings: 'Ajustes',
+                note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
+                cats: {
+                    reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Resaltados',
+                    history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
+                    parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
+                    fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
+                }
+            },
+            pl: {
+                label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
+                quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
+                prefsBtn: 'Co synchronizować', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
+                groupData: 'Dane czytania', groupSettings: 'Ustawienia',
+                note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
+                cats: {
+                    reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Zakreślenia wersetów',
+                    history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
+                    parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
+                    fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'
+                }
+            }
         };
 
         const simpleSyncLabel = document.getElementById('simpleSyncLabel');
@@ -2819,12 +2879,43 @@
         const simpleSyncSignOutBtn = document.getElementById('simpleSyncSignOutBtn');
         const simpleSyncEmail = document.getElementById('simpleSyncEmail');
         const simpleSyncHint = document.getElementById('simpleSyncHint');
+        const simpleSyncPrefsBtn = document.getElementById('simpleSyncPrefsBtn');
 
-        let latestState = { ready: false, user: null, status: 'idle', errorCode: '' };
+        const syncPrefsModal = document.getElementById('syncPrefsModal');
+        const syncPrefsTitle = document.getElementById('syncPrefsTitle');
+        const syncPrefsAllBtn = document.getElementById('syncPrefsAllBtn');
+        const syncPrefsNoneBtn = document.getElementById('syncPrefsNoneBtn');
+        const syncPrefsGroupData = document.getElementById('syncPrefsGroupData');
+        const syncPrefsGroupSettings = document.getElementById('syncPrefsGroupSettings');
+        const syncPrefsNote = document.getElementById('syncPrefsNote');
+        const syncPrefsCloseBtn = document.getElementById('syncPrefsCloseBtn');
+        const syncPrefInputs = syncPrefsModal ? Array.from(syncPrefsModal.querySelectorAll('input[data-sync-cat]')) : [];
+
+        let latestState = { ready: false, user: null, status: 'idle', errorCode: '', syncPrefs: null };
 
         function getText() {
             const lang = normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr');
             return SYNC_UI_TEXT[lang] || SYNC_UI_TEXT.ukr;
+        }
+
+        function readCurrentPrefs() {
+            if (latestState && latestState.syncPrefs) return latestState.syncPrefs;
+            if (window.BibleCloudSync && typeof window.BibleCloudSync.getSyncPrefs === 'function') {
+                return window.BibleCloudSync.getSyncPrefs();
+            }
+            return {};
+        }
+
+        function openSyncPrefsModal() {
+            if (!syncPrefsModal) return;
+            if (typeof closeSimpleSheets === 'function') closeSimpleSheets();
+            renderSyncUI();
+            syncPrefsModal.classList.add('open');
+        }
+
+        function closeSyncPrefsModal() {
+            if (!syncPrefsModal) return;
+            syncPrefsModal.classList.remove('open');
         }
 
         function renderSyncUI(state) {
@@ -2840,6 +2931,7 @@
             if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
             if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
             if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
+            if (simpleSyncPrefsBtn) simpleSyncPrefsBtn.textContent = t.prefsBtn;
             if (simpleSyncEmail) {
                 simpleSyncEmail.textContent = emailText;
                 simpleSyncEmail.title = emailText;
@@ -2849,6 +2941,27 @@
             if (simpleSyncHint) {
                 simpleSyncHint.textContent = hint;
                 simpleSyncHint.classList.toggle('hidden', !hint);
+            }
+
+            if (syncPrefsModal) {
+                if (syncPrefsTitle) syncPrefsTitle.textContent = t.prefsTitle;
+                if (syncPrefsAllBtn) syncPrefsAllBtn.textContent = t.all;
+                if (syncPrefsNoneBtn) syncPrefsNoneBtn.textContent = t.none;
+                if (syncPrefsGroupData) syncPrefsGroupData.textContent = t.groupData;
+                if (syncPrefsGroupSettings) syncPrefsGroupSettings.textContent = t.groupSettings;
+                if (syncPrefsNote) syncPrefsNote.textContent = t.note;
+                if (syncPrefsCloseBtn) syncPrefsCloseBtn.textContent = t.done;
+                const prefs = readCurrentPrefs();
+                syncPrefInputs.forEach((input) => {
+                    const cat = input.getAttribute('data-sync-cat');
+                    if (cat && Object.prototype.hasOwnProperty.call(prefs, cat)) {
+                        input.checked = Boolean(prefs[cat]);
+                    }
+                    const labelEl = syncPrefsModal.querySelector(`[data-sync-label="${cat}"]`);
+                    if (labelEl && t.cats && t.cats[cat]) {
+                        labelEl.textContent = t.cats[cat];
+                    }
+                });
             }
         }
 
@@ -2866,6 +2979,52 @@
                 }
             };
         }
+        if (simpleSyncPrefsBtn) {
+            simpleSyncPrefsBtn.onclick = openSyncPrefsModal;
+        }
+        if (syncPrefsCloseBtn) {
+            syncPrefsCloseBtn.onclick = closeSyncPrefsModal;
+        }
+        if (syncPrefsModal) {
+            syncPrefsModal.addEventListener('click', (e) => {
+                if (e.target === syncPrefsModal) closeSyncPrefsModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && syncPrefsModal && syncPrefsModal.classList.contains('open')) {
+                closeSyncPrefsModal();
+            }
+        });
+        syncPrefInputs.forEach((input) => {
+            input.addEventListener('change', () => {
+                const cat = input.getAttribute('data-sync-cat');
+                if (cat && window.BibleCloudSync && typeof window.BibleCloudSync.setSyncCategory === 'function') {
+                    window.BibleCloudSync.setSyncCategory(cat, input.checked);
+                }
+            });
+        });
+        if (syncPrefsAllBtn) {
+            syncPrefsAllBtn.onclick = () => {
+                if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
+                const next = {};
+                syncPrefInputs.forEach((input) => {
+                    const cat = input.getAttribute('data-sync-cat');
+                    if (cat) next[cat] = true;
+                });
+                window.BibleCloudSync.setSyncPrefs(next);
+            };
+        }
+        if (syncPrefsNoneBtn) {
+            syncPrefsNoneBtn.onclick = () => {
+                if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
+                const next = {};
+                syncPrefInputs.forEach((input) => {
+                    const cat = input.getAttribute('data-sync-cat');
+                    if (cat) next[cat] = false;
+                });
+                window.BibleCloudSync.setSyncPrefs(next);
+            };
+        }
 
         window.addEventListener('bible-sync-state', (e) => {
             if (e && e.detail) renderSyncUI(e.detail);
@@ -2880,6 +3039,9 @@
             const changedKeys = (e && e.detail && Array.isArray(e.detail.changedKeys)) ? e.detail.changedKeys : [];
             if (changedKeys.length === 0) return;
             const keys = new Set(changedKeys);
+            if (keys.has('toolbarMode')) {
+                applyToolbarMode(getToolbarMode());
+            }
             if (keys.has('readerFontSize')) syncSearchFontSize();
             if (keys.has('nightMode')) {
                 if (window.BibleTheme) window.BibleTheme.refresh();
@@ -2888,6 +3050,16 @@
             if (keys.has('uiLang')) {
                 window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
                 window.applyUILanguage(window.currentUILang);
+            }
+            if (keys.has('searchRangeBooks')) {
+                selectedRangeBooks = loadSelectedRange();
+                updateRangeBtnState();
+                if (isRangeModalOpen()) renderRangeModal();
+            }
+            if (keys.has('lastSearchExact')) {
+                const isExact = localStorage.getItem('lastSearchExact') === '1';
+                if (exactMatch) exactMatch.checked = isExact;
+                if (simpleExactCheckbox) simpleExactCheckbox.checked = isExact;
             }
             if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
                 const nextLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);

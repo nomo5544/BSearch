@@ -33,11 +33,101 @@ const OperationType = Object.freeze({
 
 const VALID_LANGS = new Set(['ukr', 'ru', 'en', 'es', 'pl']);
 const VALID_NIGHT_MODES = new Set(['light', 'paper', 'dark', 'auto', 'system']);
+const VALID_TOOLBAR_MODES = new Set(['simple', 'detailed']);
+
 const SECTION_TS_KEY = 'bsCloudSectionTs';
+const CAT_TS_KEY = 'bsCloudCatTs';
+const SYNC_PREFS_KEY = 'bsCloudSyncPrefs';
+const DEVICE_ID_KEY = 'bsDeviceId';
+const MAX_LOCAL_HISTORY = 150;
+const MAX_OTHER_HISTORY = 150;
+const MAX_TOTAL_HISTORY = 300;
 const DEBOUNCE_MS = 1500;
 
+const SYNC_CATEGORIES = Object.freeze([
+    'reading',
+    'bookmarks',
+    'highlights',
+    'history',
+    'plans',
+    'readingLang',
+    'parallel',
+    'uiLang',
+    'theme',
+    'fontSize',
+    'toolbarMode',
+    'searchSettings'
+]);
+
+const DEFAULT_SYNC_PREFS = Object.freeze({
+    reading: true,
+    bookmarks: true,
+    highlights: true,
+    history: true,
+    plans: true,
+    readingLang: true,
+    parallel: true,
+    uiLang: true,
+    theme: true,
+    fontSize: true,
+    toolbarMode: false,
+    searchSettings: true
+});
+
+const CATEGORY_KEYS = {
+    reading: ['lastBibleRef', 'parallelRef', 'activeParallelPane'],
+    bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
+    highlights: ['bibleVerseColors'],
+    history: ['recentBibleViews'],
+    plans: ['bibleReadingPlans', 'activeReadingPlan'],
+    readingLang: ['lastBibleLang', 'parallelLang'],
+    parallel: ['parallelMode', 'syncParallel'],
+    uiLang: ['uiLang'],
+    theme: ['nightMode'],
+    fontSize: ['readerFontSize'],
+    toolbarMode: ['toolbarMode'],
+    searchSettings: ['selectedLang', 'searchRangeBooks', 'lastSearchExact']
+};
+
+const SECTION_CATEGORIES = {
+    preferences: ['uiLang', 'fontSize', 'theme', 'searchSettings', 'parallel', 'readingLang', 'toolbarMode'],
+    reading: ['reading', 'readingLang'],
+    bookmarks: ['bookmarks'],
+    highlights: ['highlights'],
+    history: ['history'],
+    plans: ['plans']
+};
+
+const SECTION_CATEGORY_FIELDS = {
+    preferences: {
+        uiLang: ['uiLang'],
+        fontSize: ['readerFontSize'],
+        theme: ['nightMode'],
+        searchSettings: ['selectedLang', 'searchRangeBooks', 'lastSearchExact'],
+        parallel: ['parallelMode', 'syncParallel'],
+        readingLang: ['parallelLang'],
+        toolbarMode: ['toolbarMode']
+    },
+    reading: {
+        reading: ['lastBibleRef', 'parallelRef', 'activeParallelPane'],
+        readingLang: ['lastBibleLang']
+    },
+    bookmarks: {
+        bookmarks: ['items']
+    },
+    highlights: {
+        highlights: ['colors']
+    },
+    history: {
+        history: ['items']
+    },
+    plans: {
+        plans: ['plans', 'activePlan']
+    }
+};
+
 const SECTION_KEYS = {
-    preferences: ['uiLang', 'readerFontSize', 'nightMode', 'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang'],
+    preferences: ['uiLang', 'readerFontSize', 'nightMode', 'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang', 'toolbarMode', 'searchRangeBooks', 'lastSearchExact'],
     reading: ['lastBibleRef', 'lastBibleLang', 'parallelRef', 'activeParallelPane'],
     bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
     highlights: ['bibleVerseColors'],
@@ -45,10 +135,26 @@ const SECTION_KEYS = {
     plans: ['bibleReadingPlans', 'activeReadingPlan']
 };
 
-const KEY_TO_SECTION = {};
+const KEY_TO_CATEGORY = {};
+Object.keys(CATEGORY_KEYS).forEach((cat) => {
+    CATEGORY_KEYS[cat].forEach((k) => {
+        KEY_TO_CATEGORY[k] = cat;
+    });
+});
+
+const KEY_TO_SECTIONS = {};
 Object.keys(SECTION_KEYS).forEach((sec) => {
     SECTION_KEYS[sec].forEach((k) => {
-        KEY_TO_SECTION[k] = sec;
+        if (!KEY_TO_SECTIONS[k]) KEY_TO_SECTIONS[k] = [];
+        KEY_TO_SECTIONS[k].push(sec);
+    });
+});
+
+const CATEGORY_TO_SECTIONS = {};
+Object.keys(SECTION_CATEGORIES).forEach((sec) => {
+    SECTION_CATEGORIES[sec].forEach((cat) => {
+        if (!CATEGORY_TO_SECTIONS[cat]) CATEGORY_TO_SECTIONS[cat] = [];
+        CATEGORY_TO_SECTIONS[cat].push(sec);
     });
 });
 
@@ -64,8 +170,11 @@ let unsubscribeSync = null;
 let initialSnapshotDone = false;
 let pushTimer = null;
 let flushInFlight = false;
+let syncPrefs = loadSyncPrefs();
+
 const dirtySections = new Set();
 const existingRemoteDocs = new Set();
+const lastRemoteDocs = {};
 const lastSyncedHashes = {};
 const lastAppliedRemoteTs = {};
 const listeners = new Set();
@@ -84,9 +193,43 @@ function safeLSSet(key, val) {
     } catch (e) {}
 }
 
-function readLocalSectionTs() {
+function loadSyncPrefs() {
+    const out = Object.assign({}, DEFAULT_SYNC_PREFS);
     try {
-        const raw = safeLSGet(SECTION_TS_KEY);
+        const raw = safeLSGet(SYNC_PREFS_KEY);
+        if (!raw) return out;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return out;
+        SYNC_CATEGORIES.forEach((cat) => {
+            if (typeof parsed[cat] === 'boolean') {
+                out[cat] = parsed[cat];
+            }
+        });
+    } catch (e) {}
+    return out;
+}
+
+function saveSyncPrefs(next) {
+    const clean = Object.assign({}, DEFAULT_SYNC_PREFS);
+    SYNC_CATEGORIES.forEach((cat) => {
+        clean[cat] = Boolean(next[cat]);
+    });
+    syncPrefs = clean;
+    safeLSSet(SYNC_PREFS_KEY, JSON.stringify(clean));
+    return Object.assign({}, clean);
+}
+
+function getSyncPrefs() {
+    return Object.assign({}, syncPrefs);
+}
+
+function isCategoryEnabled(cat) {
+    return Boolean(syncPrefs[cat]);
+}
+
+function readJsonMap(storageKey) {
+    try {
+        const raw = safeLSGet(storageKey);
         const parsed = raw ? JSON.parse(raw) : {};
         return (parsed && typeof parsed === 'object') ? parsed : {};
     } catch (e) {
@@ -95,22 +238,49 @@ function readLocalSectionTs() {
 }
 
 function writeLocalSectionTs(section, tsMs) {
-    const map = readLocalSectionTs();
+    const map = readJsonMap(SECTION_TS_KEY);
     const num = Math.max(0, Math.min(9999999999999, Math.round(Number(tsMs) || 0)));
     map[section] = num;
     safeLSSet(SECTION_TS_KEY, JSON.stringify(map));
 }
 
-function getEffectiveLocalSectionTs(section) {
-    const savedMap = readLocalSectionTs();
-    let best = Number(savedMap[section]) || 0;
+function writeLocalCatTs(cat, tsMs) {
+    const map = readJsonMap(CAT_TS_KEY);
+    const num = Math.max(0, Math.min(9999999999999, Math.round(Number(tsMs) || 0)));
+    map[cat] = num;
+    safeLSSet(CAT_TS_KEY, JSON.stringify(map));
+}
+
+function getEffectiveLocalCatTs(cat) {
+    const catMap = readJsonMap(CAT_TS_KEY);
+    let best = Number(catMap[cat]) || 0;
+    const secMap = readJsonMap(SECTION_TS_KEY);
+    const secs = CATEGORY_TO_SECTIONS[cat] || [];
+    for (let i = 0; i < secs.length; i++) {
+        const s = secs[i];
+        // Fall back to legacy section timestamp when category timestamp wasn't recorded yet
+        if (!catMap[cat]) {
+            const st = Number(secMap[s]) || 0;
+            if (st > best) best = st;
+        }
+    }
     if (window.AppStateStore && typeof window.AppStateStore.getKeyTsMap === 'function') {
         const keyTs = window.AppStateStore.getKeyTsMap();
-        const keys = SECTION_KEYS[section] || [];
+        const keys = CATEGORY_KEYS[cat] || [];
         for (let i = 0; i < keys.length; i++) {
             const t = Number(keyTs[keys[i]]) || 0;
             if (t > best) best = t;
         }
+    }
+    return best;
+}
+
+function getEffectiveLocalSectionTs(section, onlyCats) {
+    const cats = Array.isArray(onlyCats) ? onlyCats : (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+    let best = 0;
+    for (let i = 0; i < cats.length; i++) {
+        const t = getEffectiveLocalCatTs(cats[i]);
+        if (t > best) best = t;
     }
     return best;
 }
@@ -123,6 +293,10 @@ function normNightMode(raw) {
     return VALID_NIGHT_MODES.has(raw) ? raw : 'light';
 }
 
+function normToolbarMode(raw) {
+    return VALID_TOOLBAR_MODES.has(raw) ? raw : undefined;
+}
+
 function clampFontSize(raw) {
     const n = Math.round(Number(raw));
     if (!Number.isFinite(n)) return 22;
@@ -133,9 +307,41 @@ function sanitizeRefStr(raw) {
     return typeof raw === 'string' ? raw.trim().slice(0, 120) : '';
 }
 
-function sanitizeListEntries(rawJson, maxItems) {
+function sanitizeRangeBooks(rawJson) {
+    if (rawJson === null || rawJson === undefined) return undefined;
     try {
-        const arr = rawJson ? JSON.parse(rawJson) : [];
+        const parsed = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
+        if (!Array.isArray(parsed)) return undefined;
+        const set = new Set();
+        for (let i = 0; i < parsed.length; i++) {
+            const n = parsed[i];
+            if (Number.isInteger(n) && n >= 0 && n < 66) set.add(n);
+        }
+        return Array.from(set).sort((a, b) => a - b);
+    } catch (e) {
+        return undefined;
+    }
+}
+
+function sanitizeDeviceId(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+}
+
+function getOrCreateDeviceId() {
+    let id = sanitizeDeviceId(safeLSGet(DEVICE_ID_KEY) || '');
+    if (id) return id;
+    const rand = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+        ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+        : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4));
+    id = sanitizeDeviceId('d_' + rand);
+    safeLSSet(DEVICE_ID_KEY, id);
+    return id;
+}
+
+function sanitizeListEntries(rawJson, maxItems, includeDeviceId) {
+    try {
+        const arr = typeof rawJson === 'string' ? (rawJson ? JSON.parse(rawJson) : []) : (Array.isArray(rawJson) ? rawJson : []);
         if (!Array.isArray(arr)) return [];
         const out = [];
         for (let i = 0; i < arr.length && out.length < maxItems; i++) {
@@ -146,12 +352,47 @@ function sanitizeListEntries(rawJson, maxItems) {
             const lang = normLang(item.lang);
             const tsNum = Number(item.ts);
             const ts = Number.isFinite(tsNum) && tsNum >= 0 ? Math.round(tsNum) : 0;
-            out.push({ ref, lang, ts });
+            const entry = { ref, lang, ts };
+            if (includeDeviceId) {
+                const dev = sanitizeDeviceId(item.deviceId || '');
+                if (dev) entry.deviceId = dev;
+            }
+            out.push(entry);
         }
         return out;
     } catch (e) {
         return [];
     }
+}
+
+function mergeHistoryItems(localRaw, remoteRaw, myDeviceId) {
+    const devId = sanitizeDeviceId(myDeviceId || getOrCreateDeviceId());
+    const localArr = sanitizeListEntries(localRaw, MAX_TOTAL_HISTORY, true);
+    const remoteArr = sanitizeListEntries(remoteRaw, MAX_TOTAL_HISTORY, true);
+
+    const myItems = [];
+    for (let i = 0; i < localArr.length; i++) {
+        const item = localArr[i];
+        const itemDev = sanitizeDeviceId(item.deviceId || '');
+        if (!itemDev || itemDev === devId) {
+            myItems.push({ ref: item.ref, lang: item.lang, ts: item.ts, deviceId: devId });
+        }
+    }
+    myItems.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+
+    const otherItems = [];
+    for (let i = 0; i < remoteArr.length; i++) {
+        const item = remoteArr[i];
+        const itemDev = sanitizeDeviceId(item.deviceId || '');
+        if (itemDev && itemDev !== devId) {
+            otherItems.push({ ref: item.ref, lang: item.lang, ts: item.ts, deviceId: itemDev });
+        } else if (!itemDev && myItems.length === 0) {
+            otherItems.push({ ref: item.ref, lang: item.lang, ts: item.ts, deviceId: 'legacy' });
+        }
+    }
+    otherItems.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+
+    return myItems.slice(0, MAX_LOCAL_HISTORY).concat(otherItems.slice(0, MAX_OTHER_HISTORY)).slice(0, MAX_TOTAL_HISTORY);
 }
 
 function sanitizeColorsMap(rawJson) {
@@ -217,119 +458,202 @@ function sanitizeActivePlan(rawJson) {
     }
 }
 
-function hasMeaningfulLocalSection(section) {
-    if (section === 'preferences') {
-        return safeLSGet('uiLang') !== null || safeLSGet('readerFontSize') !== null || safeLSGet('nightMode') !== null;
-    }
-    if (section === 'reading') {
-        return Boolean(safeLSGet('lastBibleRef'));
-    }
-    if (section === 'bookmarks') {
-        return sanitizeListEntries(safeLSGet('bibleBookmarks'), 100).length > 0;
-    }
-    if (section === 'highlights') {
-        return Object.keys(sanitizeColorsMap(safeLSGet('bibleVerseColors'))).length > 0;
-    }
-    if (section === 'history') {
-        return sanitizeListEntries(safeLSGet('recentBibleViews'), 180).length > 0;
-    }
-    if (section === 'plans') {
-        return sanitizePlansList(safeLSGet('bibleReadingPlans')).length > 0 || sanitizeActivePlan(safeLSGet('activeReadingPlan')) !== null;
-    }
+function hasMeaningfulLocalCategory(cat) {
+    if (cat === 'reading') return Boolean(safeLSGet('lastBibleRef'));
+    if (cat === 'bookmarks') return sanitizeListEntries(safeLSGet('bibleBookmarks'), 100).length > 0;
+    if (cat === 'highlights') return Object.keys(sanitizeColorsMap(safeLSGet('bibleVerseColors'))).length > 0;
+    if (cat === 'history') return sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true).length > 0;
+    if (cat === 'plans') return sanitizePlansList(safeLSGet('bibleReadingPlans')).length > 0 || sanitizeActivePlan(safeLSGet('activeReadingPlan')) !== null;
+    if (cat === 'readingLang') return safeLSGet('lastBibleLang') !== null || safeLSGet('parallelLang') !== null;
+    if (cat === 'parallel') return safeLSGet('parallelMode') !== null || safeLSGet('syncParallel') !== null;
+    if (cat === 'uiLang') return safeLSGet('uiLang') !== null;
+    if (cat === 'theme') return safeLSGet('nightMode') !== null;
+    if (cat === 'fontSize') return safeLSGet('readerFontSize') !== null;
+    if (cat === 'toolbarMode') return VALID_TOOLBAR_MODES.has(safeLSGet('toolbarMode'));
+    if (cat === 'searchSettings') return safeLSGet('selectedLang') !== null || safeLSGet('searchRangeBooks') !== null || safeLSGet('lastSearchExact') !== null;
     return false;
 }
 
-function buildSectionPayload(section, uid, updatedAtMs) {
-    const safeTs = Math.max(0, Math.min(9999999999999, Math.round(Number(updatedAtMs) || Date.now())));
+function hasMeaningfulEnabledLocalSection(section) {
+    const cats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+    return cats.some(hasMeaningfulLocalCategory);
+}
+
+function buildLocalSectionFields(section) {
     if (section === 'preferences') {
-        return {
-            ownerId: uid,
+        const out = {
             uiLang: normLang(safeLSGet('uiLang') || 'ukr'),
             readerFontSize: clampFontSize(safeLSGet('readerFontSize') || 22),
             nightMode: normNightMode(safeLSGet('nightMode') || 'light'),
             selectedLang: normLang(safeLSGet('selectedLang') || safeLSGet('lastBibleLang') || 'ukr'),
             parallelMode: safeLSGet('parallelMode') === '1',
             syncParallel: safeLSGet('syncParallel') !== '0',
-            parallelLang: normLang(safeLSGet('parallelLang') || 'en'),
-            updatedAtMs: safeTs
+            parallelLang: normLang(safeLSGet('parallelLang') || 'en')
         };
+        const tb = normToolbarMode(safeLSGet('toolbarMode'));
+        if (tb !== undefined) out.toolbarMode = tb;
+        const range = sanitizeRangeBooks(safeLSGet('searchRangeBooks'));
+        if (range !== undefined) out.searchRangeBooks = range;
+        const rawExact = safeLSGet('lastSearchExact');
+        if (rawExact === '1' || rawExact === '0') out.lastSearchExact = rawExact === '1';
+        return out;
     }
     if (section === 'reading') {
         return {
-            ownerId: uid,
             lastBibleRef: sanitizeRefStr(safeLSGet('lastBibleRef') || ''),
             lastBibleLang: normLang(safeLSGet('lastBibleLang') || safeLSGet('selectedLang') || 'ukr'),
             parallelRef: sanitizeRefStr(safeLSGet('parallelRef') || ''),
-            activeParallelPane: safeLSGet('activeParallelPane') === 'pane2' ? 'pane2' : 'pane1',
-            updatedAtMs: safeTs
+            activeParallelPane: safeLSGet('activeParallelPane') === 'pane2' ? 'pane2' : 'pane1'
         };
     }
     if (section === 'bookmarks') {
-        return {
-            ownerId: uid,
-            items: sanitizeListEntries(safeLSGet('bibleBookmarks'), 100),
-            updatedAtMs: safeTs
-        };
+        return { items: sanitizeListEntries(safeLSGet('bibleBookmarks'), 100) };
     }
     if (section === 'highlights') {
-        return {
-            ownerId: uid,
-            colors: sanitizeColorsMap(safeLSGet('bibleVerseColors')),
-            updatedAtMs: safeTs
-        };
+        return { colors: sanitizeColorsMap(safeLSGet('bibleVerseColors')) };
     }
     if (section === 'history') {
-        return {
-            ownerId: uid,
-            items: sanitizeListEntries(safeLSGet('recentBibleViews'), 180),
-            updatedAtMs: safeTs
-        };
+        const remoteItems = (lastRemoteDocs.history && Array.isArray(lastRemoteDocs.history.items)) ? lastRemoteDocs.history.items : [];
+        return { items: mergeHistoryItems(safeLSGet('recentBibleViews'), remoteItems, getOrCreateDeviceId()) };
     }
     if (section === 'plans') {
         return {
-            ownerId: uid,
             plans: sanitizePlansList(safeLSGet('bibleReadingPlans')),
-            activePlan: sanitizeActivePlan(safeLSGet('activeReadingPlan')),
-            updatedAtMs: safeTs
+            activePlan: sanitizeActivePlan(safeLSGet('activeReadingPlan'))
         };
     }
     return null;
 }
 
-function stableDataHash(section, payload) {
-    if (!payload || typeof payload !== 'object') return '';
-    const clone = Object.assign({}, payload);
-    delete clone.ownerId;
-    delete clone.updatedAtMs;
-    delete clone.createdAt;
-    delete clone.updatedAt;
-    return JSON.stringify(clone);
+function getSafeDefaultSectionFields(section) {
+    if (section === 'preferences') {
+        return {
+            uiLang: 'ukr',
+            readerFontSize: 22,
+            nightMode: 'light',
+            selectedLang: 'ukr',
+            parallelMode: false,
+            syncParallel: true,
+            parallelLang: 'en'
+        };
+    }
+    if (section === 'reading') {
+        return {
+            lastBibleRef: '',
+            lastBibleLang: 'ukr',
+            parallelRef: '',
+            activeParallelPane: 'pane1'
+        };
+    }
+    if (section === 'bookmarks') return { items: [] };
+    if (section === 'highlights') return { colors: {} };
+    if (section === 'history') return { items: [] };
+    if (section === 'plans') return { plans: [], activePlan: null };
+    return {};
 }
 
-function remoteToLocalUpdates(section, data) {
+function buildSectionCreatePayload(section, uid, updatedAtMs) {
+    const safeTs = Math.max(0, Math.min(9999999999999, Math.round(Number(updatedAtMs) || Date.now())));
+    const localFields = buildLocalSectionFields(section);
+    if (!localFields) return null;
+    const defaults = getSafeDefaultSectionFields(section);
+    const fieldMap = SECTION_CATEGORY_FIELDS[section] || {};
+    const payload = Object.assign({ ownerId: uid, updatedAtMs: safeTs }, defaults);
+
+    Object.keys(fieldMap).forEach((cat) => {
+        if (!isCategoryEnabled(cat)) return;
+        const fields = fieldMap[cat];
+        fields.forEach((f) => {
+            if (Object.prototype.hasOwnProperty.call(localFields, f) && localFields[f] !== undefined) {
+                payload[f] = localFields[f];
+            }
+        });
+    });
+    return payload;
+}
+
+function buildSectionUpdatePayload(section, remoteDoc, updatedAtMs) {
+    const safeTs = Math.max(0, Math.min(9999999999999, Math.round(Number(updatedAtMs) || Date.now())));
+    const localFields = buildLocalSectionFields(section);
+    if (!localFields) return null;
+    const fieldMap = SECTION_CATEGORY_FIELDS[section] || {};
+    const updatePayload = {};
+    let changed = false;
+
+    Object.keys(fieldMap).forEach((cat) => {
+        if (!isCategoryEnabled(cat)) return;
+        fieldMap[cat].forEach((f) => {
+            if (!Object.prototype.hasOwnProperty.call(localFields, f) || localFields[f] === undefined) return;
+            const prevVal = remoteDoc ? remoteDoc[f] : undefined;
+            if (JSON.stringify(prevVal) !== JSON.stringify(localFields[f])) {
+                updatePayload[f] = localFields[f];
+                changed = true;
+            }
+        });
+    });
+
+    if (!changed) return null;
+    updatePayload.updatedAtMs = safeTs;
+    return updatePayload;
+}
+
+function pickEnabledFields(section, data, onlyCats) {
     if (!data || typeof data !== 'object') return {};
+    const fieldMap = SECTION_CATEGORY_FIELDS[section] || {};
+    const cats = Array.isArray(onlyCats) ? onlyCats : Object.keys(fieldMap).filter(isCategoryEnabled);
+    const out = {};
+    cats.forEach((cat) => {
+        const fields = fieldMap[cat] || [];
+        fields.forEach((f) => {
+            if (Object.prototype.hasOwnProperty.call(data, f) && data[f] !== undefined) {
+                out[f] = data[f];
+            }
+        });
+    });
+    return out;
+}
+
+function stableHashForCats(section, data, onlyCats) {
+    return JSON.stringify(pickEnabledFields(section, data, onlyCats));
+}
+
+function remoteToLocalUpdates(section, data, onlyCats) {
+    if (!data || typeof data !== 'object') return {};
+    const allow = (cat) => (Array.isArray(onlyCats) ? onlyCats.includes(cat) : isCategoryEnabled(cat));
+    const out = {};
+
     if (section === 'preferences') {
-        const out = {};
-        if (VALID_LANGS.has(data.uiLang)) out.uiLang = data.uiLang;
-        if (typeof data.readerFontSize === 'number') out.readerFontSize = String(clampFontSize(data.readerFontSize));
-        if (VALID_NIGHT_MODES.has(data.nightMode)) out.nightMode = data.nightMode;
-        if (VALID_LANGS.has(data.selectedLang)) out.selectedLang = data.selectedLang;
-        if (typeof data.parallelMode === 'boolean') out.parallelMode = data.parallelMode ? '1' : '0';
-        if (typeof data.syncParallel === 'boolean') out.syncParallel = data.syncParallel ? '1' : '0';
-        if (VALID_LANGS.has(data.parallelLang)) out.parallelLang = data.parallelLang;
+        if (allow('uiLang') && VALID_LANGS.has(data.uiLang)) out.uiLang = data.uiLang;
+        if (allow('fontSize') && typeof data.readerFontSize === 'number') out.readerFontSize = String(clampFontSize(data.readerFontSize));
+        if (allow('theme') && VALID_NIGHT_MODES.has(data.nightMode)) out.nightMode = data.nightMode;
+        if (allow('parallel')) {
+            if (typeof data.parallelMode === 'boolean') out.parallelMode = data.parallelMode ? '1' : '0';
+            if (typeof data.syncParallel === 'boolean') out.syncParallel = data.syncParallel ? '1' : '0';
+        }
+        if (allow('readingLang') && VALID_LANGS.has(data.parallelLang)) out.parallelLang = data.parallelLang;
+        if (allow('toolbarMode') && VALID_TOOLBAR_MODES.has(data.toolbarMode)) out.toolbarMode = data.toolbarMode;
+        if (allow('searchSettings')) {
+            if (VALID_LANGS.has(data.selectedLang)) out.selectedLang = data.selectedLang;
+            if (Array.isArray(data.searchRangeBooks)) {
+                const range = sanitizeRangeBooks(data.searchRangeBooks);
+                if (range !== undefined) out.searchRangeBooks = JSON.stringify(range);
+            }
+            if (typeof data.lastSearchExact === 'boolean') out.lastSearchExact = data.lastSearchExact ? '1' : '0';
+        }
         return out;
     }
     if (section === 'reading') {
-        const out = {};
-        if (typeof data.lastBibleRef === 'string' && data.lastBibleRef.trim()) out.lastBibleRef = data.lastBibleRef.trim();
-        if (VALID_LANGS.has(data.lastBibleLang)) out.lastBibleLang = data.lastBibleLang;
-        if (typeof data.parallelRef === 'string' && data.parallelRef.trim()) out.parallelRef = data.parallelRef.trim();
-        if (data.activeParallelPane === 'pane1' || data.activeParallelPane === 'pane2') out.activeParallelPane = data.activeParallelPane;
+        if (allow('reading')) {
+            if (typeof data.lastBibleRef === 'string' && data.lastBibleRef.trim()) out.lastBibleRef = data.lastBibleRef.trim();
+            if (typeof data.parallelRef === 'string' && data.parallelRef.trim()) out.parallelRef = data.parallelRef.trim();
+            if (data.activeParallelPane === 'pane1' || data.activeParallelPane === 'pane2') out.activeParallelPane = data.activeParallelPane;
+        }
+        if (allow('readingLang') && VALID_LANGS.has(data.lastBibleLang)) out.lastBibleLang = data.lastBibleLang;
         return out;
     }
-    if (section === 'bookmarks') {
+    if (section === 'bookmarks' && allow('bookmarks')) {
         const items = Array.isArray(data.items) ? data.items.slice(0, 100) : [];
-        const out = { bibleBookmarks: JSON.stringify(items) };
+        out.bibleBookmarks = JSON.stringify(items);
         if (items.length > 0 && items[0] && items[0].ref) {
             out.bibleBookmarkRef = String(items[0].ref);
             out.bibleBookmarkLang = normLang(items[0].lang);
@@ -339,27 +663,24 @@ function remoteToLocalUpdates(section, data) {
         }
         return out;
     }
-    if (section === 'highlights') {
+    if (section === 'highlights' && allow('highlights')) {
         const colors = (data.colors && typeof data.colors === 'object' && !Array.isArray(data.colors)) ? data.colors : {};
-        return {
-            bibleVerseColors: Object.keys(colors).length > 0 ? JSON.stringify(colors) : null
-        };
+        out.bibleVerseColors = Object.keys(colors).length > 0 ? JSON.stringify(colors) : null;
+        return out;
     }
-    if (section === 'history') {
-        const items = Array.isArray(data.items) ? data.items.slice(0, 180) : [];
-        return {
-            recentBibleViews: JSON.stringify(items)
-        };
+    if (section === 'history' && allow('history')) {
+        const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), Array.isArray(data.items) ? data.items : [], getOrCreateDeviceId());
+        out.recentBibleViews = JSON.stringify(merged);
+        return out;
     }
-    if (section === 'plans') {
+    if (section === 'plans' && allow('plans')) {
         const plans = Array.isArray(data.plans) ? data.plans.slice(0, 30) : [];
         const ap = (data.activePlan && typeof data.activePlan === 'object' && data.activePlan.planId) ? data.activePlan : null;
-        return {
-            bibleReadingPlans: JSON.stringify(plans),
-            activeReadingPlan: ap ? JSON.stringify(ap) : null
-        };
+        out.bibleReadingPlans = JSON.stringify(plans);
+        out.activeReadingPlan = ap ? JSON.stringify(ap) : null;
+        return out;
     }
-    return {};
+    return out;
 }
 
 function handleFirestoreError(error, operationType, path) {
@@ -402,7 +723,8 @@ function getPublicState() {
             displayName: currentUser.displayName || ''
         } : null,
         status: syncStatus,
-        errorCode: syncErrorCode
+        errorCode: syncErrorCode,
+        syncPrefs: getSyncPrefs()
     };
 }
 
@@ -469,45 +791,50 @@ async function ensureUserProfile(user) {
 
 async function pushSection(section) {
     if (!db || !currentUser || !currentUser.uid) return;
+    const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+    if (enabledCats.length === 0) return;
+
     const uid = currentUser.uid;
     const tsMs = Date.now();
-    const payload = buildSectionPayload(section, uid, tsMs);
-    if (!payload) return;
-
-    const hash = stableDataHash(section, payload);
-    if (existingRemoteDocs.has(section) && lastSyncedHashes[section] === hash) {
-        return;
-    }
-
     const path = `users/${uid}/sync/${section}`;
     const ref = doc(db, 'users', uid, 'sync', section);
+
     try {
         if (existingRemoteDocs.has(section)) {
-            const updatePayload = Object.assign({}, payload);
-            delete updatePayload.ownerId;
-            updatePayload.updatedAt = serverTimestamp();
+            const updatePayload = buildSectionUpdatePayload(section, lastRemoteDocs[section], tsMs);
+            if (!updatePayload) return;
             try {
-                await updateDoc(ref, updatePayload);
+                await updateDoc(ref, Object.assign({}, updatePayload, {
+                    updatedAt: serverTimestamp()
+                }));
+                lastRemoteDocs[section] = Object.assign({}, lastRemoteDocs[section] || {}, updatePayload);
             } catch (err) {
                 if (err && (err.code === 'not-found' || String(err.message || '').includes('No document to update'))) {
-                    await setDoc(ref, Object.assign({}, payload, {
+                    const createPayload = buildSectionCreatePayload(section, uid, tsMs);
+                    if (!createPayload) return;
+                    await setDoc(ref, Object.assign({}, createPayload, {
                         createdAt: serverTimestamp(),
                         updatedAt: serverTimestamp()
                     }));
+                    lastRemoteDocs[section] = createPayload;
                 } else {
                     throw err;
                 }
             }
         } else {
-            await setDoc(ref, Object.assign({}, payload, {
+            const createPayload = buildSectionCreatePayload(section, uid, tsMs);
+            if (!createPayload) return;
+            await setDoc(ref, Object.assign({}, createPayload, {
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp()
             }));
+            lastRemoteDocs[section] = createPayload;
         }
         existingRemoteDocs.add(section);
-        lastSyncedHashes[section] = hash;
+        lastSyncedHashes[section] = stableHashForCats(section, lastRemoteDocs[section]);
         lastAppliedRemoteTs[section] = tsMs;
         writeLocalSectionTs(section, tsMs);
+        enabledCats.forEach((cat) => writeLocalCatTs(cat, tsMs));
     } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, path);
     }
@@ -549,25 +876,108 @@ function schedulePush(delayMs) {
 
 function notifyLocalChanges(changedKeys, stampMs) {
     if (!Array.isArray(changedKeys) || changedKeys.length === 0) return;
-    let touchedAny = false;
+    let touchedEnabled = false;
     const now = Number(stampMs) || Date.now();
     for (let i = 0; i < changedKeys.length; i++) {
-        const sec = KEY_TO_SECTION[changedKeys[i]];
-        if (sec) {
-            writeLocalSectionTs(sec, now);
-            dirtySections.add(sec);
-            touchedAny = true;
+        const key = changedKeys[i];
+        const cat = KEY_TO_CATEGORY[key];
+        if (cat) {
+            writeLocalCatTs(cat, now);
+            if (!isCategoryEnabled(cat)) continue;
         }
+        const secs = KEY_TO_SECTIONS[key] || [];
+        secs.forEach((sec) => {
+            if (!cat || isCategoryEnabled(cat)) {
+                writeLocalSectionTs(sec, now);
+                dirtySections.add(sec);
+                touchedEnabled = true;
+            }
+        });
     }
-    if (touchedAny && currentUser && initialSnapshotDone) {
+    if (touchedEnabled && currentUser && initialSnapshotDone) {
         schedulePush();
     }
+}
+
+function reconcileNewlyEnabledCategories(cats) {
+    if (!currentUser || !initialSnapshotDone || !Array.isArray(cats) || cats.length === 0) return;
+    const localUpdates = {};
+    const sectionsToPush = new Set();
+    let maxStamp = 0;
+
+    cats.forEach((cat) => {
+        if (!isCategoryEnabled(cat)) return;
+        const secs = CATEGORY_TO_SECTIONS[cat] || [];
+        secs.forEach((section) => {
+            const remoteData = lastRemoteDocs[section];
+            if (existingRemoteDocs.has(section) && remoteData) {
+                const remoteHash = stableHashForCats(section, remoteData, [cat]);
+                const localFields = buildLocalSectionFields(section) || {};
+                const localHash = stableHashForCats(section, localFields, [cat]);
+                if (remoteHash === localHash) {
+                    return;
+                }
+                const remoteTs = Number(remoteData.updatedAtMs) || 0;
+                const localCatTs = getEffectiveLocalCatTs(cat);
+                if (hasMeaningfulLocalCategory(cat) && localCatTs > remoteTs && remoteTs > 0) {
+                    sectionsToPush.add(section);
+                } else {
+                    const updates = remoteToLocalUpdates(section, remoteData, [cat]);
+                    if (Object.keys(updates).length > 0) {
+                        Object.assign(localUpdates, updates);
+                        writeLocalCatTs(cat, remoteTs || Date.now());
+                        if (remoteTs > maxStamp) maxStamp = remoteTs;
+                    } else if (hasMeaningfulLocalCategory(cat)) {
+                        // Optional field not yet present on remote doc
+                        sectionsToPush.add(section);
+                    }
+                }
+            } else if (hasMeaningfulLocalCategory(cat)) {
+                sectionsToPush.add(section);
+            }
+        });
+    });
+
+    if (Object.keys(localUpdates).length > 0 && window.AppStateStore && typeof window.AppStateStore.applyExternalChanges === 'function') {
+        window.AppStateStore.applyExternalChanges(localUpdates, maxStamp || Date.now());
+    }
+
+    if (sectionsToPush.size > 0) {
+        sectionsToPush.forEach((sec) => dirtySections.add(sec));
+        schedulePush(100);
+    }
+}
+
+function setSyncPrefs(nextPrefs) {
+    if (!nextPrefs || typeof nextPrefs !== 'object') return getSyncPrefs();
+    const prev = getSyncPrefs();
+    const merged = Object.assign({}, prev);
+    const newlyEnabled = [];
+    SYNC_CATEGORIES.forEach((cat) => {
+        if (Object.prototype.hasOwnProperty.call(nextPrefs, cat)) {
+            const val = Boolean(nextPrefs[cat]);
+            if (val && !prev[cat]) newlyEnabled.push(cat);
+            merged[cat] = val;
+        }
+    });
+    const saved = saveSyncPrefs(merged);
+    emitState();
+    if (newlyEnabled.length > 0) {
+        reconcileNewlyEnabledCategories(newlyEnabled);
+    }
+    return saved;
+}
+
+function setSyncCategory(cat, enabled) {
+    if (!SYNC_CATEGORIES.includes(cat)) return getSyncPrefs();
+    return setSyncPrefs({ [cat]: Boolean(enabled) });
 }
 
 function attachSyncListener(user) {
     detachSyncListener();
     initialSnapshotDone = false;
     existingRemoteDocs.clear();
+    Object.keys(lastRemoteDocs).forEach((k) => delete lastRemoteDocs[k]);
     Object.keys(lastSyncedHashes).forEach((k) => delete lastSyncedHashes[k]);
     Object.keys(lastAppliedRemoteTs).forEach((k) => delete lastAppliedRemoteTs[k]);
 
@@ -593,29 +1003,71 @@ function attachSyncListener(user) {
         snapshot.docs.forEach((docSnap) => {
             const section = docSnap.id;
             if (!SECTION_KEYS[section]) return;
+            const data = docSnap.data() || {};
             remoteSeen.add(section);
             existingRemoteDocs.add(section);
-            const data = docSnap.data() || {};
+            lastRemoteDocs[section] = data;
+
+            const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+            if (enabledCats.length === 0) return;
+
             const remoteTs = Number(data.updatedAtMs) || 0;
-            const remoteHash = stableDataHash(section, data);
+            const remoteHash = stableHashForCats(section, data, enabledCats);
 
             if (!initialSnapshotDone) {
-                const localTs = getEffectiveLocalSectionTs(section);
-                const localPayload = buildSectionPayload(section, uid, localTs);
-                const localHash = stableDataHash(section, localPayload);
+                const localFields = buildLocalSectionFields(section) || {};
+                const localHash = stableHashForCats(section, localFields, enabledCats);
+                const localTs = getEffectiveLocalSectionTs(section, enabledCats);
                 if (remoteHash === localHash) {
                     lastSyncedHashes[section] = remoteHash;
                     lastAppliedRemoteTs[section] = Math.max(remoteTs, localTs);
-                    if (remoteTs > localTs) writeLocalSectionTs(section, remoteTs);
-                } else if (hasMeaningfulLocalSection(section) && localTs > remoteTs && remoteTs > 0) {
-                    sectionsToPushLater.push(section);
+                    if (remoteTs > localTs) {
+                        writeLocalSectionTs(section, remoteTs);
+                        enabledCats.forEach((cat) => writeLocalCatTs(cat, remoteTs));
+                    }
                 } else {
-                    const updates = remoteToLocalUpdates(section, data);
-                    Object.assign(localUpdates, updates);
-                    lastSyncedHashes[section] = remoteHash;
-                    lastAppliedRemoteTs[section] = remoteTs;
-                    writeLocalSectionTs(section, remoteTs || Date.now());
-                    if (remoteTs > maxStamp) maxStamp = remoteTs;
+                    let pushedAny = false;
+                    enabledCats.forEach((cat) => {
+                        const rCatHash = stableHashForCats(section, data, [cat]);
+                        const lCatHash = stableHashForCats(section, localFields, [cat]);
+                        if (rCatHash === lCatHash) return;
+                        const catTs = getEffectiveLocalCatTs(cat);
+                        const catUpdates = remoteToLocalUpdates(section, data, [cat]);
+                        if (Object.keys(catUpdates).length === 0) {
+                            if (hasMeaningfulLocalCategory(cat)) {
+                                pushedAny = true;
+                            }
+                            return;
+                        }
+                        if (section === 'history') {
+                            const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), data.items, getOrCreateDeviceId());
+                            const localClean = sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true);
+                            if (JSON.stringify(merged) !== JSON.stringify(localClean)) {
+                                Object.assign(localUpdates, { recentBibleViews: JSON.stringify(merged) });
+                                writeLocalCatTs(cat, remoteTs || Date.now());
+                                if (remoteTs > maxStamp) maxStamp = remoteTs;
+                            }
+                            const remoteNorm = sanitizeListEntries(data.items, MAX_TOTAL_HISTORY, true);
+                            if (JSON.stringify(merged) !== JSON.stringify(remoteNorm)) {
+                                pushedAny = true;
+                            }
+                            return;
+                        }
+                        if (hasMeaningfulLocalCategory(cat) && catTs > remoteTs && remoteTs > 0) {
+                            pushedAny = true;
+                        } else {
+                            Object.assign(localUpdates, catUpdates);
+                            writeLocalCatTs(cat, remoteTs || Date.now());
+                            if (remoteTs > maxStamp) maxStamp = remoteTs;
+                        }
+                    });
+                    if (pushedAny) {
+                        sectionsToPushLater.push(section);
+                    } else {
+                        lastSyncedHashes[section] = remoteHash;
+                        lastAppliedRemoteTs[section] = remoteTs;
+                        writeLocalSectionTs(section, remoteTs || Date.now());
+                    }
                 }
             } else {
                 const prevTs = Number(lastAppliedRemoteTs[section]) || 0;
@@ -623,19 +1075,22 @@ function attachSyncListener(user) {
                     return;
                 }
                 if (lastSyncedHashes[section] !== remoteHash && remoteTs >= prevTs) {
-                    const updates = remoteToLocalUpdates(section, data);
-                    Object.assign(localUpdates, updates);
+                    const updates = remoteToLocalUpdates(section, data, enabledCats);
+                    if (Object.keys(updates).length > 0) {
+                        Object.assign(localUpdates, updates);
+                        enabledCats.forEach((cat) => writeLocalCatTs(cat, remoteTs || Date.now()));
+                        if (remoteTs > maxStamp) maxStamp = remoteTs;
+                    }
                     lastSyncedHashes[section] = remoteHash;
                     lastAppliedRemoteTs[section] = remoteTs;
                     writeLocalSectionTs(section, remoteTs || Date.now());
-                    if (remoteTs > maxStamp) maxStamp = remoteTs;
                 }
             }
         });
 
         if (!initialSnapshotDone) {
             Object.keys(SECTION_KEYS).forEach((section) => {
-                if (!remoteSeen.has(section) && hasMeaningfulLocalSection(section)) {
+                if (!remoteSeen.has(section) && hasMeaningfulEnabledLocalSection(section)) {
                     sectionsToPushLater.push(section);
                 }
             });
@@ -703,7 +1158,7 @@ async function signOut() {
 async function syncNow() {
     if (!currentUser) return;
     Object.keys(SECTION_KEYS).forEach((sec) => {
-        if (hasMeaningfulLocalSection(sec)) dirtySections.add(sec);
+        if (hasMeaningfulEnabledLocalSection(sec)) dirtySections.add(sec);
     });
     await flushDirtySections();
 }
@@ -759,5 +1214,10 @@ window.BibleCloudSync = {
     syncNow,
     notifyLocalChanges,
     getState: getPublicState,
-    onStateChange
+    onStateChange,
+    getSyncPrefs,
+    setSyncPrefs,
+    setSyncCategory,
+    getDeviceId: getOrCreateDeviceId,
+    SYNC_CATEGORIES
 };

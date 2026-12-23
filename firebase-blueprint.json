@@ -70,6 +70,17 @@
           "type": "string",
           "enum": ["ukr", "ru", "en", "es", "pl"]
         },
+        "toolbarMode": {
+          "type": "string",
+          "enum": ["simple", "detailed"]
+        },
+        "searchRangeBooks": {
+          "type": "array",
+          "description": "Selected book indices (0..65) for search range filtering."
+        },
+        "lastSearchExact": {
+          "type": "boolean"
+        },
         "updatedAtMs": {
           "type": "integer"
         },
@@ -203,7 +214,7 @@
     },
     "SyncHistory": {
       "title": "SyncHistory",
-      "description": "Synchronized bounded reading history list (max 180 entries).",
+      "description": "Synchronized bounded multi-device reading history list (max 300 entries).",
       "type": "object",
       "properties": {
         "ownerId": {
@@ -213,7 +224,7 @@
         },
         "items": {
           "type": "array",
-          "description": "List of recent view objects { ref, lang, ts }."
+          "description": "List of recent view objects { ref, lang, ts, deviceId? }."
         },
         "updatedAtMs": {
           "type": "integer"

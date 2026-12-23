@@ -839,6 +839,18 @@
             flex-direction: column;
             gap: 6px;
         }
+        .recent-history-section-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #666;
+            padding: 2px 2px 4px;
+            margin-top: 10px;
+        }
+        .recent-history-section-label:first-child {
+            margin-top: 0;
+        }
         .recent-history-row {
             display: flex;
             align-items: stretch;
@@ -2703,6 +2715,9 @@
         html.dark-theme .recent-history-empty {
             color: #9aa3b2;
         }
+        html.dark-theme .recent-history-section-label {
+            color: #9aa3b2;
+        }
         html.dark-theme .nav-grid-btn {
             background: #252930;
             border-color: #383e48;
@@ -3307,6 +3322,9 @@
             color: #fffff8;
         }
         html.paper-theme .recent-history-empty {
+            color: #666152;
+        }
+        html.paper-theme .recent-history-section-label {
             color: #666152;
         }
         html.paper-theme .nav-grid-btn {
@@ -4472,6 +4490,170 @@
         html.paper-theme .simple-sync-hint {
             color: #8a2c24;
         }
+        .simple-sync-prefs-btn {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .sync-prefs-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2600;
+            background: rgba(0, 0, 0, 0.42);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .sync-prefs-overlay.open {
+            display: flex;
+        }
+        .sync-prefs-card {
+            width: 100%;
+            max-width: 420px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #ffffff;
+            color: #1f242c;
+            border: 1px solid #d5d9e0;
+            border-radius: 14px;
+            padding: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sync-prefs-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .sync-prefs-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .sync-prefs-quick {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .sync-prefs-quick-btn {
+            border: 1px solid #c9ced6;
+            background: #f5f6f8;
+            color: #1f242c;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .sync-prefs-group-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.65;
+            margin-bottom: 6px;
+        }
+        .sync-prefs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 10px;
+        }
+        @media (max-width: 360px) {
+            .sync-prefs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sync-prefs-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+            background: #fafbfc;
+        }
+        .sync-prefs-item input[type="checkbox"] {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: #1a73e8;
+        }
+        .sync-prefs-item span {
+            line-height: 1.25;
+            min-width: 0;
+        }
+        .sync-prefs-note {
+            font-size: 11.5px;
+            line-height: 1.35;
+            opacity: 0.72;
+            margin: 0;
+        }
+        .sync-prefs-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sync-prefs-done-btn {
+            border: 1px solid #1a73e8;
+            background: #1a73e8;
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 7px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        html.dark-theme .sync-prefs-card {
+            background: #1f242c;
+            color: #e6ebf2;
+            border-color: #363d48;
+        }
+        html.dark-theme .sync-prefs-quick-btn {
+            background: #2a313c;
+            color: #e6ebf2;
+            border-color: #3e4756;
+        }
+        html.dark-theme .sync-prefs-item {
+            background: #262c36;
+            border-color: #38404d;
+        }
+        html.dark-theme .sync-prefs-item input[type="checkbox"] {
+            accent-color: #5b9dff;
+        }
+        html.dark-theme .sync-prefs-done-btn {
+            background: #3a7bd5;
+            border-color: #3a7bd5;
+        }
+        html.paper-theme .sync-prefs-card {
+            background: #f7f3e8;
+            color: #2c2820;
+            border-color: #d6ceb8;
+        }
+        html.paper-theme .sync-prefs-quick-btn {
+            background: #ede7d6;
+            color: #2c2820;
+            border-color: #cfc6ae;
+        }
+        html.paper-theme .sync-prefs-item {
+            background: #f2ede0;
+            border-color: #d8d0ba;
+        }
+        html.paper-theme .sync-prefs-item input[type="checkbox"] {
+            accent-color: #7c552d;
+        }
+        html.paper-theme .sync-prefs-done-btn {
+            background: #7c552d;
+            border-color: #7c552d;
+        }
         .app-menu-sync-email {
             font-size: 12px;
             padding: 4px 10px;
@@ -4696,11 +4878,12 @@
                     <button type="button" id="toolbarModeBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вигляд панелі керування">Вигляд панелі</button>
                     <div id="toolbarModeSublist" class="app-menu-sublist" role="menu">
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="simple" role="menuitem">Проста</button>
-                        <button type="button" class="app-menu-subbtn" data-toolbarmode="detailed" role="menuitem">Детальна</button>
+                        <button type="button" class="app-menu-subbtn" data-toolbarmode="detailed" role="menuitem">Розширена</button>
                     </div>
                     <button type="button" id="accountSyncBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">Увійти через Google</button>
                     <div id="accountSyncSublist" class="app-menu-sublist" role="menu">
                         <div id="accountSyncEmail" class="app-menu-sync-email"></div>
+                        <button type="button" id="accountSyncPrefsBtn" class="app-menu-subbtn" role="menuitem">Що синхронізувати</button>
                         <button type="button" id="accountSyncSignOutBtn" class="app-menu-subbtn" role="menuitem">Вийти</button>
                     </div>
                     <div id="accountSyncHint" class="app-menu-sync-hint" style="display:none;"></div>
@@ -4774,8 +4957,8 @@
                 <button type="button" id="recentHistoryCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
             </div>
             <div class="history-tabs" role="tablist">
-                <button type="button" id="historyTabTodayBtn" class="history-tab-btn active" role="tab" aria-selected="true">Сьогодні</button>
-                <button type="button" id="historyTabEarlierBtn" class="history-tab-btn" role="tab" aria-selected="false">Раніше</button>
+                <button type="button" id="historyTabLocalBtn" class="history-tab-btn active" role="tab" aria-selected="true">Цей пристрій</button>
+                <button type="button" id="historyTabOthersBtn" class="history-tab-btn" role="tab" aria-selected="false">Інші пристрої</button>
             </div>
             <div id="recentHistoryModalBody" class="nav-modal-body"></div>
         </div>
@@ -5159,7 +5342,7 @@
                 <div id="simpleToolbarModeLabel" class="simple-sheet-group-label">Вигляд панелі</div>
                 <div id="simpleToolbarModeRow" class="simple-seg-row">
                     <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Проста</button>
-                    <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Детальна</button>
+                    <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Розширена</button>
                 </div>
             </div>
             <div class="simple-sheet-group">
@@ -5172,10 +5355,49 @@
                     <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
                 </div>
                 <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
+                <button type="button" id="simpleSyncPrefsBtn" class="simple-seg-btn simple-sync-prefs-btn">Що синхронізувати</button>
             </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">
                 <span id="simpleAboutLabel">Про програму</span>
             </button>
+        </div>
+    </div>
+
+    <div id="syncPrefsModal" class="sync-prefs-overlay" role="dialog" aria-modal="true" aria-labelledby="syncPrefsTitle">
+        <div class="sync-prefs-card">
+            <div class="sync-prefs-header">
+                <h2 id="syncPrefsTitle" class="sync-prefs-title">Що синхронізувати</h2>
+                <div class="sync-prefs-quick">
+                    <button type="button" id="syncPrefsAllBtn" class="sync-prefs-quick-btn">Усі</button>
+                    <button type="button" id="syncPrefsNoneBtn" class="sync-prefs-quick-btn">Нічого</button>
+                </div>
+            </div>
+            <div>
+                <div id="syncPrefsGroupData" class="sync-prefs-group-label">Дані читання</div>
+                <div class="sync-prefs-grid">
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="reading"><span data-sync-label="reading">Відкрите місце</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="bookmarks"><span data-sync-label="bookmarks">Закладки</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="highlights"><span data-sync-label="highlights">Підсвітки віршів</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="history"><span data-sync-label="history">Історія</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="plans"><span data-sync-label="plans">Плани читання</span></label>
+                </div>
+            </div>
+            <div>
+                <div id="syncPrefsGroupSettings" class="sync-prefs-group-label">Налаштування</div>
+                <div class="sync-prefs-grid">
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="readingLang"><span data-sync-label="readingLang">Мови читання</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="parallel"><span data-sync-label="parallel">Паралельне читання</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="uiLang"><span data-sync-label="uiLang">Мова інтерфейсу</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="theme"><span data-sync-label="theme">Тема</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="fontSize"><span data-sync-label="fontSize">Розмір шрифту</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="toolbarMode"><span data-sync-label="toolbarMode">Вигляд панелі</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="searchSettings"><span data-sync-label="searchSettings">Фільтри пошуку</span></label>
+                </div>
+            </div>
+            <p id="syncPrefsNote" class="sync-prefs-note">Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.</p>
+            <div class="sync-prefs-footer">
+                <button type="button" id="syncPrefsCloseBtn" class="sync-prefs-done-btn">Готово</button>
+            </div>
         </div>
     </div>
 
@@ -5291,7 +5513,7 @@
           helpSections: [
             {
               title: 'Читання та навігація',
-              text: 'Натисніть на заголовок угорі, щоб вибрати книгу, розділ і вірш. Гортайте розділи кнопками ◄ / ► (на телефоні — бічні стрілки по центру, а в режимі розділеного екрана — на лінії розділу), свайпами вліво чи вправо або стрілками клавіатури.\n\nТривале натискання на вірш відкриває меню дій: скопіювати, зробити закладку, зафарбувати кольором (підсвітка зберігається для всіх перекладів) або надіслати. Подвійний тап по віршу також додає закладку (до 10 закладок): один тап по кнопці закладки вгорі перемикає їх по колу, а подвійний тап або пункт «Закладки» в меню відкриває повний список. «Історія» зберігає вкладки «Сьогодні» (до 50 переглядів) та «Раніше» (до 100).'
+              text: 'Натисніть на заголовок угорі, щоб вибрати книгу, розділ і вірш. Гортайте розділи кнопками ◄ / ► (на телефоні — бічні стрілки по центру, а в режимі розділеного екрана — на лінії розділу), свайпами вліво чи вправо або стрілками клавіатури.\n\nТривале натискання на вірш відкриває меню дій: скопіювати, зробити закладку, зафарбувати кольором (підсвітка зберігається для всіх перекладів) або надіслати. Подвійний тап по віршу також додає закладку (до 10 закладок): один тап по кнопці закладки вгорі перемикає їх по колу, а подвійний тап або пункт «Закладки» в меню відкриває повний список. «Історія» має вкладки «Цей пристрій» (із розділами «Сьогодні» до 50 переглядів та «Раніше» до 100) та «Інші пристрої» (синхронізована історія з інших пристроїв).'
             },
             {
               title: 'Паралельне читання (⇄)',
@@ -5307,11 +5529,11 @@
             },
             {
               title: 'Налаштування та оформлення',
-              text: 'У меню (≡) або у вікні «Вигляд» (простий режим панелі) доступні мова тексту (першим блоком угорі), паралельне читання, спільний для читання й пошуку розмір шрифту (14–40), п’ять режимів теми («Світла», «Папір», «Темна», «Автоматично» — темна з 20:00 до 07:00, та «Як у пристрої»), мова інтерфейсу (UA, RU, EN, ES, PL) і перемикання вигляду панелі («Проста» / «Детальна»).\n\nУ простому режимі нижня панель містить 5 кнопок із фіксацією активного стану для «Читати», «Пошук» і відкритих діалогів. Застосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
+              text: 'У меню (≡) або у вікні «Вигляд» (простий режим панелі) доступні мова тексту (першим блоком угорі), паралельне читання, спільний для читання й пошуку розмір шрифту (14–40), п’ять режимів теми («Світла», «Папір», «Темна», «Автоматично» — темна з 20:00 до 07:00, та «Як у пристрої»), мова інтерфейсу (UA, RU, EN, ES, PL) і перемикання вигляду панелі («Проста» / «Розширена»).\n\nУ простому режимі нижня панель містить 5 кнопок із фіксацією активного стану для «Читати», «Пошук» і відкритих діалогів. Застосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
             },
             {
               title: 'Особливості та обмеження',
-              text: 'За замовчуванням усі дані зберігаються локально на пристрої. За бажанням можна увійти через акаунт Google (у меню «Вигляд» або в меню ≡), щоб автоматично синхронізувати між пристроями закладки, кольорові підсвітки, історію, плани читання та прогрес, останнє відкрите місце й налаштування (мова, тема, шрифт, паралельне читання). Вигляд панелі («Проста» / «Детальна») та кеш пошуку залишаються локальними для кожного пристрою; плани також можна переносити через JSON.\n\nЧитання та звичайний пошук працюють повністю офлайн після завантаження перекладу (зміни синхронізуються після появи мережі). ШІ-асистент пошуку потребує інтернет-з’єднання та активного сервера (без мережі або на статичному хостингу виводиться повідомлення про обмеження). Для першої офлайн-генерації PDF потрібні заздалегідь закешовані шрифти й бібліотеки.'
+              text: 'За замовчуванням усі дані зберігаються локально на пристрої. За бажанням можна увійти через акаунт Google (у меню «Вигляд» або в меню ≡) і через кнопку «Що синхронізувати» окремо вибрати категорії для синхронізації: відкрите місце, закладки, кольорові підсвітки, історію, плани читання та прогрес, мови читання, паралельне читання, мову інтерфейсу, тему, розмір шрифту, вигляд панелі («Проста» / «Розширена») та мову й фільтри пошуку. Кеш пошуку, відкриті посилання та позиція прокручування залишаються локальними; сам вибір категорій діє окремо для кожного пристрою. Плани також можна переносити через JSON.\n\nЧитання та звичайний пошук працюють повністю офлайн після завантаження перекладу (зміни синхронізуються після появи мережі). ШІ-асистент пошуку потребує інтернет-з’єднання та активного сервера (без мережі або на статичному хостингу виводиться повідомлення про обмеження). Для першої офлайн-генерації PDF потрібні заздалегідь закешовані шрифти й бібліотеки.'
             }
           ]
         },
@@ -5328,7 +5550,7 @@
           helpSections: [
             {
               title: 'Чтение и навигация',
-              text: 'Нажмите на заголовок вверху, чтобы выбрать книгу, главу и стих. Перелистывайте главы кнопками ◄ / ► (на телефоне — боковые стрелки по центру, а в режиме разделённого экрана — на линии раздела), свайпами или стрелками клавиатуры.\n\nДолгое нажатие на стих открывает меню действий: скопировать, сделать закладку, закрасить цветом (подсветка сохраняется для всех переводов) или отправить. Двойной тап также добавляет закладку (до 10): одно нажатие на кнопку закладки сверху переключает их по кругу, двойной тап или пункт «Закладки» в меню открывает весь список. «История» хранит вкладки «Сегодня» (до 50) и «Ранее» (до 100).'
+              text: 'Нажмите на заголовок вверху, чтобы выбрать книгу, главу и стих. Перелистывайте главы кнопками ◄ / ► (на телефоне — боковые стрелки по центру, а в режиме разделённого экрана — на линии раздела), свайпами или стрелками клавиатуры.\n\nДолгое нажатие на стих открывает меню действий: скопировать, сделать закладку, закрасить цветом (подсветка сохраняется для всех переводов) или отправить. Двойной тап также добавляет закладку (до 10): одно нажатие на кнопку закладки сверху переключает их по кругу, двойной тап или пункт «Закладки» в меню открывает весь список. «История» содержит вкладки «Это устройство» (с разделами «Сегодня» до 50 и «Ранее» до 100) и «Другие устройства» (синхронизированная история с других устройств).'
             },
             {
               title: 'Параллельное чтение (⇄)',
@@ -5344,11 +5566,11 @@
             },
             {
               title: 'Настройки и оформление',
-              text: 'В меню (≡) или в окне «Вид» (простой режим панели) доступны язык текста (первым блоком сверху), параллельное чтение, общий для чтения и поиска размер шрифта (14–40), пять тем («Светлая», «Бумага», «Тёмная», «Автоматически» — тёмная с 20:00 до 07:00, и «Как в устройстве»), язык интерфейса (UA, RU, EN, ES, PL) и переключение вида панели («Простая» / «Детальная»).\n\nВ простом режиме нижняя панель содержит 5 кнопок с фиксацией активного состояния для «Читать», «Поиск» и открытых диалогов. Приложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
+              text: 'В меню (≡) или в окне «Вид» (простой режим панели) доступны язык текста (первым блоком сверху), параллельное чтение, общий для чтения и поиска размер шрифта (14–40), пять тем («Светлая», «Бумага», «Тёмная», «Автоматически» — тёмная с 20:00 до 07:00, и «Как в устройстве»), язык интерфейса (UA, RU, EN, ES, PL) и переключение вида панели («Простая» / «Расширенная»).\n\nВ простом режиме нижняя панель содержит 5 кнопок с фиксацией активного состояния для «Читать», «Поиск» и открытых диалогов. Приложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
             },
             {
               title: 'Особенности и ограничения',
-              text: 'По умолчанию все данные хранятся локально на устройстве. При желании можно войти через аккаунт Google (в меню «Вид» или в меню ≡), чтобы автоматически синхронизировать между устройствами закладки, цветные подсветки, историю, планы чтения и прогресс, последнее открытое место и настройки (язык, тема, шрифт, параллельное чтение). Вид панели («Простая» / «Детальная») и кеш поиска остаются локальными для каждого устройства; планы также можно переносить через JSON.\n\nЧтение и обычный поиск полностью работают офлайн после загрузки перевода (изменения синхронизируются после появления сети). ИИ-ассистент поиска требует интернета и активного сервера (без сети или на статическом хостинге показывается сообщение об ограничении). Для первого офлайн-экспорта PDF нужны заранее закешированные шрифты и библиотеки.'
+              text: 'По умолчанию все данные хранятся локально на устройстве. При желании можно войти через аккаунт Google (в меню «Вид» или в меню ≡) и через кнопку «Что синхронизировать» выбрать нужные категории: открытое место, закладки, цветные подсветки, историю, планы чтения и прогресс, языки чтения, параллельное чтение, язык интерфейса, тему, размер шрифта, вид панели («Простая» / «Расширенная») и язык с фильтрами поиска. Кеш поиска, открытые ссылки и прокрутка остаются локальными; сам выбор категорий задаётся отдельно для каждого устройства. Планы также можно переносить через JSON.\n\nЧтение и обычный поиск полностью работают офлайн после загрузки перевода (изменения синхронизируются после появления сети). ИИ-ассистент поиска требует интернета и активного сервера (без сети или на статическом хостинге показывается сообщение об ограничении). Для первого офлайн-экспорта PDF нужны заранее закешированные шрифты и библиотеки.'
             }
           ]
         },
@@ -5365,7 +5587,7 @@
           helpSections: [
             {
               title: 'Reading & Navigation',
-              text: 'Tap the top header to choose a book, chapter, and verse. Turn chapters using ◄ / ► (centered side chevrons on mobile, or on the divider line in split-screen mode), left/right swipes, or arrow keys.\n\nPress and hold a verse to open the action menu: copy, add a bookmark, highlight with a color (saved across all translations), or share. Double-tap also bookmarks a verse (up to 10): a single tap on the top bookmark button cycles through them in a loop, while a double-tap or "Bookmarks" in the menu opens the full list. "History" stores "Today" (up to 50) and "Earlier" (up to 100).'
+              text: 'Tap the top header to choose a book, chapter, and verse. Turn chapters using ◄ / ► (centered side chevrons on mobile, or on the divider line in split-screen mode), left/right swipes, or arrow keys.\n\nPress and hold a verse to open the action menu: copy, add a bookmark, highlight with a color (saved across all translations), or share. Double-tap also bookmarks a verse (up to 10): a single tap on the top bookmark button cycles through them in a loop, while a double-tap or "Bookmarks" in the menu opens the full list. "History" has "This device" (with "Today" up to 50 and "Earlier" up to 100 sections) and "Other devices" (synced history from your other devices).'
             },
             {
               title: 'Parallel Reading (⇄)',
@@ -5381,11 +5603,11 @@
             },
             {
               title: 'Settings & Appearance',
-              text: 'In Menu (≡) or the Appearance sheet (simple toolbar mode), configure text language (at the top), parallel reading, shared font size (14–40), five themes ("Light", "Paper", "Dark", "Automatic" — dark from 20:00 to 07:00, or "Device setting"), UI language (UA, RU, EN, ES, PL), and toolbar layout ("Simple" / "Detailed").\n\nIn simple mode, the bottom bar has 5 buttons with persistent active highlight for "Read", "Search", and currently open dialogs. You can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
+              text: 'In Menu (≡) or the Appearance sheet (simple toolbar mode), configure text language (at the top), parallel reading, shared font size (14–40), five themes ("Light", "Paper", "Dark", "Automatic" — dark from 20:00 to 07:00, or "Device setting"), UI language (UA, RU, EN, ES, PL), and toolbar layout ("Simple" / "Extended").\n\nIn simple mode, the bottom bar has 5 buttons with persistent active highlight for "Read", "Search", and currently open dialogs. You can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
             },
             {
               title: 'Notes & Limitations',
-              text: 'By default, all data is stored locally on your device. You can optionally sign in with a Google account (in Appearance or Menu ≡) to automatically sync bookmarks, verse highlights, history, reading plans and progress, last reading position, and preferences (language, theme, font size, parallel reading) across devices. Toolbar layout mode and search cache remain local to each device; plans can also be moved via JSON.\n\nReading and regular search work completely offline once a translation is cached (changes sync when you are back online). The AI search assistant requires an internet connection and an active server (a limitation notice is shown offline or on static hosting). First offline PDF export requires fonts and PDF libraries to be cached.'
+              text: 'By default, all data is stored locally on your device. You can optionally sign in with a Google account (in Appearance or Menu ≡) and use "What to sync" to choose individual categories: reading position, bookmarks, verse highlights, history, reading plans and progress, reading languages, parallel reading, UI language, theme, font size, toolbar layout, and search language/filters. Search cache, opened links, and scroll position stay local; the category selection itself is per device. Plans can also be moved via JSON.\n\nReading and regular search work completely offline once a translation is cached (changes sync when you are back online). The AI search assistant requires an internet connection and an active server (a limitation notice is shown offline or on static hosting). First offline PDF export requires fonts and PDF libraries to be cached.'
             }
           ]
         },
@@ -5402,7 +5624,7 @@
           helpSections: [
             {
               title: 'Lectura y navegación',
-              text: 'Toca el encabezado superior para elegir libro, capítulo y versículo. Cambia de capítulo con ◄ / ► (flechas laterales centradas en móvil, o sobre la línea divisoria en pantalla dividida), deslizando el dedo o con las flechas del teclado.\n\nMantén pulsado un versículo para abrir el menú de acciones: copiar, añadir marcador, resaltar con un color (se guarda en todas las traducciones) o compartir. Tocar dos veces también añade un marcador (hasta 10): un toque en el botón superior alterna entre ellos en círculo, y un doble toque o «Marcadores» en el menú abre la lista completa. «Historial» guarda «Hoy» (hasta 50) y «Antes» (hasta 100).'
+              text: 'Toca el encabezado superior para elegir libro, capítulo y versículo. Cambia de capítulo con ◄ / ► (flechas laterales centradas en móvil, o sobre la línea divisoria en pantalla dividida), deslizando el dedo o con las flechas del teclado.\n\nMantén pulsado un versículo para abrir el menú de acciones: copiar, añadir marcador, resaltar con un color (se guarda en todas las traducciones) o compartir. Tocar dos veces también añade un marcador (hasta 10): un toque en el botón superior alterna entre ellos en círculo, y un doble toque o «Marcadores» en el menú abre la lista completa. «Historial» tiene «Este dispositivo» (con secciones «Hoy» hasta 50 y «Antes» hasta 100) y «Otros dispositivos» (historial sincronizado desde tus otros dispositivos).'
             },
             {
               title: 'Lectura paralela (⇄)',
@@ -5418,11 +5640,11 @@
             },
             {
               title: 'Ajustes y apariencia',
-              text: 'En Menú (≡) o en el panel «Aspecto» (modo simple) puedes ajustar el idioma del texto (arriba del todo), la lectura paralela, el tamaño de fuente compartido (14–40), cinco temas («Claro», «Papel», «Oscuro», «Automático» — oscuro de 20:00 a 07:00, o «Como el dispositivo»), el idioma de interfaz (UA, RU, EN, ES, PL) y el modo de barra («Simple» / «Detallada»).\n\nEn modo simple, la barra inferior tiene 5 botones con estado activo fijo para «Leer», «Buscar» y los diálogos abiertos. Puedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
+              text: 'En Menú (≡) o en el panel «Aspecto» (modo simple) puedes ajustar el idioma del texto (arriba del todo), la lectura paralela, el tamaño de fuente compartido (14–40), cinco temas («Claro», «Papel», «Oscuro», «Automático» — oscuro de 20:00 a 07:00, o «Como el dispositivo»), el idioma de interfaz (UA, RU, EN, ES, PL) y el modo de barra («Simple» / «Extendida»).\n\nEn modo simple, la barra inferior tiene 5 botones con estado activo fijo para «Leer», «Buscar» y los diálogos abiertos. Puedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
             },
             {
               title: 'Características y limitaciones',
-              text: 'Por defecto todos los datos se guardan localmente en tu dispositivo. De forma opcional puedes iniciar sesión con Google (en «Aspecto» o Menú ≡) para sincronizar automáticamente entre dispositivos marcadores, resaltados, historial, planes de lectura y progreso, última posición y ajustes (idioma, tema, fuente, lectura paralela). El modo de barra y la caché de búsqueda permanecen locales en cada dispositivo; los planes también se transfieren en JSON.\n\nLa lectura y la búsqueda normal funcionan totalmente sin conexión una vez descargada la traducción (los cambios se sincronizan al recuperar conexión). El asistente de IA requiere internet y servidor activo (en modo offline o hosting estático se muestra un aviso). La primera exportación PDF sin conexión requiere que fuentes y librerías ya estén en caché.'
+              text: 'Por defecto todos los datos se guardan localmente en tu dispositivo. De forma opcional puedes iniciar sesión con Google (en «Aspecto» o Menú ≡) y usar «Qué sincronizar» para elegir cada categoría: posición de lectura, marcadores, resaltados, historial, planes y progreso, idiomas de lectura, lectura paralela, idioma de interfaz, tema, tamaño de fuente, vista de barra e idioma/filtros de búsqueda. La caché de búsqueda, enlaces abiertos y posición de desplazamiento permanecen locales; la selección de categorías es por dispositivo. Los planes también se transfieren en JSON.\n\nLa lectura y la búsqueda normal funcionan totalmente sin conexión una vez descargada la traducción (los cambios se sincronizan al recuperar conexión). El asistente de IA requiere internet y servidor activo (en modo offline o hosting estático se muestra un aviso). La primera exportación PDF sin conexión requiere que fuentes y librerías ya estén en caché.'
             }
           ]
         },
@@ -5439,7 +5661,7 @@
           helpSections: [
             {
               title: 'Czytanie i nawigacja',
-              text: 'Dotknij górnego nagłówka, aby wybrać księgę, rozdział i werset. Przełączaj rozdziały przyciskami ◄ / ► (na telefonie bocznymi strzałkami pośrodku, a w trybie podzielonego ekranu na linii podziału), gestem przesunięcia lub strzałkami klawiatury.\n\nPrzytrzymanie wersetu otwiera menu działań: kopiuj, dodaj zakładkę, zakreśl kolorem (zapisywane dla wszystkich przekładów) lub wyślij. Podwójne dotknięcie również dodaje zakładkę (do 10): pojedyncze dotknięcie przycisku zakładki przełącza je w pętli, a podwójne lub «Zakładki» w menu otwiera pełną listę. «Historia» przechowuje «Dzisiaj» (do 50) oraz «Wcześniej» (do 100).'
+              text: 'Dotknij górnego nagłówka, aby wybrać księgę, rozdział i werset. Przełączaj rozdziały przyciskami ◄ / ► (na telefonie bocznymi strzałkami pośrodku, a w trybie podzielonego ekranu na linii podziału), gestem przesunięcia lub strzałkami klawiatury.\n\nPrzytrzymanie wersetu otwiera menu działań: kopiuj, dodaj zakładkę, zakreśl kolorem (zapisywane dla wszystkich przekładów) lub wyślij. Podwójne dotknięcie również dodaje zakładkę (do 10): pojedyncze dotknięcie przycisku zakładki przełącza je w pętli, a podwójne lub «Zakładki» w menu otwiera pełną listę. «Historia» ma zakładki «To urządzenie» (z sekcjami «Dzisiaj» do 50 i «Wcześniej» do 100) oraz «Inne urządzenia» (zsynchronizowana historia z innych urządzeń).'
             },
             {
               title: 'Czytanie równoległe (⇄)',
@@ -5455,11 +5677,11 @@
             },
             {
               title: 'Ustawienia i wygląd',
-              text: 'W Menu (≡) lub w oknie «Wygląd» (tryb prosty) dostępne są język tekstu (na samej górze), czytanie równoległe, wspólny rozmiar czcionki (14–40), pięć motywów («Jasny», «Papier», «Ciemny», «Automatycznie» — ciemny od 20:00 do 07:00, i «Jak w urządzeniu»), język interfejsu (UA, RU, EN, ES, PL) oraz widok panelu («Prosty» / «Szczegółowy»).\n\nW trybie prostym dolny pasek ma 5 przycisków z utrwalonym aktywnym podświetleniem dla «Czytaj», «Szukaj» i otwartych okien. Aplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
+              text: 'W Menu (≡) lub w oknie «Wygląd» (tryb prosty) dostępne są język tekstu (na samej górze), czytanie równoległe, wspólny rozmiar czcionki (14–40), pięć motywów («Jasny», «Papier», «Ciemny», «Automatycznie» — ciemny od 20:00 do 07:00, i «Jak w urządzeniu»), język interfejsu (UA, RU, EN, ES, PL) oraz widok panelu («Prosty» / «Rozszerzony»).\n\nW trybie prostym dolny pasek ma 5 przycisków z utrwalonym aktywnym podświetleniem dla «Czytaj», «Szukaj» i otwartych okien. Aplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
             },
             {
               title: 'Cechy i ograniczenia',
-              text: 'Domyślnie wszystkie dane są zapisywane lokalnie na urządzeniu. Opcjonalnie możesz zalogować się kontem Google (w oknie «Wygląd» lub Menu ≡), aby automatycznie synchronizować między urządzeniami zakładki, zakreślenia wersetów, historię, plany czytania i postępy, ostatnią pozycję oraz ustawienia (język, motyw, czcionkę, czytanie równoległe). Widok panelu i pamięć podręczna wyszukiwania pozostają lokalne dla każdego urządzenia; plany można też przenosić przez JSON.\n\nCzytanie i zwykłe wyszukiwanie działają w pełni offline po pobraniu przekładu (zmiany synchronizują się po odzyskaniu sieci). Asystent AI wymaga internetu i aktywnego serwera (bez sieci lub na hostingu statycznym wyświetlany jest komunikat o ograniczeniu). Pierwszy eksport PDF offline wymaga wcześniejszego zapisania czcionek i bibliotek w pamięci podręcznej.'
+              text: 'Domyślnie wszystkie dane są zapisywane lokalnie na urządzeniu. Opcjonalnie możesz zalogować się kontem Google (w oknie «Wygląd» lub Menu ≡) i przez «Co synchronizować» wybrać poszczególne kategorie: ostatnią pozycję, zakładki, zakreślenia wersetów, historię, plany i postępy, języki czytania, czytanie równoległe, język interfejsu, motyw, rozmiar czcionki, widok panelu oraz język i filtry wyszukiwania. Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie pozostają lokalne; sam wybór kategorii jest osobny dla każdego urządzenia. Plany można też przenosić przez JSON.\n\nCzytanie i zwykłe wyszukiwanie działają w pełni offline po pobraniu przekładu (zmiany synchronizują się po odzyskaniu sieci). Asystent AI wymaga internetu i aktywnego serwera (bez sieci lub na hostingu statycznym wyświetlany jest komunikat o ograniczeniu). Pierwszy eksport PDF offline wymaga wcześniejszego zapisania czcionek i bibliotek w pamięci podręcznej.'
             }
           ]
         }

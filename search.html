@@ -291,6 +291,12 @@
         .search-clear-btn:active {
             background: rgba(0, 0, 0, 0.12);
         }
+        .search-input-wrap.has-clear .search-clear-btn {
+            display: inline-flex;
+        }
+        .search-input-wrap.has-clear input#searchInput {
+            padding-right: 38px;
+        }
         html.dark-theme .search-clear-btn {
             color: #9aa3b2;
         }
@@ -638,6 +644,8 @@
             .btn-ui, .lang-button, .toggle-label { width: 32px; height: 32px; }
             #assistantBtn { width: auto; padding: 0 8px; font-size: 13px; }
             input#searchInput { height: 32px; font-size: 15px; padding: 0 7px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 30px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 4px; width: 24px; height: 24px; font-size: 13px; }
             #resultCount { font-size: 15px; }
             #copyRefsBtn { font-size: 17px; }
             #langToggle { font-size: 14px; }
@@ -651,6 +659,8 @@
             .btn-ui, .lang-button, .toggle-label { width: 29px; height: 32px; }
             #assistantBtn { width: auto; padding: 0 6px; font-size: 12px; }
             input#searchInput { height: 32px; font-size: 14px; padding: 0 6px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 28px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 3px; width: 22px; height: 22px; font-size: 12px; }
             #resultCount { font-size: 13px; }
             #copyRefsBtn { font-size: 15px; }
             #langToggle { font-size: 12.5px; }
@@ -1037,9 +1047,6 @@
         }
         html[data-toolbar-mode="simple"] .search-input-wrap {
             width: 100%;
-        }
-        html[data-toolbar-mode="simple"] .search-input-wrap.has-clear .search-clear-btn {
-            display: inline-flex;
         }
         html[data-toolbar-mode="simple"] input#searchInput {
             width: 100%;
@@ -1856,6 +1863,170 @@
         html.paper-theme .simple-sync-hint {
             color: #8a2c24;
         }
+        .simple-sync-prefs-btn {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .sync-prefs-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2600;
+            background: rgba(0, 0, 0, 0.42);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .sync-prefs-overlay.open {
+            display: flex;
+        }
+        .sync-prefs-card {
+            width: 100%;
+            max-width: 420px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #ffffff;
+            color: #1f242c;
+            border: 1px solid #d5d9e0;
+            border-radius: 14px;
+            padding: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sync-prefs-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .sync-prefs-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .sync-prefs-quick {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .sync-prefs-quick-btn {
+            border: 1px solid #c9ced6;
+            background: #f5f6f8;
+            color: #1f242c;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .sync-prefs-group-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.65;
+            margin-bottom: 6px;
+        }
+        .sync-prefs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 10px;
+        }
+        @media (max-width: 360px) {
+            .sync-prefs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sync-prefs-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+            background: #fafbfc;
+        }
+        .sync-prefs-item input[type="checkbox"] {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: #1a73e8;
+        }
+        .sync-prefs-item span {
+            line-height: 1.25;
+            min-width: 0;
+        }
+        .sync-prefs-note {
+            font-size: 11.5px;
+            line-height: 1.35;
+            opacity: 0.72;
+            margin: 0;
+        }
+        .sync-prefs-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .sync-prefs-done-btn {
+            border: 1px solid #1a73e8;
+            background: #1a73e8;
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 7px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        html.dark-theme .sync-prefs-card {
+            background: #1f242c;
+            color: #e6ebf2;
+            border-color: #363d48;
+        }
+        html.dark-theme .sync-prefs-quick-btn {
+            background: #2a313c;
+            color: #e6ebf2;
+            border-color: #3e4756;
+        }
+        html.dark-theme .sync-prefs-item {
+            background: #262c36;
+            border-color: #38404d;
+        }
+        html.dark-theme .sync-prefs-item input[type="checkbox"] {
+            accent-color: #5b9dff;
+        }
+        html.dark-theme .sync-prefs-done-btn {
+            background: #3a7bd5;
+            border-color: #3a7bd5;
+        }
+        html.paper-theme .sync-prefs-card {
+            background: #f7f3e8;
+            color: #2c2820;
+            border-color: #d6ceb8;
+        }
+        html.paper-theme .sync-prefs-quick-btn {
+            background: #ede7d6;
+            color: #2c2820;
+            border-color: #cfc6ae;
+        }
+        html.paper-theme .sync-prefs-item {
+            background: #f2ede0;
+            border-color: #d8d0ba;
+        }
+        html.paper-theme .sync-prefs-item input[type="checkbox"] {
+            accent-color: #7c552d;
+        }
+        html.paper-theme .sync-prefs-done-btn {
+            background: #7c552d;
+            border-color: #7c552d;
+        }
         html.dark-theme .simple-parallel-sub {
             border-top-color: #2e333b;
         }
@@ -2182,7 +2353,7 @@
                 <div id="simpleToolbarModeLabel" class="simple-sheet-group-label">Вигляд панелі</div>
                 <div id="simpleToolbarModeRow" class="simple-seg-row">
                     <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Проста</button>
-                    <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Детальна</button>
+                    <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Розширена</button>
                 </div>
             </div>
             <div class="simple-sheet-group">
@@ -2195,10 +2366,49 @@
                     <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
                 </div>
                 <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
+                <button type="button" id="simpleSyncPrefsBtn" class="simple-seg-btn simple-sync-prefs-btn">Що синхронізувати</button>
             </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">
                 <span id="simpleAboutLabel">Про програму</span>
             </button>
+        </div>
+    </div>
+
+    <div id="syncPrefsModal" class="sync-prefs-overlay" role="dialog" aria-modal="true" aria-labelledby="syncPrefsTitle">
+        <div class="sync-prefs-card">
+            <div class="sync-prefs-header">
+                <h2 id="syncPrefsTitle" class="sync-prefs-title">Що синхронізувати</h2>
+                <div class="sync-prefs-quick">
+                    <button type="button" id="syncPrefsAllBtn" class="sync-prefs-quick-btn">Усі</button>
+                    <button type="button" id="syncPrefsNoneBtn" class="sync-prefs-quick-btn">Нічого</button>
+                </div>
+            </div>
+            <div>
+                <div id="syncPrefsGroupData" class="sync-prefs-group-label">Дані читання</div>
+                <div class="sync-prefs-grid">
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="reading"><span data-sync-label="reading">Відкрите місце</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="bookmarks"><span data-sync-label="bookmarks">Закладки</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="highlights"><span data-sync-label="highlights">Підсвітки віршів</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="history"><span data-sync-label="history">Історія</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="plans"><span data-sync-label="plans">Плани читання</span></label>
+                </div>
+            </div>
+            <div>
+                <div id="syncPrefsGroupSettings" class="sync-prefs-group-label">Налаштування</div>
+                <div class="sync-prefs-grid">
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="readingLang"><span data-sync-label="readingLang">Мови читання</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="parallel"><span data-sync-label="parallel">Паралельне читання</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="uiLang"><span data-sync-label="uiLang">Мова інтерфейсу</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="theme"><span data-sync-label="theme">Тема</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="fontSize"><span data-sync-label="fontSize">Розмір шрифту</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="toolbarMode"><span data-sync-label="toolbarMode">Вигляд панелі</span></label>
+                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="searchSettings"><span data-sync-label="searchSettings">Фільтри пошуку</span></label>
+                </div>
+            </div>
+            <p id="syncPrefsNote" class="sync-prefs-note">Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.</p>
+            <div class="sync-prefs-footer">
+                <button type="button" id="syncPrefsCloseBtn" class="sync-prefs-done-btn">Готово</button>
+            </div>
         </div>
     </div>
 

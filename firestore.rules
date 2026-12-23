@@ -32,10 +32,11 @@ service cloud.firestore {
       return listVal.size() == 0 || (
         listVal[0] is map &&
         listVal[0].keys().hasAll(['ref', 'lang', 'ts']) &&
-        listVal[0].keys().hasOnly(['ref', 'lang', 'ts']) &&
+        listVal[0].keys().hasOnly(['ref', 'lang', 'ts', 'deviceId']) &&
         listVal[0].ref is string && listVal[0].ref.size() <= 120 &&
         isValidLang(listVal[0].lang) &&
-        listVal[0].ts is number && listVal[0].ts >= 0
+        listVal[0].ts is number && listVal[0].ts >= 0 &&
+        (!('deviceId' in listVal[0]) || (listVal[0].deviceId is string && listVal[0].deviceId.size() <= 40))
       );
     }
 
@@ -59,6 +60,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'ownerId', 'uiLang', 'readerFontSize', 'nightMode',
           'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang',
+          'toolbarMode', 'searchRangeBooks', 'lastSearchExact',
           'updatedAtMs', 'createdAt', 'updatedAt'
         ]) &&
         data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
@@ -69,6 +71,9 @@ service cloud.firestore {
         data.parallelMode is bool &&
         data.syncParallel is bool &&
         isValidLang(data.parallelLang) &&
+        (!('toolbarMode' in data) || (data.toolbarMode is string && data.toolbarMode in ['simple', 'detailed'])) &&
+        (!('searchRangeBooks' in data) || (data.searchRangeBooks is list && data.searchRangeBooks.size() <= 66)) &&
+        (!('lastSearchExact' in data) || data.lastSearchExact is bool) &&
         isValidUpdatedAtMs(data.updatedAtMs) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -117,7 +122,7 @@ service cloud.firestore {
       return data.keys().hasAll(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
         data.keys().hasOnly(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
         data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
-        data.items is list && data.items.size() <= 180 && isValidListEntry(data.items) &&
+        data.items is list && data.items.size() <= 300 && isValidListEntry(data.items) &&
         isValidUpdatedAtMs(data.updatedAtMs) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -193,7 +198,9 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly([
           'uiLang', 'readerFontSize', 'nightMode', 'selectedLang',
-          'parallelMode', 'syncParallel', 'parallelLang', 'updatedAtMs', 'updatedAt'
+          'parallelMode', 'syncParallel', 'parallelLang',
+          'toolbarMode', 'searchRangeBooks', 'lastSearchExact',
+          'updatedAtMs', 'updatedAt'
         ]);
       allow delete: if false;
     }
