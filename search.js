@@ -1684,7 +1684,7 @@
             simpleNavAssistantBtn.setAttribute('aria-expanded', assistantOpen ? 'true' : 'false');
         }
         if (simpleNavSearchBtn) {
-            simpleNavSearchBtn.classList.remove('active');
+            simpleNavSearchBtn.classList.toggle('active', !savedOpen && !viewOpen && !assistantOpen);
         }
     }
 
