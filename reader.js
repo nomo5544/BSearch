@@ -33,11 +33,7 @@ const LANG_CONFIG = {
         nightModeLight: 'Світла',
         nightModeAuto: 'Автоматично',
         nightModeSystem: 'Як у пристрої',
-        toolbarPosBtnText: 'Панель керування',
-        toolbarPosTitle: 'Положення панелі керування',
-        toolbarPosTop: 'Вгорі',
-        toolbarPosBottom: 'Внизу',
-        toolbarPosLeft: 'Ліворуч',
+        simpleNavAriaLabel: 'Панель керування',
         toolbarModeBtnText: 'Вигляд панелі',
         toolbarModeTitle: 'Вигляд панелі керування',
         toolbarModeSimple: 'Проста',
@@ -192,11 +188,7 @@ const LANG_CONFIG = {
         nightModeLight: 'Светлая',
         nightModeAuto: 'Автоматически',
         nightModeSystem: 'Как в устройстве',
-        toolbarPosBtnText: 'Панель управления',
-        toolbarPosTitle: 'Положение панели управления',
-        toolbarPosTop: 'Вверху',
-        toolbarPosBottom: 'Внизу',
-        toolbarPosLeft: 'Слева',
+        simpleNavAriaLabel: 'Панель управления',
         toolbarModeBtnText: 'Вид панели',
         toolbarModeTitle: 'Вид панели управления',
         toolbarModeSimple: 'Простая',
@@ -351,11 +343,7 @@ const LANG_CONFIG = {
         nightModeLight: 'Light',
         nightModeAuto: 'Automatic',
         nightModeSystem: 'Device setting',
-        toolbarPosBtnText: 'Toolbar position',
-        toolbarPosTitle: 'Choose toolbar position',
-        toolbarPosTop: 'Top',
-        toolbarPosBottom: 'Bottom',
-        toolbarPosLeft: 'Left',
+        simpleNavAriaLabel: 'Control bar',
         toolbarModeBtnText: 'Toolbar layout',
         toolbarModeTitle: 'Toolbar layout mode',
         toolbarModeSimple: 'Simple',
@@ -510,11 +498,7 @@ const LANG_CONFIG = {
         nightModeLight: 'Claro',
         nightModeAuto: 'Automático',
         nightModeSystem: 'Como el dispositivo',
-        toolbarPosBtnText: 'Barra de control',
-        toolbarPosTitle: 'Posición de la barra',
-        toolbarPosTop: 'Arriba',
-        toolbarPosBottom: 'Abajo',
-        toolbarPosLeft: 'Izquierda',
+        simpleNavAriaLabel: 'Barra de control',
         toolbarModeBtnText: 'Vista del panel',
         toolbarModeTitle: 'Modo de la barra de control',
         toolbarModeSimple: 'Simple',
@@ -669,11 +653,7 @@ const LANG_CONFIG = {
         nightModeLight: 'Jasny',
         nightModeAuto: 'Automatycznie',
         nightModeSystem: 'Jak w urządzeniu',
-        toolbarPosBtnText: 'Pasek sterowania',
-        toolbarPosTitle: 'Położenie paska',
-        toolbarPosTop: 'Na górze',
-        toolbarPosBottom: 'Na dole',
-        toolbarPosLeft: 'Po lewej',
+        simpleNavAriaLabel: 'Pasek sterowania',
         toolbarModeBtnText: 'Widok panelu',
         toolbarModeTitle: 'Tryb paska sterowania',
         toolbarModeSimple: 'Prosty',
@@ -1079,8 +1059,6 @@ const uiLangBtn = document.getElementById('uiLangBtn');
 const uiLangList = document.getElementById('uiLangList');
 const nightModeBtn = document.getElementById('nightModeBtn');
 const nightModeSublist = document.getElementById('nightModeSublist');
-const toolbarPosBtn = document.getElementById('toolbarPosBtn');
-const toolbarPosSublist = document.getElementById('toolbarPosSublist');
 const toolbarModeBtn = document.getElementById('toolbarModeBtn');
 const toolbarModeSublist = document.getElementById('toolbarModeSublist');
 const syncParallelLabel = document.getElementById('syncParallelLabel');
@@ -1441,23 +1419,6 @@ function applyReaderUILanguage(uiCode) {
             btn.classList.toggle('active', m === activeNightMode);
         });
     }
-    if (toolbarPosBtn) {
-        toolbarPosBtn.innerText = uiCfg.toolbarPosBtnText;
-        toolbarPosBtn.title = uiCfg.toolbarPosTitle;
-    }
-    if (toolbarPosSublist) {
-        const posLabels = {
-            top: uiCfg.toolbarPosTop,
-            bottom: uiCfg.toolbarPosBottom,
-            left: uiCfg.toolbarPosLeft
-        };
-        const activeToolbarPos = getToolbarPosition();
-        toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
-            const p = btn.dataset.toolbarpos;
-            if (posLabels[p]) btn.innerText = posLabels[p];
-            btn.classList.toggle('active', p === activeToolbarPos);
-        });
-    }
     if (toolbarModeBtn) {
         toolbarModeBtn.innerText = uiCfg.toolbarModeBtnText;
         toolbarModeBtn.title = uiCfg.toolbarModeTitle;
@@ -1474,7 +1435,7 @@ function applyReaderUILanguage(uiCode) {
             btn.classList.toggle('active', m === activeToolbarMode);
         });
     }
-    if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', uiCfg.toolbarPosBtnText);
+    if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', uiCfg.simpleNavAriaLabel);
     if (simpleNavReadLabel) simpleNavReadLabel.innerText = uiCfg.simpleNavRead;
     if (simpleNavSearchLabel) simpleNavSearchLabel.innerText = uiCfg.simpleNavSearch;
     if (simpleNavSavedLabel) simpleNavSavedLabel.innerText = uiCfg.simpleNavSaved;
@@ -3031,8 +2992,6 @@ function closeAppMenu() {
     if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
     if (nightModeSublist) nightModeSublist.classList.remove('open');
     if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
-    if (toolbarPosSublist) toolbarPosSublist.classList.remove('open');
-    if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
     if (toolbarModeSublist) toolbarModeSublist.classList.remove('open');
     if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
@@ -3068,29 +3027,6 @@ function syncNightModeMenuUI() {
             btn.classList.toggle('active', btn.dataset.nightmode === activeMode);
         });
     }
-}
-
-const TOOLBAR_POS_KEY = 'toolbarPosition';
-function getToolbarPosition() {
-    const raw = localStorage.getItem(TOOLBAR_POS_KEY) || document.documentElement.dataset.toolbarPos || 'top';
-    return (raw === 'bottom' || raw === 'left' || raw === 'top') ? raw : 'top';
-}
-function applyToolbarPosition(pos) {
-    const valid = (pos === 'bottom' || pos === 'left' || pos === 'top') ? pos : 'top';
-    document.documentElement.dataset.toolbarPos = valid;
-    syncToolbarPosMenuUI();
-    positionTodayReadingPopup();
-    requestAnimationFrame(() => {
-        syncMobileParallelArrowsPosition();
-        positionTodayReadingPopup();
-    });
-}
-function syncToolbarPosMenuUI() {
-    if (!toolbarPosSublist) return;
-    const activePos = getToolbarPosition();
-    toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.toolbarpos === activePos);
-    });
 }
 
 const TOOLBAR_MODE_KEY = 'toolbarMode';
@@ -3227,10 +3163,6 @@ if (menuBtn && appMenu) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
             }
-            if (toolbarPosSublist) {
-                toolbarPosSublist.classList.remove('open');
-                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
-            }
             if (toolbarModeSublist) {
                 toolbarModeSublist.classList.remove('open');
                 if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
@@ -3252,10 +3184,6 @@ if (readingPlanBtn && readingPlanSublist) {
             if (nightModeSublist) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
-            }
-            if (toolbarPosSublist) {
-                toolbarPosSublist.classList.remove('open');
-                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
             }
         }
     };
@@ -3358,10 +3286,6 @@ if (uiLangBtn && uiLangList) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
             }
-            if (toolbarPosSublist) {
-                toolbarPosSublist.classList.remove('open');
-                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
-            }
         }
     };
     uiLangList.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -3389,10 +3313,6 @@ if (nightModeBtn && nightModeSublist) {
                 uiLangList.classList.remove('open');
                 if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
             }
-            if (toolbarPosSublist) {
-                toolbarPosSublist.classList.remove('open');
-                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
-            }
         }
     };
     nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -3412,42 +3332,6 @@ if (nightModeBtn && nightModeSublist) {
     syncNightModeMenuUI();
 }
 
-if (toolbarPosBtn && toolbarPosSublist) {
-    toolbarPosBtn.onclick = () => {
-        const isOpen = toolbarPosSublist.classList.toggle('open');
-        toolbarPosBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-            if (readingPlanSublist) {
-                readingPlanSublist.classList.remove('open');
-                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
-            }
-            if (uiLangList) {
-                uiLangList.classList.remove('open');
-                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
-            }
-            if (nightModeSublist) {
-                nightModeSublist.classList.remove('open');
-                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
-            }
-            if (toolbarModeSublist) {
-                toolbarModeSublist.classList.remove('open');
-                if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
-            }
-        }
-    };
-    toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
-        btn.onclick = () => {
-            const pos = btn.dataset.toolbarpos || 'top';
-            const validPos = (pos === 'bottom' || pos === 'left' || pos === 'top') ? pos : 'top';
-            localStorage.setItem(TOOLBAR_POS_KEY, validPos);
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            applyToolbarPosition(validPos);
-            closeAppMenu();
-        };
-    });
-    applyToolbarPosition(getToolbarPosition());
-}
-
 if (toolbarModeBtn && toolbarModeSublist) {
     toolbarModeBtn.onclick = () => {
         const isOpen = toolbarModeSublist.classList.toggle('open');
@@ -3464,10 +3348,6 @@ if (toolbarModeBtn && toolbarModeSublist) {
             if (nightModeSublist) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
-            }
-            if (toolbarPosSublist) {
-                toolbarPosSublist.classList.remove('open');
-                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
             }
         }
     };
@@ -4667,9 +4547,6 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         if (keys.has('nightMode')) {
             if (window.BibleTheme) window.BibleTheme.refresh();
             syncNightModeMenuUI();
-        }
-        if (keys.has('toolbarPosition')) {
-            applyToolbarPosition(getToolbarPosition());
         }
         if (keys.has('toolbarMode')) {
             applyToolbarMode(getToolbarMode());

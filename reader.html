@@ -29,12 +29,6 @@
       });
       (function () {
         try {
-          var pos = localStorage.getItem('toolbarPosition');
-          if (pos === 'bottom' || pos === 'left' || pos === 'top') {
-            document.documentElement.dataset.toolbarPos = pos;
-          } else {
-            document.documentElement.dataset.toolbarPos = 'top';
-          }
           var mode = localStorage.getItem('toolbarMode');
           if (mode === 'simple' || mode === 'detailed') {
             document.documentElement.dataset.toolbarMode = mode;
@@ -2450,251 +2444,6 @@
             #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); }
         }
 
-        /* Положення панелі керування: внизу (усі пристрої) та ліворуч (десктоп і планшет) */
-        html[data-toolbar-pos="bottom"] .header {
-            position: fixed;
-            top: auto;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: calc(57px + env(safe-area-inset-bottom, 0px));
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            box-sizing: border-box;
-            border-bottom: none;
-            border-top: 1px solid var(--border-color);
-            box-shadow: 0 -2px 6px rgba(0,0,0,0.08);
-        }
-        html[data-toolbar-pos="bottom"] .app-menu,
-        html[data-toolbar-pos="bottom"] .lang-menu {
-            top: auto;
-            bottom: calc(100% + 6px);
-        }
-        html[data-toolbar-pos="bottom"] #reader-layout {
-            padding-top: 14px;
-            padding-bottom: calc(50vh + 57px + env(safe-area-inset-bottom, 0px));
-            padding-bottom: calc(50dvh + 57px + env(safe-area-inset-bottom, 0px));
-        }
-        html[data-toolbar-pos="bottom"] #reader-layout.async-panes {
-            padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-        }
-        html[data-toolbar-pos="bottom"] #todayReadingPopup {
-            top: 12px;
-        }
-        html[data-toolbar-pos="bottom"] #installBanner {
-            bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-        }
-        html[data-toolbar-pos="bottom"] #recentHistoryModal,
-        html[data-toolbar-pos="bottom"] #bookmarksModal {
-            align-items: flex-end;
-            padding-top: 12px;
-            padding-bottom: calc(63px + env(safe-area-inset-bottom, 0px));
-        }
-        html[data-toolbar-pos="bottom"] #recentHistoryModal .nav-modal,
-        html[data-toolbar-pos="bottom"] #bookmarksModal .nav-modal {
-            max-height: calc(100vh - 76px - env(safe-area-inset-bottom, 0px));
-            max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
-        }
-        html[data-toolbar-pos="bottom"].dark-theme .header {
-            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
-        }
-        html[data-toolbar-pos="bottom"].paper-theme .header {
-            box-shadow: 0 -2px 6px rgba(50, 46, 30, 0.10);
-        }
-
-        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
-            .toolbar-pos-left-opt {
-                display: none !important;
-            }
-            html[data-toolbar-pos="bottom"] #prevBtn,
-            html[data-toolbar-pos="bottom"] #nextBtn {
-                top: var(--parallel-divider-y, calc(50vh - 29px - env(safe-area-inset-bottom, 0px) * 0.5));
-                top: var(--parallel-divider-y, calc(50dvh - 29px - env(safe-area-inset-bottom, 0px) * 0.5));
-            }
-        }
-        @media (max-width: 768px) and (orientation: portrait) {
-            html[data-toolbar-pos="bottom"] #reader-layout.async-panes {
-                padding-top: 0;
-                padding-bottom: 0;
-            }
-            html[data-toolbar-pos="bottom"] .parallel-async-grid {
-                height: calc(100vh - 58px - env(safe-area-inset-bottom, 0px));
-                height: calc(100dvh - 58px - env(safe-area-inset-bottom, 0px));
-            }
-        }
-
-        @media (min-width: 768px) {
-            html[data-toolbar-pos="left"] body {
-                padding-left: 64px;
-                box-sizing: border-box;
-            }
-            html[data-toolbar-pos="left"] .header {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                right: auto;
-                width: 64px;
-                height: 100vh;
-                height: 100dvh;
-                border-bottom: none;
-                border-right: 1px solid var(--border-color);
-                box-shadow: 2px 0 6px rgba(0,0,0,0.08);
-            }
-            html[data-toolbar-pos="left"] .top-bar {
-                flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                gap: 8px;
-                width: 100%;
-                height: 100%;
-                padding: 10px 0;
-                overflow: visible;
-            }
-            html[data-toolbar-pos="left"] .ref-header {
-                flex: 1 1 auto;
-                width: 40px;
-                height: auto;
-                min-height: 72px;
-                line-height: 1;
-                padding: 10px 0;
-                font-size: 14px;
-                writing-mode: vertical-rl;
-                transform: rotate(180deg);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            html[data-toolbar-pos="left"] .app-menu {
-                top: 0;
-                bottom: auto;
-                left: calc(100% + 18px);
-                right: auto;
-                max-height: calc(100vh - 20px);
-                max-height: calc(100dvh - 20px);
-            }
-            html[data-toolbar-pos="left"] .lang-menu {
-                top: auto;
-                bottom: 0;
-                left: calc(100% + 18px);
-                right: auto;
-            }
-            html[data-toolbar-pos="left"] #reader-layout {
-                padding-top: 16px;
-            }
-            html[data-toolbar-pos="left"] .parallel-pane {
-                max-height: calc(100vh - 30px);
-                max-height: calc(100dvh - 30px);
-            }
-            html[data-toolbar-pos="left"] #todayReadingPopup {
-                top: 12px;
-                left: auto;
-                max-width: min(320px, calc(100vw - 88px));
-            }
-            html[data-toolbar-pos="left"] #recentHistoryModal,
-            html[data-toolbar-pos="left"] #bookmarksModal {
-                padding-top: 14px;
-                padding-left: 76px;
-                justify-content: flex-start;
-            }
-            html[data-toolbar-pos="left"] #recentHistoryModal .nav-modal,
-            html[data-toolbar-pos="left"] #bookmarksModal .nav-modal {
-                max-height: calc(100vh - 28px);
-                max-height: calc(100dvh - 28px);
-            }
-            html[data-toolbar-pos="left"] #installBanner {
-                left: calc(50% + 32px);
-                max-width: calc(100vw - 104px);
-            }
-            html[data-toolbar-pos="left"].dark-theme .header {
-                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.45);
-            }
-            html[data-toolbar-pos="left"].paper-theme .header {
-                box-shadow: 2px 0 6px rgba(50, 46, 30, 0.10);
-            }
-        }
-        @media (min-width: 768px) and (max-height: 600px) {
-            html[data-toolbar-pos="left"] .top-bar {
-                gap: 4px;
-                padding: 6px 0;
-            }
-            html[data-toolbar-pos="left"] .btn-ui,
-            html[data-toolbar-pos="left"] .lang-button {
-                width: 36px;
-                height: 36px;
-            }
-            html[data-toolbar-pos="left"] #menuBtn { font-size: 30px; }
-            html[data-toolbar-pos="left"] #prevBtn,
-            html[data-toolbar-pos="left"] #nextBtn { font-size: 20px; }
-            html[data-toolbar-pos="left"] #bookmarkBtn svg { width: 28px; height: 28px; }
-            html[data-toolbar-pos="left"] .ref-header {
-                width: 36px;
-                min-height: 44px;
-                padding: 6px 0;
-                font-size: 12px;
-            }
-            html[data-toolbar-pos="left"] .app-menu,
-            html[data-toolbar-pos="left"] .lang-menu {
-                left: calc(100% + 20px);
-            }
-        }
-        /* На мобільних у горизонтальному положенні (height <= 500px, width >= 768px) ліва панель не застосовується */
-        @media (max-height: 500px) and (hover: none) and (pointer: coarse) {
-            html[data-toolbar-pos="left"] body {
-                padding-left: 0;
-            }
-            html[data-toolbar-pos="left"] .header {
-                position: sticky;
-                top: 0;
-                bottom: auto;
-                left: auto;
-                right: auto;
-                width: 100%;
-                height: 57px;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-            }
-            html[data-toolbar-pos="left"] .top-bar {
-                flex-direction: row;
-                justify-content: flex-start;
-                gap: 6px;
-                padding: 0 7px;
-            }
-            html[data-toolbar-pos="left"] .ref-header {
-                width: auto;
-                height: 40px;
-                min-height: 0;
-                padding: 0 10px;
-                font-size: 17px;
-                writing-mode: horizontal-tb;
-                transform: none;
-                line-height: 38px;
-            }
-            html[data-toolbar-pos="left"] .app-menu {
-                top: calc(100% + 6px);
-                left: 0;
-                max-height: calc(100dvh - 70px);
-            }
-            html[data-toolbar-pos="left"] .lang-menu {
-                top: calc(100% + 6px);
-                bottom: auto;
-                left: auto;
-                right: 0;
-            }
-            html[data-toolbar-pos="left"] #todayReadingPopup {
-                top: 64px;
-                left: auto;
-            }
-            html[data-toolbar-pos="left"] #recentHistoryModal,
-            html[data-toolbar-pos="left"] #bookmarksModal {
-                padding-top: 53px;
-                padding-left: 14px;
-                justify-content: center;
-            }
-            html[data-toolbar-pos="left"] #installBanner {
-                left: 50%;
-            }
-        }
-
         /* Нічний режим */
         html.dark-theme {
             --bg-color: #121417;
@@ -4886,12 +4635,6 @@
                         <button type="button" class="app-menu-subbtn" data-nightmode="auto" role="menuitem">Автоматично</button>
                         <button type="button" class="app-menu-subbtn" data-nightmode="system" role="menuitem">Як у пристрої</button>
                     </div>
-                    <button type="button" id="toolbarPosBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Положення панелі керування">Панель керування</button>
-                    <div id="toolbarPosSublist" class="app-menu-sublist" role="menu">
-                        <button type="button" class="app-menu-subbtn" data-toolbarpos="top" role="menuitem">Вгорі</button>
-                        <button type="button" class="app-menu-subbtn" data-toolbarpos="bottom" role="menuitem">Внизу</button>
-                        <button type="button" class="app-menu-subbtn toolbar-pos-left-opt" data-toolbarpos="left" role="menuitem">Ліворуч</button>
-                    </div>
                     <button type="button" id="toolbarModeBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вигляд панелі керування">Вигляд панелі</button>
                     <div id="toolbarModeSublist" class="app-menu-sublist" role="menu">
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="simple" role="menuitem">Проста</button>
@@ -5488,7 +5231,7 @@
             },
             {
               title: 'Налаштування та оформлення',
-              text: 'У меню (≡) доступні спільний для читання й пошуку розмір шрифту (14–40), вибір мови інтерфейсу (UA, RU, EN, ES, PL), п’ять режимів теми («Світла», «Папір», «Темна», «Автоматично» — темна з 20:00 до 07:00, та «Як у пристрої») і положення панелі керування (вгорі, внизу або ліворуч на комп’ютері та планшеті; вгорі або внизу на телефоні).\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
+              text: 'У меню (≡) доступні спільний для читання й пошуку розмір шрифту (14–40), вибір мови інтерфейсу (UA, RU, EN, ES, PL) та п’ять режимів теми («Світла», «Папір», «Темна», «Автоматично» — темна з 20:00 до 07:00, та «Як у пристрої»).\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює кешовані файли.'
             },
             {
               title: 'Особливості та обмеження',
@@ -5525,7 +5268,7 @@
             },
             {
               title: 'Настройки и оформление',
-              text: 'В меню (≡) доступны общий для чтения и поиска размер шрифта (14–40), язык интерфейса (UA, RU, EN, ES, PL), пять тем («Светлая», «Бумага», «Тёмная», «Автоматически» — тёмная с 20:00 до 07:00, и «Как в устройстве») и положение панели управления (вверху, внизу или слева на компьютере и планшете; вверху или внизу на телефоне).\n\nПриложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
+              text: 'В меню (≡) доступны общий для чтения и поиска размер шрифта (14–40), язык интерфейса (UA, RU, EN, ES, PL) и пять тем («Светлая», «Бумага», «Тёмная», «Автоматически» — тёмная с 20:00 до 07:00, и «Как в устройстве»).\n\nПриложение можно установить на телефон или компьютер как PWA. Кнопка «Обновить» в окне «О программе» принудительно обновляет кешированные файлы.'
             },
             {
               title: 'Особенности и ограничения',
@@ -5562,7 +5305,7 @@
             },
             {
               title: 'Settings & Appearance',
-              text: 'In Menu (≡), adjust the shared font size (14–40), switch UI language (UA, RU, EN, ES, PL), pick a theme ("Light", "Paper", "Dark", "Automatic" — dark from 20:00 to 07:00, or "Device setting"), and choose the toolbar position (top, bottom, or left on desktop and tablet; top or bottom on mobile).\n\nYou can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
+              text: 'In Menu (≡), adjust the shared font size (14–40), switch UI language (UA, RU, EN, ES, PL), and pick a theme ("Light", "Paper", "Dark", "Automatic" — dark from 20:00 to 07:00, or "Device setting").\n\nYou can install the app on phone or desktop as a PWA. The "Update" button in About force-refreshes cached files.'
             },
             {
               title: 'Notes & Limitations',
@@ -5599,7 +5342,7 @@
             },
             {
               title: 'Ajustes y apariencia',
-              text: 'En Menú (≡) cambia el tamaño de fuente compartido (14–40), el idioma de interfaz (UA, RU, EN, ES, PL), el tema («Claro», «Papel», «Oscuro», «Automático» — oscuro de 20:00 a 07:00, o «Como el dispositivo») y la posición de la barra de control (arriba, abajo o izquierda en ordenador y tableta; arriba o abajo en móvil).\n\nPuedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
+              text: 'En Menú (≡) cambia el tamaño de fuente compartido (14–40), el idioma de interfaz (UA, RU, EN, ES, PL) y el tema («Claro», «Papel», «Oscuro», «Automático» — oscuro de 20:00 a 07:00, o «Como el dispositivo»).\n\nPuedes instalarla como aplicación (PWA). El botón «Actualizar» en Acerca de recarga a la fuerza los archivos en caché.'
             },
             {
               title: 'Características y limitaciones',
@@ -5636,7 +5379,7 @@
             },
             {
               title: 'Ustawienia i wygląd',
-              text: 'W Menu (≡) dostępne są wspólny rozmiar czcionki (14–40), język interfejsu (UA, RU, EN, ES, PL), pięć motywów («Jasny», «Papier», «Ciemny», «Automatycznie» — ciemny od 20:00 do 07:00, i «Jak w urządzeniu») oraz położenie paska sterowania (na górze, na dole lub po lewej na komputerze i tablecie; na górze lub na dole na telefonie).\n\nAplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
+              text: 'W Menu (≡) dostępne są wspólny rozmiar czcionki (14–40), język interfejsu (UA, RU, EN, ES, PL) oraz pięć motywów («Jasny», «Papier», «Ciemny», «Automatycznie» — ciemny od 20:00 do 07:00, i «Jak w urządzeniu»).\n\nAplikację można zainstalować jako PWA. Przycisk «Aktualizuj» w oknie «O programie» wymusza odświeżenie zapisanych plików.'
             },
             {
               title: 'Cechy i ograniczenia',

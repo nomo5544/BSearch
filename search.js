@@ -135,7 +135,7 @@
             simpleNavSaved: 'Вибране',
             simpleNavAssistant: 'Асистент',
             simpleNavView: 'Вигляд',
-            toolbarPosBtnText: 'Панель керування',
+            simpleNavAriaLabel: 'Панель керування',
             readTodayText: 'Читати сьогодні',
             bookmarksBtnText: 'Закладки',
             recentHistoryText: 'Історія',
@@ -205,7 +205,7 @@
             simpleNavSaved: 'Избранное',
             simpleNavAssistant: 'Ассистент',
             simpleNavView: 'Вид',
-            toolbarPosBtnText: 'Панель управления',
+            simpleNavAriaLabel: 'Панель управления',
             readTodayText: 'Читать сегодня',
             bookmarksBtnText: 'Закладки',
             recentHistoryText: 'История',
@@ -275,7 +275,7 @@
             simpleNavSaved: 'Saved',
             simpleNavAssistant: 'Assistant',
             simpleNavView: 'Appearance',
-            toolbarPosBtnText: 'Toolbar position',
+            simpleNavAriaLabel: 'Control bar',
             readTodayText: 'Read today',
             bookmarksBtnText: 'Bookmarks',
             recentHistoryText: 'History',
@@ -345,7 +345,7 @@
             simpleNavSaved: 'Favoritos',
             simpleNavAssistant: 'Asistente',
             simpleNavView: 'Aspecto',
-            toolbarPosBtnText: 'Barra de control',
+            simpleNavAriaLabel: 'Barra de control',
             readTodayText: 'Leer hoy',
             bookmarksBtnText: 'Marcadores',
             recentHistoryText: 'Historial',
@@ -415,7 +415,7 @@
             simpleNavSaved: 'Ulubione',
             simpleNavAssistant: 'Asystent',
             simpleNavView: 'Wygląd',
-            toolbarPosBtnText: 'Pasek sterowania',
+            simpleNavAriaLabel: 'Pasek sterowania',
             readTodayText: 'Czytaj dzisiaj',
             bookmarksBtnText: 'Zakładki',
             recentHistoryText: 'Historia',
@@ -1781,7 +1781,7 @@
     function syncSimpleUILabels() {
         const normalizedUI = normalizeLang(window.currentUILang);
         const cfg = LANG_CONFIG[normalizedUI] || LANG_CONFIG.ukr;
-        if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', cfg.toolbarPosBtnText);
+        if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', cfg.simpleNavAriaLabel);
         if (simpleNavReadLabel) simpleNavReadLabel.innerText = cfg.simpleNavRead;
         if (simpleNavSearchLabel) simpleNavSearchLabel.innerText = cfg.simpleNavSearch;
         if (simpleNavSavedLabel) simpleNavSavedLabel.innerText = cfg.simpleNavSaved;
