@@ -7790,9 +7790,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
 (function initCloudSyncUI() {
     const SYNC_UI_TEXT = {
         ukr: {
-            label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти',
+            label: 'Синхронізація пристроїв', signIn: 'Увійти через Google', signOut: 'Вийти',
             quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
-            prefsBtn: 'Що синхронізувати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
+            prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
             groupData: 'Дані читання', groupSettings: 'Налаштування',
             note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
             cats: {
@@ -7803,9 +7803,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         },
         ru: {
-            label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти',
+            label: 'Синхронизация устройств', signIn: 'Войти через Google', signOut: 'Выйти',
             quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
-            prefsBtn: 'Что синхронизировать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
+            prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
             groupData: 'Данные чтения', groupSettings: 'Настройки',
             note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
             cats: {
@@ -7816,9 +7816,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         },
         en: {
-            label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out',
+            label: 'Device sync', signIn: 'Sign in with Google', signOut: 'Sign out',
             quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
-            prefsBtn: 'What to sync', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
+            prefsBtn: 'Choose', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
             groupData: 'Reading data', groupSettings: 'Settings',
             note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
             cats: {
@@ -7829,9 +7829,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         },
         es: {
-            label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
+            label: 'Sincronización de dispositivos', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
             quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
-            prefsBtn: 'Qué sincronizar', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
+            prefsBtn: 'Elegir', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
             groupData: 'Datos de lectura', groupSettings: 'Ajustes',
             note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
             cats: {
@@ -7842,9 +7842,9 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             }
         },
         pl: {
-            label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
+            label: 'Synchronizacja urządzeń', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
             quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
-            prefsBtn: 'Co synchronizować', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
+            prefsBtn: 'Wybierz', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
             groupData: 'Dane czytania', groupSettings: 'Ustawienia',
             note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
             cats: {
@@ -7869,6 +7869,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
     const accountSyncSublist = document.getElementById('accountSyncSublist');
     const accountSyncEmail = document.getElementById('accountSyncEmail');
     const accountSyncPrefsBtn = document.getElementById('accountSyncPrefsBtn');
+    const accountSyncSignInBtn = document.getElementById('accountSyncSignInBtn');
     const accountSyncSignOutBtn = document.getElementById('accountSyncSignOutBtn');
     const accountSyncHint = document.getElementById('accountSyncHint');
 
@@ -7914,7 +7915,6 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         if (state) latestState = state;
         const t = getText();
         const user = latestState.user;
-        const labelText = user ? (user.displayName || user.email || t.label) : t.signIn;
         const emailText = user ? (user.email || user.displayName || '') : '';
         let hint = '';
         if (latestState.errorCode === 'quota_exceeded') hint = t.quota;
@@ -7928,6 +7928,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         if (simpleSyncEmail) {
             simpleSyncEmail.textContent = emailText;
             simpleSyncEmail.title = emailText;
+            simpleSyncEmail.classList.toggle('hidden', !user);
         }
         if (simpleSyncSignedOut) simpleSyncSignedOut.classList.toggle('hidden', Boolean(user));
         if (simpleSyncSignedIn) simpleSyncSignedIn.classList.toggle('hidden', !user);
@@ -7937,16 +7938,22 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         }
 
         if (accountSyncBtn) {
-            accountSyncBtn.textContent = labelText;
-            accountSyncBtn.title = user ? emailText : t.signIn;
-            if (!user && accountSyncSublist) {
-                accountSyncSublist.classList.remove('open');
-                accountSyncBtn.setAttribute('aria-expanded', 'false');
-            }
+            accountSyncBtn.textContent = t.label;
+            accountSyncBtn.title = user ? emailText : t.label;
         }
-        if (accountSyncEmail) accountSyncEmail.textContent = emailText;
+        if (accountSyncEmail) {
+            accountSyncEmail.textContent = emailText;
+            accountSyncEmail.style.display = user ? 'block' : 'none';
+        }
         if (accountSyncPrefsBtn) accountSyncPrefsBtn.textContent = t.prefsBtn;
-        if (accountSyncSignOutBtn) accountSyncSignOutBtn.textContent = t.signOut;
+        if (accountSyncSignInBtn) {
+            accountSyncSignInBtn.textContent = t.signIn;
+            accountSyncSignInBtn.style.display = user ? 'none' : 'flex';
+        }
+        if (accountSyncSignOutBtn) {
+            accountSyncSignOutBtn.textContent = t.signOut;
+            accountSyncSignOutBtn.style.display = user ? 'flex' : 'none';
+        }
         if (accountSyncHint) {
             accountSyncHint.textContent = hint;
             accountSyncHint.style.display = hint ? 'block' : 'none';
@@ -7996,12 +8003,15 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
     }
     if (accountSyncBtn) {
         accountSyncBtn.onclick = () => {
-            if (latestState.user) {
-                if (accountSyncSublist) {
-                    const isOpen = accountSyncSublist.classList.toggle('open');
-                    accountSyncBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                }
-            } else if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
+            if (accountSyncSublist) {
+                const isOpen = accountSyncSublist.classList.toggle('open');
+                accountSyncBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        };
+    }
+    if (accountSyncSignInBtn) {
+        accountSyncSignInBtn.onclick = () => {
+            if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
                 window.BibleCloudSync.signIn();
             }
         };

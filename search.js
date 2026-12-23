@@ -2806,9 +2806,9 @@
     (function initCloudSyncUI() {
         const SYNC_UI_TEXT = {
             ukr: {
-                label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти',
+                label: 'Синхронізація пристроїв', signIn: 'Увійти через Google', signOut: 'Вийти',
                 quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
-                prefsBtn: 'Що синхронізувати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
+                prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
                 groupData: 'Дані читання', groupSettings: 'Налаштування',
                 note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
                 cats: {
@@ -2819,9 +2819,9 @@
                 }
             },
             ru: {
-                label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти',
+                label: 'Синхронизация устройств', signIn: 'Войти через Google', signOut: 'Выйти',
                 quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
-                prefsBtn: 'Что синхронизировать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
+                prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
                 groupData: 'Данные чтения', groupSettings: 'Настройки',
                 note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
                 cats: {
@@ -2832,9 +2832,9 @@
                 }
             },
             en: {
-                label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out',
+                label: 'Device sync', signIn: 'Sign in with Google', signOut: 'Sign out',
                 quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
-                prefsBtn: 'What to sync', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
+                prefsBtn: 'Choose', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
                 groupData: 'Reading data', groupSettings: 'Settings',
                 note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
                 cats: {
@@ -2845,9 +2845,9 @@
                 }
             },
             es: {
-                label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
+                label: 'Sincronización de dispositivos', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
                 quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
-                prefsBtn: 'Qué sincronizar', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
+                prefsBtn: 'Elegir', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
                 groupData: 'Datos de lectura', groupSettings: 'Ajustes',
                 note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
                 cats: {
@@ -2858,9 +2858,9 @@
                 }
             },
             pl: {
-                label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
+                label: 'Synchronizacja urządzeń', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
                 quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
-                prefsBtn: 'Co synchronizować', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
+                prefsBtn: 'Wybierz', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
                 groupData: 'Dane czytania', groupSettings: 'Ustawienia',
                 note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
                 cats: {
@@ -2935,6 +2935,7 @@
             if (simpleSyncEmail) {
                 simpleSyncEmail.textContent = emailText;
                 simpleSyncEmail.title = emailText;
+                simpleSyncEmail.classList.toggle('hidden', !user);
             }
             if (simpleSyncSignedOut) simpleSyncSignedOut.classList.toggle('hidden', Boolean(user));
             if (simpleSyncSignedIn) simpleSyncSignedIn.classList.toggle('hidden', !user);

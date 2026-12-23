@@ -4451,33 +4451,48 @@
             justify-content: center;
             text-align: center;
         }
-        .simple-sync-action-btn {
-            width: 100%;
-            justify-content: center;
-            text-align: center;
-        }
-        .simple-sync-row {
+        .simple-sync-header {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
             gap: 8px;
         }
-        .simple-sync-row.hidden,
-        #simpleSyncSignedOut.hidden,
+        .simple-sync-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            align-items: stretch;
+        }
+        .simple-sync-slot {
+            display: flex;
+            min-width: 0;
+        }
+        .simple-sync-slot.hidden,
+        .simple-sync-email.hidden,
         .simple-sync-hint.hidden {
             display: none;
         }
+        #simpleAppearanceSheet .simple-sync-action-btn,
+        #simpleAppearanceSheet .simple-sync-signout-btn,
+        #simpleAppearanceSheet .simple-sync-prefs-btn {
+            width: 100%;
+            min-width: 0;
+            justify-content: center;
+            text-align: center;
+            padding: 2px 8px;
+        }
+        #simpleAppearanceSheet .simple-sync-action-btn {
+            white-space: normal;
+            line-height: 1.15;
+        }
         .simple-sync-email {
-            font-size: 12.5px;
+            font-size: 11.5px;
+            opacity: 0.78;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
             min-width: 0;
-            flex: 1 1 auto;
-        }
-        .simple-sync-signout-btn {
-            flex: 0 0 auto;
-            padding: 2px 10px;
+            text-align: right;
         }
         .simple-sync-hint {
             font-size: 11.5px;
@@ -4489,12 +4504,6 @@
         }
         html.paper-theme .simple-sync-hint {
             color: #8a2c24;
-        }
-        .simple-sync-prefs-btn {
-            width: 100%;
-            justify-content: center;
-            text-align: center;
-            margin-top: 2px;
         }
         .sync-prefs-overlay {
             display: none;
@@ -4661,6 +4670,23 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+        .app-menu-sync-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 0 4px 2px;
+            align-items: stretch;
+        }
+        .app-menu-sync-btn-row .app-menu-subbtn {
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            min-height: 34px;
+            padding: 4px 6px;
+            text-align: center;
+            line-height: 1.15;
+            align-self: stretch;
         }
         .app-menu-sync-hint {
             font-size: 11.5px;
@@ -4880,11 +4906,14 @@
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="simple" role="menuitem">Проста</button>
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="detailed" role="menuitem">Розширена</button>
                     </div>
-                    <button type="button" id="accountSyncBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">Увійти через Google</button>
+                    <button type="button" id="accountSyncBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">Синхронізація пристроїв</button>
                     <div id="accountSyncSublist" class="app-menu-sublist" role="menu">
-                        <div id="accountSyncEmail" class="app-menu-sync-email"></div>
-                        <button type="button" id="accountSyncPrefsBtn" class="app-menu-subbtn" role="menuitem">Що синхронізувати</button>
-                        <button type="button" id="accountSyncSignOutBtn" class="app-menu-subbtn" role="menuitem">Вийти</button>
+                        <div id="accountSyncEmail" class="app-menu-sync-email" style="display:none;"></div>
+                        <div class="app-menu-sync-btn-row">
+                            <button type="button" id="accountSyncPrefsBtn" class="app-menu-subbtn" role="menuitem">Вибрати</button>
+                            <button type="button" id="accountSyncSignInBtn" class="app-menu-subbtn" role="menuitem">Увійти через Google</button>
+                            <button type="button" id="accountSyncSignOutBtn" class="app-menu-subbtn" role="menuitem" style="display:none;">Вийти</button>
+                        </div>
                     </div>
                     <div id="accountSyncHint" class="app-menu-sync-hint" style="display:none;"></div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
@@ -5346,16 +5375,20 @@
                 </div>
             </div>
             <div class="simple-sheet-group">
-                <div id="simpleSyncLabel" class="simple-sheet-group-label">Синхронізація</div>
-                <div id="simpleSyncSignedOut">
-                    <button type="button" id="simpleSyncSignInBtn" class="simple-seg-btn simple-sync-action-btn">Увійти через Google</button>
+                <div class="simple-sync-header">
+                    <div id="simpleSyncLabel" class="simple-sheet-group-label">Синхронізація пристроїв</div>
+                    <span id="simpleSyncEmail" class="simple-sync-email hidden"></span>
                 </div>
-                <div id="simpleSyncSignedIn" class="simple-sync-row hidden">
-                    <span id="simpleSyncEmail" class="simple-sync-email"></span>
-                    <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
+                <div class="simple-sync-btn-row">
+                    <button type="button" id="simpleSyncPrefsBtn" class="simple-seg-btn simple-sync-prefs-btn">Вибрати</button>
+                    <div id="simpleSyncSignedOut" class="simple-sync-slot">
+                        <button type="button" id="simpleSyncSignInBtn" class="simple-seg-btn simple-sync-action-btn">Увійти через Google</button>
+                    </div>
+                    <div id="simpleSyncSignedIn" class="simple-sync-slot hidden">
+                        <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
+                    </div>
                 </div>
                 <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
-                <button type="button" id="simpleSyncPrefsBtn" class="simple-seg-btn simple-sync-prefs-btn">Що синхронізувати</button>
             </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">
                 <span id="simpleAboutLabel">Про програму</span>
@@ -5533,7 +5566,7 @@
             },
             {
               title: 'Особливості та обмеження',
-              text: 'За замовчуванням усі дані зберігаються локально на пристрої. За бажанням можна увійти через акаунт Google (у меню «Вигляд» або в меню ≡) і через кнопку «Що синхронізувати» окремо вибрати категорії для синхронізації: відкрите місце, закладки, кольорові підсвітки, історію, плани читання та прогрес, мови читання, паралельне читання, мову інтерфейсу, тему, розмір шрифту, вигляд панелі («Проста» / «Розширена») та мову й фільтри пошуку. Кеш пошуку, відкриті посилання та позиція прокручування залишаються локальними; сам вибір категорій діє окремо для кожного пристрою. Плани також можна переносити через JSON.\n\nЧитання та звичайний пошук працюють повністю офлайн після завантаження перекладу (зміни синхронізуються після появи мережі). ШІ-асистент пошуку потребує інтернет-з’єднання та активного сервера (без мережі або на статичному хостингу виводиться повідомлення про обмеження). Для першої офлайн-генерації PDF потрібні заздалегідь закешовані шрифти й бібліотеки.'
+              text: 'За замовчуванням усі дані зберігаються локально на пристрої. За бажанням можна увійти через акаунт Google (у меню «Вигляд» або в меню ≡) і через кнопку «Вибрати» окремо вибрати категорії для синхронізації: відкрите місце, закладки, кольорові підсвітки, історію, плани читання та прогрес, мови читання, паралельне читання, мову інтерфейсу, тему, розмір шрифту, вигляд панелі («Проста» / «Розширена») та мову й фільтри пошуку. Кеш пошуку, відкриті посилання та позиція прокручування залишаються локальними; сам вибір категорій діє окремо для кожного пристрою. Плани також можна переносити через JSON.\n\nЧитання та звичайний пошук працюють повністю офлайн після завантаження перекладу (зміни синхронізуються після появи мережі). ШІ-асистент пошуку потребує інтернет-з’єднання та активного сервера (без мережі або на статичному хостингу виводиться повідомлення про обмеження). Для першої офлайн-генерації PDF потрібні заздалегідь закешовані шрифти й бібліотеки.'
             }
           ]
         },
@@ -5570,7 +5603,7 @@
             },
             {
               title: 'Особенности и ограничения',
-              text: 'По умолчанию все данные хранятся локально на устройстве. При желании можно войти через аккаунт Google (в меню «Вид» или в меню ≡) и через кнопку «Что синхронизировать» выбрать нужные категории: открытое место, закладки, цветные подсветки, историю, планы чтения и прогресс, языки чтения, параллельное чтение, язык интерфейса, тему, размер шрифта, вид панели («Простая» / «Расширенная») и язык с фильтрами поиска. Кеш поиска, открытые ссылки и прокрутка остаются локальными; сам выбор категорий задаётся отдельно для каждого устройства. Планы также можно переносить через JSON.\n\nЧтение и обычный поиск полностью работают офлайн после загрузки перевода (изменения синхронизируются после появления сети). ИИ-ассистент поиска требует интернета и активного сервера (без сети или на статическом хостинге показывается сообщение об ограничении). Для первого офлайн-экспорта PDF нужны заранее закешированные шрифты и библиотеки.'
+              text: 'По умолчанию все данные хранятся локально на устройстве. При желании можно войти через аккаунт Google (в меню «Вид» или в меню ≡) и через кнопку «Выбрать» выбрать нужные категории: открытое место, закладки, цветные подсветки, историю, планы чтения и прогресс, языки чтения, параллельное чтение, язык интерфейса, тему, размер шрифта, вид панели («Простая» / «Расширенная») и язык с фильтрами поиска. Кеш поиска, открытые ссылки и прокрутка остаются локальными; сам выбор категорий задаётся отдельно для каждого устройства. Планы также можно переносить через JSON.\n\nЧтение и обычный поиск полностью работают офлайн после загрузки перевода (изменения синхронизируются после появления сети). ИИ-ассистент поиска требует интернета и активного сервера (без сети или на статическом хостинге показывается сообщение об ограничении). Для первого офлайн-экспорта PDF нужны заранее закешированные шрифты и библиотеки.'
             }
           ]
         },
@@ -5607,7 +5640,7 @@
             },
             {
               title: 'Notes & Limitations',
-              text: 'By default, all data is stored locally on your device. You can optionally sign in with a Google account (in Appearance or Menu ≡) and use "What to sync" to choose individual categories: reading position, bookmarks, verse highlights, history, reading plans and progress, reading languages, parallel reading, UI language, theme, font size, toolbar layout, and search language/filters. Search cache, opened links, and scroll position stay local; the category selection itself is per device. Plans can also be moved via JSON.\n\nReading and regular search work completely offline once a translation is cached (changes sync when you are back online). The AI search assistant requires an internet connection and an active server (a limitation notice is shown offline or on static hosting). First offline PDF export requires fonts and PDF libraries to be cached.'
+              text: 'By default, all data is stored locally on your device. You can optionally sign in with a Google account (in Appearance or Menu ≡) and use "Choose" to pick individual categories: reading position, bookmarks, verse highlights, history, reading plans and progress, reading languages, parallel reading, UI language, theme, font size, toolbar layout, and search language/filters. Search cache, opened links, and scroll position stay local; the category selection itself is per device. Plans can also be moved via JSON.\n\nReading and regular search work completely offline once a translation is cached (changes sync when you are back online). The AI search assistant requires an internet connection and an active server (a limitation notice is shown offline or on static hosting). First offline PDF export requires fonts and PDF libraries to be cached.'
             }
           ]
         },
@@ -5644,7 +5677,7 @@
             },
             {
               title: 'Características y limitaciones',
-              text: 'Por defecto todos los datos se guardan localmente en tu dispositivo. De forma opcional puedes iniciar sesión con Google (en «Aspecto» o Menú ≡) y usar «Qué sincronizar» para elegir cada categoría: posición de lectura, marcadores, resaltados, historial, planes y progreso, idiomas de lectura, lectura paralela, idioma de interfaz, tema, tamaño de fuente, vista de barra e idioma/filtros de búsqueda. La caché de búsqueda, enlaces abiertos y posición de desplazamiento permanecen locales; la selección de categorías es por dispositivo. Los planes también se transfieren en JSON.\n\nLa lectura y la búsqueda normal funcionan totalmente sin conexión una vez descargada la traducción (los cambios se sincronizan al recuperar conexión). El asistente de IA requiere internet y servidor activo (en modo offline o hosting estático se muestra un aviso). La primera exportación PDF sin conexión requiere que fuentes y librerías ya estén en caché.'
+              text: 'Por defecto todos los datos se guardan localmente en tu dispositivo. De forma opcional puedes iniciar sesión con Google (en «Aspecto» o Menú ≡) y usar «Elegir» para seleccionar cada categoría: posición de lectura, marcadores, resaltados, historial, planes y progreso, idiomas de lectura, lectura paralela, idioma de interfaz, tema, tamaño de fuente, vista de barra e idioma/filtros de búsqueda. La caché de búsqueda, enlaces abiertos y posición de desplazamiento permanecen locales; la selección de categorías es por dispositivo. Los planes también se transfieren en JSON.\n\nLa lectura y la búsqueda normal funcionan totalmente sin conexión una vez descargada la traducción (los cambios se sincronizan al recuperar conexión). El asistente de IA requiere internet y servidor activo (en modo offline o hosting estático se muestra un aviso). La primera exportación PDF sin conexión requiere que fuentes y librerías ya estén en caché.'
             }
           ]
         },
@@ -5681,7 +5714,7 @@
             },
             {
               title: 'Cechy i ograniczenia',
-              text: 'Domyślnie wszystkie dane są zapisywane lokalnie na urządzeniu. Opcjonalnie możesz zalogować się kontem Google (w oknie «Wygląd» lub Menu ≡) i przez «Co synchronizować» wybrać poszczególne kategorie: ostatnią pozycję, zakładki, zakreślenia wersetów, historię, plany i postępy, języki czytania, czytanie równoległe, język interfejsu, motyw, rozmiar czcionki, widok panelu oraz język i filtry wyszukiwania. Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie pozostają lokalne; sam wybór kategorii jest osobny dla każdego urządzenia. Plany można też przenosić przez JSON.\n\nCzytanie i zwykłe wyszukiwanie działają w pełni offline po pobraniu przekładu (zmiany synchronizują się po odzyskaniu sieci). Asystent AI wymaga internetu i aktywnego serwera (bez sieci lub na hostingu statycznym wyświetlany jest komunikat o ograniczeniu). Pierwszy eksport PDF offline wymaga wcześniejszego zapisania czcionek i bibliotek w pamięci podręcznej.'
+              text: 'Domyślnie wszystkie dane są zapisywane lokalnie na urządzeniu. Opcjonalnie możesz zalogować się kontem Google (w oknie «Wygląd» lub Menu ≡) i przez «Wybierz» zaznaczyć poszczególne kategorie: ostatnią pozycję, zakładki, zakreślenia wersetów, historię, plany i postępy, języki czytania, czytanie równoległe, język interfejsu, motyw, rozmiar czcionki, widok panelu oraz język i filtry wyszukiwania. Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie pozostają lokalne; sam wybór kategorii jest osobny dla każdego urządzenia. Plany można też przenosić przez JSON.\n\nCzytanie i zwykłe wyszukiwanie działają w pełni offline po pobraniu przekładu (zmiany synchronizują się po odzyskaniu sieci). Asystent AI wymaga internetu i aktywnego serwera (bez sieci lub na hostingu statycznym wyświetlany jest komunikat o ograniczeniu). Pierwszy eksport PDF offline wymaga wcześniejszego zapisania czcionek i bibliotek w pamięci podręcznej.'
             }
           ]
         }
