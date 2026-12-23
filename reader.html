@@ -4433,6 +4433,64 @@
             justify-content: center;
             text-align: center;
         }
+        .simple-sync-action-btn {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+        .simple-sync-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .simple-sync-row.hidden,
+        #simpleSyncSignedOut.hidden,
+        .simple-sync-hint.hidden {
+            display: none;
+        }
+        .simple-sync-email {
+            font-size: 12.5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        .simple-sync-signout-btn {
+            flex: 0 0 auto;
+            padding: 2px 10px;
+        }
+        .simple-sync-hint {
+            font-size: 11.5px;
+            color: #b42318;
+            line-height: 1.25;
+        }
+        html.dark-theme .simple-sync-hint {
+            color: #f97066;
+        }
+        html.paper-theme .simple-sync-hint {
+            color: #8a2c24;
+        }
+        .app-menu-sync-email {
+            font-size: 12px;
+            padding: 4px 10px;
+            opacity: 0.85;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .app-menu-sync-hint {
+            font-size: 11.5px;
+            color: #b42318;
+            padding: 2px 10px 4px;
+        }
+        html.dark-theme .app-menu-sync-hint {
+            color: #f97066;
+        }
+        html.paper-theme .app-menu-sync-hint {
+            color: #8a2c24;
+        }
         html.dark-theme .simple-parallel-sub {
             border-top-color: #2e333b;
         }
@@ -4640,6 +4698,12 @@
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="simple" role="menuitem">Проста</button>
                         <button type="button" class="app-menu-subbtn" data-toolbarmode="detailed" role="menuitem">Детальна</button>
                     </div>
+                    <button type="button" id="accountSyncBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false">Увійти через Google</button>
+                    <div id="accountSyncSublist" class="app-menu-sublist" role="menu">
+                        <div id="accountSyncEmail" class="app-menu-sync-email"></div>
+                        <button type="button" id="accountSyncSignOutBtn" class="app-menu-subbtn" role="menuitem">Вийти</button>
+                    </div>
+                    <div id="accountSyncHint" class="app-menu-sync-hint" style="display:none;"></div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
             </div>
@@ -5098,6 +5162,17 @@
                     <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Детальна</button>
                 </div>
             </div>
+            <div class="simple-sheet-group">
+                <div id="simpleSyncLabel" class="simple-sheet-group-label">Синхронізація</div>
+                <div id="simpleSyncSignedOut">
+                    <button type="button" id="simpleSyncSignInBtn" class="simple-seg-btn simple-sync-action-btn">Увійти через Google</button>
+                </div>
+                <div id="simpleSyncSignedIn" class="simple-sync-row hidden">
+                    <span id="simpleSyncEmail" class="simple-sync-email"></span>
+                    <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
+                </div>
+                <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
+            </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">
                 <span id="simpleAboutLabel">Про програму</span>
             </button>
@@ -5163,6 +5238,7 @@
         </div>
     </div>
 
+    <script type="module" src="cloud-sync.js"></script>
     <script src="reader.js"></script>
     <script>
         if ('serviceWorker' in navigator) {

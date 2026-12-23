@@ -2802,4 +2802,108 @@
             }
         });
     }
+
+    (function initCloudSyncUI() {
+        const SYNC_UI_TEXT = {
+            ukr: { label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти', quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею' },
+            ru: { label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти', quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью' },
+            en: { label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out', quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection' },
+            es: { label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir', quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet' },
+            pl: { label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj', quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią' }
+        };
+
+        const simpleSyncLabel = document.getElementById('simpleSyncLabel');
+        const simpleSyncSignedOut = document.getElementById('simpleSyncSignedOut');
+        const simpleSyncSignedIn = document.getElementById('simpleSyncSignedIn');
+        const simpleSyncSignInBtn = document.getElementById('simpleSyncSignInBtn');
+        const simpleSyncSignOutBtn = document.getElementById('simpleSyncSignOutBtn');
+        const simpleSyncEmail = document.getElementById('simpleSyncEmail');
+        const simpleSyncHint = document.getElementById('simpleSyncHint');
+
+        let latestState = { ready: false, user: null, status: 'idle', errorCode: '' };
+
+        function getText() {
+            const lang = normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr');
+            return SYNC_UI_TEXT[lang] || SYNC_UI_TEXT.ukr;
+        }
+
+        function renderSyncUI(state) {
+            if (state) latestState = state;
+            const t = getText();
+            const user = latestState.user;
+            const emailText = user ? (user.email || user.displayName || '') : '';
+            let hint = '';
+            if (latestState.errorCode === 'quota_exceeded') hint = t.quota;
+            else if (latestState.status === 'error' && latestState.errorCode && latestState.errorCode !== 'init_failed') hint = t.authErr;
+            else if (latestState.status === 'offline' && user) hint = t.offline;
+
+            if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
+            if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
+            if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
+            if (simpleSyncEmail) {
+                simpleSyncEmail.textContent = emailText;
+                simpleSyncEmail.title = emailText;
+            }
+            if (simpleSyncSignedOut) simpleSyncSignedOut.classList.toggle('hidden', Boolean(user));
+            if (simpleSyncSignedIn) simpleSyncSignedIn.classList.toggle('hidden', !user);
+            if (simpleSyncHint) {
+                simpleSyncHint.textContent = hint;
+                simpleSyncHint.classList.toggle('hidden', !hint);
+            }
+        }
+
+        if (simpleSyncSignInBtn) {
+            simpleSyncSignInBtn.onclick = () => {
+                if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
+                    window.BibleCloudSync.signIn();
+                }
+            };
+        }
+        if (simpleSyncSignOutBtn) {
+            simpleSyncSignOutBtn.onclick = () => {
+                if (window.BibleCloudSync && typeof window.BibleCloudSync.signOut === 'function') {
+                    window.BibleCloudSync.signOut();
+                }
+            };
+        }
+
+        window.addEventListener('bible-sync-state', (e) => {
+            if (e && e.detail) renderSyncUI(e.detail);
+        });
+
+        const uiLangObserver = new MutationObserver(() => renderSyncUI());
+        if (document.documentElement) {
+            uiLangObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+
+        window.addEventListener('bible-cloud-sync-applied', (e) => {
+            const changedKeys = (e && e.detail && Array.isArray(e.detail.changedKeys)) ? e.detail.changedKeys : [];
+            if (changedKeys.length === 0) return;
+            const keys = new Set(changedKeys);
+            if (keys.has('readerFontSize')) syncSearchFontSize();
+            if (keys.has('nightMode')) {
+                if (window.BibleTheme) window.BibleTheme.refresh();
+                syncSimpleAppearanceState();
+            }
+            if (keys.has('uiLang')) {
+                window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+                window.applyUILanguage(window.currentUILang);
+            }
+            if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
+                const nextLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);
+                if (nextLang !== window.currentLang) window.loadLanguage(nextLang);
+            }
+            if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('activeReadingPlan')) {
+                syncSimpleAppearanceState();
+                if (typeof syncSimpleFavoritesState === 'function') syncSimpleFavoritesState();
+            }
+            renderSyncUI();
+        });
+
+        if (window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function') {
+            renderSyncUI(window.BibleCloudSync.getState());
+        } else {
+            renderSyncUI();
+        }
+    })();
 })();

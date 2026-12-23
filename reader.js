@@ -2994,6 +2994,10 @@ function closeAppMenu() {
     if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
     if (toolbarModeSublist) toolbarModeSublist.classList.remove('open');
     if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
+    const accSub = document.getElementById('accountSyncSublist');
+    const accBtn = document.getElementById('accountSyncBtn');
+    if (accSub) accSub.classList.remove('open');
+    if (accBtn) accBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -7677,3 +7681,218 @@ renderAll();
 if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function') {
     maybeAutoOpenCompanionReading();
 }
+
+(function initCloudSyncUI() {
+    const SYNC_UI_TEXT = {
+        ukr: { label: 'Синхронізація', signIn: 'Увійти через Google', signOut: 'Вийти', quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею' },
+        ru: { label: 'Синхронизация', signIn: 'Войти через Google', signOut: 'Выйти', quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью' },
+        en: { label: 'Sync', signIn: 'Sign in with Google', signOut: 'Sign out', quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection' },
+        es: { label: 'Sincronización', signIn: 'Iniciar sesión con Google', signOut: 'Salir', quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet' },
+        pl: { label: 'Synchronizacja', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj', quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią' }
+    };
+
+    const simpleSyncLabel = document.getElementById('simpleSyncLabel');
+    const simpleSyncSignedOut = document.getElementById('simpleSyncSignedOut');
+    const simpleSyncSignedIn = document.getElementById('simpleSyncSignedIn');
+    const simpleSyncSignInBtn = document.getElementById('simpleSyncSignInBtn');
+    const simpleSyncSignOutBtn = document.getElementById('simpleSyncSignOutBtn');
+    const simpleSyncEmail = document.getElementById('simpleSyncEmail');
+    const simpleSyncHint = document.getElementById('simpleSyncHint');
+
+    const accountSyncBtn = document.getElementById('accountSyncBtn');
+    const accountSyncSublist = document.getElementById('accountSyncSublist');
+    const accountSyncEmail = document.getElementById('accountSyncEmail');
+    const accountSyncSignOutBtn = document.getElementById('accountSyncSignOutBtn');
+    const accountSyncHint = document.getElementById('accountSyncHint');
+
+    let latestState = { ready: false, user: null, status: 'idle', errorCode: '' };
+
+    function getText() {
+        const lang = normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr');
+        return SYNC_UI_TEXT[lang] || SYNC_UI_TEXT.ukr;
+    }
+
+    function renderSyncUI(state) {
+        if (state) latestState = state;
+        const t = getText();
+        const user = latestState.user;
+        const labelText = user ? (user.displayName || user.email || t.label) : t.signIn;
+        const emailText = user ? (user.email || user.displayName || '') : '';
+        let hint = '';
+        if (latestState.errorCode === 'quota_exceeded') hint = t.quota;
+        else if (latestState.status === 'error' && latestState.errorCode && latestState.errorCode !== 'init_failed') hint = t.authErr;
+        else if (latestState.status === 'offline' && user) hint = t.offline;
+
+        if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
+        if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
+        if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
+        if (simpleSyncEmail) {
+            simpleSyncEmail.textContent = emailText;
+            simpleSyncEmail.title = emailText;
+        }
+        if (simpleSyncSignedOut) simpleSyncSignedOut.classList.toggle('hidden', Boolean(user));
+        if (simpleSyncSignedIn) simpleSyncSignedIn.classList.toggle('hidden', !user);
+        if (simpleSyncHint) {
+            simpleSyncHint.textContent = hint;
+            simpleSyncHint.classList.toggle('hidden', !hint);
+        }
+
+        if (accountSyncBtn) {
+            accountSyncBtn.textContent = labelText;
+            accountSyncBtn.title = user ? emailText : t.signIn;
+            if (!user && accountSyncSublist) {
+                accountSyncSublist.classList.remove('open');
+                accountSyncBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+        if (accountSyncEmail) accountSyncEmail.textContent = emailText;
+        if (accountSyncSignOutBtn) accountSyncSignOutBtn.textContent = t.signOut;
+        if (accountSyncHint) {
+            accountSyncHint.textContent = hint;
+            accountSyncHint.style.display = hint ? 'block' : 'none';
+        }
+    }
+
+    if (simpleSyncSignInBtn) {
+        simpleSyncSignInBtn.onclick = () => {
+            if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
+                window.BibleCloudSync.signIn();
+            }
+        };
+    }
+    if (simpleSyncSignOutBtn) {
+        simpleSyncSignOutBtn.onclick = () => {
+            if (window.BibleCloudSync && typeof window.BibleCloudSync.signOut === 'function') {
+                window.BibleCloudSync.signOut();
+            }
+        };
+    }
+    if (accountSyncBtn) {
+        accountSyncBtn.onclick = () => {
+            if (latestState.user) {
+                if (accountSyncSublist) {
+                    const isOpen = accountSyncSublist.classList.toggle('open');
+                    accountSyncBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                }
+            } else if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
+                window.BibleCloudSync.signIn();
+            }
+        };
+    }
+    if (accountSyncSignOutBtn) {
+        accountSyncSignOutBtn.onclick = () => {
+            if (accountSyncSublist) accountSyncSublist.classList.remove('open');
+            if (accountSyncBtn) accountSyncBtn.setAttribute('aria-expanded', 'false');
+            if (window.BibleCloudSync && typeof window.BibleCloudSync.signOut === 'function') {
+                window.BibleCloudSync.signOut();
+            }
+        };
+    }
+
+    window.addEventListener('bible-sync-state', (e) => {
+        if (e && e.detail) renderSyncUI(e.detail);
+    });
+
+    const origApplyUILang = applyReaderUILanguage;
+    if (typeof origApplyUILang === 'function') {
+        const uiLangObserver = new MutationObserver(() => renderSyncUI());
+        if (document.documentElement) {
+            uiLangObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+    }
+
+    window.addEventListener('bible-cloud-sync-applied', (e) => {
+        const changedKeys = (e && e.detail && Array.isArray(e.detail.changedKeys)) ? e.detail.changedKeys : [];
+        if (changedKeys.length === 0) return;
+        const keys = new Set(changedKeys);
+        let needsRerender = false;
+
+        if (keys.has('readerFontSize') && fontSizeRange) {
+            const restoredSize = localStorage.getItem('readerFontSize');
+            if (restoredSize) applyReaderFontSize(restoredSize);
+        }
+        if (keys.has('uiLang')) {
+            window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+            needsRerender = true;
+        }
+        if (keys.has('nightMode')) {
+            if (window.BibleTheme) window.BibleTheme.refresh();
+            syncNightModeMenuUI();
+        }
+        if (keys.has('parallelMode')) {
+            parallelMode = localStorage.getItem('parallelMode') === '1';
+            needsRerender = true;
+        }
+        if (keys.has('syncParallel')) {
+            syncParallel = localStorage.getItem('syncParallel') !== '0';
+            needsRerender = true;
+        }
+        if (keys.has('activeParallelPane')) {
+            activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
+            needsRerender = true;
+        }
+        if (keys.has('parallelLang')) {
+            parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+            needsRerender = true;
+        }
+        if (keys.has('parallelRef')) {
+            const nextPR = localStorage.getItem('parallelRef');
+            if (nextPR && parseRefString(nextPR).bookName) {
+                parallelRef = nextPR;
+                needsRerender = true;
+            }
+        }
+        if (!urlTargetsPane1 && (keys.has('lastBibleRef') || keys.has('lastBibleLang'))) {
+            const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
+            const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
+            const parsedNext = parseRefString(nextRef);
+            if (parsedNext.bookName) {
+                currentLang = nextLang;
+                const aligned = getTranslatedBookName(parsedNext.bookName, currentLang);
+                const vPart = parsedNext.vStart !== null
+                    ? `:${parsedNext.vStart}${parsedNext.vEnd !== parsedNext.vStart ? '-' + parsedNext.vEnd : ''}`
+                    : '';
+                fullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
+                const finalParsed = parseRefString(fullRef);
+                bookName = finalParsed.bookName;
+                chapterNum = finalParsed.chapterNum;
+                vStart = finalParsed.vStart;
+                vEnd = finalParsed.vEnd;
+                needsRerender = true;
+            }
+        }
+        if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+            loadBookmarksState();
+            syncBookmarkUI();
+            if (isBookmarksModalOpen()) renderBookmarksModal();
+        }
+        if (keys.has(VERSE_COLORS_KEY)) {
+            loadVerseColorsState();
+            applyVerseColorsToDOM();
+        }
+        if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
+            loadReadingPlansState();
+            rebuildTodayPlanHighlightCache();
+            syncReadingPlanUI();
+            if (isPlanProgressModalOpen()) renderPlanProgressModal();
+            if (isOpenPlanModalOpen()) renderOpenPlanModal();
+            needsRerender = true;
+        }
+        if (keys.has(RECENT_VIEWS_KEY)) {
+            loadRecentViewsState();
+            if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
+        }
+        if (needsRerender) {
+            hasRenderedChapterOnce = false;
+            renderAll();
+        }
+        renderSyncUI();
+    });
+
+    if (window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function') {
+        renderSyncUI(window.BibleCloudSync.getState());
+    } else {
+        renderSyncUI();
+    }
+})();
+

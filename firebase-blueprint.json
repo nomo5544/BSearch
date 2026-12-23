@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile stored under PII-isolated path.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified email address of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name from Google account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "SyncPreferences": {
+      "title": "SyncPreferences",
+      "description": "Synchronized appearance and translation preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uiLang": {
+          "type": "string",
+          "enum": ["ukr", "ru", "en", "es", "pl"]
+        },
+        "readerFontSize": {
+          "type": "integer"
+        },
+        "nightMode": {
+          "type": "string",
+          "enum": ["light", "paper", "dark", "auto", "system"]
+        },
+        "selectedLang": {
+          "type": "string",
+          "enum": ["ukr", "ru", "en", "es", "pl"]
+        },
+        "parallelMode": {
+          "type": "boolean"
+        },
+        "syncParallel": {
+          "type": "boolean"
+        },
+        "parallelLang": {
+          "type": "string",
+          "enum": ["ukr", "ru", "en", "es", "pl"]
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "uiLang",
+        "readerFontSize",
+        "nightMode",
+        "selectedLang",
+        "parallelMode",
+        "syncParallel",
+        "parallelLang",
+        "updatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncReading": {
+      "title": "SyncReading",
+      "description": "Synchronized last opened Bible passage and parallel pane reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastBibleRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lastBibleLang": {
+          "type": "string",
+          "enum": ["ukr", "ru", "en", "es", "pl"]
+        },
+        "parallelRef": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "activeParallelPane": {
+          "type": "string",
+          "enum": ["pane1", "pane2"]
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "lastBibleRef",
+        "lastBibleLang",
+        "parallelRef",
+        "activeParallelPane",
+        "updatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncBookmarks": {
+      "title": "SyncBookmarks",
+      "description": "Synchronized bounded list of Bible bookmarks (max 100 entries).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "items": {
+          "type": "array",
+          "description": "List of bookmark objects { ref, lang, ts }."
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "items", "updatedAtMs", "createdAt", "updatedAt"]
+    },
+    "SyncHighlights": {
+      "title": "SyncHighlights",
+      "description": "Synchronized canonical verse color highlights map (max 500 keys).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "colors": {
+          "type": "object",
+          "description": "Map of bookIdx:chapter:verse -> color key."
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "colors", "updatedAtMs", "createdAt", "updatedAt"]
+    },
+    "SyncHistory": {
+      "title": "SyncHistory",
+      "description": "Synchronized bounded reading history list (max 180 entries).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "items": {
+          "type": "array",
+          "description": "List of recent view objects { ref, lang, ts }."
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "items", "updatedAtMs", "createdAt", "updatedAt"]
+    },
+    "SyncPlans": {
+      "title": "SyncPlans",
+      "description": "Synchronized custom reading plans (max 30) and active plan state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "plans": {
+          "type": "array",
+          "description": "Custom or imported reading plan objects."
+        },
+        "activePlan": {
+          "type": "object",
+          "description": "Active reading plan state object or null."
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "plans", "activePlan", "updatedAtMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only PII profile record."
+    },
+    "/users/{userId}/sync/preferences": {
+      "schema": { "$ref": "#/entities/SyncPreferences" },
+      "description": "Owner-only appearance and translation preferences."
+    },
+    "/users/{userId}/sync/reading": {
+      "schema": { "$ref": "#/entities/SyncReading" },
+      "description": "Owner-only last reading reference and active pane state."
+    },
+    "/users/{userId}/sync/bookmarks": {
+      "schema": { "$ref": "#/entities/SyncBookmarks" },
+      "description": "Owner-only bounded bookmarks list."
+    },
+    "/users/{userId}/sync/highlights": {
+      "schema": { "$ref": "#/entities/SyncHighlights" },
+      "description": "Owner-only bounded verse color highlights map."
+    },
+    "/users/{userId}/sync/history": {
+      "schema": { "$ref": "#/entities/SyncHistory" },
+      "description": "Owner-only bounded reading history list."
+    },
+    "/users/{userId}/sync/plans": {
+      "schema": { "$ref": "#/entities/SyncPlans" },
+      "description": "Owner-only custom reading plans and active plan progress."
+    }
+  }
+}

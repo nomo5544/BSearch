@@ -695,10 +695,13 @@
         return asyncWriteQueue;
     }
 
+    let suppressCloudNotify = false;
+
     function captureLocalChanges() {
         const prevTs = lastSyncedState.ts || 0;
         const stamp = Math.max(Date.now(), prevTs + 1);
         let anyChange = false;
+        const changedKeys = [];
 
         for (let i = 0; i < ALL_KEYS.length; i++) {
             const k = ALL_KEYS[i];
@@ -707,6 +710,7 @@
 
             if (curVal !== prevVal) {
                 anyChange = true;
+                changedKeys.push(k);
                 if (curVal === null) {
                     delete lastSyncedState.data[k];
                     delete lastSyncedState.keyTs[k];
@@ -731,8 +735,67 @@
             lastSyncedState.ts = stamp;
             writeLocalMeta(lastSyncedState);
             writeCookieObj(buildCookieObjFromState(lastSyncedState));
+            if (!suppressCloudNotify && global.BibleCloudSync && typeof global.BibleCloudSync.notifyLocalChanges === 'function') {
+                try {
+                    global.BibleCloudSync.notifyLocalChanges(changedKeys, stamp);
+                } catch (e) {}
+            }
         }
         return anyChange;
+    }
+
+    function applyExternalChanges(updatesMap, stampMs) {
+        if (!updatesMap || typeof updatesMap !== 'object') return [];
+        const keys = Object.keys(updatesMap);
+        if (keys.length === 0) return [];
+        const prevTs = lastSyncedState.ts || 0;
+        const stamp = Math.max(Number(stampMs) || Date.now(), prevTs + 1);
+        const changedKeys = [];
+
+        suppressCloudNotify = true;
+        try {
+            for (let i = 0; i < keys.length; i++) {
+                const k = keys[i];
+                if (ALL_KEYS.indexOf(k) === -1) continue;
+                const nextRaw = updatesMap[k];
+                const nextVal = (nextRaw === null || nextRaw === undefined) ? null : String(nextRaw);
+                const curVal = safeLSGet(k);
+                if (curVal !== nextVal) {
+                    safeLSSet(k, nextVal);
+                    changedKeys.push(k);
+                }
+                if (nextVal === null) {
+                    delete lastSyncedState.data[k];
+                    delete lastSyncedState.keyTs[k];
+                    lastSyncedState.deleted[k] = stamp;
+                } else {
+                    lastSyncedState.data[k] = nextVal;
+                    lastSyncedState.keyTs[k] = stamp;
+                    delete lastSyncedState.deleted[k];
+                }
+            }
+            if (changedKeys.length > 0) {
+                lastSyncedState.ts = stamp;
+                writeLocalMeta(lastSyncedState);
+                writeCookieObj(buildCookieObjFromState(lastSyncedState));
+                if (hydrationDone) {
+                    enqueueAsyncWrite(cloneSnapshotForPersist(lastSyncedState));
+                }
+            }
+        } finally {
+            suppressCloudNotify = false;
+        }
+
+        if (changedKeys.length > 0) {
+            try {
+                global.dispatchEvent(new CustomEvent('bible-cloud-sync-applied', { detail: { changedKeys } }));
+            } catch (e) {}
+        }
+        return changedKeys;
+    }
+
+    function getKeyTsMap() {
+        return Object.assign({}, lastSyncedState.keyTs);
     }
 
     function persistNow() {
@@ -1018,7 +1081,9 @@
         isHydrated: () => hydrationDone,
         persistNow,
         schedulePersist,
-        flushAndNavigate
+        flushAndNavigate,
+        applyExternalChanges,
+        getKeyTsMap
     };
 
     // Менеджер теми (light | paper | dark | auto | system)

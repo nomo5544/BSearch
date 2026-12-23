@@ -1,6 +1,6 @@
 {
   "name": "bible-read-and-search",
-  "version": "2.29.20",
+  "version": "2.29.21",
   "description": "Bible Read and Search (BibleRS)",
   "main": "server.js",
   "scripts": {
@@ -14,5 +14,9 @@
     "@pdf-lib/fontkit": "^1.1.1",
     "express": "^4.21.2",
     "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.17.0"
   }
 }

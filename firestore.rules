@@ -1,0 +1,294 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isVerifiedOwner(userId) {
+      return isVerifiedEmail() && request.auth.uid == userId;
+    }
+    function isValidLang(lang) {
+      return lang is string && lang.size() <= 8 && lang in ['ukr', 'ru', 'en', 'es', 'pl'];
+    }
+    function isValidNightMode(mode) {
+      return mode is string && mode.size() <= 16 && mode in ['light', 'paper', 'dark', 'auto', 'system'];
+    }
+    function isValidUpdatedAtMs(val) {
+      return val is int && val >= 0 && val <= 9999999999999;
+    }
+    function isValidListEntry(listVal) {
+      return listVal.size() == 0 || (
+        listVal[0] is map &&
+        listVal[0].keys().hasAll(['ref', 'lang', 'ts']) &&
+        listVal[0].keys().hasOnly(['ref', 'lang', 'ts']) &&
+        listVal[0].ref is string && listVal[0].ref.size() <= 120 &&
+        isValidLang(listVal[0].lang) &&
+        listVal[0].ts is number && listVal[0].ts >= 0
+      );
+    }
+
+    // Validation Blueprints
+    function isValidProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && data.uid == request.auth.uid &&
+        data.email is string && data.email.size() <= 254 &&
+        data.displayName is string && data.displayName.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPreferences(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'uiLang', 'readerFontSize', 'nightMode',
+          'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang',
+          'updatedAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'uiLang', 'readerFontSize', 'nightMode',
+          'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang',
+          'updatedAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        isValidLang(data.uiLang) &&
+        data.readerFontSize is int && data.readerFontSize >= 14 && data.readerFontSize <= 40 &&
+        isValidNightMode(data.nightMode) &&
+        isValidLang(data.selectedLang) &&
+        data.parallelMode is bool &&
+        data.syncParallel is bool &&
+        isValidLang(data.parallelLang) &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReading(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'lastBibleRef', 'lastBibleLang', 'parallelRef',
+          'activeParallelPane', 'updatedAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'lastBibleRef', 'lastBibleLang', 'parallelRef',
+          'activeParallelPane', 'updatedAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.lastBibleRef is string && data.lastBibleRef.size() <= 120 &&
+        isValidLang(data.lastBibleLang) &&
+        data.parallelRef is string && data.parallelRef.size() <= 120 &&
+        data.activeParallelPane is string && data.activeParallelPane in ['pane1', 'pane2'] &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookmarks(data, userId) {
+      return data.keys().hasAll(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.items is list && data.items.size() <= 100 && isValidListEntry(data.items) &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidHighlights(data, userId) {
+      return data.keys().hasAll(['ownerId', 'colors', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'colors', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.colors is map && data.colors.size() <= 500 &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidHistory(data, userId) {
+      return data.keys().hasAll(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.items is list && data.items.size() <= 180 && isValidListEntry(data.items) &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidActivePlan(ap) {
+      return ap == null || (
+        ap is map &&
+        ap.keys().hasAll(['planId']) &&
+        ap.keys().hasOnly([
+          'planId', 'startDate', 'bannerVisible', 'bannerDay',
+          'bannerPart', 'completedDays', 'companionEnabled', 'lastCompanionDate'
+        ]) &&
+        ap.planId is string && ap.planId.size() <= 120 &&
+        (!('startDate' in ap) || (ap.startDate is string && ap.startDate.size() <= 20)) &&
+        (!('bannerVisible' in ap) || ap.bannerVisible is bool) &&
+        (!('bannerDay' in ap) || ap.bannerDay == null || (ap.bannerDay is int && ap.bannerDay >= 1 && ap.bannerDay <= 2000)) &&
+        (!('bannerPart' in ap) || (ap.bannerPart is int && ap.bannerPart in [1, 2])) &&
+        (!('completedDays' in ap) || (ap.completedDays is list && ap.completedDays.size() <= 1095)) &&
+        (!('companionEnabled' in ap) || ap.companionEnabled is bool) &&
+        (!('lastCompanionDate' in ap) || (ap.lastCompanionDate is string && ap.lastCompanionDate.size() <= 20))
+      );
+    }
+
+    function isValidPlans(data, userId) {
+      return data.keys().hasAll(['ownerId', 'plans', 'activePlan', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'plans', 'activePlan', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.plans is list && data.plans.size() <= 30 &&
+        (data.plans.size() == 0 || data.plans[0] is map) &&
+        isValidActivePlan(data.activePlan) &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Owner-only private PII profile
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Owner-only collection list rule (explicit resource.data check)
+    match /users/{userId}/sync/{docId} {
+      allow list: if isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Sync: preferences
+    match /users/{userId}/sync/preferences {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPreferences(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPreferences(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'uiLang', 'readerFontSize', 'nightMode', 'selectedLang',
+          'parallelMode', 'syncParallel', 'parallelLang', 'updatedAtMs', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Sync: reading position
+    match /users/{userId}/sync/reading {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidReading(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidReading(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'lastBibleRef', 'lastBibleLang', 'parallelRef',
+          'activeParallelPane', 'updatedAtMs', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Sync: bookmarks
+    match /users/{userId}/sync/bookmarks {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidBookmarks(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidBookmarks(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['items', 'updatedAtMs', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Sync: highlights
+    match /users/{userId}/sync/highlights {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidHighlights(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidHighlights(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['colors', 'updatedAtMs', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Sync: history
+    match /users/{userId}/sync/history {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidHistory(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidHistory(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['items', 'updatedAtMs', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Sync: plans
+    match /users/{userId}/sync/plans {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPlans(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidPlans(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['plans', 'activePlan', 'updatedAtMs', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

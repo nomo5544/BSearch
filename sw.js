@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biblers-v2.29.20';
+const CACHE_NAME = 'biblers-v2.29.21';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   'search.html',
   'search.js',
   'state-store.js',
+  'cloud-sync.js',
   'manifest.webmanifest',
   'icon192.png',
   'icon512.png'
@@ -97,7 +98,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(event.request.url);
-  if (url.pathname.endsWith('/sw.js') || url.pathname.startsWith('/api/')) {
+  if (url.origin !== self.location.origin || url.pathname.endsWith('/sw.js') || url.pathname.startsWith('/api/')) {
     return;
   }
 
