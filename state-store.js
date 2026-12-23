@@ -36,7 +36,8 @@
         'bibleBookmarkLang',
         'nightMode',
         'activeParallelPane',
-        'toolbarPosition'
+        'toolbarPosition',
+        'toolbarMode'
     ];
 
     const LARGE_KEYS = [

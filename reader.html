@@ -35,6 +35,13 @@
           } else {
             document.documentElement.dataset.toolbarPos = 'top';
           }
+          var mode = localStorage.getItem('toolbarMode');
+          if (mode === 'simple' || mode === 'detailed') {
+            document.documentElement.dataset.toolbarMode = mode;
+          } else {
+            var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse)').matches;
+            document.documentElement.dataset.toolbarMode = isMobileViewport ? 'simple' : 'detailed';
+          }
         } catch (e) {}
       })();
     </script>
@@ -3883,6 +3890,804 @@
             color: #666152;
             border-left-color: #dcdcc8;
         }
+
+        /* Проста панель керування (за зразком) */
+        .simple-bottom-nav,
+        .simple-sheet-backdrop,
+        .simple-sheet {
+            display: none;
+        }
+
+        html[data-toolbar-mode="simple"] body {
+            padding-left: 0 !important;
+        }
+        html[data-toolbar-mode="simple"] .header {
+            position: sticky;
+            top: 0;
+            bottom: auto;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 56px;
+            padding-bottom: 0;
+            border-top: none;
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+        html[data-toolbar-mode="simple"].dark-theme .header {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+        }
+        html[data-toolbar-mode="simple"].paper-theme .header {
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.08);
+        }
+        html[data-toolbar-mode="simple"] .top-bar {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            max-width: 920px;
+            padding: 0 10px;
+        }
+        html[data-toolbar-mode="simple"] .top-bar .app-menu-dropdown,
+        html[data-toolbar-mode="simple"] .top-bar #searchBackBtn,
+        html[data-toolbar-mode="simple"] .top-bar #bookmarkBtn,
+        html[data-toolbar-mode="simple"] .top-bar .lang-dropdown,
+        html[data-toolbar-mode="simple"] .top-bar #parallelBtn {
+            display: none !important;
+        }
+        html[data-toolbar-mode="simple"] #prevBtn,
+        html[data-toolbar-mode="simple"] #nextBtn {
+            position: static !important;
+            top: auto !important;
+            bottom: auto !important;
+            left: auto !important;
+            right: auto !important;
+            transform: none !important;
+            filter: none !important;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            box-shadow: none;
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        html[data-toolbar-mode="simple"] #prevBtn:hover,
+        html[data-toolbar-mode="simple"] #nextBtn:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+            border-color: transparent;
+        }
+        html[data-toolbar-mode="simple"].dark-theme #prevBtn:hover,
+        html[data-toolbar-mode="simple"].dark-theme #nextBtn:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        html[data-toolbar-mode="simple"].paper-theme #prevBtn:hover,
+        html[data-toolbar-mode="simple"].paper-theme #nextBtn:hover {
+            background-color: rgba(124, 85, 45, 0.1);
+        }
+        html[data-toolbar-mode="simple"] #prevBtn .nav-arrow-desktop,
+        html[data-toolbar-mode="simple"] #nextBtn .nav-arrow-desktop {
+            display: none;
+        }
+        html[data-toolbar-mode="simple"] #prevBtn .nav-chevron-mobile,
+        html[data-toolbar-mode="simple"] #nextBtn .nav-chevron-mobile {
+            display: block;
+            width: 18px;
+            height: 18px;
+        }
+        html[data-toolbar-mode="simple"] #prevBtn .nav-chevron-mobile path,
+        html[data-toolbar-mode="simple"] #nextBtn .nav-chevron-mobile path {
+            stroke-width: 2.4;
+        }
+        html[data-toolbar-mode="simple"] .ref-header {
+            flex: 1 1 auto;
+            width: auto;
+            min-height: 0;
+            height: 40px;
+            line-height: 38px;
+            padding: 0 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            writing-mode: horizontal-tb;
+            transform: none;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        html[data-toolbar-mode="simple"] .ref-header:hover {
+            background-color: rgba(0, 0, 0, 0.035);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+        html[data-toolbar-mode="simple"] .ref-header.active,
+        html[data-toolbar-mode="simple"] .ref-header.active:hover {
+            color: var(--accent-color);
+            background-color: rgba(26, 115, 232, 0.07);
+            border-color: rgba(26, 115, 232, 0.22);
+        }
+        html[data-toolbar-mode="simple"].dark-theme .ref-header {
+            background: transparent;
+            border-color: transparent;
+        }
+        html[data-toolbar-mode="simple"].dark-theme .ref-header:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.10);
+        }
+        html[data-toolbar-mode="simple"].dark-theme .ref-header.active,
+        html[data-toolbar-mode="simple"].dark-theme .ref-header.active:hover {
+            color: var(--accent-color);
+            background-color: rgba(74, 158, 255, 0.10);
+            border-color: rgba(74, 158, 255, 0.24);
+        }
+        html[data-toolbar-mode="simple"].paper-theme .ref-header {
+            background: transparent;
+            border-color: transparent;
+        }
+        html[data-toolbar-mode="simple"].paper-theme .ref-header:hover {
+            background-color: rgba(124, 85, 45, 0.06);
+            border-color: rgba(50, 46, 30, 0.11);
+        }
+        html[data-toolbar-mode="simple"].paper-theme .ref-header.active,
+        html[data-toolbar-mode="simple"].paper-theme .ref-header.active:hover {
+            color: var(--accent-color);
+            background-color: rgba(124, 85, 45, 0.09);
+            border-color: rgba(124, 85, 45, 0.22);
+        }
+
+        html[data-toolbar-mode="simple"] #reader-layout {
+            padding-top: 16px;
+            padding-bottom: calc(50vh + 66px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(50dvh + 66px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-mode="simple"] #reader-layout.async-panes {
+            padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-mode="simple"] .parallel-pane {
+            max-height: calc(100vh - 142px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 142px - env(safe-area-inset-bottom, 0px));
+        }
+        @media (max-width: 768px) and (orientation: portrait) {
+            html[data-toolbar-mode="simple"] #reader-layout.async-panes {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            html[data-toolbar-mode="simple"] .parallel-async-grid {
+                height: calc(100vh - 116px - env(safe-area-inset-bottom, 0px));
+                height: calc(100dvh - 116px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+        html[data-toolbar-mode="simple"] #installBanner {
+            bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        }
+
+        html[data-toolbar-mode="simple"] .simple-bottom-nav {
+            display: block;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: calc(58px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            box-sizing: border-box;
+            background: var(--header-bg);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+            z-index: 1095;
+        }
+        html[data-toolbar-mode="simple"].dark-theme .simple-bottom-nav {
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
+        }
+        html[data-toolbar-mode="simple"].paper-theme .simple-bottom-nav {
+            box-shadow: 0 -2px 6px rgba(50, 46, 30, 0.10);
+        }
+        .simple-bottom-bar-inner {
+            width: 100%;
+            max-width: 900px;
+            height: 58px;
+            margin: 0 auto;
+            padding: 4px 5px;
+            gap: 4px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: stretch;
+        }
+        .simple-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            min-width: 0;
+            min-height: 44px;
+            padding: 4px 2px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #5f6368;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            border-radius: 0;
+            box-sizing: border-box;
+            transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .simple-nav-btn:hover {
+            background: rgba(0, 0, 0, 0.035);
+            border-color: rgba(0, 0, 0, 0.08);
+            color: var(--text-color);
+        }
+        .simple-nav-btn:active {
+            background: rgba(0, 0, 0, 0.07);
+        }
+        .simple-nav-btn.active,
+        .simple-nav-btn.active:hover {
+            color: var(--accent-color);
+            background: rgba(26, 115, 232, 0.07);
+            border-color: rgba(26, 115, 232, 0.22);
+        }
+        .simple-nav-btn svg {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        .simple-nav-btn span {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .simple-nav-btn.active span {
+            font-weight: 600;
+        }
+        html.dark-theme .simple-nav-btn {
+            border-color: transparent;
+            background: transparent;
+            color: #9aa3b2;
+        }
+        html.dark-theme .simple-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.10);
+            color: #e4e6eb;
+        }
+        html.dark-theme .simple-nav-btn.active,
+        html.dark-theme .simple-nav-btn.active:hover {
+            color: var(--accent-color);
+            background: rgba(74, 158, 255, 0.10);
+            border-color: rgba(74, 158, 255, 0.24);
+        }
+        html.paper-theme .simple-nav-btn {
+            border-color: transparent;
+            background: transparent;
+            color: #666152;
+        }
+        html.paper-theme .simple-nav-btn:hover {
+            background: rgba(124, 85, 45, 0.06);
+            border-color: rgba(50, 46, 30, 0.11);
+            color: #24211a;
+        }
+        html.paper-theme .simple-nav-btn.active,
+        html.paper-theme .simple-nav-btn.active:hover {
+            color: var(--accent-color);
+            background: rgba(124, 85, 45, 0.09);
+            border-color: rgba(124, 85, 45, 0.22);
+        }
+
+        .simple-sheet-backdrop.open {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.34);
+            z-index: 1090;
+        }
+        html.dark-theme .simple-sheet-backdrop.open {
+            background: rgba(0, 0, 0, 0.56);
+        }
+        html.paper-theme .simple-sheet-backdrop.open {
+            background: rgba(36, 33, 26, 0.35);
+        }
+        .simple-sheet.open {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            width: min(440px, calc(100vw - 16px));
+            max-height: calc(100vh - 134px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 134px - env(safe-area-inset-bottom, 0px));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background: #ffffff;
+            color: #1a1a1a;
+            border: 1px solid #d4d4d4;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            padding: 12px 14px 14px;
+            box-sizing: border-box;
+            z-index: 1100;
+            font-family: Arial, sans-serif;
+        }
+        html.dark-theme .simple-sheet.open {
+            background: #1b1e24;
+            color: #e4e6eb;
+            border-color: #2e333b;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+        }
+        html.paper-theme .simple-sheet.open {
+            background: #fcfcf2;
+            color: #24211a;
+            border-color: #d6d6c0;
+            box-shadow: 0 10px 28px rgba(50, 46, 30, 0.22);
+        }
+        .simple-sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .simple-sheet-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: inherit;
+        }
+        .simple-sheet-close {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 18px;
+            line-height: 1;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .simple-sheet-close:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: #1a1a1a;
+        }
+        html.dark-theme .simple-sheet-close {
+            color: #9aa3b2;
+        }
+        html.dark-theme .simple-sheet-close:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e4e6eb;
+        }
+        html.paper-theme .simple-sheet-close {
+            color: #666152;
+        }
+        html.paper-theme .simple-sheet-close:hover {
+            background: rgba(124, 85, 45, 0.1);
+            color: #24211a;
+        }
+        .simple-sheet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .simple-sheet-two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 6px;
+        }
+        .simple-sheet-two-col .simple-sheet-btn {
+            justify-content: center;
+            text-align: center;
+            padding: 8px 10px;
+        }
+        .simple-sheet-btn {
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 12px;
+            border: 1px solid #d4d4d4;
+            background: var(--btn-bg);
+            color: inherit;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14.5px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .simple-sheet-btn:hover:not(:disabled) {
+            background: #dadada;
+            border-color: #b4b4b4;
+        }
+        .simple-sheet-btn:disabled {
+            opacity: 0.44;
+            cursor: default;
+            pointer-events: none;
+        }
+        .simple-sheet-btn.active {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            background: rgba(26, 115, 232, 0.08);
+            font-weight: 600;
+        }
+        html.dark-theme .simple-sheet-btn.active {
+            background: rgba(74, 158, 255, 0.14);
+        }
+        html.paper-theme .simple-sheet-btn.active {
+            background: rgba(124, 85, 45, 0.12);
+        }
+        html.dark-theme .simple-sheet-btn {
+            background: #252930;
+            border-color: #3a404a;
+        }
+        html.dark-theme .simple-sheet-btn:hover:not(:disabled) {
+            background: #30353f;
+            border-color: #4f5765;
+        }
+        html.paper-theme .simple-sheet-btn {
+            background: #efefdf;
+            border-color: #d2d2bc;
+        }
+        html.paper-theme .simple-sheet-btn:hover:not(:disabled) {
+            background: #e5e5d1;
+            border-color: #bfbfa5;
+        }
+        .simple-sheet-btn-sub {
+            font-size: 12px;
+            opacity: 0.72;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 55%;
+        }
+        .simple-sheet-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px 10px;
+            border: 1px solid #dedede;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        html.dark-theme .simple-sheet-group {
+            background: #14171c;
+            border-color: #2e333b;
+        }
+        html.paper-theme .simple-sheet-group {
+            background: #f5f5e5;
+            border-color: #d6d6c0;
+        }
+        .simple-sheet-group-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 0.02em;
+        }
+        html.dark-theme .simple-sheet-group-label {
+            color: #9aa3b2;
+        }
+        html.paper-theme .simple-sheet-group-label {
+            color: #666152;
+        }
+        .simple-sheet-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 36px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+        .simple-sheet-row input[type="checkbox"] {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1.5px solid #8a8a8a;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .simple-sheet-row input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .simple-sheet-row input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        html.dark-theme .simple-sheet-row input[type="checkbox"] {
+            background: #14171c;
+            border-color: #5b6578;
+        }
+        html.dark-theme .simple-sheet-row input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .simple-seg-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .simple-seg-btn {
+            flex: 1 1 0;
+            min-width: 44px;
+            min-height: 34px;
+            padding: 4px 8px;
+            border: 1px solid #cfcfcf;
+            background: var(--btn-bg);
+            color: inherit;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .simple-seg-btn:hover {
+            background: #d8d8d8;
+            border-color: #b0b0b0;
+        }
+        .simple-seg-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        html.dark-theme .simple-seg-btn {
+            background: #252930;
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme .simple-seg-btn:hover {
+            background: #30353f;
+        }
+        html.dark-theme .simple-seg-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.paper-theme .simple-seg-btn {
+            background: #efefdf;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .simple-seg-btn:hover {
+            background: #e5e5d1;
+        }
+        html.paper-theme .simple-seg-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        #simpleThemeRow {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 5px;
+        }
+        #simpleThemeRow .simple-seg-btn {
+            min-width: 0;
+            width: 100%;
+            padding: 4px 6px;
+        }
+        #simpleThemeRow .simple-seg-btn:nth-child(1),
+        #simpleThemeRow .simple-seg-btn:nth-child(2),
+        #simpleThemeRow .simple-seg-btn:nth-child(3) {
+            grid-column: span 2;
+        }
+        #simpleThemeRow .simple-seg-btn:nth-child(4),
+        #simpleThemeRow .simple-seg-btn:nth-child(5) {
+            grid-column: span 3;
+        }
+        .simple-swap-btn {
+            flex: 0 0 38px;
+            min-width: 38px;
+            font-size: 16px;
+        }
+        .simple-parallel-sub {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 4px;
+            border-top: 1px solid #e4e4e4;
+        }
+        html.dark-theme .simple-parallel-sub {
+            border-top-color: #2e333b;
+        }
+        html.paper-theme .simple-parallel-sub {
+            border-top-color: #dcdcc8;
+        }
+        .simple-parallel-sub.hidden {
+            display: none;
+        }
+
+        /* ШІ-асистент у читалці (для простої панелі) */
+        .assistant-modal-box {
+            max-width: 480px;
+        }
+        .assistant-modal-body {
+            padding: 6px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .assistant-notice {
+            font-size: 13.5px;
+            line-height: 1.4;
+            padding: 9px 11px;
+            border-radius: 8px;
+            border: 1px solid #e0c36a;
+            background: #fff8e1;
+            color: #5c4300;
+            display: none;
+        }
+        .assistant-notice.visible {
+            display: block;
+        }
+        .assistant-notice.error {
+            border-color: #e2a5a5;
+            background: #fdecec;
+            color: #7a1f1f;
+        }
+        .assistant-textarea {
+            width: 100%;
+            min-height: 92px;
+            max-height: 220px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.4;
+            color: #1a1a1a;
+            background: #ffffff;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .assistant-textarea:focus {
+            border-color: var(--accent-color);
+        }
+        .assistant-textarea:disabled {
+            background: #f2f2f2;
+            color: #777;
+            cursor: not-allowed;
+        }
+        .assistant-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .assistant-action-btn {
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .assistant-action-btn:hover:not(:disabled) {
+            background: #e2e2e2;
+            border-color: #b8b8b8;
+        }
+        .assistant-action-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .assistant-action-btn.primary:hover:not(:disabled) {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        .assistant-action-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        html.dark-theme .assistant-notice {
+            border-color: #705b22;
+            background: #2e2612;
+            color: #f4df9e;
+        }
+        html.dark-theme .assistant-notice.error {
+            border-color: #7a3434;
+            background: #331919;
+            color: #f3b8b8;
+        }
+        html.dark-theme .assistant-textarea {
+            background: #14171c;
+            border-color: #3e4550;
+            color: #e4e6eb;
+        }
+        html.dark-theme .assistant-textarea:disabled {
+            background: #20242b;
+            color: #8c95a4;
+        }
+        html.dark-theme .assistant-action-btn {
+            background: #252930;
+            border-color: #3a404a;
+            color: #e4e6eb;
+        }
+        html.dark-theme .assistant-action-btn:hover:not(:disabled) {
+            background: #30353f;
+            border-color: #4f5765;
+        }
+        html.dark-theme .assistant-action-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.paper-theme .assistant-notice {
+            border-color: #cfbe82;
+            background: #f7f2d9;
+            color: #4f4018;
+        }
+        html.paper-theme .assistant-notice.error {
+            border-color: #cf9e92;
+            background: #f8e8e2;
+            color: #6e2a1f;
+        }
+        html.paper-theme .assistant-textarea {
+            background: #fffff5;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .assistant-textarea:disabled {
+            background: #efefde;
+            color: #7c7766;
+        }
+        html.paper-theme .assistant-action-btn {
+            background: #efefdf;
+            border-color: #d2d2bc;
+            color: #24211a;
+        }
+        html.paper-theme .assistant-action-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
     </style>
 </head>
 <body>
@@ -3931,6 +4736,11 @@
                         <button type="button" class="app-menu-subbtn" data-toolbarpos="top" role="menuitem">Вгорі</button>
                         <button type="button" class="app-menu-subbtn" data-toolbarpos="bottom" role="menuitem">Внизу</button>
                         <button type="button" class="app-menu-subbtn toolbar-pos-left-opt" data-toolbarpos="left" role="menuitem">Ліворуч</button>
+                    </div>
+                    <button type="button" id="toolbarModeBtn" class="app-menu-btn" role="menuitem" aria-haspopup="true" aria-expanded="false" title="Вигляд панелі керування">Вигляд панелі</button>
+                    <div id="toolbarModeSublist" class="app-menu-sublist" role="menu">
+                        <button type="button" class="app-menu-subbtn" data-toolbarmode="simple" role="menuitem">Проста</button>
+                        <button type="button" class="app-menu-subbtn" data-toolbarmode="detailed" role="menuitem">Детальна</button>
                     </div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
                 </div>
@@ -4288,6 +5098,173 @@
         <button type="button" id="dismissInstallBtn" aria-label="Закрити">✕</button>
     </div>
 
+    <div id="simpleSheetBackdrop" class="simple-sheet-backdrop" aria-hidden="true"></div>
+
+    <div id="simpleFavoritesSheet" class="simple-sheet" role="dialog" aria-modal="true" aria-labelledby="simpleFavoritesTitle">
+        <div class="simple-sheet-header">
+            <div id="simpleFavoritesTitle" class="simple-sheet-title">Вибране</div>
+            <button type="button" id="simpleFavoritesCloseBtn" class="simple-sheet-close" aria-label="Закрити">✕</button>
+        </div>
+        <div class="simple-sheet-list">
+            <button type="button" id="simpleReadTodayBtn" class="simple-sheet-btn" disabled>
+                <span id="simpleReadTodayLabel">Читати сьогодні</span>
+                <span id="simpleReadTodaySub" class="simple-sheet-btn-sub"></span>
+            </button>
+            <div class="simple-sheet-two-col">
+                <button type="button" id="simpleBookmarksBtn" class="simple-sheet-btn">
+                    <span id="simpleBookmarksLabel">Закладки</span>
+                </button>
+                <button type="button" id="simpleHistoryBtn" class="simple-sheet-btn">
+                    <span id="simpleHistoryLabel">Історія</span>
+                </button>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simplePlanGroupLabel" class="simple-sheet-group-label">План читання</div>
+                <div class="simple-seg-row">
+                    <button type="button" id="simplePlanProgressBtn" class="simple-seg-btn" disabled>Прогрес</button>
+                    <button type="button" id="simpleOpenPlanBtn" class="simple-seg-btn">Відкрити план</button>
+                    <button type="button" id="simpleCreatePlanBtn" class="simple-seg-btn">Створити план</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="simpleAppearanceSheet" class="simple-sheet" role="dialog" aria-modal="true" aria-labelledby="simpleAppearanceTitle">
+        <div class="simple-sheet-header">
+            <div id="simpleAppearanceTitle" class="simple-sheet-title">Вигляд</div>
+            <button type="button" id="simpleAppearanceCloseBtn" class="simple-sheet-close" aria-label="Закрити">✕</button>
+        </div>
+        <div class="simple-sheet-list">
+            <div class="simple-sheet-group">
+                <label class="simple-sheet-row" for="simpleParallelCheckbox">
+                    <span id="simpleParallelLabel">Паралельне читання</span>
+                    <input type="checkbox" id="simpleParallelCheckbox">
+                </label>
+                <div id="simpleParallelSub" class="simple-parallel-sub hidden">
+                    <label class="simple-sheet-row" for="simpleSyncParallelCheckbox">
+                        <span id="simpleSyncParallelLabel">Синхронізувати тексти</span>
+                        <input type="checkbox" id="simpleSyncParallelCheckbox" checked>
+                    </label>
+                    <div id="simpleLang2Label" class="simple-sheet-group-label">Другий переклад</div>
+                    <div id="simpleLang2Row" class="simple-seg-row">
+                        <button type="button" class="simple-seg-btn" data-lang2="ukr">UA</button>
+                        <button type="button" class="simple-seg-btn" data-lang2="ru">RU</button>
+                        <button type="button" class="simple-seg-btn" data-lang2="en">EN</button>
+                        <button type="button" class="simple-seg-btn" data-lang2="es">ES</button>
+                        <button type="button" class="simple-seg-btn" data-lang2="pl">PL</button>
+                        <button type="button" id="simpleSwapLangsBtn" class="simple-seg-btn simple-swap-btn" title="⇄">⇄</button>
+                    </div>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simpleTextLangLabel" class="simple-sheet-group-label">Мова тексту</div>
+                <div id="simpleTextLangRow" class="simple-seg-row">
+                    <button type="button" class="simple-seg-btn" data-lang="ukr">UA</button>
+                    <button type="button" class="simple-seg-btn" data-lang="ru">RU</button>
+                    <button type="button" class="simple-seg-btn" data-lang="en">EN</button>
+                    <button type="button" class="simple-seg-btn" data-lang="es">ES</button>
+                    <button type="button" class="simple-seg-btn" data-lang="pl">PL</button>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simpleFontLabel" class="simple-sheet-group-label">Розмір шрифту</div>
+                <div class="app-menu-range-row">
+                    <input type="range" id="simpleFontSizeRange" min="14" max="40" value="22">
+                    <span id="simpleFontSizeVal" class="app-menu-range-val">22</span>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simpleThemeLabel" class="simple-sheet-group-label">Тема</div>
+                <div id="simpleThemeRow" class="simple-seg-row">
+                    <button type="button" class="simple-seg-btn" data-nightmode="light">Світла</button>
+                    <button type="button" class="simple-seg-btn" data-nightmode="paper">Папір</button>
+                    <button type="button" class="simple-seg-btn" data-nightmode="dark">Темна</button>
+                    <button type="button" class="simple-seg-btn" data-nightmode="auto">Автоматично</button>
+                    <button type="button" class="simple-seg-btn" data-nightmode="system">Як у пристрої</button>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simpleUiLangLabel" class="simple-sheet-group-label">Мова меню</div>
+                <div id="simpleUiLangRow" class="simple-seg-row">
+                    <button type="button" class="simple-seg-btn" data-uilang="ukr">UA</button>
+                    <button type="button" class="simple-seg-btn" data-uilang="ru">RU</button>
+                    <button type="button" class="simple-seg-btn" data-uilang="en">EN</button>
+                    <button type="button" class="simple-seg-btn" data-uilang="es">ES</button>
+                    <button type="button" class="simple-seg-btn" data-uilang="pl">PL</button>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div id="simpleToolbarModeLabel" class="simple-sheet-group-label">Вигляд панелі</div>
+                <div id="simpleToolbarModeRow" class="simple-seg-row">
+                    <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Проста</button>
+                    <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Детальна</button>
+                </div>
+            </div>
+            <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">
+                <span id="simpleAboutLabel">Про програму</span>
+            </button>
+        </div>
+    </div>
+
+    <nav id="simpleBottomNav" class="simple-bottom-nav" aria-label="Панель керування">
+        <div class="simple-bottom-bar-inner">
+            <button type="button" id="simpleNavReadBtn" class="simple-nav-btn active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5z"/>
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5A2.5 2.5 0 0 1 22 21V5.5z"/>
+                </svg>
+                <span id="simpleNavReadLabel">Читати</span>
+            </button>
+            <button type="button" id="simpleNavSearchBtn" class="simple-nav-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+                </svg>
+                <span id="simpleNavSearchLabel">Пошук</span>
+            </button>
+            <button type="button" id="simpleNavSavedBtn" class="simple-nav-btn" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3.5h12v17l-6-4.5-6 4.5v-17z"/>
+                </svg>
+                <span id="simpleNavSavedLabel">Вибране</span>
+            </button>
+            <button type="button" id="simpleNavAssistantBtn" class="simple-nav-btn" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 14a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span id="simpleNavAssistantLabel">Асистент</span>
+            </button>
+            <button type="button" id="simpleNavViewBtn" class="simple-nav-btn" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <circle cx="9" cy="7" r="2.2" fill="var(--header-bg)"/>
+                    <line x1="4" y1="14" x2="20" y2="14"/>
+                    <circle cx="15" cy="14" r="2.2" fill="var(--header-bg)"/>
+                    <line x1="4" y1="20" x2="20" y2="20"/>
+                </svg>
+                <span id="simpleNavViewLabel">Вигляд</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="readerAssistantModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerAssistantTitle">
+        <div class="nav-modal assistant-modal-box">
+            <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
+                <div id="readerAssistantTitle" class="nav-modal-title">ШІ-асистент</div>
+                <button type="button" id="readerAssistantCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <form id="readerAssistantForm" class="assistant-modal-body">
+                <div id="readerAssistantNotice" class="assistant-notice" role="status" aria-live="polite"></div>
+                <textarea id="readerAssistantInput" class="assistant-textarea" maxlength="500" placeholder="Опиши тему, питання або ситуацію для пошуку віршів..."></textarea>
+                <div class="assistant-actions">
+                    <button type="button" id="readerAssistantCancelBtn" class="assistant-action-btn">Скасувати</button>
+                    <button type="submit" id="readerAssistantSubmitBtn" class="assistant-action-btn primary">Знайти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="reader.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
@@ -4611,10 +5588,16 @@
           const bodyEl = aboutModal.querySelector('.about-modal-body');
           if (bodyEl) bodyEl.scrollTop = 0;
           aboutModal.style.display = 'flex';
+          if (typeof window.syncSimpleBottomNavHighlight === 'function') {
+            window.syncSimpleBottomNavHighlight();
+          }
         };
 
         const closeAboutModal = () => {
           if (aboutModal) aboutModal.style.display = 'none';
+          if (typeof window.syncSimpleBottomNavHighlight === 'function') {
+            window.syncSimpleBottomNavHighlight();
+          }
         };
 
         const openHelpModal = () => {
@@ -4622,10 +5605,16 @@
           window.updateAboutUI(getActiveUILang());
           if (helpModalBody) helpModalBody.scrollTop = 0;
           helpModal.style.display = 'flex';
+          if (typeof window.syncSimpleBottomNavHighlight === 'function') {
+            window.syncSimpleBottomNavHighlight();
+          }
         };
 
         const closeHelpModal = () => {
           if (helpModal) helpModal.style.display = 'none';
+          if (typeof window.syncSimpleBottomNavHighlight === 'function') {
+            window.syncSimpleBottomNavHighlight();
+          }
         };
 
         if (closeBtn) closeBtn.addEventListener('click', closeAboutModal);

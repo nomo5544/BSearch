@@ -38,6 +38,29 @@ const LANG_CONFIG = {
         toolbarPosTop: 'Вгорі',
         toolbarPosBottom: 'Внизу',
         toolbarPosLeft: 'Ліворуч',
+        toolbarModeBtnText: 'Вигляд панелі',
+        toolbarModeTitle: 'Вигляд панелі керування',
+        toolbarModeSimple: 'Проста',
+        toolbarModeDetailed: 'Детальна',
+        simpleNavRead: 'Читати',
+        simpleNavSearch: 'Пошук',
+        simpleNavSaved: 'Вибране',
+        simpleNavAssistant: 'Асистент',
+        simpleNavView: 'Вигляд',
+        simpleTextLangLabel: 'Мова тексту',
+        simpleLang2Label: 'Другий переклад',
+        simpleUiLangLabel: 'Мова меню',
+        assistantTitle: 'ШІ-асистент',
+        assistantPlaceholder: 'Опиши тему, питання або ситуацію для пошуку віршів...',
+        assistantSubmit: 'Знайти',
+        assistantLoading: 'Пошук...',
+        assistantCancel: 'Скасувати',
+        assistantOfflineNotice: 'Немає підключення до інтернету: робота ШІ-асистента обмежена. Звичайний пошук по тексту Біблії працює офлайн.',
+        assistantUnavailableNotice: 'ШІ-асистент тимчасово недоступний у цьому режимі (потрібен активний сервер і доступ до сервісу ШІ).',
+        assistantErrorNotice: 'Не вдалося отримати відповідь від асистента. Спробуй ще раз пізніше.',
+        assistantRateLimitNotice: 'Перевищено ліміт запитів. Спробуй ще раз трохи згодом.',
+        assistantTooShortNotice: 'Введи щонайменше 2 символи для запиту.',
+        assistantNoResultsNotice: 'За цим запитом не знайдено відповідних віршів у поточному перекладі.',
         syncParallelText: 'Синхронізувати тексти',
         syncParallelTitle: 'Синхронізувати тексти для паралельного читання',
         aboutBtnText: 'Про програму',
@@ -174,6 +197,29 @@ const LANG_CONFIG = {
         toolbarPosTop: 'Вверху',
         toolbarPosBottom: 'Внизу',
         toolbarPosLeft: 'Слева',
+        toolbarModeBtnText: 'Вид панели',
+        toolbarModeTitle: 'Вид панели управления',
+        toolbarModeSimple: 'Простая',
+        toolbarModeDetailed: 'Детальная',
+        simpleNavRead: 'Читать',
+        simpleNavSearch: 'Поиск',
+        simpleNavSaved: 'Избранное',
+        simpleNavAssistant: 'Ассистент',
+        simpleNavView: 'Вид',
+        simpleTextLangLabel: 'Язык текста',
+        simpleLang2Label: 'Второй перевод',
+        simpleUiLangLabel: 'Язык меню',
+        assistantTitle: 'ИИ-ассистент',
+        assistantPlaceholder: 'Опишите тему, вопрос или ситуацию для поиска стихов...',
+        assistantSubmit: 'Найти',
+        assistantLoading: 'Поиск...',
+        assistantCancel: 'Отмена',
+        assistantOfflineNotice: 'Нет подключения к интернету: работа ИИ-ассистента ограничена. Обычный поиск по тексту Библии работает офлайн.',
+        assistantUnavailableNotice: 'ИИ-ассистент временно недоступен в этом режиме (нужен активный сервер и доступ к сервису ИИ).',
+        assistantErrorNotice: 'Не удалось получить ответ от ассистента. Попробуйте ещё раз позже.',
+        assistantRateLimitNotice: 'Превышен лимит запросов. Попробуйте снова чуть позже.',
+        assistantTooShortNotice: 'Введите не менее 2 символов для запроса.',
+        assistantNoResultsNotice: 'По этому запросу не найдено подходящих стихов в текущем переводе.',
         syncParallelText: 'Синхронизировать тексты',
         syncParallelTitle: 'Синхронизировать тексты для параллельного чтения',
         aboutBtnText: 'О программе',
@@ -310,6 +356,29 @@ const LANG_CONFIG = {
         toolbarPosTop: 'Top',
         toolbarPosBottom: 'Bottom',
         toolbarPosLeft: 'Left',
+        toolbarModeBtnText: 'Toolbar layout',
+        toolbarModeTitle: 'Toolbar layout mode',
+        toolbarModeSimple: 'Simple',
+        toolbarModeDetailed: 'Detailed',
+        simpleNavRead: 'Read',
+        simpleNavSearch: 'Search',
+        simpleNavSaved: 'Saved',
+        simpleNavAssistant: 'Assistant',
+        simpleNavView: 'Appearance',
+        simpleTextLangLabel: 'Text language',
+        simpleLang2Label: 'Second translation',
+        simpleUiLangLabel: 'Menu language',
+        assistantTitle: 'AI assistant',
+        assistantPlaceholder: 'Describe a topic, question, or situation to find verses...',
+        assistantSubmit: 'Find',
+        assistantLoading: 'Searching...',
+        assistantCancel: 'Cancel',
+        assistantOfflineNotice: 'No internet connection: AI assistant functionality is limited. Regular Bible search still works offline.',
+        assistantUnavailableNotice: 'AI assistant is currently unavailable in this mode (requires an active server and AI service access).',
+        assistantErrorNotice: 'Could not get a response from the assistant. Please try again later.',
+        assistantRateLimitNotice: 'Rate limit reached. Please try again shortly.',
+        assistantTooShortNotice: 'Please enter at least 2 characters.',
+        assistantNoResultsNotice: 'No matching verses were found in the current translation.',
         syncParallelText: 'Sync parallel texts',
         syncParallelTitle: 'Synchronize texts for parallel reading',
         aboutBtnText: 'About',
@@ -446,6 +515,29 @@ const LANG_CONFIG = {
         toolbarPosTop: 'Arriba',
         toolbarPosBottom: 'Abajo',
         toolbarPosLeft: 'Izquierda',
+        toolbarModeBtnText: 'Vista del panel',
+        toolbarModeTitle: 'Modo de la barra de control',
+        toolbarModeSimple: 'Simple',
+        toolbarModeDetailed: 'Detallada',
+        simpleNavRead: 'Leer',
+        simpleNavSearch: 'Buscar',
+        simpleNavSaved: 'Favoritos',
+        simpleNavAssistant: 'Asistente',
+        simpleNavView: 'Aspecto',
+        simpleTextLangLabel: 'Idioma del texto',
+        simpleLang2Label: 'Segundo texto',
+        simpleUiLangLabel: 'Idioma del menú',
+        assistantTitle: 'Asistente de IA',
+        assistantPlaceholder: 'Describe un tema, pregunta o situación para buscar versículos...',
+        assistantSubmit: 'Buscar',
+        assistantLoading: 'Buscando...',
+        assistantCancel: 'Cancelar',
+        assistantOfflineNotice: 'Sin conexión a internet: la función del asistente de IA está limitada. La búsqueda normal sigue funcionando sin conexión.',
+        assistantUnavailableNotice: 'El asistente de IA no está disponible en este modo (requiere un servidor activo y acceso al servicio de IA).',
+        assistantErrorNotice: 'No se pudo obtener respuesta del asistente. Inténtalo de nuevo más tarde.',
+        assistantRateLimitNotice: 'Se alcanzó el límite de solicitudes. Inténtalo de nuevo en un momento.',
+        assistantTooShortNotice: 'Introduce al menos 2 caracteres.',
+        assistantNoResultsNotice: 'No se encontraron versículos coincidentes en la traducción actual.',
         syncParallelText: 'Sincronizar textos',
         syncParallelTitle: 'Sincronizar textos para lectura paralela',
         aboutBtnText: 'Acerca de',
@@ -582,6 +674,29 @@ const LANG_CONFIG = {
         toolbarPosTop: 'Na górze',
         toolbarPosBottom: 'Na dole',
         toolbarPosLeft: 'Po lewej',
+        toolbarModeBtnText: 'Widok panelu',
+        toolbarModeTitle: 'Tryb paska sterowania',
+        toolbarModeSimple: 'Prosty',
+        toolbarModeDetailed: 'Szczegółowy',
+        simpleNavRead: 'Czytaj',
+        simpleNavSearch: 'Szukaj',
+        simpleNavSaved: 'Ulubione',
+        simpleNavAssistant: 'Asystent',
+        simpleNavView: 'Wygląd',
+        simpleTextLangLabel: 'Język tekstu',
+        simpleLang2Label: 'Drugi przekład',
+        simpleUiLangLabel: 'Język menu',
+        assistantTitle: 'Asystent AI',
+        assistantPlaceholder: 'Opisz temat, pytanie lub sytuację, aby znaleźć wersety...',
+        assistantSubmit: 'Szukaj',
+        assistantLoading: 'Szukanie...',
+        assistantCancel: 'Anuluj',
+        assistantOfflineNotice: 'Brak połączenia z internetem: działanie asystenta AI jest ograniczone. Zwykłe wyszukiwanie działa offline.',
+        assistantUnavailableNotice: 'Asystent AI jest chwilowo niedostępny w tym trybie (wymagany aktywny serwer i dostęp do usługi AI).',
+        assistantErrorNotice: 'Nie udało się uzyskać odpowiedzi od asystenta. Spróbuj ponownie później.',
+        assistantRateLimitNotice: 'Przekroczono limit zapytań. Spróbuj ponownie za chwilę.',
+        assistantTooShortNotice: 'Wpisz co najmniej 2 znaki.',
+        assistantNoResultsNotice: 'Nie znaleziono pasujących wersetów w bieżącym tłumaczeniu.',
         syncParallelText: 'Synchronizuj teksty',
         syncParallelTitle: 'Synchronizuj teksty do czytania równoległego',
         aboutBtnText: 'O programie',
@@ -966,6 +1081,8 @@ const nightModeBtn = document.getElementById('nightModeBtn');
 const nightModeSublist = document.getElementById('nightModeSublist');
 const toolbarPosBtn = document.getElementById('toolbarPosBtn');
 const toolbarPosSublist = document.getElementById('toolbarPosSublist');
+const toolbarModeBtn = document.getElementById('toolbarModeBtn');
+const toolbarModeSublist = document.getElementById('toolbarModeSublist');
 const syncParallelLabel = document.getElementById('syncParallelLabel');
 const syncParallelText = document.getElementById('syncParallelText');
 const syncParallelCheckbox = document.getElementById('syncParallelCheckbox');
@@ -979,6 +1096,68 @@ const langMenu = document.getElementById('langMenu');
 const parallelBtn = document.getElementById('parallelBtn');
 const lang2Btn = document.getElementById('lang2Btn');
 const lang2Menu = document.getElementById('lang2Menu');
+
+const simpleSheetBackdrop = document.getElementById('simpleSheetBackdrop');
+const simpleFavoritesSheet = document.getElementById('simpleFavoritesSheet');
+const simpleFavoritesTitle = document.getElementById('simpleFavoritesTitle');
+const simpleFavoritesCloseBtn = document.getElementById('simpleFavoritesCloseBtn');
+const simpleReadTodayBtn = document.getElementById('simpleReadTodayBtn');
+const simpleReadTodayLabel = document.getElementById('simpleReadTodayLabel');
+const simpleReadTodaySub = document.getElementById('simpleReadTodaySub');
+const simpleBookmarksBtn = document.getElementById('simpleBookmarksBtn');
+const simpleBookmarksLabel = document.getElementById('simpleBookmarksLabel');
+const simpleHistoryBtn = document.getElementById('simpleHistoryBtn');
+const simpleHistoryLabel = document.getElementById('simpleHistoryLabel');
+const simplePlanGroupLabel = document.getElementById('simplePlanGroupLabel');
+const simplePlanProgressBtn = document.getElementById('simplePlanProgressBtn');
+const simpleOpenPlanBtn = document.getElementById('simpleOpenPlanBtn');
+const simpleCreatePlanBtn = document.getElementById('simpleCreatePlanBtn');
+
+const simpleAppearanceSheet = document.getElementById('simpleAppearanceSheet');
+const simpleAppearanceTitle = document.getElementById('simpleAppearanceTitle');
+const simpleAppearanceCloseBtn = document.getElementById('simpleAppearanceCloseBtn');
+const simpleParallelCheckbox = document.getElementById('simpleParallelCheckbox');
+const simpleParallelLabel = document.getElementById('simpleParallelLabel');
+const simpleParallelSub = document.getElementById('simpleParallelSub');
+const simpleSyncParallelCheckbox = document.getElementById('simpleSyncParallelCheckbox');
+const simpleSyncParallelLabel = document.getElementById('simpleSyncParallelLabel');
+const simpleLang2Label = document.getElementById('simpleLang2Label');
+const simpleLang2Row = document.getElementById('simpleLang2Row');
+const simpleSwapLangsBtn = document.getElementById('simpleSwapLangsBtn');
+const simpleTextLangLabel = document.getElementById('simpleTextLangLabel');
+const simpleTextLangRow = document.getElementById('simpleTextLangRow');
+const simpleFontLabel = document.getElementById('simpleFontLabel');
+const simpleFontSizeRange = document.getElementById('simpleFontSizeRange');
+const simpleFontSizeVal = document.getElementById('simpleFontSizeVal');
+const simpleThemeLabel = document.getElementById('simpleThemeLabel');
+const simpleThemeRow = document.getElementById('simpleThemeRow');
+const simpleUiLangLabel = document.getElementById('simpleUiLangLabel');
+const simpleUiLangRow = document.getElementById('simpleUiLangRow');
+const simpleToolbarModeLabel = document.getElementById('simpleToolbarModeLabel');
+const simpleToolbarModeRow = document.getElementById('simpleToolbarModeRow');
+const simpleAboutBtn = document.getElementById('simpleAboutBtn');
+const simpleAboutLabel = document.getElementById('simpleAboutLabel');
+
+const simpleBottomNav = document.getElementById('simpleBottomNav');
+const simpleNavReadBtn = document.getElementById('simpleNavReadBtn');
+const simpleNavReadLabel = document.getElementById('simpleNavReadLabel');
+const simpleNavSearchBtn = document.getElementById('simpleNavSearchBtn');
+const simpleNavSearchLabel = document.getElementById('simpleNavSearchLabel');
+const simpleNavSavedBtn = document.getElementById('simpleNavSavedBtn');
+const simpleNavSavedLabel = document.getElementById('simpleNavSavedLabel');
+const simpleNavAssistantBtn = document.getElementById('simpleNavAssistantBtn');
+const simpleNavAssistantLabel = document.getElementById('simpleNavAssistantLabel');
+const simpleNavViewBtn = document.getElementById('simpleNavViewBtn');
+const simpleNavViewLabel = document.getElementById('simpleNavViewLabel');
+
+const readerAssistantModal = document.getElementById('readerAssistantModal');
+const readerAssistantTitle = document.getElementById('readerAssistantTitle');
+const readerAssistantCloseBtn = document.getElementById('readerAssistantCloseBtn');
+const readerAssistantForm = document.getElementById('readerAssistantForm');
+const readerAssistantNotice = document.getElementById('readerAssistantNotice');
+const readerAssistantInput = document.getElementById('readerAssistantInput');
+const readerAssistantCancelBtn = document.getElementById('readerAssistantCancelBtn');
+const readerAssistantSubmitBtn = document.getElementById('readerAssistantSubmitBtn');
 
 const todayReadingPopup = document.getElementById('todayReadingPopup');
 const todayReadingMeta = document.getElementById('todayReadingMeta');
@@ -1171,14 +1350,16 @@ function getBibleIndexFor(langCode, data) {
 function applyReaderFontSize(size) {
     const clamped = Math.min(40, Math.max(14, parseInt(size, 10) || 22));
     document.documentElement.style.setProperty('--verse-font-size', clamped + 'px');
-    if (fontSizeRange) {
-        const min = parseFloat(fontSizeRange.min) || 14;
-        const max = parseFloat(fontSizeRange.max) || 40;
+    [fontSizeRange, simpleFontSizeRange].forEach(rangeEl => {
+        if (!rangeEl) return;
+        const min = parseFloat(rangeEl.min) || 14;
+        const max = parseFloat(rangeEl.max) || 40;
         const pct = Math.min(100, Math.max(0, ((clamped - min) / (max - min)) * 100));
-        fontSizeRange.value = String(clamped);
-        fontSizeRange.style.setProperty('--range-pct', pct + '%');
-    }
+        rangeEl.value = String(clamped);
+        rangeEl.style.setProperty('--range-pct', pct + '%');
+    });
     if (fontSizeVal) fontSizeVal.textContent = String(clamped);
+    if (simpleFontSizeVal) simpleFontSizeVal.textContent = String(clamped);
 }
 
 if (fontSizeRange) {
@@ -1277,6 +1458,97 @@ function applyReaderUILanguage(uiCode) {
             btn.classList.toggle('active', p === activeToolbarPos);
         });
     }
+    if (toolbarModeBtn) {
+        toolbarModeBtn.innerText = uiCfg.toolbarModeBtnText;
+        toolbarModeBtn.title = uiCfg.toolbarModeTitle;
+    }
+    if (toolbarModeSublist) {
+        const modeLabels = {
+            simple: uiCfg.toolbarModeSimple,
+            detailed: uiCfg.toolbarModeDetailed
+        };
+        const activeToolbarMode = getToolbarMode();
+        toolbarModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            const m = btn.dataset.toolbarmode;
+            if (modeLabels[m]) btn.innerText = modeLabels[m];
+            btn.classList.toggle('active', m === activeToolbarMode);
+        });
+    }
+    if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', uiCfg.toolbarPosBtnText);
+    if (simpleNavReadLabel) simpleNavReadLabel.innerText = uiCfg.simpleNavRead;
+    if (simpleNavSearchLabel) simpleNavSearchLabel.innerText = uiCfg.simpleNavSearch;
+    if (simpleNavSavedLabel) simpleNavSavedLabel.innerText = uiCfg.simpleNavSaved;
+    if (simpleNavAssistantLabel) simpleNavAssistantLabel.innerText = uiCfg.simpleNavAssistant;
+    if (simpleNavViewLabel) simpleNavViewLabel.innerText = uiCfg.simpleNavView;
+    if (simpleFavoritesTitle) simpleFavoritesTitle.innerText = uiCfg.simpleNavSaved;
+    if (simpleFavoritesCloseBtn) {
+        simpleFavoritesCloseBtn.title = uiCfg.closeLabel;
+        simpleFavoritesCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (simpleReadTodayLabel) simpleReadTodayLabel.innerText = uiCfg.readTodayText;
+    if (simpleBookmarksLabel) simpleBookmarksLabel.innerText = uiCfg.bookmarksBtnText;
+    if (simpleHistoryLabel) simpleHistoryLabel.innerText = uiCfg.recentHistoryText;
+    if (simplePlanGroupLabel) simplePlanGroupLabel.innerText = uiCfg.readingPlanText;
+    if (simplePlanProgressBtn) simplePlanProgressBtn.innerText = uiCfg.planProgressText;
+    if (simpleOpenPlanBtn) simpleOpenPlanBtn.innerText = uiCfg.openPlanText;
+    if (simpleCreatePlanBtn) simpleCreatePlanBtn.innerText = uiCfg.createPlanText;
+    if (simpleAppearanceTitle) simpleAppearanceTitle.innerText = uiCfg.simpleNavView;
+    if (simpleAppearanceCloseBtn) {
+        simpleAppearanceCloseBtn.title = uiCfg.closeLabel;
+        simpleAppearanceCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (simpleParallelLabel) simpleParallelLabel.innerText = uiCfg.parallelTitle;
+    if (simpleSyncParallelLabel) simpleSyncParallelLabel.innerText = uiCfg.syncParallelText;
+    if (simpleLang2Label) simpleLang2Label.innerText = uiCfg.simpleLang2Label;
+    if (simpleTextLangLabel) simpleTextLangLabel.innerText = uiCfg.simpleTextLangLabel;
+    if (simpleFontLabel) simpleFontLabel.innerText = uiCfg.fontSizeLabel;
+    if (simpleThemeLabel) simpleThemeLabel.innerText = uiCfg.nightModeBtnText;
+    if (simpleThemeRow) {
+        const modeLabels = {
+            dark: uiCfg.nightModeDark,
+            paper: uiCfg.nightModePaper,
+            light: uiCfg.nightModeLight,
+            auto: uiCfg.nightModeAuto,
+            system: uiCfg.nightModeSystem
+        };
+        const activeNightMode = window.BibleTheme ? window.BibleTheme.getMode() : (localStorage.getItem('nightMode') || 'light');
+        simpleThemeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            const m = btn.dataset.nightmode;
+            if (modeLabels[m]) btn.innerText = modeLabels[m];
+            btn.classList.toggle('active', m === activeNightMode);
+        });
+    }
+    if (simpleUiLangLabel) simpleUiLangLabel.innerText = uiCfg.simpleUiLangLabel;
+    if (simpleUiLangRow) {
+        simpleUiLangRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.uilang === normalizedUI);
+        });
+    }
+    if (simpleToolbarModeLabel) simpleToolbarModeLabel.innerText = uiCfg.toolbarModeBtnText;
+    if (simpleToolbarModeRow) {
+        const modeLabels = {
+            simple: uiCfg.toolbarModeSimple,
+            detailed: uiCfg.toolbarModeDetailed
+        };
+        const activeToolbarMode = getToolbarMode();
+        simpleToolbarModeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            const m = btn.dataset.toolbarmode;
+            if (modeLabels[m]) btn.innerText = modeLabels[m];
+            btn.classList.toggle('active', m === activeToolbarMode);
+        });
+    }
+    if (simpleAboutLabel) simpleAboutLabel.innerText = uiCfg.aboutBtnText;
+    if (readerAssistantTitle) readerAssistantTitle.innerText = uiCfg.assistantTitle;
+    if (readerAssistantCloseBtn) {
+        readerAssistantCloseBtn.title = uiCfg.closeLabel;
+        readerAssistantCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (readerAssistantInput) readerAssistantInput.placeholder = uiCfg.assistantPlaceholder;
+    if (readerAssistantCancelBtn) readerAssistantCancelBtn.innerText = uiCfg.assistantCancel;
+    if (readerAssistantSubmitBtn) {
+        readerAssistantSubmitBtn.innerText = readerAssistantBusy ? uiCfg.assistantLoading : uiCfg.assistantSubmit;
+    }
+    syncReaderAssistantConnectivityUI();
     if (syncParallelText) syncParallelText.innerText = uiCfg.syncParallelText;
     if (syncParallelLabel) syncParallelLabel.title = uiCfg.syncParallelTitle;
     if (readTodayBtn) readTodayBtn.innerText = uiCfg.readTodayText;
@@ -1475,6 +1747,16 @@ function syncLangControls() {
             opt.classList.toggle('active', opt.dataset.lang === parallelLang);
         });
     }
+    if (simpleTextLangRow) {
+        simpleTextLangRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        });
+    }
+    if (simpleLang2Row) {
+        simpleLang2Row.querySelectorAll('.simple-seg-btn[data-lang2]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang2 === parallelLang);
+        });
+    }
 }
 
 let suppressPaneActiveOnScrollUntil = 0;
@@ -1576,6 +1858,15 @@ function syncParallelUIState() {
     }
     if (syncParallelCheckbox) {
         syncParallelCheckbox.checked = syncParallel;
+    }
+    if (simpleParallelCheckbox) {
+        simpleParallelCheckbox.checked = parallelMode;
+    }
+    if (simpleParallelSub) {
+        simpleParallelSub.classList.toggle('hidden', !parallelMode);
+    }
+    if (simpleSyncParallelCheckbox) {
+        simpleSyncParallelCheckbox.checked = syncParallel;
     }
     syncActivePaneVisuals();
     positionTodayReadingPopup();
@@ -2742,6 +3033,8 @@ function closeAppMenu() {
     if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
     if (toolbarPosSublist) toolbarPosSublist.classList.remove('open');
     if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+    if (toolbarModeSublist) toolbarModeSublist.classList.remove('open');
+    if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
     if (appMenu) appMenu.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -2760,14 +3053,21 @@ function closeLangMenus() {
 function closeAllMenus() {
     closeAppMenu();
     closeLangMenus();
+    closeSimpleSheets();
 }
 
 function syncNightModeMenuUI() {
-    if (!nightModeSublist) return;
     const activeMode = window.BibleTheme ? window.BibleTheme.getMode() : (localStorage.getItem('nightMode') || 'light');
-    nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nightmode === activeMode);
-    });
+    if (nightModeSublist) {
+        nightModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.nightmode === activeMode);
+        });
+    }
+    if (simpleThemeRow) {
+        simpleThemeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.nightmode === activeMode);
+        });
+    }
 }
 
 const TOOLBAR_POS_KEY = 'toolbarPosition';
@@ -2793,6 +3093,121 @@ function syncToolbarPosMenuUI() {
     });
 }
 
+const TOOLBAR_MODE_KEY = 'toolbarMode';
+const MOBILE_DEFAULT_TOOLBAR_QUERY = '(max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse)';
+const mobileToolbarMQ = window.matchMedia ? window.matchMedia(MOBILE_DEFAULT_TOOLBAR_QUERY) : null;
+function getDefaultToolbarMode() {
+    return (mobileToolbarMQ && mobileToolbarMQ.matches) ? 'simple' : 'detailed';
+}
+function getToolbarMode() {
+    const raw = localStorage.getItem(TOOLBAR_MODE_KEY);
+    if (raw === 'simple' || raw === 'detailed') return raw;
+    return getDefaultToolbarMode();
+}
+if (mobileToolbarMQ && typeof mobileToolbarMQ.addEventListener === 'function') {
+    mobileToolbarMQ.addEventListener('change', () => {
+        const stored = localStorage.getItem(TOOLBAR_MODE_KEY);
+        if (stored !== 'simple' && stored !== 'detailed') {
+            applyToolbarMode(getDefaultToolbarMode());
+        }
+    });
+}
+function syncToolbarModeUI() {
+    const activeMode = getToolbarMode();
+    if (toolbarModeSublist) {
+        toolbarModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.toolbarmode === activeMode);
+        });
+    }
+    if (simpleToolbarModeRow) {
+        simpleToolbarModeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.toolbarmode === activeMode);
+        });
+    }
+}
+function applyToolbarMode(mode) {
+    const valid = mode === 'simple' ? 'simple' : 'detailed';
+    document.documentElement.dataset.toolbarMode = valid;
+    syncToolbarModeUI();
+    if (valid !== 'simple') {
+        closeSimpleSheets();
+    } else if (typeof syncSimpleBottomNavHighlight === 'function') {
+        syncSimpleBottomNavHighlight();
+    }
+    positionTodayReadingPopup();
+    requestAnimationFrame(() => {
+        syncMobileParallelArrowsPosition();
+        positionTodayReadingPopup();
+    });
+}
+
+let activeSimpleSheetEl = null;
+function isSimpleSheetOpen() {
+    return Boolean(activeSimpleSheetEl && activeSimpleSheetEl.classList.contains('open'));
+}
+function syncSimpleBottomNavHighlight() {
+    const navOpen = isNavModalOpen();
+    if (refHeaderEl) {
+        refHeaderEl.classList.toggle('active', navOpen);
+        refHeaderEl.setAttribute('aria-expanded', navOpen ? 'true' : 'false');
+    }
+    const savedOpen = Boolean(
+        (simpleFavoritesSheet && simpleFavoritesSheet.classList.contains('open')) ||
+        isBookmarksModalOpen() ||
+        isRecentHistoryModalOpen() ||
+        isOpenPlanModalOpen() ||
+        isCreatePlanModalOpen() ||
+        isPlanProgressModalOpen() ||
+        isStartPlanModalOpen() ||
+        isDeletePlanModalOpen() ||
+        isExportPlanModalOpen() ||
+        isFinishPlanModalOpen()
+    );
+    const aboutModalEl = document.getElementById('aboutModal');
+    const helpModalEl = document.getElementById('helpModal');
+    const viewOpen = Boolean(
+        (simpleAppearanceSheet && simpleAppearanceSheet.classList.contains('open')) ||
+        (aboutModalEl && aboutModalEl.style.display === 'flex') ||
+        (helpModalEl && helpModalEl.style.display === 'flex')
+    );
+    const assistantOpen = isReaderAssistantModalOpen();
+    if (simpleNavSavedBtn) {
+        simpleNavSavedBtn.classList.toggle('active', savedOpen);
+        simpleNavSavedBtn.setAttribute('aria-expanded', savedOpen ? 'true' : 'false');
+    }
+    if (simpleNavViewBtn) {
+        simpleNavViewBtn.classList.toggle('active', viewOpen);
+        simpleNavViewBtn.setAttribute('aria-expanded', viewOpen ? 'true' : 'false');
+    }
+    if (simpleNavAssistantBtn) {
+        simpleNavAssistantBtn.classList.toggle('active', assistantOpen);
+        simpleNavAssistantBtn.setAttribute('aria-expanded', assistantOpen ? 'true' : 'false');
+    }
+    if (simpleNavReadBtn) {
+        simpleNavReadBtn.classList.toggle('active', !savedOpen && !viewOpen && !assistantOpen);
+    }
+}
+window.syncSimpleBottomNavHighlight = syncSimpleBottomNavHighlight;
+function closeSimpleSheets() {
+    if (simpleFavoritesSheet) simpleFavoritesSheet.classList.remove('open');
+    if (simpleAppearanceSheet) simpleAppearanceSheet.classList.remove('open');
+    if (simpleSheetBackdrop) simpleSheetBackdrop.classList.remove('open');
+    activeSimpleSheetEl = null;
+    syncSimpleBottomNavHighlight();
+}
+function openSimpleSheet(sheetEl) {
+    if (!sheetEl) return;
+    const alreadyOpen = sheetEl.classList.contains('open');
+    closeSimpleSheets();
+    if (alreadyOpen) return;
+    closeAppMenu();
+    closeLangMenus();
+    if (simpleSheetBackdrop) simpleSheetBackdrop.classList.add('open');
+    sheetEl.classList.add('open');
+    activeSimpleSheetEl = sheetEl;
+    syncSimpleBottomNavHighlight();
+}
+
 if (menuBtn && appMenu) {
     menuBtn.onclick = (e) => {
         e.stopPropagation();
@@ -2815,6 +3230,10 @@ if (menuBtn && appMenu) {
             if (toolbarPosSublist) {
                 toolbarPosSublist.classList.remove('open');
                 if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (toolbarModeSublist) {
+                toolbarModeSublist.classList.remove('open');
+                if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
             }
         }
     };
@@ -3010,6 +3429,10 @@ if (toolbarPosBtn && toolbarPosSublist) {
                 nightModeSublist.classList.remove('open');
                 if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
             }
+            if (toolbarModeSublist) {
+                toolbarModeSublist.classList.remove('open');
+                if (toolbarModeBtn) toolbarModeBtn.setAttribute('aria-expanded', 'false');
+            }
         }
     };
     toolbarPosSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
@@ -3024,6 +3447,517 @@ if (toolbarPosBtn && toolbarPosSublist) {
     });
     applyToolbarPosition(getToolbarPosition());
 }
+
+if (toolbarModeBtn && toolbarModeSublist) {
+    toolbarModeBtn.onclick = () => {
+        const isOpen = toolbarModeSublist.classList.toggle('open');
+        toolbarModeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+            if (readingPlanSublist) {
+                readingPlanSublist.classList.remove('open');
+                if (readingPlanBtn) readingPlanBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (uiLangList) {
+                uiLangList.classList.remove('open');
+                if (uiLangBtn) uiLangBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (nightModeSublist) {
+                nightModeSublist.classList.remove('open');
+                if (nightModeBtn) nightModeBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (toolbarPosSublist) {
+                toolbarPosSublist.classList.remove('open');
+                if (toolbarPosBtn) toolbarPosBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    };
+    toolbarModeSublist.querySelectorAll('.app-menu-subbtn').forEach(btn => {
+        btn.onclick = () => {
+            const mode = btn.dataset.toolbarmode === 'simple' ? 'simple' : 'detailed';
+            localStorage.setItem(TOOLBAR_MODE_KEY, mode);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            applyToolbarMode(mode);
+            closeAppMenu();
+        };
+    });
+    applyToolbarMode(getToolbarMode());
+}
+
+// Проста панель: обробники нижньої панелі, листів "Вибране" і "Вигляд", та ШІ-асистента
+if (simpleSheetBackdrop) {
+    simpleSheetBackdrop.onclick = closeSimpleSheets;
+}
+if (simpleFavoritesCloseBtn) {
+    simpleFavoritesCloseBtn.onclick = closeSimpleSheets;
+}
+if (simpleAppearanceCloseBtn) {
+    simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
+}
+if (simpleNavReadBtn) {
+    simpleNavReadBtn.onclick = () => {
+        closeSimpleSheets();
+    };
+}
+if (simpleNavSearchBtn) {
+    simpleNavSearchBtn.onclick = () => {
+        closeSimpleSheets();
+        saveCurrentScroll(false);
+        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
+            window.AppStateStore.flushAndNavigate('search.html');
+        } else {
+            window.location.href = 'search.html';
+        }
+    };
+}
+if (simpleNavSavedBtn) {
+    simpleNavSavedBtn.onclick = (e) => {
+        e.stopPropagation();
+        openSimpleSheet(simpleFavoritesSheet);
+    };
+}
+if (simpleNavViewBtn) {
+    simpleNavViewBtn.onclick = (e) => {
+        e.stopPropagation();
+        openSimpleSheet(simpleAppearanceSheet);
+    };
+}
+if (simpleReadTodayBtn) {
+    simpleReadTodayBtn.onclick = () => {
+        if (simpleReadTodayBtn.disabled) return;
+        closeSimpleSheets();
+        openTodayReading();
+    };
+}
+if (simpleBookmarksBtn) {
+    simpleBookmarksBtn.onclick = () => {
+        closeSimpleSheets();
+        openBookmarksModal();
+    };
+}
+if (simpleHistoryBtn) {
+    simpleHistoryBtn.onclick = () => {
+        closeSimpleSheets();
+        openRecentHistoryModal();
+    };
+}
+if (simplePlanProgressBtn) {
+    simplePlanProgressBtn.onclick = () => {
+        if (simplePlanProgressBtn.disabled) return;
+        closeSimpleSheets();
+        openPlanProgressModal();
+    };
+}
+if (simpleOpenPlanBtn) {
+    simpleOpenPlanBtn.onclick = () => {
+        closeSimpleSheets();
+        openOpenPlanModal();
+    };
+}
+if (simpleCreatePlanBtn) {
+    simpleCreatePlanBtn.onclick = () => {
+        closeSimpleSheets();
+        openCreatePlanModal();
+    };
+}
+if (simpleParallelCheckbox) {
+    simpleParallelCheckbox.onchange = () => {
+        parallelMode = Boolean(simpleParallelCheckbox.checked);
+        localStorage.setItem('parallelMode', parallelMode ? '1' : '0');
+        if (parallelMode && syncParallel) {
+            const book2 = getTranslatedBookName(bookName, parallelLang);
+            parallelRef = `${book2} ${chapterNum}`;
+            localStorage.setItem('parallelRef', parallelRef);
+        }
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        renderAll();
+    };
+}
+if (simpleSyncParallelCheckbox) {
+    simpleSyncParallelCheckbox.onchange = () => {
+        syncParallel = Boolean(simpleSyncParallelCheckbox.checked);
+        localStorage.setItem('syncParallel', syncParallel ? '1' : '0');
+        if (syncParallel) {
+            const translatedBook2 = getTranslatedBookName(bookName, parallelLang);
+            parallelRef = `${translatedBook2} ${chapterNum}`;
+            localStorage.setItem('parallelRef', parallelRef);
+        } else {
+            const translatedBook2 = getTranslatedBookName(bookName, parallelLang);
+            if (!parallelRef || !parseRefString(parallelRef).bookName) {
+                parallelRef = `${translatedBook2} ${chapterNum}`;
+                localStorage.setItem('parallelRef', parallelRef);
+            }
+        }
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        renderAll();
+    };
+}
+if (simpleTextLangRow) {
+    simpleTextLangRow.querySelectorAll('.simple-seg-btn[data-lang]').forEach(btn => {
+        btn.onclick = () => {
+            const nextLang = normalizeLang(btn.dataset.lang);
+            if (isIndependentParallel()) setActiveParallelPane('pane1');
+            if (nextLang === currentLang) return;
+            const translatedBook = getTranslatedBookName(bookName, nextLang);
+            const versePart = vStart !== null ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : '';
+            openRefInPlace(`${translatedBook} ${chapterNum}${versePart}`, nextLang, true);
+        };
+    });
+}
+if (simpleLang2Row) {
+    simpleLang2Row.querySelectorAll('.simple-seg-btn[data-lang2]').forEach(btn => {
+        btn.onclick = () => {
+            if (!parallelMode) return;
+            const nextLang = normalizeLang(btn.dataset.lang2);
+            if (isIndependentParallel()) setActiveParallelPane('pane2');
+            if (nextLang === parallelLang) return;
+            parallelLang = nextLang;
+            localStorage.setItem('parallelLang', parallelLang);
+            if (!syncParallel) {
+                const p2Parsed = parseRefString(parallelRef);
+                const translated = getTranslatedBookName(p2Parsed.bookName || bookName, parallelLang);
+                const vPart = p2Parsed.vStart !== null ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}` : '';
+                parallelRef = `${translated} ${p2Parsed.chapterNum}${vPart}`;
+                localStorage.setItem('parallelRef', parallelRef);
+                recordRecentView(parallelRef, parallelLang, true);
+            }
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            renderAll();
+        };
+    });
+}
+if (simpleSwapLangsBtn) {
+    simpleSwapLangsBtn.onclick = () => swapParallelLanguages();
+}
+if (simpleFontSizeRange) {
+    const defaultSize = window.innerWidth <= 768 ? '19' : '22';
+    const savedSize = localStorage.getItem('readerFontSize') || defaultSize;
+    applyReaderFontSize(savedSize);
+    simpleFontSizeRange.oninput = () => {
+        applyReaderFontSize(simpleFontSizeRange.value);
+        localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
+        if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
+    };
+    simpleFontSizeRange.onchange = () => {
+        localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+    };
+}
+if (simpleThemeRow) {
+    simpleThemeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+        btn.onclick = () => {
+            const mode = btn.dataset.nightmode || 'light';
+            if (window.BibleTheme) {
+                window.BibleTheme.setMode(mode);
+            } else {
+                localStorage.setItem('nightMode', mode);
+                if (window.AppStateStore) window.AppStateStore.persistNow();
+            }
+            syncNightModeMenuUI();
+        };
+    });
+}
+if (simpleUiLangRow) {
+    simpleUiLangRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+        btn.onclick = () => {
+            const nextUILang = normalizeLang(btn.dataset.uilang);
+            localStorage.setItem('uiLang', nextUILang);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            applyReaderUILanguage(nextUILang);
+        };
+    });
+}
+if (simpleToolbarModeRow) {
+    simpleToolbarModeRow.querySelectorAll('.simple-seg-btn').forEach(btn => {
+        btn.onclick = () => {
+            const mode = btn.dataset.toolbarmode === 'simple' ? 'simple' : 'detailed';
+            localStorage.setItem(TOOLBAR_MODE_KEY, mode);
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            applyToolbarMode(mode);
+        };
+    });
+}
+if (simpleAboutBtn) {
+    simpleAboutBtn.onclick = () => {
+        closeSimpleSheets();
+        if (typeof window.openAboutModal === 'function') {
+            window.openAboutModal();
+        }
+    };
+}
+
+let readerAssistantBusy = false;
+let readerAssistantAbortController = null;
+
+function isReaderAssistantModalOpen() {
+    return Boolean(readerAssistantModal && readerAssistantModal.classList.contains('open'));
+}
+function setReaderAssistantNotice(message, isError) {
+    if (!readerAssistantNotice) return;
+    if (!message) {
+        readerAssistantNotice.textContent = '';
+        readerAssistantNotice.classList.remove('visible', 'error');
+        return;
+    }
+    readerAssistantNotice.textContent = message;
+    readerAssistantNotice.classList.add('visible');
+    readerAssistantNotice.classList.toggle('error', Boolean(isError));
+}
+function syncReaderAssistantConnectivityUI() {
+    const offline = navigator.onLine === false;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (readerAssistantInput) readerAssistantInput.disabled = offline || readerAssistantBusy;
+    if (readerAssistantSubmitBtn) readerAssistantSubmitBtn.disabled = offline || readerAssistantBusy;
+    if (offline) {
+        setReaderAssistantNotice(uiCfg.assistantOfflineNotice, false);
+    } else if (readerAssistantNotice && readerAssistantNotice.textContent === uiCfg.assistantOfflineNotice) {
+        setReaderAssistantNotice('', false);
+    }
+}
+function openReaderAssistantModal() {
+    if (!readerAssistantModal) return;
+    closeSimpleSheets();
+    closeAllMenus();
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    setReaderAssistantNotice('', false);
+    syncReaderAssistantConnectivityUI();
+    if (readerAssistantSubmitBtn) {
+        readerAssistantSubmitBtn.innerText = readerAssistantBusy ? uiCfg.assistantLoading : uiCfg.assistantSubmit;
+    }
+    readerAssistantModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
+    if (readerAssistantInput && navigator.onLine !== false && !readerAssistantBusy) {
+        requestAnimationFrame(() => readerAssistantInput.focus());
+    }
+}
+function closeReaderAssistantModal() {
+    if (!readerAssistantModal) return;
+    if (readerAssistantAbortController) {
+        readerAssistantAbortController.abort();
+        readerAssistantAbortController = null;
+    }
+    readerAssistantBusy = false;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    if (readerAssistantSubmitBtn) readerAssistantSubmitBtn.innerText = uiCfg.assistantSubmit;
+    syncReaderAssistantConnectivityUI();
+    readerAssistantModal.classList.remove('open');
+    document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
+}
+function appendHighlightedVerseHtml(parent, text, words) {
+    const cleanWords = Array.from(new Set(
+        (Array.isArray(words) ? words : [])
+            .filter(w => typeof w === 'string')
+            .map(w => w.trim())
+            .filter(w => w.length >= 2)
+    )).sort((a, b) => b.length - a.length);
+    if (cleanWords.length === 0) {
+        parent.appendChild(document.createTextNode(text));
+        return;
+    }
+    const pattern = cleanWords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    let regex;
+    try {
+        regex = new RegExp(`(${pattern})`, 'giu');
+    } catch (e) {
+        parent.appendChild(document.createTextNode(text));
+        return;
+    }
+    let lastIndex = 0;
+    let match;
+    while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+            regex.lastIndex++;
+            continue;
+        }
+        if (match.index > lastIndex) {
+            parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        const mark = document.createElement('mark');
+        mark.textContent = match[0];
+        parent.appendChild(mark);
+        lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < text.length) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+}
+function resolveReaderAssistantEntries(items, allowedSet) {
+    const data = bibleDataCache[currentLang] || {};
+    const resolved = [];
+    const seenRefs = new Set();
+    for (const item of (Array.isArray(items) ? items : [])) {
+        if (!item || typeof item !== 'object') continue;
+        const bookIndex = Number(item.bookIndex);
+        const chapter = Number(item.chapter);
+        const verseStart = Number(item.verseStart);
+        const rawEnd = item.verseEnd !== undefined && item.verseEnd !== null ? Number(item.verseEnd) : verseStart;
+        if (!Number.isInteger(bookIndex) || bookIndex < 0 || bookIndex >= BOOKS.length) continue;
+        if (allowedSet && !allowedSet.has(bookIndex)) continue;
+        if (!Number.isInteger(chapter) || chapter < 1) continue;
+        if (!Number.isInteger(verseStart) || verseStart < 1) continue;
+        const verseEnd = Number.isInteger(rawEnd) && rawEnd >= verseStart ? Math.min(rawEnd, verseStart + 10) : verseStart;
+        const bName = BOOKS[bookIndex][currentLang];
+        if (!bName) continue;
+        for (let v = verseStart; v <= verseEnd; v++) {
+            const ref = `${bName} ${chapter}:${v}`;
+            if (seenRefs.has(ref)) continue;
+            const text = data[ref];
+            if (typeof text !== 'string' || !text) continue;
+            seenRefs.add(ref);
+            resolved.push({
+                ref,
+                text,
+                highlightWords: Array.isArray(item.highlightWords) ? item.highlightWords : []
+            });
+        }
+    }
+    return resolved;
+}
+if (simpleNavAssistantBtn) {
+    simpleNavAssistantBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (isReaderAssistantModalOpen()) closeReaderAssistantModal();
+        else openReaderAssistantModal();
+    };
+}
+if (readerAssistantCloseBtn) readerAssistantCloseBtn.onclick = closeReaderAssistantModal;
+if (readerAssistantCancelBtn) readerAssistantCancelBtn.onclick = closeReaderAssistantModal;
+if (readerAssistantModal) {
+    readerAssistantModal.addEventListener('click', (e) => {
+        if (e.target === readerAssistantModal) closeReaderAssistantModal();
+    });
+}
+if (readerAssistantInput) {
+    readerAssistantInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            if (readerAssistantForm && typeof readerAssistantForm.requestSubmit === 'function') {
+                readerAssistantForm.requestSubmit();
+            } else if (readerAssistantForm) {
+                readerAssistantForm.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+        }
+    });
+}
+if (readerAssistantForm) {
+    readerAssistantForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (readerAssistantBusy) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        if (navigator.onLine === false) {
+            syncReaderAssistantConnectivityUI();
+            return;
+        }
+        const query = readerAssistantInput ? readerAssistantInput.value.trim() : '';
+        if (query.length < 2) {
+            setReaderAssistantNotice(uiCfg.assistantTooShortNotice, true);
+            if (readerAssistantInput) readerAssistantInput.focus();
+            return;
+        }
+        readerAssistantBusy = true;
+        setReaderAssistantNotice('', false);
+        if (readerAssistantSubmitBtn) readerAssistantSubmitBtn.innerText = uiCfg.assistantLoading;
+        syncReaderAssistantConnectivityUI();
+
+        const controller = new AbortController();
+        readerAssistantAbortController = controller;
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+        try {
+            let allowedBooks = null;
+            let allowedSet = null;
+            try {
+                const rawRange = localStorage.getItem('searchRangeBooks');
+                if (rawRange) {
+                    const parsedRange = JSON.parse(rawRange);
+                    if (Array.isArray(parsedRange) && parsedRange.length > 0 && parsedRange.length < BOOKS.length) {
+                        allowedBooks = parsedRange.filter(n => Number.isInteger(n) && n >= 0 && n < BOOKS.length);
+                        if (allowedBooks.length > 0) allowedSet = new Set(allowedBooks);
+                    }
+                }
+            } catch (err) {}
+
+            const response = await fetch('/api/assistant', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query, lang: currentLang, allowedBooks }),
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            if (response.status === 401 || response.status === 403 || response.status === 404 || response.status === 405 || response.status === 503) {
+                setReaderAssistantNotice(uiCfg.assistantUnavailableNotice, true);
+                return;
+            }
+            if (response.status === 429) {
+                setReaderAssistantNotice(uiCfg.assistantRateLimitNotice, true);
+                return;
+            }
+            const payload = await response.json().catch(() => null);
+            if (!response.ok || !payload || !Array.isArray(payload.results)) {
+                setReaderAssistantNotice(uiCfg.assistantErrorNotice, true);
+                return;
+            }
+
+            await ensureBibleData(currentLang);
+            const entries = resolveReaderAssistantEntries(payload.results, allowedSet);
+            if (entries.length === 0) {
+                setReaderAssistantNotice(uiCfg.assistantNoResultsNotice, false);
+                return;
+            }
+
+            const container = document.createElement('div');
+            entries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'verse';
+                const refSpan = document.createElement('span');
+                refSpan.className = 'ref';
+                refSpan.textContent = entry.ref;
+                div.appendChild(refSpan);
+                div.appendChild(document.createTextNode(' '));
+                appendHighlightedVerseHtml(div, entry.text, entry.highlightWords);
+                container.appendChild(div);
+            });
+
+            saveCurrentScroll(false);
+            localStorage.setItem('lastSearchScroll', '0');
+            try {
+                localStorage.setItem('lastSearchResults', container.innerHTML);
+            } catch (err) {
+                localStorage.removeItem('lastSearchResults');
+            }
+            localStorage.setItem('lastSearchQuery', '');
+            localStorage.setItem('lastResultCount', String(entries.length));
+            localStorage.setItem('lastSearchLang', currentLang);
+            if (readerAssistantInput) readerAssistantInput.value = '';
+            closeReaderAssistantModal();
+            if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
+                window.AppStateStore.flushAndNavigate('search.html');
+            } else {
+                window.location.href = 'search.html';
+            }
+        } catch (err) {
+            clearTimeout(timeoutId);
+            if (err && err.name === 'AbortError') {
+                if (isReaderAssistantModalOpen()) setReaderAssistantNotice(uiCfg.assistantErrorNotice, true);
+            } else if (navigator.onLine === false) {
+                setReaderAssistantNotice(uiCfg.assistantOfflineNotice, false);
+            } else {
+                setReaderAssistantNotice(uiCfg.assistantUnavailableNotice, true);
+            }
+        } finally {
+            clearTimeout(timeoutId);
+            if (readerAssistantAbortController === controller) readerAssistantAbortController = null;
+            readerAssistantBusy = false;
+            const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            if (readerAssistantSubmitBtn) readerAssistantSubmitBtn.innerText = activeCfg.assistantSubmit;
+            syncReaderAssistantConnectivityUI();
+        }
+    });
+}
+window.addEventListener('online', syncReaderAssistantConnectivityUI);
+window.addEventListener('offline', syncReaderAssistantConnectivityUI);
 
 if (syncParallelCheckbox) {
     syncParallelCheckbox.checked = syncParallel;
@@ -3289,6 +4223,7 @@ function closeNavModal() {
     if (!navModal) return;
     navModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function createSectionLabel(text, extraClass) {
@@ -3438,6 +4373,7 @@ function openNavModal(targetPane) {
     if (navModalBody) navModalBody.scrollTop = 0;
     navModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 if (refHeaderEl) {
@@ -3586,6 +4522,14 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closePlanProgressModal();
         return;
     }
+    if (isReaderAssistantModalOpen()) {
+        if (e.key === 'Escape') closeReaderAssistantModal();
+        return;
+    }
+    if (isSimpleSheetOpen()) {
+        if (e.key === 'Escape') closeSimpleSheets();
+        return;
+    }
     if (isBookmarksModalOpen()) {
         if (e.key === 'Escape') closeBookmarksModal();
         return;
@@ -3716,6 +4660,9 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         }
         if (keys.has('toolbarPosition')) {
             applyToolbarPosition(getToolbarPosition());
+        }
+        if (keys.has('toolbarMode')) {
+            applyToolbarMode(getToolbarMode());
         }
         if (keys.has('parallelMode')) {
             parallelMode = localStorage.getItem('parallelMode') === '1';
@@ -4440,6 +5387,33 @@ function syncReadingPlanUI() {
         planProgressBtn.disabled = !hasActive;
         planProgressBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
     }
+    if (simpleReadTodayBtn) {
+        simpleReadTodayBtn.disabled = !hasActive;
+        simpleReadTodayBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
+        simpleReadTodayBtn.classList.toggle('active', Boolean(hasActive && activeReadingPlanState.bannerVisible));
+    }
+    if (simplePlanProgressBtn) {
+        simplePlanProgressBtn.disabled = !hasActive;
+        simplePlanProgressBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
+    }
+    if (simpleReadTodaySub) {
+        if (hasActive) {
+            const uiLangForSub = normalizeLang(window.currentUILang);
+            const uiCfgForSub = LANG_CONFIG[uiLangForSub] || LANG_CONFIG.ukr;
+            const subNames = getLocalizedPlanNames(activePlan, uiLangForSub);
+            const subInfo = getTodayPlanPortions(activePlan, null, uiLangForSub);
+            if (subInfo) {
+                const subDay = uiCfgForSub.planDayOf
+                    .replace('{d}', String(subInfo.dayNum))
+                    .replace('{n}', String(subInfo.totalDays));
+                simpleReadTodaySub.innerText = `${subNames.shortName} • ${subDay}`;
+            } else {
+                simpleReadTodaySub.innerText = subNames.shortName || '';
+            }
+        } else {
+            simpleReadTodaySub.innerText = '';
+        }
+    }
 
     if (!todayReadingPopup) return;
     if (!hasActive || !activeReadingPlanState.bannerVisible) {
@@ -4519,6 +5493,7 @@ function dismissTodayReadingBanner(markRead) {
     saveActivePlanState();
     clearTodayHighlightDom();
     if (todayReadingPopup) todayReadingPopup.style.display = 'none';
+    if (simpleReadTodayBtn) simpleReadTodayBtn.classList.remove('active');
     if (isPlanProgressModalOpen()) renderPlanProgressModal();
     if (isOpenPlanModalOpen()) renderOpenPlanModal();
 }
@@ -4619,6 +5594,7 @@ function closeOpenPlanModal() {
     if (!openPlanModal) return;
     openPlanModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function formatBooksSummary(bookIndices, uiCfg) {
@@ -4866,6 +5842,7 @@ function openOpenPlanModal() {
         if (openPlanModalBody) openPlanModalBody.scrollTop = 0;
         openPlanModal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        syncSimpleBottomNavHighlight();
     });
 }
 
@@ -4890,6 +5867,7 @@ function closeStartPlanModal() {
     if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isFinishPlanModalOpen() && !isDeletePlanModalOpen() && !isPlanProgressModalOpen()) {
         document.body.style.overflow = '';
     }
+    syncSimpleBottomNavHighlight();
 }
 
 function openStartPlanModal(planId) {
@@ -4906,6 +5884,7 @@ function openStartPlanModal(planId) {
     startPlanModal.classList.add('open');
     startPlanModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 function startReadingPlanById(planId) {
@@ -4970,6 +5949,7 @@ function closeFinishPlanModal() {
     if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isPlanProgressModalOpen()) {
         document.body.style.overflow = '';
     }
+    syncSimpleBottomNavHighlight();
 }
 
 function openFinishPlanModal() {
@@ -4986,6 +5966,7 @@ function openFinishPlanModal() {
     finishPlanModal.classList.add('open');
     finishPlanModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 if (cancelFinishPlanBtn) cancelFinishPlanBtn.onclick = closeFinishPlanModal;
@@ -5015,6 +5996,7 @@ function closePlanProgressModal() {
     if (!planProgressModal) return;
     planProgressModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function renderPlanProgressModal() {
@@ -5225,6 +6207,7 @@ function openPlanProgressModal() {
         renderPlanProgressModal();
         planProgressModal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        syncSimpleBottomNavHighlight();
         focusPlanProgressModalScroll();
     };
 
@@ -5257,6 +6240,7 @@ function closeDeletePlanModal() {
     if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen() && !isExportPlanModalOpen() && !isFinishPlanModalOpen() && !isPlanProgressModalOpen()) {
         document.body.style.overflow = '';
     }
+    syncSimpleBottomNavHighlight();
 }
 
 function openDeletePlanModal(planId) {
@@ -5272,6 +6256,7 @@ function openDeletePlanModal(planId) {
     deletePlanModal.classList.add('open');
     deletePlanModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 if (cancelDeletePlanBtn) cancelDeletePlanBtn.onclick = closeDeletePlanModal;
@@ -5313,6 +6298,7 @@ function closeExportPlanModal() {
     if (!isOpenPlanModalOpen() && !isCreatePlanModalOpen()) {
         document.body.style.overflow = '';
     }
+    syncSimpleBottomNavHighlight();
 }
 
 function openExportPlanModal(planId) {
@@ -5332,6 +6318,7 @@ function openExportPlanModal(planId) {
     exportPlanModal.classList.add('open');
     exportPlanModal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 function sanitizeFileSlug(name) {
@@ -6041,6 +7028,7 @@ function closeCreatePlanModal() {
     if (!createPlanModal) return;
     createPlanModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function setBooksSetFromArray(targetSet, arr) {
@@ -6164,6 +7152,7 @@ function openCreatePlanModal() {
     }
     createPlanModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 if (planShortNameInput) {
@@ -6434,6 +7423,7 @@ function closeRecentHistoryModal() {
     if (!recentHistoryModal) return;
     recentHistoryModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function syncHistoryTabsUI() {
@@ -6508,6 +7498,7 @@ function openRecentHistoryModal() {
     if (recentHistoryModalBody) recentHistoryModalBody.scrollTop = 0;
     recentHistoryModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 function initRecentViewsAtStartup() {
@@ -6686,6 +7677,7 @@ function closeBookmarksModal() {
     if (!bookmarksModal) return;
     bookmarksModal.classList.remove('open');
     document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
 }
 
 function renderBookmarksModal() {
@@ -6760,6 +7752,7 @@ function openBookmarksModal() {
     if (bookmarksModalBody) bookmarksModalBody.scrollTop = 0;
     bookmarksModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
 }
 
 loadReadingPlansState();
@@ -6767,6 +7760,33 @@ loadBookmarksState();
 rebuildTodayPlanHighlightCache();
 initRecentViewsAtStartup();
 renderAll();
+
+(function handleDeepLinkedModal() {
+    const p = new URLSearchParams(window.location.search);
+    const openModal = p.get('openModal');
+    if (!openModal) return;
+    if (window.history && typeof window.history.replaceState === 'function') {
+        p.delete('openModal');
+        const nextSearch = p.toString();
+        window.history.replaceState(null, '', window.location.pathname + (nextSearch ? '?' + nextSearch : ''));
+    }
+    requestAnimationFrame(() => {
+        if (openModal === 'today') openTodayReading();
+        else if (openModal === 'bookmarks') openBookmarksModal();
+        else if (openModal === 'history') openRecentHistoryModal();
+        else if (openModal === 'openPlan') openOpenPlanModal();
+        else if (openModal === 'createPlan') openCreatePlanModal();
+        else if (openModal === 'planProgress') openPlanProgressModal();
+        else if (openModal === 'about') {
+            setTimeout(() => {
+                if (typeof window.openAboutModal === 'function') {
+                    window.openAboutModal();
+                }
+            }, 0);
+        }
+    });
+})();
+
 if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function') {
     maybeAutoOpenCompanionReading();
 }
