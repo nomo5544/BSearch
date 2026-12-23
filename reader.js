@@ -3184,7 +3184,7 @@ function syncSimpleBottomNavHighlight() {
         simpleNavAssistantBtn.setAttribute('aria-expanded', assistantOpen ? 'true' : 'false');
     }
     if (simpleNavReadBtn) {
-        simpleNavReadBtn.classList.toggle('active', !savedOpen && !viewOpen && !assistantOpen);
+        simpleNavReadBtn.classList.remove('active');
     }
 }
 window.syncSimpleBottomNavHighlight = syncSimpleBottomNavHighlight;
@@ -3494,13 +3494,15 @@ if (simpleAppearanceCloseBtn) {
     simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
 }
 if (simpleNavReadBtn) {
-    simpleNavReadBtn.onclick = () => {
+    simpleNavReadBtn.onclick = (e) => {
         closeSimpleSheets();
+        if (e && e.detail > 0) simpleNavReadBtn.blur();
     };
 }
 if (simpleNavSearchBtn) {
-    simpleNavSearchBtn.onclick = () => {
+    simpleNavSearchBtn.onclick = (e) => {
         closeSimpleSheets();
+        if (e && e.detail > 0) simpleNavSearchBtn.blur();
         saveCurrentScroll(false);
         if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
             window.AppStateStore.flushAndNavigate('search.html');
@@ -3513,12 +3515,14 @@ if (simpleNavSavedBtn) {
     simpleNavSavedBtn.onclick = (e) => {
         e.stopPropagation();
         openSimpleSheet(simpleFavoritesSheet);
+        if (e.detail > 0) simpleNavSavedBtn.blur();
     };
 }
 if (simpleNavViewBtn) {
     simpleNavViewBtn.onclick = (e) => {
         e.stopPropagation();
         openSimpleSheet(simpleAppearanceSheet);
+        if (e.detail > 0) simpleNavViewBtn.blur();
     };
 }
 if (simpleReadTodayBtn) {
@@ -4468,8 +4472,14 @@ function navigateActivePane(step) {
     }
 }
 
-if (prevBtn) prevBtn.onclick = () => navigateActivePane(-1);
-if (nextBtn) nextBtn.onclick = () => navigateActivePane(1);
+if (prevBtn) prevBtn.onclick = (e) => {
+    navigateActivePane(-1);
+    if (e && e.detail > 0) prevBtn.blur();
+};
+if (nextBtn) nextBtn.onclick = (e) => {
+    navigateActivePane(1);
+    if (e && e.detail > 0) nextBtn.blur();
+};
 
 document.addEventListener('keydown', (e) => {
     const aboutModalEl = document.getElementById('aboutModal');

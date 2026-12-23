@@ -1684,7 +1684,7 @@
             simpleNavAssistantBtn.setAttribute('aria-expanded', assistantOpen ? 'true' : 'false');
         }
         if (simpleNavSearchBtn) {
-            simpleNavSearchBtn.classList.toggle('active', !savedOpen && !viewOpen && !assistantOpen);
+            simpleNavSearchBtn.classList.remove('active');
         }
     }
 
@@ -2513,8 +2513,9 @@
         simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
     }
     if (simpleNavReadBtn) {
-        simpleNavReadBtn.onclick = () => {
+        simpleNavReadBtn.onclick = (e) => {
             closeSimpleSheets();
+            if (e && e.detail > 0) simpleNavReadBtn.blur();
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
@@ -2522,8 +2523,9 @@
         };
     }
     if (simpleNavSearchBtn) {
-        simpleNavSearchBtn.onclick = () => {
+        simpleNavSearchBtn.onclick = (e) => {
             closeSimpleSheets();
+            if (e && e.detail > 0) simpleNavSearchBtn.blur();
             if (isRangeModalOpen()) closeRangeModal();
             if (isAssistantModalOpen()) closeAssistantModal();
             if (searchInput) searchInput.focus();
@@ -2533,6 +2535,7 @@
         simpleNavSavedBtn.onclick = (e) => {
             e.stopPropagation();
             openSimpleSheet(simpleFavoritesSheet);
+            if (e.detail > 0) simpleNavSavedBtn.blur();
         };
     }
     if (simpleNavAssistantBtn) {
@@ -2543,12 +2546,14 @@
             } else {
                 openAssistantModal();
             }
+            if (e.detail > 0) simpleNavAssistantBtn.blur();
         };
     }
     if (simpleNavViewBtn) {
         simpleNavViewBtn.onclick = (e) => {
             e.stopPropagation();
             openSimpleSheet(simpleAppearanceSheet);
+            if (e.detail > 0) simpleNavViewBtn.blur();
         };
     }
 

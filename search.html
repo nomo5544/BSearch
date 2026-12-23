@@ -1270,8 +1270,8 @@
         }
 
         html[data-toolbar-mode="simple"] #results:not(:empty) {
-            padding-bottom: calc(50vh + 66px + env(safe-area-inset-bottom, 0px));
-            padding-bottom: calc(50dvh + 66px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(50vh + 60px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(50dvh + 60px + env(safe-area-inset-bottom, 0px));
         }
 
         html[data-toolbar-mode="simple"] .simple-bottom-nav {
@@ -1280,7 +1280,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: calc(58px + env(safe-area-inset-bottom, 0px));
+            height: calc(52px + env(safe-area-inset-bottom, 0px));
             padding-bottom: env(safe-area-inset-bottom, 0px);
             box-sizing: border-box;
             background: var(--header-bg);
@@ -1297,24 +1297,28 @@
         .simple-bottom-bar-inner {
             width: 100%;
             max-width: 900px;
-            height: 58px;
+            height: 52px;
             margin: 0 auto;
-            padding: 4px 5px;
-            gap: 4px;
+            padding: 0 6px;
+            gap: 6px;
             box-sizing: border-box;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            align-items: stretch;
+            align-items: center;
+            justify-items: center;
         }
         .simple-nav-btn {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 2px;
+            width: 100%;
+            max-width: 110px;
             min-width: 0;
-            min-height: 44px;
-            padding: 4px 2px;
+            min-height: 0;
+            height: 42px;
+            padding: 2px 3px;
             border: 1px solid transparent;
             background: transparent;
             color: #5f6368;
@@ -1322,20 +1326,23 @@
             cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
-            border-radius: 0;
+            -webkit-tap-highlight-color: transparent;
+            border-radius: 7px;
             box-sizing: border-box;
             transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        .simple-nav-btn:hover {
-            background: rgba(0, 0, 0, 0.035);
-            border-color: rgba(0, 0, 0, 0.08);
-            color: #1a1a1a;
+        .simple-nav-btn:focus {
+            outline: none;
+        }
+        .simple-nav-btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: -2px;
         }
         .simple-nav-btn:active {
-            background: rgba(0, 0, 0, 0.07);
+            background: rgba(0, 0, 0, 0.06);
+            border-color: rgba(0, 0, 0, 0.10);
         }
-        .simple-nav-btn.active,
-        .simple-nav-btn.active:hover {
+        .simple-nav-btn.active {
             color: var(--accent-color);
             background: rgba(26, 115, 232, 0.07);
             border-color: rgba(26, 115, 232, 0.22);
@@ -1363,13 +1370,11 @@
             background: transparent;
             color: #9aa3b2;
         }
-        html.dark-theme .simple-nav-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.10);
-            color: #e4e6eb;
+        html.dark-theme .simple-nav-btn:active {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.14);
         }
-        html.dark-theme .simple-nav-btn.active,
-        html.dark-theme .simple-nav-btn.active:hover {
+        html.dark-theme .simple-nav-btn.active {
             color: var(--accent-color);
             background: rgba(74, 158, 255, 0.10);
             border-color: rgba(74, 158, 255, 0.24);
@@ -1379,16 +1384,46 @@
             background: transparent;
             color: #666152;
         }
-        html.paper-theme .simple-nav-btn:hover {
-            background: rgba(124, 85, 45, 0.06);
-            border-color: rgba(50, 46, 30, 0.11);
-            color: #24211a;
+        html.paper-theme .simple-nav-btn:active {
+            background: rgba(124, 85, 45, 0.09);
+            border-color: rgba(50, 46, 30, 0.14);
         }
-        html.paper-theme .simple-nav-btn.active,
-        html.paper-theme .simple-nav-btn.active:hover {
+        html.paper-theme .simple-nav-btn.active {
             color: var(--accent-color);
             background: rgba(124, 85, 45, 0.09);
             border-color: rgba(124, 85, 45, 0.22);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .simple-nav-btn:hover {
+                background: rgba(0, 0, 0, 0.035);
+                border-color: rgba(0, 0, 0, 0.08);
+                color: #1a1a1a;
+            }
+            .simple-nav-btn.active:hover {
+                color: var(--accent-color);
+                background: rgba(26, 115, 232, 0.07);
+                border-color: rgba(26, 115, 232, 0.22);
+            }
+            html.dark-theme .simple-nav-btn:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.10);
+                color: #e4e6eb;
+            }
+            html.dark-theme .simple-nav-btn.active:hover {
+                color: var(--accent-color);
+                background: rgba(74, 158, 255, 0.10);
+                border-color: rgba(74, 158, 255, 0.24);
+            }
+            html.paper-theme .simple-nav-btn:hover {
+                background: rgba(124, 85, 45, 0.06);
+                border-color: rgba(50, 46, 30, 0.11);
+                color: #24211a;
+            }
+            html.paper-theme .simple-nav-btn.active:hover {
+                color: var(--accent-color);
+                background: rgba(124, 85, 45, 0.09);
+                border-color: rgba(124, 85, 45, 0.22);
+            }
         }
 
         .simple-sheet-backdrop.open {
@@ -1411,10 +1446,10 @@
             position: fixed;
             left: 50%;
             transform: translateX(-50%);
-            bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(58px + env(safe-area-inset-bottom, 0px));
             width: min(440px, calc(100vw - 16px));
-            max-height: calc(100vh - 134px - env(safe-area-inset-bottom, 0px));
-            max-height: calc(100dvh - 134px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100vh - 128px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 128px - env(safe-area-inset-bottom, 0px));
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             background: #ffffff;
@@ -1732,6 +1767,56 @@
             padding-top: 4px;
             border-top: 1px solid #e4e4e4;
         }
+        #simpleAppearanceSheet.open {
+            gap: 6px;
+            padding: 9px 12px 10px;
+        }
+        #simpleAppearanceSheet .simple-sheet-close {
+            width: 26px;
+            height: 26px;
+        }
+        #simpleAppearanceSheet .simple-sheet-list {
+            gap: 4px;
+        }
+        #simpleAppearanceSheet .simple-sheet-group {
+            gap: 4px;
+            padding: 5px 9px;
+            border-radius: 9px;
+        }
+        #simpleAppearanceSheet .simple-sheet-group-label {
+            font-size: 11.5px;
+            line-height: 1.15;
+        }
+        #simpleAppearanceSheet .simple-sheet-row {
+            min-height: 28px;
+            font-size: 13.5px;
+        }
+        #simpleAppearanceSheet .simple-seg-row,
+        #simpleAppearanceSheet #simpleThemeRow {
+            gap: 4px;
+        }
+        #simpleAppearanceSheet .simple-seg-btn {
+            min-height: 29px;
+            padding: 2px 6px;
+            font-size: 12.5px;
+            border-radius: 7px;
+        }
+        #simpleAppearanceSheet .simple-parallel-sub {
+            gap: 4px;
+            padding-top: 3px;
+        }
+        #simpleAppearanceSheet .app-menu-range-row {
+            padding: 2px 0;
+            min-height: 24px;
+        }
+        #simpleAppearanceSheet .simple-sheet-btn {
+            min-height: 34px;
+            padding: 6px 12px;
+            font-size: 13.5px;
+            border-radius: 9px;
+            justify-content: center;
+            text-align: center;
+        }
         html.dark-theme .simple-parallel-sub {
             border-top-color: #2e333b;
         }
@@ -1997,6 +2082,16 @@
         </div>
         <div class="simple-sheet-list">
             <div class="simple-sheet-group">
+                <div id="simpleTextLangLabel" class="simple-sheet-group-label">Мова тексту</div>
+                <div id="simpleTextLangRow" class="simple-seg-row">
+                    <button type="button" class="simple-seg-btn" data-lang="ukr">UA</button>
+                    <button type="button" class="simple-seg-btn" data-lang="ru">RU</button>
+                    <button type="button" class="simple-seg-btn" data-lang="en">EN</button>
+                    <button type="button" class="simple-seg-btn" data-lang="es">ES</button>
+                    <button type="button" class="simple-seg-btn" data-lang="pl">PL</button>
+                </div>
+            </div>
+            <div class="simple-sheet-group">
                 <label class="simple-sheet-row" for="simpleParallelCheckbox">
                     <span id="simpleParallelLabel">Паралельне читання</span>
                     <input type="checkbox" id="simpleParallelCheckbox">
@@ -2015,16 +2110,6 @@
                         <button type="button" class="simple-seg-btn" data-lang2="pl">PL</button>
                         <button type="button" id="simpleSwapLangsBtn" class="simple-seg-btn simple-swap-btn" title="⇄">⇄</button>
                     </div>
-                </div>
-            </div>
-            <div class="simple-sheet-group">
-                <div id="simpleTextLangLabel" class="simple-sheet-group-label">Мова тексту</div>
-                <div id="simpleTextLangRow" class="simple-seg-row">
-                    <button type="button" class="simple-seg-btn" data-lang="ukr">UA</button>
-                    <button type="button" class="simple-seg-btn" data-lang="ru">RU</button>
-                    <button type="button" class="simple-seg-btn" data-lang="en">EN</button>
-                    <button type="button" class="simple-seg-btn" data-lang="es">ES</button>
-                    <button type="button" class="simple-seg-btn" data-lang="pl">PL</button>
                 </div>
             </div>
             <div class="simple-sheet-group">
@@ -2076,7 +2161,7 @@
                 </svg>
                 <span id="simpleNavReadLabel">Читати</span>
             </button>
-            <button type="button" id="simpleNavSearchBtn" class="simple-nav-btn active">
+            <button type="button" id="simpleNavSearchBtn" class="simple-nav-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"/>
                     <line x1="20" y1="20" x2="16.5" y2="16.5"/>
