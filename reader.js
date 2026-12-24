@@ -1324,7 +1324,7 @@ function isNavSelectVerseEnabled() {
 }
 
 function isNavHighlightVerseEnabled() {
-    return localStorage.getItem('navHighlightVerse') !== '0';
+    return isNavSelectVerseEnabled() && localStorage.getItem('navHighlightVerse') !== '0';
 }
 
 function shouldHighlightVerseForPane(pane) {
@@ -1341,8 +1341,14 @@ function shouldHighlightVerseForPane(pane) {
 
 function syncNavModalOptions() {
     const uiCfg = LANG_CONFIG[window.currentUILang];
-    if (navSelectVerseCheck) navSelectVerseCheck.checked = isNavSelectVerseEnabled();
-    if (navHighlightVerseCheck) navHighlightVerseCheck.checked = isNavHighlightVerseEnabled();
+    const selectEnabled = isNavSelectVerseEnabled();
+    if (navSelectVerseCheck) navSelectVerseCheck.checked = selectEnabled;
+    if (navHighlightVerseCheck) {
+        navHighlightVerseCheck.checked = selectEnabled && isNavHighlightVerseEnabled();
+        navHighlightVerseCheck.disabled = !selectEnabled;
+        const optLabel = navHighlightVerseCheck.closest('.nav-modal-option');
+        if (optLabel) optLabel.classList.toggle('disabled', !selectEnabled);
+    }
     if (uiCfg) {
         if (navSelectVerseLabelEl && uiCfg.navSelectVerseLabel) navSelectVerseLabelEl.innerText = uiCfg.navSelectVerseLabel;
         if (navHighlightVerseLabelEl && uiCfg.navHighlightVerseLabel) navHighlightVerseLabelEl.innerText = uiCfg.navHighlightVerseLabel;
@@ -4391,18 +4397,38 @@ function openNavModal(targetPane) {
 
 if (navSelectVerseCheck) {
     navSelectVerseCheck.addEventListener('change', () => {
-        localStorage.setItem('navSelectVerse', navSelectVerseCheck.checked ? '1' : '0');
+        const enabled = navSelectVerseCheck.checked;
+        localStorage.setItem('navSelectVerse', enabled ? '1' : '0');
+        if (!enabled) {
+            localStorage.setItem('navHighlightVerse', '0');
+        }
+        syncNavModalOptions();
         if (window.AppStateStore) window.AppStateStore.persistNow();
-        if (!navSelectVerseCheck.checked && navState.step === 'verses') {
-            navState.step = 'chapters';
-            renderNavModal();
-            if (navModalBody) navModalBody.scrollTop = 0;
+        if (!enabled) {
+            if (navState.step === 'verses') {
+                navState.step = 'chapters';
+                renderNavModal();
+                if (navModalBody) navModalBody.scrollTop = 0;
+            }
+            let ref1FromNav = false;
+            let ref2FromNav = false;
+            try {
+                ref1FromNav = localStorage.getItem('navMenuRef1') === fullRef;
+                ref2FromNav = parallelMode && !syncParallel && localStorage.getItem('navMenuRef2') === parallelRef;
+            } catch (e) {}
+            if ((vStart !== null && ref1FromNav) || ref2FromNav) {
+                renderAll();
+            }
         }
     });
 }
 
 if (navHighlightVerseCheck) {
     navHighlightVerseCheck.addEventListener('change', () => {
+        if (!isNavSelectVerseEnabled()) {
+            syncNavModalOptions();
+            return;
+        }
         localStorage.setItem('navHighlightVerse', navHighlightVerseCheck.checked ? '1' : '0');
         if (window.AppStateStore) window.AppStateStore.persistNow();
         let ref1FromNav = false;
