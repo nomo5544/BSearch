@@ -7952,11 +7952,11 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         ukr: {
             label: 'Синхронізація пристроїв', signIn: 'Увійти через Google', signOut: 'Вийти',
             quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
-            prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усі', none: 'Нічого', done: 'Готово',
-            groupData: 'Дані читання', groupSettings: 'Налаштування',
+            prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усе', none: 'Нічого', done: 'Готово',
+            groupData: 'Читання', groupSettings: 'Налаштування',
             note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
             cats: {
-                reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Підсвітки віршів',
+                reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Колір віршів',
                 history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
                 parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
                 fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
@@ -7965,11 +7965,11 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         ru: {
             label: 'Синхронизация устройств', signIn: 'Войти через Google', signOut: 'Выйти',
             quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
-            prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Все', none: 'Ничего', done: 'Готово',
-            groupData: 'Данные чтения', groupSettings: 'Настройки',
+            prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Всё', none: 'Ничего', done: 'Готово',
+            groupData: 'Чтение', groupSettings: 'Настройки',
             note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
             cats: {
-                reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Подсветки стихов',
+                reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Цвет стихов',
                 history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
                 parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
                 fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
@@ -7979,10 +7979,10 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             label: 'Device sync', signIn: 'Sign in with Google', signOut: 'Sign out',
             quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
             prefsBtn: 'Choose', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
-            groupData: 'Reading data', groupSettings: 'Settings',
+            groupData: 'Reading', groupSettings: 'Settings',
             note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
             cats: {
-                reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse highlights',
+                reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse color',
                 history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
                 parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
                 fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
@@ -7992,10 +7992,10 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             label: 'Sincronización de dispositivos', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
             quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
             prefsBtn: 'Elegir', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
-            groupData: 'Datos de lectura', groupSettings: 'Ajustes',
+            groupData: 'Lectura', groupSettings: 'Ajustes',
             note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
             cats: {
-                reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Resaltados',
+                reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Color de versículos',
                 history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
                 parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
                 fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
@@ -8005,10 +8005,10 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             label: 'Synchronizacja urządzeń', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
             quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
             prefsBtn: 'Wybierz', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
-            groupData: 'Dane czytania', groupSettings: 'Ustawienia',
+            groupData: 'Czytanie', groupSettings: 'Ustawienia',
             note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
             cats: {
-                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Zakreślenia wersetów',
+                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Kolor wersetów',
                 history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
                 parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
                 fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'
