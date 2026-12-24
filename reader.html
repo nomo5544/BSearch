@@ -4228,6 +4228,69 @@
             border-color: #d6d6c0;
             box-shadow: 0 10px 28px rgba(50, 46, 30, 0.22);
         }
+        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            html[data-toolbar-mode="simple"] #reader-layout {
+                padding-bottom: calc(50vh + 70px + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(50dvh + 70px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #reader-layout.async-panes {
+                padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] .parallel-pane {
+                max-height: calc(100vh - 134px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 134px - env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #recentHistoryModal .nav-modal,
+            html[data-toolbar-mode="simple"] #bookmarksModal .nav-modal {
+                max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #installBanner {
+                bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] .simple-bottom-nav {
+                height: calc(62px + env(safe-area-inset-bottom, 0px));
+            }
+            .simple-bottom-bar-inner {
+                height: 62px;
+            }
+            .simple-nav-btn {
+                height: 52px;
+                gap: 3px;
+                padding: 3px 2px;
+            }
+            .simple-nav-btn svg {
+                width: 25px;
+                height: 25px;
+            }
+            .simple-nav-btn span {
+                font-size: 12.5px;
+                line-height: 1.15;
+            }
+            .simple-sheet.open {
+                bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+                max-height: calc(100vh - 138px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 138px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+        @media (max-width: 767px) and (orientation: portrait) {
+            html[data-toolbar-mode="simple"] .parallel-async-grid {
+                height: calc(100vh - 108px - env(safe-area-inset-bottom, 0px));
+                height: calc(100dvh - 108px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+        @media (max-width: 380px) {
+            .simple-bottom-bar-inner {
+                padding: 0 4px;
+                gap: 3px;
+            }
+            .simple-nav-btn {
+                padding: 3px 1px;
+            }
+            .simple-nav-btn span {
+                font-size: 11.5px;
+            }
+        }
         .simple-sheet-header {
             display: flex;
             align-items: center;
