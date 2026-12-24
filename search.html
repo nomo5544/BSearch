@@ -145,6 +145,19 @@
         #copyRefsBtn.copied {
             background: #e3f2fd;
             border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        #copyRefsBtn .copy-refs-check {
+            display: none;
+            line-height: 1;
+        }
+        #copyRefsBtn.copied #resultCount {
+            display: none;
+        }
+        #copyRefsBtn.copied .copy-refs-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         #assistantBtn {
             width: 86px;
@@ -281,20 +294,20 @@
             border: none;
             border-radius: 0;
             background: transparent;
-            padding: 0 8px 0 6px;
+            padding: 0 10px;
         }
 
         .search-clear-btn {
             display: none;
             position: absolute;
-            right: 5px;
+            right: 3px;
             top: 50%;
             transform: translateY(-50%);
-            width: 28px;
-            height: 28px;
+            width: 20px;
+            height: 20px;
             padding: 0;
             border: none;
-            border-radius: 7px;
+            border-radius: 5px;
             background: transparent;
             color: #666;
             font-family: Arial, sans-serif;
@@ -316,7 +329,7 @@
             display: inline-flex;
         }
         .search-input-wrap.has-clear input#searchInput {
-            padding-right: 38px;
+            padding-right: 25px;
         }
         html.dark-theme .search-clear-btn {
             color: #9aa3b2;
@@ -337,10 +350,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
-            width: 42px;
+            width: 100%;
             height: 100%;
-            padding: 0 1px;
             font-size: 19px;
             line-height: 1;
             font-weight: 400;
@@ -349,9 +360,7 @@
             text-align: center;
             white-space: nowrap;
             color: #777;
-            border-right: 1px solid rgba(0, 0, 0, 0.12);
             user-select: none;
-            cursor: default;
             box-sizing: border-box;
             transition: color 0.15s ease;
         }
@@ -583,8 +592,23 @@
             }
         }
 
+        #assistantModal {
+            align-items: flex-start;
+            padding-top: calc(57px + 12px);
+            padding-bottom: 14px;
+            overflow-y: auto;
+        }
+        html[data-toolbar-mode="simple"] #assistantModal {
+            padding-top: calc(92px + 12px);
+        }
         .assistant-modal-box {
             max-width: 480px;
+            max-height: calc(100vh - 83px);
+            max-height: calc(100dvh - 83px);
+        }
+        html[data-toolbar-mode="simple"] .assistant-modal-box {
+            max-height: calc(100vh - 118px);
+            max-height: calc(100dvh - 118px);
         }
         .assistant-modal-body {
             padding: 6px 16px 16px;
@@ -680,10 +704,10 @@
             #assistantBtn { width: auto; padding: 0 8px; font-size: 13px; }
             html:not([data-toolbar-mode="simple"]) .search-input-wrap { height: 32px; }
             input#searchInput { height: 32px; font-size: 15px; padding: 0 7px; }
-            html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 6px 0 5px; }
-            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 30px; }
-            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 4px; width: 24px; height: 24px; font-size: 13px; }
-            #resultCount { width: 38px; font-size: 16.5px; padding: 0 1px; }
+            html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 7px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 22px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 2px; width: 18px; height: 18px; font-size: 13px; }
+            #resultCount { font-size: 16px; }
             #copyRefsBtn { font-size: 17px; }
             #langToggle { font-size: 14px; }
             .toggle-label { font-size: 17px; }
@@ -697,10 +721,10 @@
             #assistantBtn { width: auto; padding: 0 6px; font-size: 12px; }
             html:not([data-toolbar-mode="simple"]) .search-input-wrap { height: 32px; }
             input#searchInput { height: 32px; font-size: 14px; padding: 0 6px; }
-            html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 5px 0 4px; }
-            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 28px; }
-            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 3px; width: 22px; height: 22px; font-size: 12px; }
-            #resultCount { width: 34px; font-size: 15px; padding: 0 1px; }
+            html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 6px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 20px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 2px; width: 16px; height: 16px; font-size: 12px; }
+            #resultCount { font-size: 14.5px; }
             #copyRefsBtn { font-size: 15px; }
             #langToggle { font-size: 12.5px; }
             .toggle-label { font-size: 15px; }
@@ -757,6 +781,7 @@
         html.dark-theme #copyRefsBtn.copied {
             background: #1d354f;
             border-color: var(--accent-color);
+            color: #6cb6ff;
         }
         html.dark-theme .lang-menu {
             background: #1d2026;
@@ -778,7 +803,6 @@
         }
         html.dark-theme #resultCount {
             color: #8c95a4;
-            border-right-color: rgba(255, 255, 255, 0.14);
         }
         html.dark-theme #resultCount.active {
             color: #6cb6ff;
@@ -944,6 +968,7 @@
         html.paper-theme #copyRefsBtn.copied {
             background: #efefde;
             border-color: var(--accent-color);
+            color: var(--accent-color);
         }
         html.paper-theme .lang-menu {
             background: #fcfcf2;
@@ -965,7 +990,6 @@
         }
         html.paper-theme #resultCount {
             color: #7c7766;
-            border-right-color: rgba(36, 33, 26, 0.14);
         }
         html.paper-theme #resultCount.active {
             color: var(--accent-color);
@@ -2241,10 +2265,9 @@
                 </svg>
             </button>
 
-            <button type="button" id="copyRefsBtn" class="btn-ui" title="Копіювати посилання до всіх знайдених віршів" aria-label="Копіювати посилання до всіх знайдених віршів">📝</button>
+            <button type="button" id="copyRefsBtn" class="btn-ui" title="Копіювати посилання до всіх знайдених віршів" aria-label="Копіювати посилання до всіх знайдених віршів"><span id="resultCount" class="copy-refs-count">0</span><span class="copy-refs-check" aria-hidden="true">✓</span></button>
 
             <div id="searchInputWrap" class="search-input-wrap">
-                <span id="resultCount" class="search-inline-count">0</span>
                 <input type="text" id="searchInput" placeholder="Введи слово чи посилання..." autocomplete="off" autofocus>
                 <button type="button" id="searchClearBtn" class="search-clear-btn" title="Очистити результати пошуку" aria-label="Очистити результати пошуку">✕</button>
             </div>

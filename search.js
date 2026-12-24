@@ -2462,13 +2462,11 @@
             if (!refs) return;
             navigator.clipboard.writeText(refs).then(() => {
                 const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-                copyRefsBtn.textContent = '✓';
                 copyRefsBtn.classList.add('copied');
                 copyRefsBtn.title = cfg.copiedTitle;
                 clearTimeout(copyFeedbackTimer);
                 copyFeedbackTimer = setTimeout(() => {
                     const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-                    copyRefsBtn.textContent = '📝';
                     copyRefsBtn.classList.remove('copied');
                     copyRefsBtn.title = activeCfg.copyTitle;
                 }, 1500);
