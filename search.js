@@ -526,13 +526,6 @@
         searchInputWrap.classList.toggle('has-clear', hasText || hasResults);
     }
 
-    if (countDisplay) {
-        countDisplay.onclick = () => {
-            if (parseInt(countDisplay.textContent, 10) > 0) {
-                resetSearchAndFocus();
-            }
-        };
-    }
     if (searchClearBtn) {
         searchClearBtn.onclick = (e) => {
             e.stopPropagation();
@@ -1588,7 +1581,6 @@
             rangeBtn.title = cfg.rangeTitle;
             rangeBtn.setAttribute('aria-label', cfg.rangeTitle);
         }
-        if (countDisplay) countDisplay.title = cfg.clearTitle;
         if (searchClearBtn) {
             searchClearBtn.title = cfg.clearTitle;
             searchClearBtn.setAttribute('aria-label', cfg.clearTitle);
