@@ -64,6 +64,8 @@ const LANG_CONFIG = {
         closeLabel: 'Закрити',
         navHint: 'Вибрати книгу, розділ і вірш',
         navTitle: 'Книги Біблії',
+        navSelectVerseLabel: 'Вибрати вірш',
+        navHighlightVerseLabel: 'Підсвітити вірш',
         otLabel: 'Старий Завіт',
         ntLabel: 'Новий Завіт',
         bookmarkTitle: 'Закладка',
@@ -79,7 +81,8 @@ const LANG_CONFIG = {
         historyTabEarlier: 'Раніше',
         historyEmptyLocal: 'На цьому пристрої ще немає переглядів',
         historyEmptyOthers: 'На інших пристроях ще немає переглядів',
-        historyEmptyOthersSignIn: 'Увійдіть через Google, щоб бачити історію з інших пристроїв',
+        historyEmptyOthersSignIn: 'Історія з інших пристроїв відображається лише при увімкненій синхронізації пристроїв',
+        historyEmptyOthersSyncOff: 'Історія з інших пристроїв відображається лише при увімкненій синхронізації історії',
         historyEmptyToday: 'Сьогодні ще немає переглянутих уривків',
         historyEmptyEarlier: 'Немає раніших переглядів',
         bookmarksBtnText: 'Закладки',
@@ -224,6 +227,8 @@ const LANG_CONFIG = {
         closeLabel: 'Закрыть',
         navHint: 'Выбрать книгу, главу и стих',
         navTitle: 'Книги Библии',
+        navSelectVerseLabel: 'Выбрать стих',
+        navHighlightVerseLabel: 'Подсветить стих',
         otLabel: 'Ветхий Завет',
         ntLabel: 'Новый Завет',
         bookmarkTitle: 'Закладка',
@@ -239,7 +244,8 @@ const LANG_CONFIG = {
         historyTabEarlier: 'Ранее',
         historyEmptyLocal: 'На этом устройстве ещё нет просмотров',
         historyEmptyOthers: 'На других устройствах ещё нет просмотров',
-        historyEmptyOthersSignIn: 'Войдите через Google, чтобы видеть историю с других устройств',
+        historyEmptyOthersSignIn: 'История с других устройств отображается только при включённой синхронизации устройств',
+        historyEmptyOthersSyncOff: 'История с других устройств отображается только при включённой синхронизации истории',
         historyEmptyToday: 'Сегодня ещё нет просмотренных отрывков',
         historyEmptyEarlier: 'Нет более ранних просмотров',
         bookmarksBtnText: 'Закладки',
@@ -384,6 +390,8 @@ const LANG_CONFIG = {
         closeLabel: 'Close',
         navHint: 'Select book, chapter, and verse',
         navTitle: 'Bible Books',
+        navSelectVerseLabel: 'Select verse',
+        navHighlightVerseLabel: 'Highlight verse',
         otLabel: 'Old Testament',
         ntLabel: 'New Testament',
         bookmarkTitle: 'Bookmark',
@@ -399,7 +407,8 @@ const LANG_CONFIG = {
         historyTabEarlier: 'Earlier',
         historyEmptyLocal: 'No history on this device yet',
         historyEmptyOthers: 'No history from other devices yet',
-        historyEmptyOthersSignIn: 'Sign in with Google to see history from other devices',
+        historyEmptyOthersSignIn: 'History from other devices is shown only when device sync is enabled',
+        historyEmptyOthersSyncOff: 'History from other devices is shown only when history sync is enabled',
         historyEmptyToday: 'No passages viewed today yet',
         historyEmptyEarlier: 'No earlier history yet',
         bookmarksBtnText: 'Bookmarks',
@@ -544,6 +553,8 @@ const LANG_CONFIG = {
         closeLabel: 'Cerrar',
         navHint: 'Elegir libro, capítulo y versículo',
         navTitle: 'Libros de la Biblia',
+        navSelectVerseLabel: 'Elegir versículo',
+        navHighlightVerseLabel: 'Resaltar versículo',
         otLabel: 'Antiguo Testamento',
         ntLabel: 'Nuevo Testamento',
         bookmarkTitle: 'Marcador',
@@ -559,7 +570,8 @@ const LANG_CONFIG = {
         historyTabEarlier: 'Antes',
         historyEmptyLocal: 'Aún no hay historial en este dispositivo',
         historyEmptyOthers: 'Aún no hay historial de otros dispositivos',
-        historyEmptyOthersSignIn: 'Inicia sesión con Google para ver el historial de otros dispositivos',
+        historyEmptyOthersSignIn: 'El historial de otros dispositivos se muestra solo cuando la sincronización de dispositivos está activada',
+        historyEmptyOthersSyncOff: 'El historial de otros dispositivos se muestra solo cuando la sincronización del historial está activada',
         historyEmptyToday: 'Aún no hay pasajes vistos hoy',
         historyEmptyEarlier: 'No hay historial anterior',
         bookmarksBtnText: 'Marcadores',
@@ -704,6 +716,8 @@ const LANG_CONFIG = {
         closeLabel: 'Zamknij',
         navHint: 'Wybierz księgę, rozdział i werset',
         navTitle: 'Księgi Biblii',
+        navSelectVerseLabel: 'Wybierz werset',
+        navHighlightVerseLabel: 'Podświetl werset',
         otLabel: 'Stary Testament',
         ntLabel: 'Nowy Testament',
         bookmarkTitle: 'Zakładka',
@@ -719,7 +733,8 @@ const LANG_CONFIG = {
         historyTabEarlier: 'Wcześniej',
         historyEmptyLocal: 'Brak historii na tym urządzeniu',
         historyEmptyOthers: 'Brak historii z innych urządzeń',
-        historyEmptyOthersSignIn: 'Zaloguj się przez Google, aby zobaczyć historię z innych urządzeń',
+        historyEmptyOthersSignIn: 'Historia z innych urządzeń jest wyświetlana tylko przy włączonej synchronizacji urządzeń',
+        historyEmptyOthersSyncOff: 'Historia z innych urządzeń jest wyświetlana tylko przy włączonej synchronizacji historii',
         historyEmptyToday: 'Brak fragmentów otwartych dzisiaj',
         historyEmptyEarlier: 'Brak wcześniejszej historii',
         bookmarksBtnText: 'Zakładki',
@@ -985,6 +1000,12 @@ let activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem(
     : 'pane1';
 const urlTargetsPane2 = Boolean(hasUrlRef && activeParallelPane === 'pane2');
 const urlTargetsPane1 = Boolean(hasUrlRef && !urlTargetsPane2);
+if (urlTargetsPane1) {
+    try { localStorage.removeItem('navMenuRef1'); } catch (e) {}
+}
+if (urlTargetsPane2) {
+    try { localStorage.removeItem('navMenuRef2'); } catch (e) {}
+}
 
 let currentLang = normalizeLang(
     (urlTargetsPane1 && urlParams.get('lang')) ||
@@ -1293,6 +1314,40 @@ const navBackBtn = document.getElementById('navBackBtn');
 const navCloseBtn = document.getElementById('navCloseBtn');
 const navModalTitle = document.getElementById('navModalTitle');
 const navModalBody = document.getElementById('navModalBody');
+const navSelectVerseCheck = document.getElementById('navSelectVerseCheck');
+const navSelectVerseLabelEl = document.getElementById('navSelectVerseLabel');
+const navHighlightVerseCheck = document.getElementById('navHighlightVerseCheck');
+const navHighlightVerseLabelEl = document.getElementById('navHighlightVerseLabel');
+
+function isNavSelectVerseEnabled() {
+    return localStorage.getItem('navSelectVerse') !== '0';
+}
+
+function isNavHighlightVerseEnabled() {
+    return localStorage.getItem('navHighlightVerse') !== '0';
+}
+
+function shouldHighlightVerseForPane(pane) {
+    if (isNavHighlightVerseEnabled()) return true;
+    try {
+        if (pane === 'pane2' && !syncParallel) {
+            return localStorage.getItem('navMenuRef2') !== parallelRef;
+        }
+        return localStorage.getItem('navMenuRef1') !== fullRef;
+    } catch (e) {
+        return true;
+    }
+}
+
+function syncNavModalOptions() {
+    const uiCfg = LANG_CONFIG[window.currentUILang];
+    if (navSelectVerseCheck) navSelectVerseCheck.checked = isNavSelectVerseEnabled();
+    if (navHighlightVerseCheck) navHighlightVerseCheck.checked = isNavHighlightVerseEnabled();
+    if (uiCfg) {
+        if (navSelectVerseLabelEl && uiCfg.navSelectVerseLabel) navSelectVerseLabelEl.innerText = uiCfg.navSelectVerseLabel;
+        if (navHighlightVerseLabelEl && uiCfg.navHighlightVerseLabel) navHighlightVerseLabelEl.innerText = uiCfg.navHighlightVerseLabel;
+    }
+}
 
 let bookmarkRef = localStorage.getItem('bibleBookmarkRef') || '';
 let bookmarkLang = localStorage.getItem('bibleBookmarkLang') ? normalizeLang(localStorage.getItem('bibleBookmarkLang')) : currentLang;
@@ -1508,6 +1563,7 @@ function applyReaderUILanguage(uiCode) {
     if (simpleSyncParallelLabel) simpleSyncParallelLabel.innerText = uiCfg.syncParallelText;
     if (simpleLang2Label) simpleLang2Label.innerText = uiCfg.simpleLang2Label;
     if (simpleTextLangLabel) simpleTextLangLabel.innerText = uiCfg.simpleTextLangLabel;
+    syncNavModalOptions();
     if (simpleFontLabel) simpleFontLabel.innerText = uiCfg.fontSizeLabel;
     if (simpleThemeLabel) simpleThemeLabel.innerText = uiCfg.nightModeBtnText;
     if (simpleThemeRow) {
@@ -2432,7 +2488,7 @@ function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted,
     return div;
 }
 
-function buildSinglePaneContent(container, langCode, bName, chapStr, highlightStart, highlightEnd, markTarget) {
+function buildSinglePaneContent(container, langCode, bName, chapStr, highlightStart, highlightEnd, markTarget, allowHighlight) {
     const uiCfg = LANG_CONFIG[window.currentUILang];
     const data = bibleDataCache[langCode];
     if (!data || Object.keys(data).length === 0) {
@@ -2449,13 +2505,14 @@ function buildSinglePaneContent(container, langCode, bName, chapStr, highlightSt
         return;
     }
 
+    const shouldHighlight = allowHighlight !== false;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < verses.length; i++) {
         const vNum = verses[i];
         const key = `${bName} ${chapStr}:${vNum}`;
         const text = data[key];
         if (text === undefined) continue;
-        const isHighlighted = highlightStart !== null && vNum >= highlightStart && vNum <= highlightEnd;
+        const isHighlighted = shouldHighlight && highlightStart !== null && vNum >= highlightStart && vNum <= highlightEnd;
         const isTarget = markTarget && highlightStart !== null && vNum === highlightStart;
         fragment.appendChild(createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted, isTarget));
     }
@@ -2608,7 +2665,7 @@ function renderAll() {
                 if (vStart !== null) {
                     readerLayoutEl.style.visibility = 'hidden';
                 }
-                buildSinglePaneContent(readerLayoutEl, currentLang, bookName, chapterNum, vStart, vEnd, true);
+                buildSinglePaneContent(readerLayoutEl, currentLang, bookName, chapterNum, vStart, vEnd, true, shouldHighlightVerseForPane('pane1'));
 
                 if (vStart !== null) {
                     const el = document.getElementById('target');
@@ -2669,7 +2726,7 @@ function renderAll() {
 
                     const key1 = `${bookName} ${chapterNum}:${vNum}`;
                     const text1 = data1[key1];
-                    const isHighlighted = vStart !== null && vNum >= vStart && vNum <= vEnd;
+                    const isHighlighted = shouldHighlightVerseForPane('pane1') && vStart !== null && vNum >= vStart && vNum <= vEnd;
                     const isTarget = vStart !== null && vNum === vStart;
 
                     if (text1 !== undefined) {
@@ -2744,12 +2801,12 @@ function renderAll() {
                 const pane1 = document.createElement('div');
                 pane1.id = 'parallelPane1';
                 pane1.className = 'parallel-pane';
-                buildSinglePaneContent(pane1, currentLang, bookName, chapterNum, vStart, vEnd, true);
+                buildSinglePaneContent(pane1, currentLang, bookName, chapterNum, vStart, vEnd, true, shouldHighlightVerseForPane('pane1'));
 
                 const pane2 = document.createElement('div');
                 pane2.id = 'parallelPane2';
                 pane2.className = 'parallel-pane';
-                buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2vStart, p2vEnd, false);
+                buildSinglePaneContent(pane2, parallelLang, book2, chap2, p2vStart, p2vEnd, false, shouldHighlightVerseForPane('pane2'));
 
                 const divider = document.createElement('div');
                 divider.id = 'parallelDivider';
@@ -2960,10 +3017,15 @@ function renderAll() {
 }
 
 // 9. ОНОВЛЕННЯ ПОЗИЦІЇ ЧИТАННЯ
-function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir) {
+function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir, fromNavMenu) {
     const targetLang = normalizeLang(nextLang || currentLang);
     const parsed = parseRefString(nextRef);
     if (!parsed.bookName) return;
+
+    try {
+        if (fromNavMenu === true) localStorage.setItem('navMenuRef1', parsed.fullRef);
+        else localStorage.removeItem('navMenuRef1');
+    } catch (e) {}
 
     fullRef = parsed.fullRef;
     bookName = parsed.bookName;
@@ -2994,10 +3056,16 @@ function openRefInPlace(nextRef, nextLang, pushHistory, transitionDir) {
     renderAll();
 }
 
-function openPane2Ref(nextRef, nextLang, transitionDir) {
+function openPane2Ref(nextRef, nextLang, transitionDir, fromNavMenu) {
     const targetLang = normalizeLang(nextLang || parallelLang);
     const parsed = parseRefString(nextRef);
     if (!parsed.bookName) return;
+
+    try {
+        if (fromNavMenu === true) localStorage.setItem('navMenuRef2', parsed.fullRef);
+        else localStorage.removeItem('navMenuRef2');
+    } catch (e) {}
+
     parallelLang = targetLang;
     parallelRef = parsed.fullRef;
     pendingPane2Transition = transitionDir || 'fade';
@@ -4246,6 +4314,16 @@ function renderNavModal() {
             }
             btn.innerText = ch;
             btn.onclick = () => {
+                if (!isNavSelectVerseEnabled()) {
+                    const targetRef = `${navState.book} ${ch}`;
+                    closeNavModal();
+                    if (navState.target === 'pane2') {
+                        openPane2Ref(targetRef, parallelLang);
+                    } else {
+                        openRefInPlace(targetRef, currentLang, true);
+                    }
+                    return;
+                }
                 navState.chapter = ch;
                 navState.step = 'verses';
                 renderNavModal();
@@ -4281,9 +4359,9 @@ function renderNavModal() {
                 const targetRef = `${navState.book} ${navState.chapter}:${v}`;
                 closeNavModal();
                 if (navState.target === 'pane2') {
-                    openPane2Ref(targetRef, parallelLang);
+                    openPane2Ref(targetRef, parallelLang, undefined, true);
                 } else {
-                    openRefInPlace(targetRef, currentLang, true);
+                    openRefInPlace(targetRef, currentLang, true, undefined, true);
                 }
             };
             grid.appendChild(btn);
@@ -4303,11 +4381,40 @@ function openNavModal(targetPane) {
     navState.book = null;
     navState.bookLabel = null;
     navState.chapter = null;
+    syncNavModalOptions();
     renderNavModal();
     if (navModalBody) navModalBody.scrollTop = 0;
     navModal.classList.add('open');
     document.body.style.overflow = 'hidden';
     syncSimpleBottomNavHighlight();
+}
+
+if (navSelectVerseCheck) {
+    navSelectVerseCheck.addEventListener('change', () => {
+        localStorage.setItem('navSelectVerse', navSelectVerseCheck.checked ? '1' : '0');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        if (!navSelectVerseCheck.checked && navState.step === 'verses') {
+            navState.step = 'chapters';
+            renderNavModal();
+            if (navModalBody) navModalBody.scrollTop = 0;
+        }
+    });
+}
+
+if (navHighlightVerseCheck) {
+    navHighlightVerseCheck.addEventListener('change', () => {
+        localStorage.setItem('navHighlightVerse', navHighlightVerseCheck.checked ? '1' : '0');
+        if (window.AppStateStore) window.AppStateStore.persistNow();
+        let ref1FromNav = false;
+        let ref2FromNav = false;
+        try {
+            ref1FromNav = localStorage.getItem('navMenuRef1') === fullRef;
+            ref2FromNav = parallelMode && !syncParallel && localStorage.getItem('navMenuRef2') === parallelRef;
+        } catch (e) {}
+        if ((vStart !== null && ref1FromNav) || ref2FromNav) {
+            renderAll();
+        }
+    });
 }
 
 if (refHeaderEl) {
@@ -7445,11 +7552,24 @@ function renderRecentHistoryModal() {
     recentHistoryModalBody.innerHTML = '';
 
     if (activeHistoryTab === 'others') {
+        const syncState = (window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function')
+            ? window.BibleCloudSync.getState()
+            : null;
+        const signedIn = Boolean(syncState && syncState.user);
+        const historySyncEnabled = Boolean(syncState && (!syncState.syncPrefs || syncState.syncPrefs.history !== false));
+        if (!signedIn || !historySyncEnabled) {
+            const emptyEl = document.createElement('div');
+            emptyEl.className = 'recent-history-empty';
+            emptyEl.innerText = !signedIn
+                ? uiCfg.historyEmptyOthersSignIn
+                : uiCfg.historyEmptyOthersSyncOff;
+            recentHistoryModalBody.appendChild(emptyEl);
+            return;
+        }
         if (!historyOthersList || historyOthersList.length === 0) {
             const emptyEl = document.createElement('div');
             emptyEl.className = 'recent-history-empty';
-            const signedIn = Boolean(window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function' && window.BibleCloudSync.getState().user);
-            emptyEl.innerText = signedIn ? uiCfg.historyEmptyOthers : uiCfg.historyEmptyOthersSignIn;
+            emptyEl.innerText = uiCfg.historyEmptyOthers;
             recentHistoryModalBody.appendChild(emptyEl);
             return;
         }

@@ -1458,6 +1458,8 @@
             max-height: calc(100vh - 128px - env(safe-area-inset-bottom, 0px));
             max-height: calc(100dvh - 128px - env(safe-area-inset-bottom, 0px));
             overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             -webkit-overflow-scrolling: touch;
             background: #ffffff;
             color: #1a1a1a;
@@ -1468,6 +1470,11 @@
             box-sizing: border-box;
             z-index: 1100;
             font-family: Arial, sans-serif;
+        }
+        .simple-sheet::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
         }
         html.dark-theme .simple-sheet.open {
             background: #1b1e24;

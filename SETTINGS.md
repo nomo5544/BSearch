@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.29.28** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.29.31** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.29.28'` (при зміні видаляє старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.29.31'` (при зміні видаляє старі кеші коду під час `activate`) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
 | `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `cloud-sync.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
 | `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
@@ -79,6 +79,8 @@
 | `readerFontSize` | `14`..`40` (типово `22`) | Єдиний розмір шрифту читання та пошуку. |
 | `nightMode` | `light`, `paper`, `dark`, `auto`, `system` (типово `'light'`) | Тема; `paper` вмикає теплу паперову тему, `auto` — темну тему з **20:00 до 07:00**. |
 | `toolbarMode` | `detailed`, `simple` (типово `'simple'` на мобільному, `'detailed'` на десктопі/планшеті) | Вигляд панелі керування («Проста» або «Розширена»). |
+| `navSelectVerse` | `'1'` / `'0'` (типово `'1'`) | Показувати крок вибору вірша після вибору розділу. |
+| `navHighlightVerse` | `'1'` / `'0'` (типово `'1'`) | Підсвічувати вибраний вірш лише при переході через меню вибору книг (не впливає на переходи з пошуку). |
 | `bibleBookmarkRef`, `bibleBookmarkLang` | Рядок / код мови | Застарілі ключі одиночної закладки. |
 
 ### Великі ключі (`LARGE_KEYS`, без cookie)
