@@ -4829,8 +4829,17 @@
         }
 
         /* ШІ-асистент у читалці (для простої панелі) */
+        #readerAssistantModal {
+            --assistant-top-offset: calc(45px + 20px);
+            align-items: flex-start;
+            padding-top: var(--assistant-top-offset);
+            padding-bottom: 14px;
+            overflow-y: auto;
+        }
         .assistant-modal-box {
             max-width: 480px;
+            max-height: calc(100vh - var(--assistant-top-offset) - 14px);
+            max-height: calc(100dvh - var(--assistant-top-offset) - 14px);
         }
         .assistant-modal-body {
             padding: 6px 16px 16px;

@@ -1650,6 +1650,7 @@
             });
         }
         syncSimpleBottomNavState();
+        if (isAssistantModalOpen()) syncAssistantModalOffset();
     }
 
     function isAnySimpleSheetOpen() {
@@ -2050,6 +2051,22 @@
         }
     }
 
+    function syncAssistantModalOffset() {
+        if (!assistantModal) return;
+        const isSimple = document.documentElement.dataset.toolbarMode === 'simple';
+        const refEl = document.querySelector(isSimple ? '.top-bar' : '.header');
+        if (!refEl) return;
+        const bottom = Math.max(0, Math.round(refEl.getBoundingClientRect().bottom));
+        const offset = bottom + 20;
+        assistantModal.style.setProperty('--assistant-top-offset', `${offset}px`);
+        assistantModal.style.paddingTop = `${offset}px`;
+        assistantModal.style.alignItems = 'flex-start';
+    }
+
+    window.addEventListener('resize', () => {
+        if (isAssistantModalOpen()) syncAssistantModalOffset();
+    });
+
     function openAssistantModal() {
         if (!assistantModal) return;
         closeLangMenu();
@@ -2061,6 +2078,7 @@
         if (assistantSubmitBtn) {
             assistantSubmitBtn.textContent = assistantBusy ? cfg.assistantLoading : cfg.assistantSubmit;
         }
+        syncAssistantModalOffset();
         assistantModal.classList.add('open');
         document.body.style.overflow = 'hidden';
         if (assistantBtn) assistantBtn.setAttribute('aria-expanded', 'true');

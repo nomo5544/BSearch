@@ -3721,6 +3721,19 @@ function syncReaderAssistantConnectivityUI() {
         setReaderAssistantNotice('', false);
     }
 }
+function syncReaderAssistantModalOffset() {
+    if (!readerAssistantModal) return;
+    const isSimple = document.documentElement.dataset.toolbarMode === 'simple';
+    const headerEl = isSimple ? document.querySelector('.header') : null;
+    const bottom = headerEl ? Math.max(0, Math.round(headerEl.getBoundingClientRect().bottom)) : 0;
+    const offset = (bottom > 0 && bottom <= 200 ? bottom : 45) + 20;
+    readerAssistantModal.style.setProperty('--assistant-top-offset', `${offset}px`);
+    readerAssistantModal.style.paddingTop = `${offset}px`;
+    readerAssistantModal.style.alignItems = 'flex-start';
+}
+window.addEventListener('resize', () => {
+    if (isReaderAssistantModalOpen()) syncReaderAssistantModalOffset();
+});
 function openReaderAssistantModal() {
     if (!readerAssistantModal) return;
     closeSimpleSheets();
@@ -3731,6 +3744,7 @@ function openReaderAssistantModal() {
     if (readerAssistantSubmitBtn) {
         readerAssistantSubmitBtn.innerText = readerAssistantBusy ? uiCfg.assistantLoading : uiCfg.assistantSubmit;
     }
+    syncReaderAssistantModalOffset();
     readerAssistantModal.classList.add('open');
     document.body.style.overflow = 'hidden';
     syncSimpleBottomNavHighlight();

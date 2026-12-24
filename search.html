@@ -300,14 +300,14 @@
         .search-clear-btn {
             display: none;
             position: absolute;
-            right: 3px;
+            right: 5px;
             top: 50%;
             transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
+            width: 28px;
+            height: 28px;
             padding: 0;
             border: none;
-            border-radius: 5px;
+            border-radius: 7px;
             background: transparent;
             color: #666;
             font-family: Arial, sans-serif;
@@ -329,7 +329,7 @@
             display: inline-flex;
         }
         .search-input-wrap.has-clear input#searchInput {
-            padding-right: 25px;
+            padding-right: 38px;
         }
         html.dark-theme .search-clear-btn {
             color: #9aa3b2;
@@ -593,22 +593,19 @@
         }
 
         #assistantModal {
+            --assistant-top-offset: calc(58px + 20px);
             align-items: flex-start;
-            padding-top: calc(57px + 12px);
+            padding-top: var(--assistant-top-offset);
             padding-bottom: 14px;
             overflow-y: auto;
         }
         html[data-toolbar-mode="simple"] #assistantModal {
-            padding-top: calc(92px + 12px);
+            --assistant-top-offset: calc(47px + 20px);
         }
         .assistant-modal-box {
             max-width: 480px;
-            max-height: calc(100vh - 83px);
-            max-height: calc(100dvh - 83px);
-        }
-        html[data-toolbar-mode="simple"] .assistant-modal-box {
-            max-height: calc(100vh - 118px);
-            max-height: calc(100dvh - 118px);
+            max-height: calc(100vh - var(--assistant-top-offset) - 14px);
+            max-height: calc(100dvh - var(--assistant-top-offset) - 14px);
         }
         .assistant-modal-body {
             padding: 6px 16px 16px;
@@ -705,8 +702,8 @@
             html:not([data-toolbar-mode="simple"]) .search-input-wrap { height: 32px; }
             input#searchInput { height: 32px; font-size: 15px; padding: 0 7px; }
             html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 7px; }
-            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 22px; }
-            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 2px; width: 18px; height: 18px; font-size: 13px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 30px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 4px; width: 24px; height: 24px; font-size: 13px; }
             #resultCount { font-size: 16px; }
             #copyRefsBtn { font-size: 17px; }
             #langToggle { font-size: 14px; }
@@ -722,8 +719,8 @@
             html:not([data-toolbar-mode="simple"]) .search-input-wrap { height: 32px; }
             input#searchInput { height: 32px; font-size: 14px; padding: 0 6px; }
             html:not([data-toolbar-mode="simple"]) input#searchInput { height: 100%; padding: 0 6px; }
-            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 20px; }
-            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 2px; width: 16px; height: 16px; font-size: 12px; }
+            html:not([data-toolbar-mode="simple"]) .search-input-wrap.has-clear input#searchInput { padding-right: 28px; }
+            html:not([data-toolbar-mode="simple"]) .search-clear-btn { right: 3px; width: 22px; height: 22px; font-size: 12px; }
             #resultCount { font-size: 14.5px; }
             #copyRefsBtn { font-size: 15px; }
             #langToggle { font-size: 12.5px; }
