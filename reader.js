@@ -12,10 +12,14 @@ const LANG_CONFIG = {
         copied: 'Текст скопійовано!',
         shareTitle: 'Біблія',
         verseActionCopy: 'Копіювати',
+        verseActionSelect: 'Вибрати',
         verseActionBookmark: 'Закладка',
         verseActionPaint: 'Колір',
         verseActionShare: 'Надіслати',
         verseActionClearColor: 'Прибрати колір',
+        verseSelectionAriaLabel: 'Вибрані вірші',
+        verseSelectionCountLabel: 'Вибрано: {n}',
+        verseSelectionCancelTitle: 'Скасувати вибір',
         bookmarkAdded: 'Закладку додано!',
         prevTitle: 'Попередній розділ',
         nextTitle: 'Наступний розділ',
@@ -175,10 +179,14 @@ const LANG_CONFIG = {
         copied: 'Текст скопирован!',
         shareTitle: 'Библия',
         verseActionCopy: 'Копировать',
+        verseActionSelect: 'Выбрать',
         verseActionBookmark: 'Закладка',
         verseActionPaint: 'Цвет',
         verseActionShare: 'Отправить',
         verseActionClearColor: 'Убрать цвет',
+        verseSelectionAriaLabel: 'Выбранные стихи',
+        verseSelectionCountLabel: 'Выбрано: {n}',
+        verseSelectionCancelTitle: 'Отменить выбор',
         bookmarkAdded: 'Закладка добавлена!',
         prevTitle: 'Предыдущая глава',
         nextTitle: 'Следующая глава',
@@ -338,10 +346,14 @@ const LANG_CONFIG = {
         copied: 'Text copied!',
         shareTitle: 'Bible',
         verseActionCopy: 'Copy',
+        verseActionSelect: 'Select',
         verseActionBookmark: 'Bookmark',
         verseActionPaint: 'Color',
         verseActionShare: 'Share',
         verseActionClearColor: 'Remove color',
+        verseSelectionAriaLabel: 'Selected verses',
+        verseSelectionCountLabel: 'Selected: {n}',
+        verseSelectionCancelTitle: 'Cancel selection',
         bookmarkAdded: 'Bookmark added!',
         prevTitle: 'Previous chapter',
         nextTitle: 'Next chapter',
@@ -501,10 +513,14 @@ const LANG_CONFIG = {
         copied: '¡Texto copiado!',
         shareTitle: 'Biblia',
         verseActionCopy: 'Copiar',
+        verseActionSelect: 'Elegir',
         verseActionBookmark: 'Marcador',
         verseActionPaint: 'Color',
         verseActionShare: 'Enviar',
         verseActionClearColor: 'Quitar color',
+        verseSelectionAriaLabel: 'Versículos seleccionados',
+        verseSelectionCountLabel: 'Elegidos: {n}',
+        verseSelectionCancelTitle: 'Cancelar selección',
         bookmarkAdded: '¡Marcador añadido!',
         prevTitle: 'Capítulo anterior',
         nextTitle: 'Capítulo siguiente',
@@ -664,10 +680,14 @@ const LANG_CONFIG = {
         copied: 'Tekst skopiowany!',
         shareTitle: 'Biblia',
         verseActionCopy: 'Kopiuj',
+        verseActionSelect: 'Wybierz',
         verseActionBookmark: 'Zakładka',
         verseActionPaint: 'Kolor',
         verseActionShare: 'Wyślij',
         verseActionClearColor: 'Usuń kolor',
+        verseSelectionAriaLabel: 'Wybrane wersety',
+        verseSelectionCountLabel: 'Wybrano: {n}',
+        verseSelectionCancelTitle: 'Anuluj wybór',
         bookmarkAdded: 'Zakładka dodana!',
         prevTitle: 'Poprzedni rozdział',
         nextTitle: 'Następny rozdział',
@@ -1548,6 +1568,7 @@ function applyReaderUILanguage(uiCode) {
     if (simpleNavSavedLabel) simpleNavSavedLabel.innerText = uiCfg.simpleNavSaved;
     if (simpleNavAssistantLabel) simpleNavAssistantLabel.innerText = uiCfg.simpleNavAssistant;
     if (simpleNavViewLabel) simpleNavViewLabel.innerText = uiCfg.simpleNavView;
+    if (typeof syncVerseSelectionUI === 'function') syncVerseSelectionUI();
     if (simpleFavoritesTitle) simpleFavoritesTitle.innerText = uiCfg.simpleNavSaved;
     if (simpleFavoritesCloseBtn) {
         simpleFavoritesCloseBtn.title = uiCfg.closeLabel;
@@ -2096,6 +2117,8 @@ const verseActionRefEl = document.getElementById('verseActionRef');
 const verseActionCloseBtn = document.getElementById('verseActionCloseBtn');
 const verseActionCopyBtn = document.getElementById('verseActionCopyBtn');
 const verseActionCopyLabel = document.getElementById('verseActionCopyLabel');
+const verseActionSelectBtn = document.getElementById('verseActionSelectBtn');
+const verseActionSelectLabel = document.getElementById('verseActionSelectLabel');
 const verseActionBookmarkBtn = document.getElementById('verseActionBookmarkBtn');
 const verseActionBookmarkLabel = document.getElementById('verseActionBookmarkLabel');
 const verseActionPaintBtn = document.getElementById('verseActionPaintBtn');
@@ -2107,8 +2130,160 @@ const verseActionShareBtn = document.getElementById('verseActionShareBtn');
 const verseActionShareLabel = document.getElementById('verseActionShareLabel');
 const verseColorSwatches = verseActionModal ? Array.from(verseActionModal.querySelectorAll('.verse-color-swatch')) : [];
 
+const verseSelectionBar = document.getElementById('verseSelectionBar');
+const verseSelectionCountEl = document.getElementById('verseSelectionCount');
+const verseSelectionCopyBtn = document.getElementById('verseSelectionCopyBtn');
+const verseSelectionCopyLabel = document.getElementById('verseSelectionCopyLabel');
+const verseSelectionShareBtn = document.getElementById('verseSelectionShareBtn');
+const verseSelectionShareLabel = document.getElementById('verseSelectionShareLabel');
+const verseSelectionCancelBtn = document.getElementById('verseSelectionCancelBtn');
+
 const sharedFlashTimers = new WeakMap();
 let activeVerseAction = null;
+let verseSelectionMode = false;
+let verseSelectionScope = null;
+const selectedVerseNums = new Set();
+
+function isVerseSelected(langCode, bName, chapStr, vNum) {
+    if (!verseSelectionMode || !verseSelectionScope) return false;
+    const n = Number(vNum);
+    if (!Number.isFinite(n)) return false;
+    return verseSelectionScope.lang === langCode
+        && verseSelectionScope.book === bName
+        && String(verseSelectionScope.chap) === String(chapStr)
+        && selectedVerseNums.has(n);
+}
+
+function syncVerseSelectionDOM() {
+    if (!readerLayoutEl) return;
+    readerLayoutEl.querySelectorAll('.verse-item[data-vnum]').forEach((el) => {
+        const selected = isVerseSelected(el.dataset.lang, el.dataset.book, el.dataset.chap, el.dataset.vnum);
+        el.classList.toggle('verse-selected', selected);
+    });
+}
+
+function syncVerseSelectionUI() {
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const count = selectedVerseNums.size;
+    if (verseSelectionBar) {
+        verseSelectionBar.setAttribute('aria-label', uiCfg.verseSelectionAriaLabel || 'Вибрані вірші');
+        verseSelectionBar.style.display = verseSelectionMode ? 'flex' : 'none';
+    }
+    if (verseSelectionCountEl) {
+        const tpl = uiCfg.verseSelectionCountLabel || 'Вибрано: {n}';
+        verseSelectionCountEl.textContent = tpl.replace('{n}', String(count));
+    }
+    if (verseSelectionCopyLabel) verseSelectionCopyLabel.textContent = uiCfg.verseActionCopy || 'Копіювати';
+    if (verseSelectionShareLabel) verseSelectionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
+    if (verseSelectionCancelBtn) {
+        const cancelText = uiCfg.verseSelectionCancelTitle || 'Скасувати вибір';
+        verseSelectionCancelBtn.setAttribute('aria-label', cancelText);
+        verseSelectionCancelBtn.title = cancelText;
+    }
+    if (verseSelectionCopyBtn) verseSelectionCopyBtn.disabled = count === 0;
+    if (verseSelectionShareBtn) verseSelectionShareBtn.disabled = count === 0;
+}
+
+function enterVerseSelectionMode(actionSnapshot) {
+    if (!actionSnapshot || !actionSnapshot.book || !actionSnapshot.chap || !actionSnapshot.vnum) return;
+    const startVNum = parseInt(actionSnapshot.vnum, 10);
+    if (!Number.isFinite(startVNum)) return;
+    verseSelectionMode = true;
+    verseSelectionScope = {
+        lang: actionSnapshot.lang || currentLang,
+        book: actionSnapshot.book,
+        chap: String(actionSnapshot.chap)
+    };
+    selectedVerseNums.clear();
+    selectedVerseNums.add(startVNum);
+    document.body.classList.add('verse-selecting');
+    try {
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+    } catch (err) {}
+    syncVerseSelectionDOM();
+    syncVerseSelectionUI();
+}
+
+function exitVerseSelectionMode() {
+    if (!verseSelectionMode && selectedVerseNums.size === 0) return;
+    verseSelectionMode = false;
+    verseSelectionScope = null;
+    selectedVerseNums.clear();
+    document.body.classList.remove('verse-selecting');
+    syncVerseSelectionDOM();
+    syncVerseSelectionUI();
+}
+
+function toggleVerseSelectionFromElement(item) {
+    if (!verseSelectionMode || !verseSelectionScope || !item || !item.dataset.vnum) return;
+    const itemLang = item.dataset.lang || currentLang;
+    const itemBook = item.dataset.book || bookName;
+    const itemChap = String(item.dataset.chap || chapterNum);
+    if (itemLang !== verseSelectionScope.lang || itemBook !== verseSelectionScope.book || itemChap !== verseSelectionScope.chap) {
+        return;
+    }
+    const n = parseInt(item.dataset.vnum, 10);
+    if (!Number.isFinite(n)) return;
+    if (selectedVerseNums.has(n)) {
+        selectedVerseNums.delete(n);
+    } else {
+        selectedVerseNums.add(n);
+    }
+    syncVerseSelectionDOM();
+    syncVerseSelectionUI();
+}
+
+function buildMultiVerseFormattedText() {
+    if (!verseSelectionScope || selectedVerseNums.size === 0) return '';
+    const { lang, book, chap } = verseSelectionScope;
+    const data = bibleDataCache[lang] || {};
+    const sortedNums = Array.from(selectedVerseNums).sort((a, b) => a - b);
+    const groups = [];
+    for (let i = 0; i < sortedNums.length; i++) {
+        const vNum = sortedNums[i];
+        const key = `${book} ${chap}:${vNum}`;
+        const rawText = data[key];
+        const text = rawText !== undefined && rawText !== null ? String(rawText).trim() : '';
+        if (!text) continue;
+        const lastGroup = groups[groups.length - 1];
+        if (lastGroup && vNum === lastGroup.end + 1) {
+            lastGroup.end = vNum;
+            lastGroup.verses.push({ vnum: vNum, text });
+        } else {
+            groups.push({ start: vNum, end: vNum, verses: [{ vnum: vNum, text }] });
+        }
+    }
+    if (groups.length === 0) return '';
+    return groups.map((group) => {
+        const header = group.start === group.end
+            ? `${book} ${chap}:${group.start}`
+            : `${book} ${chap}:${group.start}–${group.end}`;
+        const lines = group.verses.map((v) => `${v.vnum}. ${v.text}`);
+        return `${header}\n${lines.join('\n')}`;
+    }).join('\n\n');
+}
+
+function reconcileVerseSelectionAfterRender() {
+    if (!verseSelectionMode || !verseSelectionScope || !readerLayoutEl) return;
+    const items = readerLayoutEl.querySelectorAll('.verse-item[data-vnum]');
+    let stillVisible = false;
+    for (let i = 0; i < items.length; i++) {
+        const el = items[i];
+        if (el.dataset.lang === verseSelectionScope.lang
+            && el.dataset.book === verseSelectionScope.book
+            && String(el.dataset.chap) === verseSelectionScope.chap) {
+            stillVisible = true;
+            break;
+        }
+    }
+    if (!stillVisible) {
+        exitVerseSelectionMode();
+    } else {
+        syncVerseSelectionDOM();
+        syncVerseSelectionUI();
+    }
+}
 
 function clearSharedFlashTimer(el) {
     if (!el) return;
@@ -2132,6 +2307,7 @@ function scheduleSharedFlashFade(el, delayMs) {
 function syncVerseActionLabels() {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
     if (verseActionCopyLabel) verseActionCopyLabel.textContent = uiCfg.verseActionCopy || 'Копіювати';
+    if (verseActionSelectLabel) verseActionSelectLabel.textContent = uiCfg.verseActionSelect || 'Вибрати';
     if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Закладка';
     if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Колір';
     if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
@@ -2248,6 +2424,24 @@ if (verseActionCopyBtn) {
         closeVerseActionModal(450);
     });
 }
+if (verseActionSelectBtn) {
+    verseActionSelectBtn.addEventListener('click', () => {
+        if (!activeVerseAction) return;
+        const snapshot = {
+            lang: activeVerseAction.lang,
+            book: activeVerseAction.book,
+            chap: activeVerseAction.chap,
+            vnum: activeVerseAction.vnum
+        };
+        const prevEl = activeVerseAction.el;
+        closeVerseActionModal(null);
+        if (prevEl) {
+            clearSharedFlashTimer(prevEl);
+            prevEl.classList.remove('shared-flash');
+        }
+        enterVerseSelectionMode(snapshot);
+    });
+}
 if (verseActionBookmarkBtn) {
     verseActionBookmarkBtn.addEventListener('click', () => {
         if (!activeVerseAction) return;
@@ -2297,6 +2491,50 @@ if (verseActionShareBtn) {
         }
     });
 }
+if (verseSelectionCopyBtn) {
+    verseSelectionCopyBtn.addEventListener('click', async () => {
+        const formatted = buildMultiVerseFormattedText();
+        if (!formatted) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const ok = await copyTextToClipboard(formatted);
+        if (ok) {
+            showCopiedNotice(uiCfg.copied);
+            exitVerseSelectionMode();
+        }
+    });
+}
+if (verseSelectionShareBtn) {
+    verseSelectionShareBtn.addEventListener('click', async () => {
+        const formatted = buildMultiVerseFormattedText();
+        if (!formatted) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: uiCfg.shareTitle, text: formatted });
+                exitVerseSelectionMode();
+            } catch (err) {
+                if (!err || err.name !== 'AbortError') {
+                    const ok = await copyTextToClipboard(formatted);
+                    if (ok) {
+                        showCopiedNotice(uiCfg.copied);
+                        exitVerseSelectionMode();
+                    }
+                }
+            }
+        } else {
+            const ok = await copyTextToClipboard(formatted);
+            if (ok) {
+                showCopiedNotice(uiCfg.copied);
+                exitVerseSelectionMode();
+            }
+        }
+    });
+}
+if (verseSelectionCancelBtn) {
+    verseSelectionCancelBtn.addEventListener('click', () => {
+        exitVerseSelectionMode();
+    });
+}
 
 if (readerLayoutEl) {
     let pressTimer = null;
@@ -2305,6 +2543,11 @@ if (readerLayoutEl) {
     let pressStartX = 0;
     let pressStartY = 0;
     let longPressTriggered = false;
+    let selectTouchMoved = false;
+    let selectTouchStartX = 0;
+    let selectTouchStartY = 0;
+    let selectPointerStartX = 0;
+    let selectPointerStartY = 0;
 
     const cancelVersePress = () => {
         if (pressTimer) {
@@ -2323,6 +2566,7 @@ if (readerLayoutEl) {
 
     const startVersePress = (e) => {
         if (e.type === 'mousedown' && e.button !== 0) return;
+        if (verseSelectionMode) return;
         if (isVerseActionModalOpen() || isNavModalOpen() || isBookmarkModalOpen()) return;
         const item = e.target.closest('.verse-item');
         if (!item || !readerLayoutEl.contains(item)) return;
@@ -2352,8 +2596,20 @@ if (readerLayoutEl) {
         }, 700);
     };
 
-    readerLayoutEl.addEventListener('touchstart', startVersePress, { passive: true });
+    readerLayoutEl.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+            selectTouchMoved = false;
+            selectTouchStartX = e.touches[0].clientX;
+            selectTouchStartY = e.touches[0].clientY;
+        }
+        startVersePress(e);
+    }, { passive: true });
     readerLayoutEl.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+            if (Math.abs(e.touches[0].clientX - selectTouchStartX) > 10 || Math.abs(e.touches[0].clientY - selectTouchStartY) > 10) {
+                selectTouchMoved = true;
+            }
+        }
         if (!activePressEl || !e.touches || !e.touches[0]) return;
         if (Math.abs(e.touches[0].clientX - pressStartX) > 10 || Math.abs(e.touches[0].clientY - pressStartY) > 10) {
             cancelVersePress();
@@ -2364,6 +2620,14 @@ if (readerLayoutEl) {
     readerLayoutEl.addEventListener('mousedown', startVersePress);
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
+    if ('PointerEvent' in window) {
+        readerLayoutEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'touch') {
+                selectPointerStartX = e.clientX;
+                selectPointerStartY = e.clientY;
+            }
+        }, { passive: true });
+    }
     readerLayoutEl.addEventListener('contextmenu', (e) => {
         const item = e.target.closest('.verse-item');
         if (item && readerLayoutEl.contains(item)) {
@@ -2378,6 +2642,19 @@ if (readerLayoutEl) {
     let lastTouchY = 0;
 
     readerLayoutEl.addEventListener('touchend', (e) => {
+        if (verseSelectionMode) {
+            longPressTriggered = false;
+            lastTouchTime = 0;
+            lastTouchKey = '';
+            const item = e.target.closest('.verse-item');
+            if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
+            if (isNavModalOpen() || isBookmarkModalOpen() || isVerseActionModalOpen()) return;
+            if (!selectTouchMoved) {
+                e.preventDefault();
+                toggleVerseSelectionFromElement(item);
+            }
+            return;
+        }
         if (longPressTriggered) {
             longPressTriggered = false;
             lastTouchTime = 0;
@@ -2429,6 +2706,18 @@ if (readerLayoutEl) {
         readerLayoutEl.addEventListener('pointerup', (e) => {
             if (e.pointerType === 'touch') return; // вже оброблено в touchend
             if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (verseSelectionMode) {
+                longPressTriggered = false;
+                lastPointerTime = 0;
+                lastPointerKey = '';
+                const item = e.target.closest('.verse-item');
+                if (!item || !readerLayoutEl.contains(item) || !item.dataset.vnum) return;
+                if (isNavModalOpen() || isBookmarkModalOpen() || isVerseActionModalOpen()) return;
+                if (Math.hypot(e.clientX - selectPointerStartX, e.clientY - selectPointerStartY) <= 10) {
+                    toggleVerseSelectionFromElement(item);
+                }
+                return;
+            }
             if (longPressTriggered) {
                 longPressTriggered = false;
                 lastPointerTime = 0;
@@ -2474,10 +2763,12 @@ function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted,
     const div = document.createElement('div');
     const isPlanToday = isVerseInTodayPlan(bName, chapStr, vNum);
     const savedColor = getVerseHighlightColor(bName, chapStr, vNum);
+    const isSelected = isVerseSelected(langCode, bName, chapStr, vNum);
     div.className = 'verse-item'
         + (isPlanToday ? ' plan-today-verse' : '')
         + (isHighlighted ? ' highlight' : '')
-        + (savedColor ? ` vc-${savedColor}` : '');
+        + (savedColor ? ` vc-${savedColor}` : '')
+        + (isSelected ? ' verse-selected' : '');
     div.dataset.key = `${bName} ${chapStr}:${vNum}`;
     div.dataset.vnum = String(vNum);
     div.dataset.lang = langCode;
@@ -2691,6 +2982,7 @@ function renderAll() {
                     }
                 }
                 hasRenderedChapterOnce = true;
+                reconcileVerseSelectionAfterRender();
                 if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
                 return;
             }
@@ -2786,6 +3078,7 @@ function renderAll() {
                     }
                 }
                 hasRenderedChapterOnce = true;
+                reconcileVerseSelectionAfterRender();
                 if (animDir1) playTransitionAnim(readerLayoutEl, animDir1);
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
@@ -2996,6 +3289,7 @@ function renderAll() {
                 syncActivePaneVisuals();
                 requestAnimationFrame(syncMobileParallelArrowsPosition);
                 hasRenderedChapterOnce = true;
+                reconcileVerseSelectionAfterRender();
                 if (animDir1) playTransitionAnim(pane1, animDir1);
                 if (animDir2) playTransitionAnim(pane2, animDir2);
                 else if (animDir1 && syncParallel) playTransitionAnim(pane2, animDir1);
@@ -4633,6 +4927,10 @@ document.addEventListener('keydown', (e) => {
         );
         if (hasOpenMenu) {
             closeAllMenus();
+            return;
+        }
+        if (verseSelectionMode) {
+            exitVerseSelectionMode();
             return;
         }
         e.preventDefault();

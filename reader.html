@@ -588,6 +588,16 @@
             transition: background-color 0.12s ease, box-shadow 0.12s ease;
         }
 
+        body.verse-selecting .verse-item {
+            cursor: pointer;
+        }
+
+        .verse-item.verse-selected {
+            background-color: rgba(30, 144, 255, 0.16) !important;
+            box-shadow: inset 3px 0 0 #1e90ff, inset 0 0 0 1px rgba(30, 144, 255, 0.42);
+            border-radius: 4px;
+        }
+
         .verse-item.plan-today-verse {
             background-color: rgba(30, 144, 255, 0.08);
         }
@@ -1118,8 +1128,8 @@
             z-index: 3300;
         }
         .verse-action-card {
-            width: min(344px, calc(100vw - 24px));
-            max-width: 344px;
+            width: min(384px, calc(100vw - 20px));
+            max-width: 384px;
             padding: 12px 12px 14px;
             border: 1px solid #e0e0e0;
         }
@@ -1162,8 +1172,8 @@
         }
         .verse-action-list {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 6px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
         }
         .verse-action-btn {
             position: relative;
@@ -1284,6 +1294,106 @@
         .verse-color-clear:hover {
             background: #f0f0f0;
             border-color: #666;
+            color: #1a1a1a;
+        }
+
+        /* Панель вибору кількох віршів */
+        .verse-selection-bar {
+            position: fixed;
+            left: 50%;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 1260;
+            width: min(460px, calc(100vw - 16px));
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 8px 7px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+        }
+        html[data-toolbar-mode="simple"] .verse-selection-bar {
+            bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        }
+        .verse-selection-count {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: inherit;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+        .verse-selection-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .verse-selection-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 34px;
+            padding: 0 11px;
+            border: 1px solid #c6ccd4;
+            border-radius: 8px;
+            background: #f3f5f8;
+            color: #1a1a1a;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+        .verse-selection-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .verse-selection-btn:hover:not(:disabled) {
+            background: #e7ebf0;
+            border-color: #adb5bf;
+        }
+        .verse-selection-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .verse-selection-btn.primary:hover:not(:disabled) {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        .verse-selection-btn:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+        .verse-selection-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: #666;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-selection-close:hover {
+            background: #eef0f3;
             color: #1a1a1a;
         }
 
@@ -2348,10 +2458,22 @@
                 margin-bottom: var(--verse-spacing);
             }
             .ref-header { font-size: 14px; padding: 0 6px; }
-            .book-container { padding: 0 10px; }
             .parallel-row,
             .parallel-async-grid {
                 gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            .book-container {
+                padding: 0 5px;
+            }
+            .verse-item,
+            .parallel-row .verse-item {
+                padding: 1px 5px 2px;
+            }
+            .parallel-pane {
+                padding-right: 0;
             }
         }
 
@@ -2395,8 +2517,8 @@
                 height: 100%;
                 overflow: visible;
             }
-            #prevBtn { left: 13px; }
-            #nextBtn { right: 13px; }
+            #prevBtn { left: 8px; }
+            #nextBtn { right: 8px; }
         }
 
         @media (max-width: 768px) and (orientation: portrait) {
@@ -2421,7 +2543,7 @@
                 height: 100%;
                 max-height: none;
                 padding-top: 0;
-                padding-right: 4px;
+                padding-right: 0;
                 padding-bottom: calc(25vh - 18px);
                 padding-bottom: calc(25dvh - 18px);
             }
@@ -2461,8 +2583,8 @@
                 height: 26px;
                 font-size: 17px;
             }
-            #prevBtn { left: 11px; }
-            #nextBtn { right: 11px; }
+            #prevBtn { left: 8px; }
+            #nextBtn { right: 8px; }
             #searchBackBtn, #parallelBtn { font-size: 16px; }
             #bookmarkBtn svg { width: 17px; height: 17px; }
             #langBtn, #lang2Btn { font-size: 13.5px; }
@@ -2486,8 +2608,8 @@
                 height: 24px;
                 font-size: 15px;
             }
-            #prevBtn { left: 9px; }
-            #nextBtn { right: 9px; }
+            #prevBtn { left: 8px; }
+            #nextBtn { right: 8px; }
             #searchBackBtn, #parallelBtn { font-size: 14px; }
             #bookmarkBtn svg { width: 15px; height: 15px; }
             #langBtn, #lang2Btn { font-size: 12px; }
@@ -2695,6 +2817,10 @@
         html.dark-theme .verse-item.shared-flash {
             background-color: rgba(242, 222, 108, 0.34) !important;
             box-shadow: inset 0 0 0 1px rgba(242, 222, 108, 0.55);
+        }
+        html.dark-theme .verse-item.verse-selected {
+            background-color: rgba(59, 158, 255, 0.22) !important;
+            box-shadow: inset 3px 0 0 var(--accent-color), inset 0 0 0 1px rgba(59, 158, 255, 0.5);
         }
         @media (max-width: 768px) and (orientation: portrait) {
             html.dark-theme .parallel-divider {
@@ -2904,6 +3030,37 @@
         html.dark-theme .verse-color-row {
             background: #14171c;
             border-color: #2e333b;
+        }
+        html.dark-theme .verse-selection-bar {
+            background: rgba(31, 36, 44, 0.98);
+            border-color: #3a414d;
+            color: #e4e6eb;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
+        html.dark-theme .verse-selection-btn {
+            background: #2b313c;
+            border-color: #454d5c;
+            color: #e4e6eb;
+        }
+        html.dark-theme .verse-selection-btn:hover:not(:disabled) {
+            background: #363e4c;
+            border-color: #5a6478;
+        }
+        html.dark-theme .verse-selection-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme .verse-selection-btn.primary:hover:not(:disabled) {
+            background: #2a8ae6;
+            border-color: #2a8ae6;
+        }
+        html.dark-theme .verse-selection-close {
+            color: #9aa3b2;
+        }
+        html.dark-theme .verse-selection-close:hover {
+            background: #2b313c;
+            color: #e4e6eb;
         }
         html.dark-theme .verse-color-dot-preview {
             border-color: rgba(255, 255, 255, 0.25);
@@ -3322,6 +3479,10 @@
             background-color: rgba(220, 200, 102, 0.42) !important;
             box-shadow: inset 0 0 0 1px rgba(162, 138, 56, 0.6);
         }
+        html.paper-theme .verse-item.verse-selected {
+            background-color: rgba(124, 85, 45, 0.16) !important;
+            box-shadow: inset 3px 0 0 var(--accent-color), inset 0 0 0 1px rgba(124, 85, 45, 0.42);
+        }
         @media (max-width: 768px) and (orientation: portrait) {
             html.paper-theme .parallel-divider {
                 background-color: #dcdcc8;
@@ -3528,6 +3689,37 @@
         html.paper-theme .verse-color-row {
             background: #f5f5e6;
             border-color: #dcdcc6;
+        }
+        html.paper-theme .verse-selection-bar {
+            background: rgba(252, 252, 242, 0.98);
+            border-color: #d6d6c0;
+            color: #24211a;
+            box-shadow: 0 8px 24px rgba(50, 46, 30, 0.2);
+        }
+        html.paper-theme .verse-selection-btn {
+            background: #f0f0dd;
+            border-color: #cfcfae;
+            color: #24211a;
+        }
+        html.paper-theme .verse-selection-btn:hover:not(:disabled) {
+            background: #e5e5cf;
+            border-color: #bebd9c;
+        }
+        html.paper-theme .verse-selection-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.paper-theme .verse-selection-btn.primary:hover:not(:disabled) {
+            background: #674523;
+            border-color: #674523;
+        }
+        html.paper-theme .verse-selection-close {
+            color: #666152;
+        }
+        html.paper-theme .verse-selection-close:hover {
+            background: #ececd9;
+            color: #24211a;
         }
         html.paper-theme .verse-color-swatch {
             border-color: rgba(36, 33, 26, 0.2);
@@ -4248,6 +4440,9 @@
             html[data-toolbar-mode="simple"] #installBanner {
                 bottom: calc(74px + env(safe-area-inset-bottom, 0px));
             }
+            html[data-toolbar-mode="simple"] .verse-selection-bar {
+                bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
             html[data-toolbar-mode="simple"] .simple-bottom-nav {
                 height: calc(62px + env(safe-area-inset-bottom, 0px));
             }
@@ -4289,6 +4484,36 @@
             }
             .simple-nav-btn span {
                 font-size: 11.5px;
+            }
+            .verse-action-btn {
+                padding: 9px 1px 7px;
+            }
+            .verse-action-label {
+                font-size: 11px;
+            }
+            .verse-selection-bar {
+                gap: 6px;
+                padding: 6px 6px 6px 10px;
+            }
+            .verse-selection-count {
+                font-size: 12.5px;
+            }
+            .verse-selection-actions {
+                gap: 4px;
+            }
+            .verse-selection-btn {
+                height: 32px;
+                padding: 0 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+            .verse-selection-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            .verse-selection-close {
+                width: 30px;
+                height: 32px;
             }
         }
         .simple-sheet-header {
@@ -5432,6 +5657,13 @@
                     </svg>
                     <span id="verseActionCopyLabel" class="verse-action-label">Копіювати</span>
                 </button>
+                <button type="button" id="verseActionSelectBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span id="verseActionSelectLabel" class="verse-action-label">Вибрати</span>
+                </button>
                 <button type="button" id="verseActionBookmarkBtn" class="verse-action-btn">
                     <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -5465,6 +5697,31 @@
                 <button type="button" class="verse-color-swatch" data-color="lavender" aria-label="Lavender"></button>
                 <button type="button" id="verseColorClearBtn" class="verse-color-clear" aria-label="Прибрати колір" title="Прибрати колір">✕</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Плаваюча панель мульти-вибору віршів -->
+    <div id="verseSelectionBar" class="verse-selection-bar" role="region" aria-label="Вибрані вірші" style="display: none;">
+        <div id="verseSelectionCount" class="verse-selection-count">Вибрано: 0</div>
+        <div class="verse-selection-actions">
+            <button type="button" id="verseSelectionCopyBtn" class="verse-selection-btn primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="verseSelectionCopyLabel">Копіювати</span>
+            </button>
+            <button type="button" id="verseSelectionShareBtn" class="verse-selection-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span id="verseSelectionShareLabel">Надіслати</span>
+            </button>
+            <button type="button" id="verseSelectionCancelBtn" class="verse-selection-close" aria-label="Скасувати вибір" title="Скасувати вибір">✕</button>
         </div>
     </div>
 
