@@ -1359,6 +1359,14 @@
             background: #f5f5e5;
             border-color: #d6d6c0;
         }
+        html.paper-theme .simple-search-inline-tile input[type="checkbox"] {
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme .simple-search-inline-tile input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
         .simple-search-inline-copy {
             min-width: 0;
             min-height: 42px;
@@ -1803,6 +1811,9 @@
             cursor: pointer;
             user-select: none;
         }
+        .simple-sheet-row span {
+            min-width: 0;
+        }
         .simple-sheet-row input[type="checkbox"] {
             -webkit-appearance: none;
             appearance: none;
@@ -1837,6 +1848,14 @@
             border-color: #5b6578;
         }
         html.dark-theme .simple-sheet-row input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .simple-sheet-row input[type="checkbox"] {
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme .simple-sheet-row input[type="checkbox"]:checked {
             background: var(--accent-color);
             border-color: var(--accent-color);
         }
@@ -2112,6 +2131,7 @@
         .sync-prefs-item {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             padding: 6px 8px;
             border: 1px solid #e1e4e8;
@@ -2555,23 +2575,23 @@
             <div>
                 <div id="syncPrefsGroupData" class="sync-prefs-group-label">Читання</div>
                 <div class="sync-prefs-grid">
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="reading"><span data-sync-label="reading">Відкрите місце</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="bookmarks"><span data-sync-label="bookmarks">Закладки</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="highlights"><span data-sync-label="highlights">Колір віршів</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="history"><span data-sync-label="history">Історія</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="plans"><span data-sync-label="plans">Плани читання</span></label>
+                    <label class="sync-prefs-item"><span data-sync-label="reading">Відкрите місце</span><input type="checkbox" data-sync-cat="reading"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="bookmarks">Закладки</span><input type="checkbox" data-sync-cat="bookmarks"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="highlights">Колір віршів</span><input type="checkbox" data-sync-cat="highlights"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="history">Історія</span><input type="checkbox" data-sync-cat="history"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="plans">Плани читання</span><input type="checkbox" data-sync-cat="plans"></label>
                 </div>
             </div>
             <div>
                 <div id="syncPrefsGroupSettings" class="sync-prefs-group-label">Налаштування</div>
                 <div class="sync-prefs-grid">
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="readingLang"><span data-sync-label="readingLang">Мови читання</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="parallel"><span data-sync-label="parallel">Паралельне читання</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="uiLang"><span data-sync-label="uiLang">Мова інтерфейсу</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="theme"><span data-sync-label="theme">Тема</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="fontSize"><span data-sync-label="fontSize">Розмір шрифту</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="toolbarMode"><span data-sync-label="toolbarMode">Вигляд панелі</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="searchSettings"><span data-sync-label="searchSettings">Фільтри пошуку</span></label>
+                    <label class="sync-prefs-item"><span data-sync-label="readingLang">Мови читання</span><input type="checkbox" data-sync-cat="readingLang"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="parallel">Паралельне читання</span><input type="checkbox" data-sync-cat="parallel"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="uiLang">Мова інтерфейсу</span><input type="checkbox" data-sync-cat="uiLang"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="theme">Тема</span><input type="checkbox" data-sync-cat="theme"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="fontSize">Розмір шрифту</span><input type="checkbox" data-sync-cat="fontSize"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="toolbarMode">Вигляд панелі</span><input type="checkbox" data-sync-cat="toolbarMode"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="searchSettings">Фільтри пошуку</span><input type="checkbox" data-sync-cat="searchSettings"></label>
                 </div>
             </div>
             <p id="syncPrefsNote" class="sync-prefs-note">Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.</p>

@@ -309,6 +309,11 @@
             user-select: none;
         }
 
+        .app-menu-item-check span {
+            min-width: 0;
+            line-height: 1.25;
+        }
+
         .app-menu-item-check:hover {
             background-color: #e2e2e2;
             border-color: #b8b8b8;
@@ -330,6 +335,11 @@
             transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
+        .app-menu-item-check input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
         .app-menu-item-check input[type="checkbox"]:checked::after {
             content: '';
             position: absolute;
@@ -337,7 +347,7 @@
             top: 1px;
             width: 5px;
             height: 10px;
-            border: solid #000000;
+            border: solid #ffffff;
             border-width: 0 2px 2px 0;
             transform: rotate(45deg);
         }
@@ -2332,6 +2342,7 @@
         .plan-parallel-toggle {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             min-height: 36px;
             padding: 6px 10px;
@@ -2632,11 +2643,11 @@
             .nav-modal-body { padding: 8px; }
             .nav-modal-options {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: stretch;
                 gap: 6px;
                 padding: 8px 12px;
             }
-            .nav-modal-option { font-size: 13px; }
+            .nav-modal-option { font-size: 13px; justify-content: space-between; }
             .nav-section-label { font-size: 11px; margin: 0 0 5px; }
             .nav-section-label.nt-label { margin-top: 8px; }
             .nav-books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
@@ -2755,8 +2766,12 @@
             background: #252930;
             border-color: #626e82;
         }
+        html.dark-theme .app-menu-item-check input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
         html.dark-theme .app-menu-item-check input[type="checkbox"]:checked::after {
-            border-color: #e4e6eb;
+            border-color: #ffffff;
         }
         html.dark-theme .app-menu-range-row input[type="range"]::-webkit-slider-runnable-track {
             background: linear-gradient(to right, #545f73 0%, #545f73 var(--range-pct), #252930 var(--range-pct), #252930 100%);
@@ -3413,11 +3428,15 @@
             border-color: var(--btn-active-border);
         }
         html.paper-theme .app-menu-item-check input[type="checkbox"] {
-            background: #fffff5;
-            border-color: #a8a88d;
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme .app-menu-item-check input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
         }
         html.paper-theme .app-menu-item-check input[type="checkbox"]:checked::after {
-            border-color: #24211a;
+            border-color: #ffffff;
         }
         html.paper-theme .app-menu-range-row input[type="range"]::-webkit-slider-runnable-track {
             background: linear-gradient(to right, #9e815c 0%, #9e815c var(--range-pct), #e6e6d3 var(--range-pct), #e6e6d3 100%);
@@ -4679,6 +4698,9 @@
             cursor: pointer;
             user-select: none;
         }
+        .simple-sheet-row span {
+            min-width: 0;
+        }
         .simple-sheet-row input[type="checkbox"] {
             -webkit-appearance: none;
             appearance: none;
@@ -4713,6 +4735,14 @@
             border-color: #5b6578;
         }
         html.dark-theme .simple-sheet-row input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .simple-sheet-row input[type="checkbox"] {
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme .simple-sheet-row input[type="checkbox"]:checked {
             background: var(--accent-color);
             border-color: var(--accent-color);
         }
@@ -4988,6 +5018,7 @@
         .sync-prefs-item {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             padding: 6px 8px;
             border: 1px solid #e1e4e8;
@@ -5392,12 +5423,12 @@
             </div>
             <div id="navModalOptions" class="nav-modal-options">
                 <label class="nav-modal-option">
-                    <input type="checkbox" id="navSelectVerseCheck" checked>
                     <span id="navSelectVerseLabel">Вибрати вірш</span>
+                    <input type="checkbox" id="navSelectVerseCheck" checked>
                 </label>
                 <label class="nav-modal-option">
-                    <input type="checkbox" id="navHighlightVerseCheck" checked>
                     <span id="navHighlightVerseLabel">Підсвітити вірш</span>
+                    <input type="checkbox" id="navHighlightVerseCheck" checked>
                 </label>
             </div>
             <div id="navModalBody" class="nav-modal-body"></div>
@@ -5563,8 +5594,8 @@
                     <div id="planTrack1Books" class="plan-books-picker"></div>
                 </div>
                 <label class="plan-parallel-toggle" for="planParallelCheckbox">
-                    <input type="checkbox" id="planParallelCheckbox">
                     <span id="planParallelLabelText">Паралельне читання <em>(окремі книги або НЗ + Псалми)</em></span>
+                    <input type="checkbox" id="planParallelCheckbox">
                 </label>
                 <div id="planTrack2Section" class="plan-form-group hidden">
                     <span id="planTrack2Label" class="plan-form-label">Книги для паралельного читання</span>
@@ -5866,23 +5897,23 @@
             <div>
                 <div id="syncPrefsGroupData" class="sync-prefs-group-label">Читання</div>
                 <div class="sync-prefs-grid">
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="reading"><span data-sync-label="reading">Відкрите місце</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="bookmarks"><span data-sync-label="bookmarks">Закладки</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="highlights"><span data-sync-label="highlights">Колір віршів</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="history"><span data-sync-label="history">Історія</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="plans"><span data-sync-label="plans">Плани читання</span></label>
+                    <label class="sync-prefs-item"><span data-sync-label="reading">Відкрите місце</span><input type="checkbox" data-sync-cat="reading"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="bookmarks">Закладки</span><input type="checkbox" data-sync-cat="bookmarks"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="highlights">Колір віршів</span><input type="checkbox" data-sync-cat="highlights"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="history">Історія</span><input type="checkbox" data-sync-cat="history"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="plans">Плани читання</span><input type="checkbox" data-sync-cat="plans"></label>
                 </div>
             </div>
             <div>
                 <div id="syncPrefsGroupSettings" class="sync-prefs-group-label">Налаштування</div>
                 <div class="sync-prefs-grid">
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="readingLang"><span data-sync-label="readingLang">Мови читання</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="parallel"><span data-sync-label="parallel">Паралельне читання</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="uiLang"><span data-sync-label="uiLang">Мова інтерфейсу</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="theme"><span data-sync-label="theme">Тема</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="fontSize"><span data-sync-label="fontSize">Розмір шрифту</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="toolbarMode"><span data-sync-label="toolbarMode">Вигляд панелі</span></label>
-                    <label class="sync-prefs-item"><input type="checkbox" data-sync-cat="searchSettings"><span data-sync-label="searchSettings">Фільтри пошуку</span></label>
+                    <label class="sync-prefs-item"><span data-sync-label="readingLang">Мови читання</span><input type="checkbox" data-sync-cat="readingLang"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="parallel">Паралельне читання</span><input type="checkbox" data-sync-cat="parallel"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="uiLang">Мова інтерфейсу</span><input type="checkbox" data-sync-cat="uiLang"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="theme">Тема</span><input type="checkbox" data-sync-cat="theme"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="fontSize">Розмір шрифту</span><input type="checkbox" data-sync-cat="fontSize"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="toolbarMode">Вигляд панелі</span><input type="checkbox" data-sync-cat="toolbarMode"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="searchSettings">Фільтри пошуку</span><input type="checkbox" data-sync-cat="searchSettings"></label>
                 </div>
             </div>
             <p id="syncPrefsNote" class="sync-prefs-note">Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.</p>
