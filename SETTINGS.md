@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.29.63** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.29.64** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.29.63'` (при зміні видаляє старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.29.64'` (при зміні видаляє старі кеші коду під час `activate`) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
 | `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `cloud-sync.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
 | `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
@@ -92,10 +92,11 @@
 - `searchFontSize` — резервний ключ розміру шрифту пошуку.
 - `recentBibleViews` — історія переглядів.
 - `bibleBookmarks` — масив закладок.
+- `bibleNotes` — масив нотаток до віршів (`{ key, ref, lang, text, ts }`, до `200` записів, текст до `2000` символів; у читалці сортуються в порядку книг Біблії).
 - `bibleVerseColors` — кольорові підсвітки віршів за канонічним ключем `індекс_книги:розділ:вірш` (`yellow`, `green`, `blue`, `pink`, `lavender`).
-- `bsCloudSectionTs` — локальні мітки часу секцій для хмарної синхронізації через `cloud-sync.js` (`preferences`, `reading`, `bookmarks`, `highlights`, `history`, `plans`).
+- `bsCloudSectionTs` — локальні мітки часу секцій для хмарної синхронізації через `cloud-sync.js` (`preferences`, `reading`, `bookmarks`, `notes`, `highlights`, `history`, `plans`).
 - `bsCloudCatTs` — локальні мітки часу окремих категорій вибіркової синхронізації.
-- `bsCloudSyncPrefs` — локальний для пристрою вибір 12 категорій синхронізації (`reading`, `bookmarks`, `highlights`, `history`, `plans`, `readingLang`, `parallel`, `uiLang`, `theme`, `fontSize`, `toolbarMode`, `searchSettings`).
+- `bsCloudSyncPrefs` — локальний для пристрою вибір 13 категорій синхронізації (`reading`, `bookmarks`, `notes`, `highlights`, `history`, `plans`, `readingLang`, `parallel`, `uiLang`, `theme`, `fontSize`, `toolbarMode`, `searchSettings`).
 - `bsDeviceId` — локальний ідентифікатор пристрою для розділення історії на вкладки «Цей пристрій» і «Інші пристрої».
 
 ---
