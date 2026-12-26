@@ -47,6 +47,7 @@ const DEBOUNCE_MS = 1500;
 const SYNC_CATEGORIES = Object.freeze([
     'reading',
     'bookmarks',
+    'notes',
     'highlights',
     'history',
     'plans',
@@ -62,6 +63,7 @@ const SYNC_CATEGORIES = Object.freeze([
 const DEFAULT_SYNC_PREFS = Object.freeze({
     reading: true,
     bookmarks: true,
+    notes: true,
     highlights: true,
     history: true,
     plans: true,
@@ -77,6 +79,7 @@ const DEFAULT_SYNC_PREFS = Object.freeze({
 const CATEGORY_KEYS = {
     reading: ['lastBibleRef', 'parallelRef', 'activeParallelPane'],
     bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
+    notes: ['bibleNotes'],
     highlights: ['bibleVerseColors'],
     history: ['recentBibleViews'],
     plans: ['bibleReadingPlans', 'activeReadingPlan'],
@@ -93,6 +96,7 @@ const SECTION_CATEGORIES = {
     preferences: ['uiLang', 'fontSize', 'theme', 'searchSettings', 'parallel', 'readingLang', 'toolbarMode'],
     reading: ['reading', 'readingLang'],
     bookmarks: ['bookmarks'],
+    notes: ['notes'],
     highlights: ['highlights'],
     history: ['history'],
     plans: ['plans']
@@ -115,6 +119,9 @@ const SECTION_CATEGORY_FIELDS = {
     bookmarks: {
         bookmarks: ['items']
     },
+    notes: {
+        notes: ['items']
+    },
     highlights: {
         highlights: ['colors']
     },
@@ -130,6 +137,7 @@ const SECTION_KEYS = {
     preferences: ['uiLang', 'readerFontSize', 'nightMode', 'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang', 'toolbarMode', 'searchRangeBooks', 'lastSearchExact'],
     reading: ['lastBibleRef', 'lastBibleLang', 'parallelRef', 'activeParallelPane'],
     bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
+    notes: ['bibleNotes'],
     highlights: ['bibleVerseColors'],
     history: ['recentBibleViews'],
     plans: ['bibleReadingPlans', 'activeReadingPlan']
@@ -414,6 +422,32 @@ function sanitizeColorsMap(rawJson) {
     }
 }
 
+function sanitizeNotesList(rawJson) {
+    try {
+        const arr = typeof rawJson === 'string' ? (rawJson ? JSON.parse(rawJson) : []) : (Array.isArray(rawJson) ? rawJson : []);
+        if (!Array.isArray(arr)) return [];
+        const seen = new Set();
+        const out = [];
+        for (let i = 0; i < arr.length && out.length < 200; i++) {
+            const item = arr[i];
+            if (!item || typeof item !== 'object') continue;
+            const key = typeof item.key === 'string' ? item.key.trim().slice(0, 32) : '';
+            const ref = typeof item.ref === 'string' ? item.ref.trim().slice(0, 120) : '';
+            const text = typeof item.text === 'string' ? item.text.trim().slice(0, 2000) : '';
+            if (!key || !ref || !text || seen.has(key)) continue;
+            seen.add(key);
+            const lang = normLang(item.lang);
+            const tsNum = Number(item.ts);
+            const ts = Number.isFinite(tsNum) && tsNum >= 0 ? Math.round(tsNum) : 0;
+            out.push({ key, ref, lang, text, ts });
+        }
+        out.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+        return out;
+    } catch (e) {
+        return [];
+    }
+}
+
 function sanitizePlansList(rawJson) {
     try {
         const arr = rawJson ? JSON.parse(rawJson) : [];
@@ -461,6 +495,7 @@ function sanitizeActivePlan(rawJson) {
 function hasMeaningfulLocalCategory(cat) {
     if (cat === 'reading') return Boolean(safeLSGet('lastBibleRef'));
     if (cat === 'bookmarks') return sanitizeListEntries(safeLSGet('bibleBookmarks'), 100).length > 0;
+    if (cat === 'notes') return sanitizeNotesList(safeLSGet('bibleNotes')).length > 0;
     if (cat === 'highlights') return Object.keys(sanitizeColorsMap(safeLSGet('bibleVerseColors'))).length > 0;
     if (cat === 'history') return sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true).length > 0;
     if (cat === 'plans') return sanitizePlansList(safeLSGet('bibleReadingPlans')).length > 0 || sanitizeActivePlan(safeLSGet('activeReadingPlan')) !== null;
@@ -509,6 +544,9 @@ function buildLocalSectionFields(section) {
     if (section === 'bookmarks') {
         return { items: sanitizeListEntries(safeLSGet('bibleBookmarks'), 100) };
     }
+    if (section === 'notes') {
+        return { items: sanitizeNotesList(safeLSGet('bibleNotes')) };
+    }
     if (section === 'highlights') {
         return { colors: sanitizeColorsMap(safeLSGet('bibleVerseColors')) };
     }
@@ -546,6 +584,7 @@ function getSafeDefaultSectionFields(section) {
         };
     }
     if (section === 'bookmarks') return { items: [] };
+    if (section === 'notes') return { items: [] };
     if (section === 'highlights') return { colors: {} };
     if (section === 'history') return { items: [] };
     if (section === 'plans') return { plans: [], activePlan: null };
@@ -661,6 +700,11 @@ function remoteToLocalUpdates(section, data, onlyCats) {
             out.bibleBookmarkRef = null;
             out.bibleBookmarkLang = null;
         }
+        return out;
+    }
+    if (section === 'notes' && allow('notes')) {
+        const items = sanitizeNotesList(Array.isArray(data.items) ? data.items : []);
+        out.bibleNotes = items.length > 0 ? JSON.stringify(items) : null;
         return out;
     }
     if (section === 'highlights' && allow('highlights')) {

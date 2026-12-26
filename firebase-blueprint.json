@@ -184,6 +184,34 @@
       },
       "required": ["ownerId", "items", "updatedAtMs", "createdAt", "updatedAt"]
     },
+    "SyncNotes": {
+      "title": "SyncNotes",
+      "description": "Synchronized bounded list of verse notes (max 200 entries).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "items": {
+          "type": "array",
+          "description": "List of note objects { key, ref, lang, text, ts }."
+        },
+        "updatedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "items", "updatedAtMs", "createdAt", "updatedAt"]
+    },
     "SyncHighlights": {
       "title": "SyncHighlights",
       "description": "Synchronized canonical verse color highlights map (max 500 keys).",
@@ -289,6 +317,10 @@
     "/users/{userId}/sync/bookmarks": {
       "schema": { "$ref": "#/entities/SyncBookmarks" },
       "description": "Owner-only bounded bookmarks list."
+    },
+    "/users/{userId}/sync/notes": {
+      "schema": { "$ref": "#/entities/SyncNotes" },
+      "description": "Owner-only bounded verse notes list."
     },
     "/users/{userId}/sync/highlights": {
       "schema": { "$ref": "#/entities/SyncHighlights" },

@@ -39,6 +39,18 @@ service cloud.firestore {
         (!('deviceId' in listVal[0]) || (listVal[0].deviceId is string && listVal[0].deviceId.size() <= 40))
       );
     }
+    function isValidNoteEntry(listVal) {
+      return listVal.size() == 0 || (
+        listVal[0] is map &&
+        listVal[0].keys().hasAll(['key', 'ref', 'lang', 'text', 'ts']) &&
+        listVal[0].keys().hasOnly(['key', 'ref', 'lang', 'text', 'ts']) &&
+        listVal[0].key is string && listVal[0].key.size() > 0 && listVal[0].key.size() <= 32 &&
+        listVal[0].ref is string && listVal[0].ref.size() > 0 && listVal[0].ref.size() <= 120 &&
+        isValidLang(listVal[0].lang) &&
+        listVal[0].text is string && listVal[0].text.size() > 0 && listVal[0].text.size() <= 2000 &&
+        listVal[0].ts is number && listVal[0].ts >= 0
+      );
+    }
 
     // Validation Blueprints
     function isValidProfile(data, userId) {
@@ -103,6 +115,16 @@ service cloud.firestore {
         data.keys().hasOnly(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
         data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
         data.items is list && data.items.size() <= 100 && isValidListEntry(data.items) &&
+        isValidUpdatedAtMs(data.updatedAtMs) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotes(data, userId) {
+      return data.keys().hasAll(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'items', 'updatedAtMs', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.items is list && data.items.size() <= 200 && isValidNoteEntry(data.items) &&
         isValidUpdatedAtMs(data.updatedAtMs) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -237,6 +259,24 @@ service cloud.firestore {
       allow update: if isValidId(userId) &&
         isVerifiedOwner(userId) &&
         isValidBookmarks(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['items', 'updatedAtMs', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Sync: notes
+    match /users/{userId}/sync/notes {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidNotes(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidNotes(incoming(), userId) &&
         incoming().ownerId == existing().ownerId &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&

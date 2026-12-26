@@ -91,6 +91,17 @@ const LANG_CONFIG = {
         historyEmptyEarlier: 'Немає раніших переглядів',
         bookmarksBtnText: 'Закладки',
         bookmarksEmpty: 'Поки немає закладок',
+        notesBtnText: 'Нотатки',
+        notesEmpty: 'Поки немає нотаток',
+        noteActionLabel: 'Нотатка',
+        noteEditLabel: 'Редагувати',
+        noteEditorPlaceholder: 'Напишіть нотатку до цього вірша...',
+        noteSaveText: 'Зберегти',
+        noteCancelText: 'Скасувати',
+        noteDeleteText: 'Видалити',
+        noteSavedNotice: 'Нотатку збережено!',
+        noteDeletedNotice: 'Нотатку видалено!',
+        noteDeleteConfirmText: 'Видалити цю нотатку?',
         readingPlanText: 'План читання',
         openPlanText: 'Відкрити план',
         openPlanModalTitleText: 'Плани доступні для читання',
@@ -259,6 +270,17 @@ const LANG_CONFIG = {
         historyEmptyEarlier: 'Нет более ранних просмотров',
         bookmarksBtnText: 'Закладки',
         bookmarksEmpty: 'Пока нет закладок',
+        notesBtnText: 'Заметки',
+        notesEmpty: 'Пока нет заметок',
+        noteActionLabel: 'Заметка',
+        noteEditLabel: 'Редактировать',
+        noteEditorPlaceholder: 'Напишите заметку к этому стиху...',
+        noteSaveText: 'Сохранить',
+        noteCancelText: 'Отмена',
+        noteDeleteText: 'Удалить',
+        noteSavedNotice: 'Заметка сохранена!',
+        noteDeletedNotice: 'Заметка удалена!',
+        noteDeleteConfirmText: 'Удалить эту заметку?',
         readingPlanText: 'План чтения',
         openPlanText: 'Открыть план',
         openPlanModalTitleText: 'Планы, доступные для чтения',
@@ -427,6 +449,17 @@ const LANG_CONFIG = {
         historyEmptyEarlier: 'No earlier history yet',
         bookmarksBtnText: 'Bookmarks',
         bookmarksEmpty: 'No bookmarks yet',
+        notesBtnText: 'Notes',
+        notesEmpty: 'No notes yet',
+        noteActionLabel: 'Note',
+        noteEditLabel: 'Edit',
+        noteEditorPlaceholder: 'Write a note for this verse...',
+        noteSaveText: 'Save',
+        noteCancelText: 'Cancel',
+        noteDeleteText: 'Delete',
+        noteSavedNotice: 'Note saved!',
+        noteDeletedNotice: 'Note deleted!',
+        noteDeleteConfirmText: 'Delete this note?',
         readingPlanText: 'Reading plan',
         openPlanText: 'Open plan',
         openPlanModalTitleText: 'Available Reading Plans',
@@ -595,6 +628,17 @@ const LANG_CONFIG = {
         historyEmptyEarlier: 'No hay historial anterior',
         bookmarksBtnText: 'Marcadores',
         bookmarksEmpty: 'Aún no hay marcadores',
+        notesBtnText: 'Notas',
+        notesEmpty: 'Aún no hay notas',
+        noteActionLabel: 'Nota',
+        noteEditLabel: 'Editar',
+        noteEditorPlaceholder: 'Escribe una nota para este versículo...',
+        noteSaveText: 'Guardar',
+        noteCancelText: 'Cancelar',
+        noteDeleteText: 'Eliminar',
+        noteSavedNotice: '¡Nota guardada!',
+        noteDeletedNotice: '¡Nota eliminada!',
+        noteDeleteConfirmText: '¿Eliminar esta nota?',
         readingPlanText: 'Plan de lectura',
         openPlanText: 'Abrir plan',
         openPlanModalTitleText: 'Planes de lectura disponibles',
@@ -763,6 +807,17 @@ const LANG_CONFIG = {
         historyEmptyEarlier: 'Brak wcześniejszej historii',
         bookmarksBtnText: 'Zakładki',
         bookmarksEmpty: 'Brak zakładek',
+        notesBtnText: 'Notatki',
+        notesEmpty: 'Brak notatek',
+        noteActionLabel: 'Notatka',
+        noteEditLabel: 'Edytuj',
+        noteEditorPlaceholder: 'Napisz notatkę do tego wersetu...',
+        noteSaveText: 'Zapisz',
+        noteCancelText: 'Anuluj',
+        noteDeleteText: 'Usuń',
+        noteSavedNotice: 'Notatka zapisana!',
+        noteDeletedNotice: 'Notatka usunięta!',
+        noteDeleteConfirmText: 'Usunąć tę notatkę?',
         readingPlanText: 'Plan czytania',
         openPlanText: 'Otwórz plan',
         openPlanModalTitleText: 'Dostępne plany czytania',
@@ -1118,6 +1173,7 @@ const appMenu = document.getElementById('appMenu');
 const readTodayBtn = document.getElementById('readTodayBtn');
 const recentHistoryBtn = document.getElementById('recentHistoryBtn');
 const bookmarksMenuBtn = document.getElementById('bookmarksMenuBtn');
+const notesMenuBtn = document.getElementById('notesMenuBtn');
 const fontSizeItem = document.getElementById('fontSizeItem');
 const fontSizeRange = document.getElementById('fontSizeRange');
 const fontSizeVal = document.getElementById('fontSizeVal');
@@ -1155,6 +1211,8 @@ const simpleReadTodayLabel = document.getElementById('simpleReadTodayLabel');
 const simpleReadTodaySub = document.getElementById('simpleReadTodaySub');
 const simpleBookmarksBtn = document.getElementById('simpleBookmarksBtn');
 const simpleBookmarksLabel = document.getElementById('simpleBookmarksLabel');
+const simpleNotesBtn = document.getElementById('simpleNotesBtn');
+const simpleNotesLabel = document.getElementById('simpleNotesLabel');
 const simpleHistoryBtn = document.getElementById('simpleHistoryBtn');
 const simpleHistoryLabel = document.getElementById('simpleHistoryLabel');
 const simplePlanGroupLabel = document.getElementById('simplePlanGroupLabel');
@@ -1230,6 +1288,28 @@ const bookmarksModalTitle = document.getElementById('bookmarksModalTitle');
 const bookmarksModalBody = document.getElementById('bookmarksModalBody');
 const bookmarksCloseBtn = document.getElementById('bookmarksCloseBtn');
 
+const notesModal = document.getElementById('notesModal');
+const notesModalTitle = document.getElementById('notesModalTitle');
+const notesModalBody = document.getElementById('notesModalBody');
+const notesCloseBtn = document.getElementById('notesCloseBtn');
+
+const noteEditorModal = document.getElementById('noteEditorModal');
+const noteEditorTitle = document.getElementById('noteEditorTitle');
+const noteEditorCloseBtn = document.getElementById('noteEditorCloseBtn');
+const noteEditorViewText = document.getElementById('noteEditorViewText');
+const noteEditorInput = document.getElementById('noteEditorInput');
+const noteEditorMeta = document.getElementById('noteEditorMeta');
+const noteEditorCounter = document.getElementById('noteEditorCounter');
+const noteEditorDeleteConfirm = document.getElementById('noteEditorDeleteConfirm');
+const noteEditorDeleteConfirmText = document.getElementById('noteEditorDeleteConfirmText');
+const noteEditorDeleteCancelBtn = document.getElementById('noteEditorDeleteCancelBtn');
+const noteEditorDeleteConfirmBtn = document.getElementById('noteEditorDeleteConfirmBtn');
+const noteEditorDeleteBtn = document.getElementById('noteEditorDeleteBtn');
+const noteEditorEditBtn = document.getElementById('noteEditorEditBtn');
+const noteEditorCopyBtn = document.getElementById('noteEditorCopyBtn');
+const noteEditorCancelBtn = document.getElementById('noteEditorCancelBtn');
+const noteEditorSaveBtn = document.getElementById('noteEditorSaveBtn');
+
 const RECENT_VIEWS_KEY = 'recentBibleViews';
 const DEVICE_ID_KEY = 'bsDeviceId';
 const MAX_HISTORY_TODAY = 50;
@@ -1261,6 +1341,13 @@ function getOrCreateReaderDeviceId() {
 const BOOKMARKS_KEY = 'bibleBookmarks';
 const MAX_BOOKMARKS = 10;
 let bookmarksList = [];
+
+const NOTES_KEY = 'bibleNotes';
+const MAX_NOTES = 200;
+const MAX_NOTE_TEXT_LEN = 2000;
+let notesList = [];
+let notesByKeyMap = {};
+let activeNoteEditor = null;
 
 const openPlanModal = document.getElementById('openPlanModal');
 const openPlanModalTitle = document.getElementById('openPlanModalTitle');
@@ -1581,6 +1668,7 @@ function applyReaderUILanguage(uiCode) {
     }
     if (simpleReadTodayLabel) simpleReadTodayLabel.innerText = uiCfg.readTodayText;
     if (simpleBookmarksLabel) simpleBookmarksLabel.innerText = uiCfg.bookmarksBtnText;
+    if (simpleNotesLabel) simpleNotesLabel.innerText = uiCfg.notesBtnText;
     if (simpleHistoryLabel) simpleHistoryLabel.innerText = uiCfg.recentHistoryText;
     if (simplePlanGroupLabel) simplePlanGroupLabel.innerText = uiCfg.readingPlanText;
     if (simplePlanProgressBtn) simplePlanProgressBtn.innerText = uiCfg.planProgressText;
@@ -1662,6 +1750,26 @@ function applyReaderUILanguage(uiCode) {
         bookmarksCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
     }
     if (isBookmarksModalOpen()) renderBookmarksModal();
+    if (notesMenuBtn) notesMenuBtn.innerText = uiCfg.notesBtnText;
+    if (notesModalTitle) notesModalTitle.innerText = uiCfg.notesBtnText;
+    if (notesCloseBtn) {
+        notesCloseBtn.title = uiCfg.closeLabel;
+        notesCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (noteEditorCloseBtn) {
+        noteEditorCloseBtn.title = uiCfg.closeLabel;
+        noteEditorCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+    }
+    if (noteEditorInput) noteEditorInput.placeholder = uiCfg.noteEditorPlaceholder;
+    if (noteEditorEditBtn) noteEditorEditBtn.innerText = uiCfg.noteEditLabel;
+    if (noteEditorCopyBtn) noteEditorCopyBtn.innerText = uiCfg.verseActionCopy || 'Копіювати';
+    if (noteEditorCancelBtn) noteEditorCancelBtn.innerText = uiCfg.noteCancelText;
+    if (noteEditorSaveBtn) noteEditorSaveBtn.innerText = uiCfg.noteSaveText;
+    if (noteEditorDeleteBtn) noteEditorDeleteBtn.innerText = uiCfg.noteDeleteText;
+    if (noteEditorDeleteConfirmText) noteEditorDeleteConfirmText.innerText = uiCfg.noteDeleteConfirmText;
+    if (noteEditorDeleteCancelBtn) noteEditorDeleteCancelBtn.innerText = uiCfg.noteCancelText;
+    if (noteEditorDeleteConfirmBtn) noteEditorDeleteConfirmBtn.innerText = uiCfg.noteDeleteText;
+    if (isNotesModalOpen()) renderNotesModal();
     if (readingPlanBtn) readingPlanBtn.innerText = uiCfg.readingPlanText;
     if (openPlanBtn) openPlanBtn.innerText = uiCfg.openPlanText;
     if (createPlanBtn) createPlanBtn.innerText = uiCfg.createPlanText;
@@ -2060,6 +2168,154 @@ function setVerseHighlightColor(bName, chapStr, vNum, color) {
 
 loadVerseColorsState();
 
+function rebuildNotesByKeyMap() {
+    const map = {};
+    for (let i = 0; i < notesList.length; i++) {
+        const item = notesList[i];
+        if (item && item.key) map[item.key] = item;
+    }
+    notesByKeyMap = map;
+}
+
+function getNoteSortCoords(item) {
+    if (item && typeof item.key === 'string') {
+        const parts = item.key.split(':');
+        if (parts.length === 3) {
+            const b = parseInt(parts[0], 10);
+            const c = parseInt(parts[1], 10);
+            const v = parseInt(parts[2], 10);
+            if (Number.isFinite(b) && Number.isFinite(c) && Number.isFinite(v)) {
+                return [b, c, v];
+            }
+        }
+    }
+    if (item && typeof item.ref === 'string' && typeof parseRefString === 'function') {
+        const parsed = parseRefString(item.ref);
+        if (parsed && parsed.bookName) {
+            const b = typeof getBookIndexByName === 'function' ? getBookIndexByName(parsed.bookName) : -1;
+            const c = parseInt(parsed.chapterNum, 10);
+            const v = parsed.vStart !== null ? parseInt(parsed.vStart, 10) : 0;
+            if (b >= 0 && Number.isFinite(c)) {
+                return [b, c, Number.isFinite(v) ? v : 0];
+            }
+        }
+    }
+    return [999999, 999999, 999999];
+}
+
+function compareNotesByBibleOrder(a, b) {
+    const [ab, ac, av] = getNoteSortCoords(a);
+    const [bb, bc, bv] = getNoteSortCoords(b);
+    if (ab !== bb) return ab - bb;
+    if (ac !== bc) return ac - bc;
+    if (av !== bv) return av - bv;
+    return String((a && a.ref) || '').localeCompare(String((b && b.ref) || ''));
+}
+
+function loadNotesState() {
+    try {
+        const raw = localStorage.getItem(NOTES_KEY);
+        if (!raw) {
+            notesList = [];
+            notesByKeyMap = {};
+            return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+            notesList = [];
+            notesByKeyMap = {};
+            return;
+        }
+        const seen = new Set();
+        const clean = [];
+        for (let i = 0; i < parsed.length && clean.length < MAX_NOTES; i++) {
+            const item = parsed[i];
+            if (!item || typeof item !== 'object') continue;
+            const key = typeof item.key === 'string' ? item.key.trim().slice(0, 32) : '';
+            const ref = typeof item.ref === 'string' ? item.ref.trim().slice(0, 120) : '';
+            const text = typeof item.text === 'string' ? item.text.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
+            if (!key || !ref || !text || seen.has(key)) continue;
+            seen.add(key);
+            const lang = normalizeLang(item.lang || 'ukr');
+            const tsNum = Number(item.ts);
+            const ts = Number.isFinite(tsNum) && tsNum >= 0 ? Math.round(tsNum) : 0;
+            clean.push({ key, ref, lang, text, ts });
+        }
+        clean.sort(compareNotesByBibleOrder);
+        notesList = clean;
+        rebuildNotesByKeyMap();
+    } catch (e) {
+        notesList = [];
+        notesByKeyMap = {};
+    }
+}
+
+function saveNotesState() {
+    try {
+        if (!notesList || notesList.length === 0) {
+            localStorage.removeItem(NOTES_KEY);
+        } else {
+            localStorage.setItem(NOTES_KEY, JSON.stringify(notesList));
+        }
+    } catch (e) {}
+    if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
+        try { window.AppStateStore.persistNow(); } catch (e) {}
+    }
+}
+
+function getNoteForVerse(bName, chapStr, vNum) {
+    const key = getCanonicalVerseColorKey(bName, chapStr, vNum);
+    return key ? (notesByKeyMap[key] || null) : null;
+}
+
+function applyVerseNotesToDOM() {
+    if (!readerLayoutEl) return;
+    const items = readerLayoutEl.querySelectorAll('.verse-item');
+    items.forEach((item) => {
+        const b = item.dataset.book || bookName;
+        const ch = item.dataset.chap || chapterNum;
+        const vn = item.dataset.vnum;
+        item.classList.toggle('has-note', Boolean(getNoteForVerse(b, ch, vn)));
+    });
+}
+
+function upsertNoteByKey(key, ref, langCode, rawText) {
+    const cleanKey = typeof key === 'string' ? key.trim().slice(0, 32) : '';
+    if (!cleanKey) return false;
+    const text = typeof rawText === 'string' ? rawText.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
+    if (!text) {
+        return deleteNoteByKey(cleanKey);
+    }
+    const cleanRef = (typeof ref === 'string' ? ref.trim() : '').slice(0, 120);
+    if (!cleanRef) return false;
+    const lang = normalizeLang(langCode || currentLang);
+    const ts = Date.now();
+    notesList = notesList.filter((item) => item.key !== cleanKey);
+    notesList.unshift({ key: cleanKey, ref: cleanRef, lang, text, ts });
+    if (notesList.length > MAX_NOTES) {
+        notesList = notesList.slice(0, MAX_NOTES);
+    }
+    notesList.sort(compareNotesByBibleOrder);
+    rebuildNotesByKeyMap();
+    saveNotesState();
+    applyVerseNotesToDOM();
+    if (isNotesModalOpen()) renderNotesModal();
+    return true;
+}
+
+function deleteNoteByKey(key) {
+    const prevLen = notesList.length;
+    notesList = notesList.filter((item) => item.key !== key);
+    if (notesList.length === prevLen) return false;
+    rebuildNotesByKeyMap();
+    saveNotesState();
+    applyVerseNotesToDOM();
+    if (isNotesModalOpen()) renderNotesModal();
+    return true;
+}
+
+loadNotesState();
+
 let copiedNoticeTimer = null;
 function showCopiedNotice(message) {
     if (!refHeaderEl) return;
@@ -2121,11 +2377,13 @@ const verseActionModal = document.getElementById('verseActionModal');
 const verseActionRefEl = document.getElementById('verseActionRef');
 const verseActionCloseBtn = document.getElementById('verseActionCloseBtn');
 const verseActionCopyBtn = document.getElementById('verseActionCopyBtn');
-const verseActionCopyLabel = document.getElementById('verseActionCopyLabel');
 const verseActionSelectBtn = document.getElementById('verseActionSelectBtn');
 const verseActionSelectLabel = document.getElementById('verseActionSelectLabel');
 const verseActionBookmarkBtn = document.getElementById('verseActionBookmarkBtn');
 const verseActionBookmarkLabel = document.getElementById('verseActionBookmarkLabel');
+const verseActionNoteBtn = document.getElementById('verseActionNoteBtn');
+const verseActionNoteLabel = document.getElementById('verseActionNoteLabel');
+const verseNoteDotPreview = document.getElementById('verseNoteDotPreview');
 const verseActionPaintBtn = document.getElementById('verseActionPaintBtn');
 const verseActionPaintLabel = document.getElementById('verseActionPaintLabel');
 const verseColorDotPreview = document.getElementById('verseColorDotPreview');
@@ -2311,9 +2569,14 @@ function scheduleSharedFlashFade(el, delayMs) {
 
 function syncVerseActionLabels() {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    if (verseActionCopyLabel) verseActionCopyLabel.textContent = uiCfg.verseActionCopy || 'Копіювати';
+    if (verseActionCopyBtn) {
+        const copyLabel = uiCfg.verseActionCopy || 'Копіювати';
+        verseActionCopyBtn.setAttribute('aria-label', copyLabel);
+        verseActionCopyBtn.title = copyLabel;
+    }
     if (verseActionSelectLabel) verseActionSelectLabel.textContent = uiCfg.verseActionSelect || 'Вибрати';
     if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Закладка';
+    if (verseActionNoteLabel) verseActionNoteLabel.textContent = uiCfg.noteActionLabel || 'Нотатка';
     if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Колір';
     if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
     if (verseActionCloseBtn) verseActionCloseBtn.setAttribute('aria-label', uiCfg.closeLabel || 'Закрити');
@@ -2404,6 +2667,10 @@ function openVerseActionModal(item) {
     };
 
     const currentColor = getVerseHighlightColor(itemBook, itemChap, vNum);
+    const hasNote = Boolean(getNoteForVerse(itemBook, itemChap, vNum));
+    if (verseNoteDotPreview) {
+        verseNoteDotPreview.classList.toggle('visible', hasNote);
+    }
     verseActionModal.style.display = 'flex';
     syncVerseActionColorUI(currentColor);
 }
@@ -2455,6 +2722,28 @@ if (verseActionBookmarkBtn) {
         addBookmarkEntry(ref, lang);
         showCopiedNotice(uiCfg.bookmarkAdded || 'Закладку додано!');
         closeVerseActionModal(450);
+    });
+}
+if (verseActionNoteBtn) {
+    verseActionNoteBtn.addEventListener('click', () => {
+        if (!activeVerseAction) return;
+        const key = getCanonicalVerseColorKey(activeVerseAction.book, activeVerseAction.chap, activeVerseAction.vnum);
+        if (!key) return;
+        const existing = notesByKeyMap[key] || null;
+        const snapshot = {
+            key,
+            ref: activeVerseAction.ref,
+            lang: activeVerseAction.lang,
+            mode: existing ? 'view' : 'edit',
+            origin: existing ? 'verseView' : 'new'
+        };
+        const prevEl = activeVerseAction.el;
+        closeVerseActionModal(null);
+        if (prevEl) {
+            clearSharedFlashTimer(prevEl);
+            prevEl.classList.remove('shared-flash');
+        }
+        openNoteEditorModal(snapshot);
     });
 }
 if (verseActionPaintBtn && verseColorRow) {
@@ -2601,7 +2890,32 @@ if (readerLayoutEl) {
         }, 700);
     };
 
+    let twoFingerStart = null;
+
     readerLayoutEl.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 2) {
+            cancelVersePress();
+            const t0 = e.touches[0];
+            const t1 = e.touches[1];
+            const targetItem = (t0.target && t0.target.closest ? t0.target.closest('.verse-item') : null)
+                || (e.target && e.target.closest ? e.target.closest('.verse-item') : null);
+            twoFingerStart = {
+                time: Date.now(),
+                x0: t0.clientX,
+                y0: t0.clientY,
+                x1: t1.clientX,
+                y1: t1.clientY,
+                moved: false,
+                item: (targetItem && readerLayoutEl.contains(targetItem)) ? targetItem : null
+            };
+            return;
+        }
+        if (e.touches && e.touches.length > 2) {
+            twoFingerStart = null;
+            cancelVersePress();
+            return;
+        }
+        twoFingerStart = null;
         if (e.touches && e.touches[0]) {
             selectTouchMoved = false;
             selectTouchStartX = e.touches[0].clientX;
@@ -2610,6 +2924,14 @@ if (readerLayoutEl) {
         startVersePress(e);
     }, { passive: true });
     readerLayoutEl.addEventListener('touchmove', (e) => {
+        if (twoFingerStart && e.touches && e.touches.length >= 2) {
+            const t0 = e.touches[0];
+            const t1 = e.touches[1];
+            if (Math.hypot(t0.clientX - twoFingerStart.x0, t0.clientY - twoFingerStart.y0) > 16
+                || Math.hypot(t1.clientX - twoFingerStart.x1, t1.clientY - twoFingerStart.y1) > 16) {
+                twoFingerStart.moved = true;
+            }
+        }
         if (e.touches && e.touches[0]) {
             if (Math.abs(e.touches[0].clientX - selectTouchStartX) > 10 || Math.abs(e.touches[0].clientY - selectTouchStartY) > 10) {
                 selectTouchMoved = true;
@@ -2620,8 +2942,23 @@ if (readerLayoutEl) {
             cancelVersePress();
         }
     }, { passive: true });
-    readerLayoutEl.addEventListener('touchend', cancelVersePress, { passive: true });
-    readerLayoutEl.addEventListener('touchcancel', cancelVersePress, { passive: true });
+    readerLayoutEl.addEventListener('touchend', (e) => {
+        cancelVersePress();
+        if (twoFingerStart && e.touches && e.touches.length === 0) {
+            const gesture = twoFingerStart;
+            twoFingerStart = null;
+            const elapsed = Date.now() - gesture.time;
+            if (!gesture.moved && elapsed <= 450 && gesture.item && !verseSelectionMode
+                && !isVerseActionModalOpen() && !isNavModalOpen() && !isBookmarkModalOpen() && !isNoteEditorModalOpen()) {
+                longPressTriggered = true;
+                openVerseActionModal(gesture.item);
+            }
+        }
+    }, { passive: true });
+    readerLayoutEl.addEventListener('touchcancel', () => {
+        twoFingerStart = null;
+        cancelVersePress();
+    }, { passive: true });
     readerLayoutEl.addEventListener('mousedown', startVersePress);
     readerLayoutEl.addEventListener('mouseup', cancelVersePress);
     readerLayoutEl.addEventListener('mouseleave', cancelVersePress);
@@ -2635,9 +2972,13 @@ if (readerLayoutEl) {
     }
     readerLayoutEl.addEventListener('contextmenu', (e) => {
         const item = e.target.closest('.verse-item');
-        if (item && readerLayoutEl.contains(item)) {
-            e.preventDefault();
-        }
+        if (!item || !readerLayoutEl.contains(item)) return;
+        e.preventDefault();
+        if (verseSelectionMode) return;
+        if (isVerseActionModalOpen() || isNavModalOpen() || isBookmarkModalOpen() || isNoteEditorModalOpen()) return;
+        cancelVersePress();
+        longPressTriggered = false;
+        openVerseActionModal(item);
     });
 
     // Подвійний тап для додавання закладки
@@ -2691,7 +3032,7 @@ if (readerLayoutEl) {
             const itemChap = item.dataset.chap || chapterNum;
             if (itemBook && itemChap && vNum) {
                 setTimeout(() => {
-                    openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+                    openVerseNoteOnDoubleTap(itemBook, itemChap, vNum);
                 }, 40);
             }
         } else {
@@ -2751,7 +3092,7 @@ if (readerLayoutEl) {
                 const itemBook = item.dataset.book || bookName;
                 const itemChap = item.dataset.chap || chapterNum;
                 if (itemBook && itemChap && vNum) {
-                    openBookmarkModal(`${itemBook} ${itemChap}:${vNum}`, itemLang);
+                    openVerseNoteOnDoubleTap(itemBook, itemChap, vNum);
                 }
             } else {
                 lastPointerTime = now;
@@ -2768,11 +3109,13 @@ function createVerseElement(langCode, bName, chapStr, vNum, text, isHighlighted,
     const div = document.createElement('div');
     const isPlanToday = isVerseInTodayPlan(bName, chapStr, vNum);
     const savedColor = getVerseHighlightColor(bName, chapStr, vNum);
+    const hasNote = Boolean(getNoteForVerse(bName, chapStr, vNum));
     const isSelected = isVerseSelected(langCode, bName, chapStr, vNum);
     div.className = 'verse-item'
         + (isPlanToday ? ' plan-today-verse' : '')
         + (isHighlighted ? ' highlight' : '')
         + (savedColor ? ` vc-${savedColor}` : '')
+        + (hasNote ? ' has-note' : '')
         + (isSelected ? ' verse-selected' : '');
     div.dataset.key = `${bName} ${chapStr}:${vNum}`;
     div.dataset.vnum = String(vNum);
@@ -3397,6 +3740,8 @@ window.addEventListener('popstate', () => {
     if (isNavModalOpen()) closeNavModal();
     if (isRecentHistoryModalOpen()) closeRecentHistoryModal();
     if (isBookmarksModalOpen()) closeBookmarksModal();
+    if (isNotesModalOpen()) closeNotesModal();
+    if (isNoteEditorModalOpen()) closeNoteEditorModal();
     closeAllMenus();
     if (refParam) {
         openRefInPlace(decodeURIComponent(refParam).replace(/\+/g, ' '), langParam, false);
@@ -3513,6 +3858,7 @@ function syncSimpleBottomNavHighlight() {
     const savedOpen = Boolean(
         (simpleFavoritesSheet && simpleFavoritesSheet.classList.contains('open')) ||
         isBookmarksModalOpen() ||
+        isNotesModalOpen() ||
         isRecentHistoryModalOpen() ||
         isOpenPlanModalOpen() ||
         isCreatePlanModalOpen() ||
@@ -3696,6 +4042,105 @@ if (bookmarksModal) {
     });
 }
 
+if (notesMenuBtn) {
+    notesMenuBtn.onclick = () => {
+        closeAppMenu();
+        openNotesModal();
+    };
+}
+
+if (notesCloseBtn) {
+    notesCloseBtn.onclick = closeNotesModal;
+}
+
+if (notesModal) {
+    notesModal.addEventListener('click', (e) => {
+        if (e.target === notesModal) closeNotesModal();
+    });
+}
+
+if (noteEditorCloseBtn) {
+    noteEditorCloseBtn.onclick = closeNoteEditorModal;
+}
+if (noteEditorTitle) {
+    noteEditorTitle.addEventListener('click', () => {
+        if (!activeNoteEditor || !activeNoteEditor.ref) return;
+        if (activeNoteEditor.mode !== 'view') return;
+        const targetRef = activeNoteEditor.ref;
+        const targetLang = activeNoteEditor.lang;
+        closeNoteEditorModal();
+        if (isNotesModalOpen()) closeNotesModal();
+        if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
+            openPane2Ref(targetRef, targetLang);
+        } else {
+            openRefInPlace(targetRef, targetLang, true);
+        }
+    });
+}
+if (noteEditorEditBtn) {
+    noteEditorEditBtn.addEventListener('click', () => {
+        if (!activeNoteEditor) return;
+        activeNoteEditor.confirmDelete = false;
+        activeNoteEditor.mode = 'edit';
+        syncNoteEditorUI();
+    });
+}
+if (noteEditorCopyBtn) {
+    noteEditorCopyBtn.addEventListener('click', async () => {
+        if (!activeNoteEditor) return;
+        const existing = notesByKeyMap[activeNoteEditor.key] || null;
+        if (!existing || !existing.text) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const ok = await copyTextToClipboard(existing.text);
+        if (ok) showCopiedNotice(uiCfg.copied);
+    });
+}
+if (noteEditorCancelBtn) {
+    noteEditorCancelBtn.onclick = () => {
+        if (activeNoteEditor && activeNoteEditor.mode === 'edit' && notesByKeyMap[activeNoteEditor.key] && activeNoteEditor.origin !== 'new') {
+            activeNoteEditor.confirmDelete = false;
+            activeNoteEditor.mode = 'view';
+            syncNoteEditorUI();
+        } else {
+            closeNoteEditorModal();
+        }
+    };
+}
+if (noteEditorModal) {
+    noteEditorModal.addEventListener('click', (e) => {
+        if (e.target === noteEditorModal) closeNoteEditorModal();
+    });
+}
+if (noteEditorInput) {
+    noteEditorInput.addEventListener('input', syncNoteEditorCounter);
+    noteEditorInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            saveActiveNoteEditor();
+        }
+    });
+}
+if (noteEditorSaveBtn) {
+    noteEditorSaveBtn.addEventListener('click', saveActiveNoteEditor);
+}
+if (noteEditorDeleteBtn) {
+    noteEditorDeleteBtn.addEventListener('click', () => {
+        if (!activeNoteEditor || !notesByKeyMap[activeNoteEditor.key]) return;
+        activeNoteEditor.confirmDelete = true;
+        syncNoteEditorUI();
+    });
+}
+if (noteEditorDeleteCancelBtn) {
+    noteEditorDeleteCancelBtn.addEventListener('click', () => {
+        if (!activeNoteEditor) return;
+        activeNoteEditor.confirmDelete = false;
+        syncNoteEditorUI();
+    });
+}
+if (noteEditorDeleteConfirmBtn) {
+    noteEditorDeleteConfirmBtn.addEventListener('click', deleteActiveNoteEditor);
+}
+
 if (uiLangBtn && uiLangList) {
     uiLangBtn.onclick = () => {
         const isOpen = uiLangList.classList.toggle('open');
@@ -3839,6 +4284,12 @@ if (simpleBookmarksBtn) {
     simpleBookmarksBtn.onclick = () => {
         closeSimpleSheets();
         openBookmarksModal();
+    };
+}
+if (simpleNotesBtn) {
+    simpleNotesBtn.onclick = () => {
+        closeSimpleSheets();
+        openNotesModal();
     };
 }
 if (simpleHistoryBtn) {
@@ -4864,6 +5315,10 @@ document.addEventListener('keydown', (e) => {
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
     if (helpModalEl && helpModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
+    if (isNoteEditorModalOpen()) {
+        if (e.key === 'Escape') closeNoteEditorModal();
+        return;
+    }
     if (isVerseActionModalOpen()) {
         if (e.key === 'Escape') closeVerseActionModal(280);
         return;
@@ -4914,6 +5369,10 @@ document.addEventListener('keydown', (e) => {
     }
     if (isSimpleSheetOpen()) {
         if (e.key === 'Escape') closeSimpleSheets();
+        return;
+    }
+    if (isNotesModalOpen()) {
+        if (e.key === 'Escape') closeNotesModal();
         return;
     }
     if (isBookmarksModalOpen()) {
@@ -5101,6 +5560,11 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         if (keys.has(VERSE_COLORS_KEY)) {
             loadVerseColorsState();
             applyVerseColorsToDOM();
+        }
+        if (keys.has(NOTES_KEY)) {
+            loadNotesState();
+            applyVerseNotesToDOM();
+            if (isNotesModalOpen()) renderNotesModal();
         }
         if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
             loadReadingPlansState();
@@ -8341,8 +8805,254 @@ function openBookmarksModal() {
     syncSimpleBottomNavHighlight();
 }
 
+function isNotesModalOpen() {
+    return Boolean(notesModal && notesModal.classList.contains('open'));
+}
+
+function closeNotesModal() {
+    if (!notesModal) return;
+    notesModal.classList.remove('open');
+    document.body.style.overflow = '';
+    syncSimpleBottomNavHighlight();
+}
+
+function isNoteEditorModalOpen() {
+    return Boolean(noteEditorModal && noteEditorModal.style.display === 'flex');
+}
+
+function syncNoteEditorCounter() {
+    if (!noteEditorCounter || !noteEditorInput) return;
+    noteEditorCounter.textContent = `${noteEditorInput.value.length} / ${MAX_NOTE_TEXT_LEN}`;
+}
+
+function closeNoteEditorModal() {
+    if (!noteEditorModal) return;
+    noteEditorModal.style.display = 'none';
+    activeNoteEditor = null;
+    if (!isNotesModalOpen() && !isBookmarksModalOpen() && !isRecentHistoryModalOpen()) {
+        document.body.style.overflow = '';
+    }
+}
+
+function formatLocalizedNoteRef(refStr) {
+    if (!refStr) return '';
+    const parsed = parseRefString(refStr);
+    if (!parsed.bookName) return refStr;
+    const uiBook = getTranslatedBookName(parsed.bookName, window.currentUILang) || parsed.bookName;
+    const vPart = parsed.vStart !== null
+        ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
+        : '';
+    return `${uiBook} ${parsed.chapterNum}${vPart}`;
+}
+
+function openVerseNoteOnDoubleTap(itemBook, itemChap, vNum) {
+    const existing = getNoteForVerse(itemBook, itemChap, vNum);
+    if (!existing) return;
+    openNoteEditorModal({
+        key: existing.key,
+        ref: existing.ref,
+        lang: existing.lang,
+        mode: 'view',
+        origin: 'doubleTap'
+    });
+}
+
+function syncNoteEditorUI() {
+    if (!activeNoteEditor || !noteEditorModal) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const existing = notesByKeyMap[activeNoteEditor.key] || null;
+    const isView = activeNoteEditor.mode === 'view' && Boolean(existing);
+    const confirming = Boolean(activeNoteEditor.confirmDelete && existing);
+    const displayRef = formatLocalizedNoteRef(activeNoteEditor.ref);
+
+    if (noteEditorTitle) {
+        noteEditorTitle.textContent = displayRef || uiCfg.noteActionLabel;
+        noteEditorTitle.disabled = !isView;
+        if (isView && displayRef) {
+            noteEditorTitle.title = displayRef;
+        } else {
+            noteEditorTitle.removeAttribute('title');
+        }
+    }
+    if (noteEditorViewText) {
+        if (isView) {
+            noteEditorViewText.textContent = existing.text;
+            noteEditorViewText.style.display = '';
+        } else {
+            noteEditorViewText.style.display = 'none';
+        }
+    }
+    if (noteEditorInput) {
+        noteEditorInput.style.display = isView ? 'none' : '';
+        noteEditorInput.placeholder = uiCfg.noteEditorPlaceholder;
+    }
+    if (noteEditorMeta) {
+        noteEditorMeta.style.display = isView ? 'none' : '';
+    }
+    if (noteEditorDeleteConfirm) {
+        noteEditorDeleteConfirm.style.display = confirming ? '' : 'none';
+    }
+    if (noteEditorDeleteConfirmText) noteEditorDeleteConfirmText.textContent = uiCfg.noteDeleteConfirmText;
+    if (noteEditorDeleteCancelBtn) noteEditorDeleteCancelBtn.textContent = uiCfg.noteCancelText;
+    if (noteEditorDeleteConfirmBtn) noteEditorDeleteConfirmBtn.textContent = uiCfg.noteDeleteText;
+
+    if (noteEditorDeleteBtn) {
+        noteEditorDeleteBtn.textContent = uiCfg.noteDeleteText;
+        noteEditorDeleteBtn.style.display = (existing && !confirming) ? '' : 'none';
+    }
+    if (noteEditorEditBtn) {
+        noteEditorEditBtn.textContent = uiCfg.noteEditLabel;
+        noteEditorEditBtn.style.display = (isView && !confirming) ? '' : 'none';
+    }
+    if (noteEditorCopyBtn) {
+        noteEditorCopyBtn.textContent = uiCfg.verseActionCopy || 'Копіювати';
+        noteEditorCopyBtn.style.display = (isView && !confirming) ? '' : 'none';
+    }
+    if (noteEditorCancelBtn) {
+        noteEditorCancelBtn.textContent = uiCfg.noteCancelText;
+        noteEditorCancelBtn.style.display = (!isView && !confirming) ? '' : 'none';
+    }
+    if (noteEditorSaveBtn) {
+        noteEditorSaveBtn.textContent = uiCfg.noteSaveText;
+        noteEditorSaveBtn.style.display = (!isView && !confirming) ? '' : 'none';
+    }
+    if (!isView) {
+        syncNoteEditorCounter();
+        setTimeout(() => {
+            try {
+                if (noteEditorInput && activeNoteEditor && activeNoteEditor.mode === 'edit') {
+                    noteEditorInput.focus();
+                    noteEditorInput.setSelectionRange(noteEditorInput.value.length, noteEditorInput.value.length);
+                }
+            } catch (e) {}
+        }, 20);
+    }
+}
+
+function openNoteEditorModal(info) {
+    if (!noteEditorModal || !noteEditorInput || !info || !info.key) return;
+    const existing = notesByKeyMap[info.key] || null;
+    const refStr = info.ref || (existing ? existing.ref : '');
+    const langCode = normalizeLang(info.lang || (existing ? existing.lang : currentLang));
+    const mode = (info.mode === 'view' && existing) ? 'view' : 'edit';
+    const origin = info.origin || (existing ? 'list' : 'new');
+
+    activeNoteEditor = {
+        key: info.key,
+        ref: refStr,
+        lang: langCode,
+        mode,
+        origin,
+        confirmDelete: false
+    };
+
+    noteEditorInput.value = existing ? existing.text : '';
+    noteEditorModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    syncNoteEditorUI();
+}
+
+function saveActiveNoteEditor() {
+    if (!activeNoteEditor || !noteEditorInput) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    const { key, ref, lang, origin } = activeNoteEditor;
+    const rawText = noteEditorInput.value || '';
+    const trimmed = rawText.trim();
+    const hadNote = Boolean(notesByKeyMap[key]);
+    if (!trimmed) {
+        if (hadNote) {
+            activeNoteEditor.confirmDelete = true;
+            syncNoteEditorUI();
+            return;
+        }
+        closeNoteEditorModal();
+        return;
+    }
+    upsertNoteByKey(key, ref, lang, trimmed);
+    showCopiedNotice(uiCfg.noteSavedNotice || 'Нотатку збережено!');
+    if (origin !== 'new') {
+        activeNoteEditor.mode = 'view';
+        activeNoteEditor.confirmDelete = false;
+        syncNoteEditorUI();
+    } else {
+        closeNoteEditorModal();
+    }
+}
+
+function deleteActiveNoteEditor() {
+    if (!activeNoteEditor) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    deleteNoteByKey(activeNoteEditor.key);
+    showCopiedNotice(uiCfg.noteDeletedNotice || 'Нотатку видалено!');
+    closeNoteEditorModal();
+}
+
+function renderNotesModal() {
+    if (!notesModalBody) return;
+    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+    notesModalBody.innerHTML = '';
+
+    if (!notesList || notesList.length === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'recent-history-empty';
+        emptyEl.innerText = uiCfg.notesEmpty;
+        notesModalBody.appendChild(emptyEl);
+        return;
+    }
+
+    const listEl = document.createElement('div');
+    listEl.className = 'recent-history-list';
+
+    const sortedNotes = notesList.slice().sort(compareNotesByBibleOrder);
+    sortedNotes.forEach((item) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'recent-history-row';
+
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'recent-history-item note-list-item';
+
+        const refSpan = document.createElement('span');
+        refSpan.className = 'recent-history-ref note-list-ref';
+        refSpan.innerText = formatLocalizedNoteRef(item.ref);
+
+        const previewSpan = document.createElement('span');
+        previewSpan.className = 'note-list-preview';
+        previewSpan.innerText = item.text.replace(/\s+/g, ' ').trim();
+
+        rowBtn.appendChild(refSpan);
+        rowBtn.appendChild(previewSpan);
+        rowBtn.onclick = () => {
+            openNoteEditorModal({
+                key: item.key,
+                ref: item.ref,
+                lang: item.lang,
+                mode: 'view',
+                origin: 'list'
+            });
+        };
+
+        rowDiv.appendChild(rowBtn);
+        listEl.appendChild(rowDiv);
+    });
+
+    notesModalBody.appendChild(listEl);
+}
+
+function openNotesModal() {
+    if (!notesModal) return;
+    closeAllMenus();
+    loadNotesState();
+    renderNotesModal();
+    if (notesModalBody) notesModalBody.scrollTop = 0;
+    notesModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    syncSimpleBottomNavHighlight();
+}
+
 loadReadingPlansState();
 loadBookmarksState();
+loadNotesState();
 rebuildTodayPlanHighlightCache();
 initRecentViewsAtStartup();
 renderAll();
@@ -8359,6 +9069,7 @@ renderAll();
     requestAnimationFrame(() => {
         if (openModal === 'today') openTodayReading();
         else if (openModal === 'bookmarks') openBookmarksModal();
+        else if (openModal === 'notes') openNotesModal();
         else if (openModal === 'history') openRecentHistoryModal();
         else if (openModal === 'openPlan') openOpenPlanModal();
         else if (openModal === 'createPlan') openCreatePlanModal();
@@ -8386,7 +9097,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             groupData: 'Читання', groupSettings: 'Налаштування',
             note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
             cats: {
-                reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Колір віршів',
+                reading: 'Відкрите місце', bookmarks: 'Закладки', notes: 'Нотатки', highlights: 'Колір віршів',
                 history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
                 parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
                 fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
@@ -8399,7 +9110,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             groupData: 'Чтение', groupSettings: 'Настройки',
             note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
             cats: {
-                reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Цвет стихов',
+                reading: 'Открытое место', bookmarks: 'Закладки', notes: 'Заметки', highlights: 'Цвет стихов',
                 history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
                 parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
                 fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
@@ -8412,7 +9123,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             groupData: 'Reading', groupSettings: 'Settings',
             note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
             cats: {
-                reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse color',
+                reading: 'Reading position', bookmarks: 'Bookmarks', notes: 'Notes', highlights: 'Verse color',
                 history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
                 parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
                 fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
@@ -8425,7 +9136,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             groupData: 'Lectura', groupSettings: 'Ajustes',
             note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
             cats: {
-                reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Color de versículos',
+                reading: 'Posición de lectura', bookmarks: 'Marcadores', notes: 'Notas', highlights: 'Color de versículos',
                 history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
                 parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
                 fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
@@ -8438,7 +9149,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             groupData: 'Czytanie', groupSettings: 'Ustawienia',
             note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
             cats: {
-                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Kolor wersetów',
+                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', notes: 'Notatki', highlights: 'Kolor wersetów',
                 history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
                 parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
                 fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'
@@ -8742,6 +9453,11 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         if (keys.has(VERSE_COLORS_KEY)) {
             loadVerseColorsState();
             applyVerseColorsToDOM();
+        }
+        if (keys.has(NOTES_KEY)) {
+            loadNotesState();
+            applyVerseNotesToDOM();
+            if (isNotesModalOpen()) renderNotesModal();
         }
         if (keys.has('bibleReadingPlans') || keys.has('activeReadingPlan')) {
             loadReadingPlansState();

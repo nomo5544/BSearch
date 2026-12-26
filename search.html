@@ -1697,13 +1697,22 @@
         }
         .simple-sheet-two-col {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 6px;
         }
         .simple-sheet-two-col .simple-sheet-btn {
             justify-content: center;
             text-align: center;
-            padding: 8px 10px;
+            padding: 8px 6px;
+            font-size: 13.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .simple-sheet-two-col .simple-sheet-btn > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .simple-sheet-btn {
             width: 100%;
@@ -2455,6 +2464,9 @@
                 <button type="button" id="simpleBookmarksBtn" class="simple-sheet-btn">
                     <span id="simpleBookmarksLabel">Закладки</span>
                 </button>
+                <button type="button" id="simpleNotesBtn" class="simple-sheet-btn">
+                    <span id="simpleNotesLabel">Нотатки</span>
+                </button>
                 <button type="button" id="simpleHistoryBtn" class="simple-sheet-btn">
                     <span id="simpleHistoryLabel">Історія</span>
                 </button>
@@ -2577,6 +2589,7 @@
                 <div class="sync-prefs-grid">
                     <label class="sync-prefs-item"><span data-sync-label="reading">Відкрите місце</span><input type="checkbox" data-sync-cat="reading"></label>
                     <label class="sync-prefs-item"><span data-sync-label="bookmarks">Закладки</span><input type="checkbox" data-sync-cat="bookmarks"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="notes">Нотатки</span><input type="checkbox" data-sync-cat="notes"></label>
                     <label class="sync-prefs-item"><span data-sync-label="highlights">Колір віршів</span><input type="checkbox" data-sync-cat="highlights"></label>
                     <label class="sync-prefs-item"><span data-sync-label="history">Історія</span><input type="checkbox" data-sync-cat="history"></label>
                     <label class="sync-prefs-item"><span data-sync-label="plans">Плани читання</span><input type="checkbox" data-sync-cat="plans"></label>

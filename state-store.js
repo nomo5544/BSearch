@@ -50,7 +50,8 @@
         'searchFontSize',
         'recentBibleViews',
         'bibleBookmarks',
-        'bibleVerseColors'
+        'bibleVerseColors',
+        'bibleNotes'
     ];
 
     const ALL_KEYS = SMALL_KEYS.concat(LARGE_KEYS);

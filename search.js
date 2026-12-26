@@ -46,6 +46,8 @@
     const simpleReadTodaySub = document.getElementById('simpleReadTodaySub');
     const simpleBookmarksBtn = document.getElementById('simpleBookmarksBtn');
     const simpleBookmarksLabel = document.getElementById('simpleBookmarksLabel');
+    const simpleNotesBtn = document.getElementById('simpleNotesBtn');
+    const simpleNotesLabel = document.getElementById('simpleNotesLabel');
     const simpleHistoryBtn = document.getElementById('simpleHistoryBtn');
     const simpleHistoryLabel = document.getElementById('simpleHistoryLabel');
     const simplePlanGroupLabel = document.getElementById('simplePlanGroupLabel');
@@ -138,6 +140,7 @@
             simpleNavAriaLabel: 'Панель керування',
             readTodayText: 'Читати сьогодні',
             bookmarksBtnText: 'Закладки',
+            notesBtnText: 'Нотатки',
             recentHistoryText: 'Історія',
             readingPlanText: 'План читання',
             planProgressText: 'Прогрес',
@@ -208,6 +211,7 @@
             simpleNavAriaLabel: 'Панель управления',
             readTodayText: 'Читать сегодня',
             bookmarksBtnText: 'Закладки',
+            notesBtnText: 'Заметки',
             recentHistoryText: 'История',
             readingPlanText: 'План чтения',
             planProgressText: 'Прогресс',
@@ -278,6 +282,7 @@
             simpleNavAriaLabel: 'Control bar',
             readTodayText: 'Read today',
             bookmarksBtnText: 'Bookmarks',
+            notesBtnText: 'Notes',
             recentHistoryText: 'History',
             readingPlanText: 'Reading plan',
             planProgressText: 'Progress',
@@ -348,6 +353,7 @@
             simpleNavAriaLabel: 'Barra de control',
             readTodayText: 'Leer hoy',
             bookmarksBtnText: 'Marcadores',
+            notesBtnText: 'Notas',
             recentHistoryText: 'Historial',
             readingPlanText: 'Plan de lectura',
             planProgressText: 'Progreso',
@@ -418,6 +424,7 @@
             simpleNavAriaLabel: 'Pasek sterowania',
             readTodayText: 'Czytaj dzisiaj',
             bookmarksBtnText: 'Zakładki',
+            notesBtnText: 'Notatki',
             recentHistoryText: 'Historia',
             readingPlanText: 'Plan czytania',
             planProgressText: 'Postęp',
@@ -1799,6 +1806,7 @@
         }
         if (simpleReadTodayLabel) simpleReadTodayLabel.innerText = cfg.readTodayText;
         if (simpleBookmarksLabel) simpleBookmarksLabel.innerText = cfg.bookmarksBtnText;
+        if (simpleNotesLabel) simpleNotesLabel.innerText = cfg.notesBtnText;
         if (simpleHistoryLabel) simpleHistoryLabel.innerText = cfg.recentHistoryText;
         if (simplePlanGroupLabel) simplePlanGroupLabel.innerText = cfg.readingPlanText;
         if (simplePlanProgressBtn) simplePlanProgressBtn.innerText = cfg.planProgressText;
@@ -2581,6 +2589,9 @@
     if (simpleBookmarksBtn) {
         simpleBookmarksBtn.onclick = () => openReaderDeepLink('bookmarks');
     }
+    if (simpleNotesBtn) {
+        simpleNotesBtn.onclick = () => openReaderDeepLink('notes');
+    }
     if (simpleHistoryBtn) {
         simpleHistoryBtn.onclick = () => openReaderDeepLink('history');
     }
@@ -2820,7 +2831,7 @@
                 groupData: 'Читання', groupSettings: 'Налаштування',
                 note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
                 cats: {
-                    reading: 'Відкрите місце', bookmarks: 'Закладки', highlights: 'Колір віршів',
+                    reading: 'Відкрите місце', bookmarks: 'Закладки', notes: 'Нотатки', highlights: 'Колір віршів',
                     history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
                     parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
                     fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
@@ -2833,7 +2844,7 @@
                 groupData: 'Чтение', groupSettings: 'Настройки',
                 note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
                 cats: {
-                    reading: 'Открытое место', bookmarks: 'Закладки', highlights: 'Цвет стихов',
+                    reading: 'Открытое место', bookmarks: 'Закладки', notes: 'Заметки', highlights: 'Цвет стихов',
                     history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
                     parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
                     fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
@@ -2846,7 +2857,7 @@
                 groupData: 'Reading', groupSettings: 'Settings',
                 note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
                 cats: {
-                    reading: 'Reading position', bookmarks: 'Bookmarks', highlights: 'Verse color',
+                    reading: 'Reading position', bookmarks: 'Bookmarks', notes: 'Notes', highlights: 'Verse color',
                     history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
                     parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
                     fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
@@ -2859,7 +2870,7 @@
                 groupData: 'Lectura', groupSettings: 'Ajustes',
                 note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
                 cats: {
-                    reading: 'Posición de lectura', bookmarks: 'Marcadores', highlights: 'Color de versículos',
+                    reading: 'Posición de lectura', bookmarks: 'Marcadores', notes: 'Notas', highlights: 'Color de versículos',
                     history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
                     parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
                     fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
@@ -2872,7 +2883,7 @@
                 groupData: 'Czytanie', groupSettings: 'Ustawienia',
                 note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
                 cats: {
-                    reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', highlights: 'Kolor wersetów',
+                    reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', notes: 'Notatki', highlights: 'Kolor wersetów',
                     history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
                     parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
                     fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'

@@ -622,6 +622,17 @@
         .verse-item.vc-blue { background-color: #DCEEFF; }
         .verse-item.vc-pink { background-color: #FCE0E8; }
         .verse-item.vc-lavender { background-color: #EAE0FA; }
+        .verse-item.has-note .verse-num::after {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin-left: 3px;
+            border-radius: 50%;
+            background: #d97706;
+            vertical-align: super;
+            pointer-events: none;
+        }
 
         .today-reading-popup {
             position: fixed;
@@ -885,15 +896,193 @@
             padding-top: 14px;
         }
         #recentHistoryModal,
-        #bookmarksModal {
+        #bookmarksModal,
+        #notesModal {
             align-items: flex-start;
             padding-top: 53px;
         }
         #recentHistoryModal .nav-modal,
-        #bookmarksModal .nav-modal {
+        #bookmarksModal .nav-modal,
+        #notesModal .nav-modal {
             max-width: 440px;
             max-height: calc(100vh - 67px);
             max-height: calc(100dvh - 67px);
+        }
+        .note-list-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            text-align: left;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .recent-history-ref.note-list-ref {
+            flex: 0 0 auto;
+            max-width: 55%;
+            white-space: nowrap;
+        }
+        .note-list-preview {
+            flex: 1;
+            min-width: 0;
+            font-size: 13.5px;
+            line-height: 1.3;
+            color: #4b5563;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #noteEditorModal {
+            z-index: 3400;
+        }
+        .note-editor-card {
+            width: min(460px, calc(100vw - 24px));
+            max-width: 460px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .note-editor-ref-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1e90ff;
+            text-align: left;
+            cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .note-editor-ref-btn:hover:not(:disabled) {
+            text-decoration: underline;
+        }
+        .note-editor-ref-btn:disabled {
+            color: #1a1a1a;
+            cursor: default;
+        }
+        .note-editor-view-text {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #1a1a1a;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 4px 2px 6px;
+        }
+        .note-editor-input {
+            width: 100%;
+            min-height: 132px;
+            max-height: 44vh;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14.5px;
+            line-height: 1.48;
+            color: #1a1a1a;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        .note-editor-input:focus {
+            outline: none;
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.18);
+        }
+        .note-editor-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: -4px;
+        }
+        .note-editor-confirm {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            flex-wrap: wrap;
+        }
+        .note-editor-confirm-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .note-editor-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        #noteEditorDeleteBtn {
+            margin-left: auto;
+        }
+        #noteEditorDeleteBtn[style*="display: none"] ~ #noteEditorCancelBtn {
+            margin-left: auto;
+        }
+        .note-editor-btn {
+            min-height: 36px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .note-editor-btn:hover {
+            background: rgba(15, 23, 42, 0.06);
+        }
+        .note-editor-btn.primary {
+            background: transparent;
+            border-color: #1e90ff;
+            color: #1e90ff;
+        }
+        .note-editor-btn.primary:hover {
+            background: rgba(30, 144, 255, 0.09);
+            border-color: #187bcd;
+            color: #187bcd;
+        }
+        .note-editor-btn.danger {
+            background: transparent;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+        .note-editor-btn.danger:hover {
+            background: rgba(220, 38, 38, 0.08);
+            border-color: #dc2626;
+        }
+        .note-editor-btn.danger-solid {
+            background: transparent;
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+        .note-editor-btn.danger-solid:hover {
+            background: rgba(220, 38, 38, 0.12);
+            border-color: #b91c1c;
+            color: #b91c1c;
         }
         #planProgressModal .nav-modal {
             max-width: 540px;
@@ -1138,9 +1327,9 @@
             z-index: 3300;
         }
         .verse-action-card {
-            width: min(384px, calc(100vw - 20px));
-            max-width: 384px;
-            padding: 12px 12px 14px;
+            width: min(408px, calc(100vw - 16px));
+            max-width: 408px;
+            padding: 12px 10px 14px;
             border: 1px solid #e0e0e0;
         }
         .verse-action-header {
@@ -1151,6 +1340,13 @@
             padding: 2px 4px 10px;
             border-bottom: 1px solid #ececec;
             margin-bottom: 8px;
+        }
+        .verse-action-header-main {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+            flex: 1;
         }
         .verse-action-ref {
             font-size: 14px;
@@ -1180,6 +1376,16 @@
             background: #f0f0f0;
             color: #1a1a1a;
         }
+        .verse-action-copy-icon {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+        }
+        .verse-action-copy-icon svg {
+            width: 17px;
+            height: 17px;
+            display: block;
+        }
         .verse-action-list {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1191,17 +1397,17 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             width: 100%;
             min-width: 0;
             border: 1px solid transparent;
             background: transparent;
             color: #1a1a1a;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 500;
             text-align: center;
-            padding: 10px 4px 8px;
+            padding: 9px 2px 7px;
             border-radius: 9px;
             cursor: pointer;
             box-sizing: border-box;
@@ -1228,11 +1434,16 @@
             display: block;
             width: 100%;
             min-width: 0;
-            font-size: 12px;
+            font-size: 11.5px;
             line-height: 1.2;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+        @media (max-width: 400px) {
+            .verse-action-label {
+                font-size: 10.5px;
+            }
         }
         .verse-color-dot-preview {
             position: absolute;
@@ -2634,8 +2845,8 @@
 
         @media (max-width: 600px) {
             .nav-modal-backdrop { padding: 6px; }
-            #recentHistoryModal, #bookmarksModal { padding-top: 53px; }
-            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 59px); max-height: calc(100dvh - 59px); }
+            #recentHistoryModal, #bookmarksModal, #notesModal { padding-top: 53px; }
+            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal, #notesModal .nav-modal { max-height: calc(100vh - 59px); max-height: calc(100dvh - 59px); }
             .nav-modal { max-height: 94vh; max-height: 94dvh; border-radius: 12px; }
             .nav-modal-header { padding: 12px 12px 6px; }
             .nav-modal-icon-btn { width: 28px; height: 28px; font-size: 17px; }
@@ -2667,8 +2878,8 @@
         }
 
         @media (max-width: 440px) {
-            #recentHistoryModal, #bookmarksModal { padding-top: 51px; }
-            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); }
+            #recentHistoryModal, #bookmarksModal, #notesModal { padding-top: 51px; }
+            #recentHistoryModal .nav-modal, #bookmarksModal .nav-modal, #notesModal .nav-modal { max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); }
         }
 
         /* Нічний режим */
@@ -2818,6 +3029,7 @@
             background-color: #3d3417;
         }
         html.dark-theme .verse-item.vc-yellow { background-color: #52461D; }
+        html.dark-theme .verse-item.has-note .verse-num::after { background: #f59e0b; }
         html.dark-theme .verse-item.vc-green { background-color: #24422C; }
         html.dark-theme .verse-item.vc-blue { background-color: #1E3A54; }
         html.dark-theme .verse-item.vc-pink { background-color: #4D2835; }
@@ -3079,6 +3291,75 @@
         }
         html.dark-theme .verse-color-dot-preview {
             border-color: rgba(255, 255, 255, 0.25);
+        }
+        html.dark-theme .note-list-preview {
+            color: #b4bcc8;
+        }
+        html.dark-theme .note-editor-card {
+            background: #1f242c;
+            border-color: #3a414d;
+            color: #e4e6eb;
+        }
+        html.dark-theme .note-editor-ref-btn {
+            color: #6cb6ff;
+        }
+        html.dark-theme .note-editor-ref-btn:disabled {
+            color: #e4e6eb;
+        }
+        html.dark-theme .note-editor-view-text {
+            color: #e4e6eb;
+        }
+        html.dark-theme .note-editor-input {
+            background: #161a20;
+            border-color: #3a414d;
+            color: #e4e6eb;
+        }
+        html.dark-theme .note-editor-input:focus {
+            border-color: #3b9eff;
+            box-shadow: 0 0 0 2px rgba(59, 158, 255, 0.24);
+        }
+        html.dark-theme .note-editor-meta {
+            color: #9aa3b2;
+        }
+        html.dark-theme .note-editor-confirm {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(248, 113, 113, 0.36);
+            color: #fca5a5;
+        }
+        html.dark-theme .note-editor-btn {
+            background: transparent;
+            border-color: #4b5563;
+            color: #e4e6eb;
+        }
+        html.dark-theme .note-editor-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        html.dark-theme .note-editor-btn.primary {
+            background: transparent;
+            border-color: #3b9eff;
+            color: #6cb6ff;
+        }
+        html.dark-theme .note-editor-btn.primary:hover {
+            background: rgba(59, 158, 255, 0.14);
+            border-color: #6cb6ff;
+        }
+        html.dark-theme .note-editor-btn.danger {
+            background: transparent;
+            border-color: rgba(248, 113, 113, 0.55);
+            color: #fca5a5;
+        }
+        html.dark-theme .note-editor-btn.danger:hover {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: #f87171;
+        }
+        html.dark-theme .note-editor-btn.danger-solid {
+            background: transparent;
+            border-color: #f87171;
+            color: #fca5a5;
+        }
+        html.dark-theme .note-editor-btn.danger-solid:hover {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: #fca5a5;
         }
         html.dark-theme .verse-color-swatch {
             border-color: rgba(255, 255, 255, 0.22);
@@ -3483,6 +3764,7 @@
             background-color: #f2ebbf;
         }
         html.paper-theme .verse-item.vc-yellow { background-color: #EFE39C; }
+        html.paper-theme .verse-item.has-note .verse-num::after { background: #b45309; }
         html.paper-theme .verse-item.vc-green { background-color: #D8E8C8; }
         html.paper-theme .verse-item.vc-blue { background-color: #D6E5EB; }
         html.paper-theme .verse-item.vc-pink { background-color: #EFE0D8; }
@@ -3742,6 +4024,77 @@
         }
         html.paper-theme .verse-color-swatch {
             border-color: rgba(36, 33, 26, 0.2);
+        }
+        html.paper-theme .note-list-preview {
+            color: #5b5546;
+        }
+        html.paper-theme .note-editor-card {
+            background: #fdfcf7;
+            border-color: #cfcfae;
+            color: #24211a;
+        }
+        html.paper-theme .note-editor-ref-btn {
+            color: #7c552d;
+        }
+        html.paper-theme .note-editor-ref-btn:disabled {
+            color: #24211a;
+        }
+        html.paper-theme .note-editor-view-text {
+            color: #24211a;
+        }
+        html.paper-theme .note-editor-input {
+            background: #ffffff;
+            border-color: #cfcfae;
+            color: #24211a;
+        }
+        html.paper-theme .note-editor-input:focus {
+            border-color: #7c552d;
+            box-shadow: 0 0 0 2px rgba(124, 85, 45, 0.2);
+        }
+        html.paper-theme .note-editor-meta {
+            color: #6b6453;
+        }
+        html.paper-theme .note-editor-confirm {
+            background: #faf0ec;
+            border-color: #dfc0b5;
+            color: #9e3223;
+        }
+        html.paper-theme .note-editor-btn {
+            background: transparent;
+            border-color: #c6c5a4;
+            color: #24211a;
+        }
+        html.paper-theme .note-editor-btn:hover {
+            background: rgba(94, 87, 69, 0.08);
+        }
+        html.paper-theme .note-editor-btn.primary {
+            background: transparent;
+            border-color: #7c552d;
+            color: #7c552d;
+        }
+        html.paper-theme .note-editor-btn.primary:hover {
+            background: rgba(124, 85, 45, 0.1);
+            border-color: #674523;
+            color: #674523;
+        }
+        html.paper-theme .note-editor-btn.danger {
+            background: transparent;
+            border-color: #d3a698;
+            color: #9e3223;
+        }
+        html.paper-theme .note-editor-btn.danger:hover {
+            background: rgba(158, 50, 35, 0.08);
+            border-color: #b03a2e;
+        }
+        html.paper-theme .note-editor-btn.danger-solid {
+            background: transparent;
+            border-color: #b03a2e;
+            color: #9e3223;
+        }
+        html.paper-theme .note-editor-btn.danger-solid:hover {
+            background: rgba(176, 58, 46, 0.14);
+            border-color: #922b21;
+            color: #922b21;
         }
         html.paper-theme .verse-color-swatch.active {
             border-color: #7c552d;
@@ -4218,13 +4571,15 @@
             }
         }
         html[data-toolbar-mode="simple"] #recentHistoryModal,
-        html[data-toolbar-mode="simple"] #bookmarksModal {
+        html[data-toolbar-mode="simple"] #bookmarksModal,
+        html[data-toolbar-mode="simple"] #notesModal {
             align-items: flex-start;
             padding-top: 40px;
             padding-bottom: 14px;
         }
         html[data-toolbar-mode="simple"] #recentHistoryModal .nav-modal,
-        html[data-toolbar-mode="simple"] #bookmarksModal .nav-modal {
+        html[data-toolbar-mode="simple"] #bookmarksModal .nav-modal,
+        html[data-toolbar-mode="simple"] #notesModal .nav-modal {
             max-height: calc(100vh - 102px - env(safe-area-inset-bottom, 0px));
             max-height: calc(100dvh - 102px - env(safe-area-inset-bottom, 0px));
         }
@@ -4452,7 +4807,8 @@
                 max-height: calc(100dvh - 134px - env(safe-area-inset-bottom, 0px));
             }
             html[data-toolbar-mode="simple"] #recentHistoryModal .nav-modal,
-            html[data-toolbar-mode="simple"] #bookmarksModal .nav-modal {
+            html[data-toolbar-mode="simple"] #bookmarksModal .nav-modal,
+            html[data-toolbar-mode="simple"] #notesModal .nav-modal {
                 max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
                 max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
             }
@@ -4585,13 +4941,22 @@
         }
         .simple-sheet-two-col {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 6px;
         }
         .simple-sheet-two-col .simple-sheet-btn {
             justify-content: center;
             text-align: center;
-            padding: 8px 10px;
+            padding: 8px 6px;
+            font-size: 13.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .simple-sheet-two-col .simple-sheet-btn > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
         }
         .simple-sheet-btn {
             width: 100%;
@@ -5314,8 +5679,9 @@
                 <button type="button" id="menuBtn" class="btn-ui" title="Меню" aria-haspopup="true" aria-expanded="false">&#8801;</button>
                 <div id="appMenu" class="app-menu" role="menu">
                     <button type="button" id="readTodayBtn" class="app-menu-btn" role="menuitem" aria-disabled="true" disabled>Читати сьогодні</button>
-                    <button type="button" id="recentHistoryBtn" class="app-menu-btn" role="menuitem" aria-haspopup="dialog">Історія</button>
                     <button type="button" id="bookmarksMenuBtn" class="app-menu-btn" role="menuitem" aria-haspopup="dialog">Закладки</button>
+                    <button type="button" id="notesMenuBtn" class="app-menu-btn" role="menuitem" aria-haspopup="dialog">Нотатки</button>
+                    <button type="button" id="recentHistoryBtn" class="app-menu-btn" role="menuitem" aria-haspopup="dialog">Історія</button>
                     <label id="syncParallelLabel" class="app-menu-item-check" for="syncParallelCheckbox" title="Синхронізувати тексти для паралельного читання">
                         <span id="syncParallelText">Синхронізувати тексти</span>
                         <input type="checkbox" id="syncParallelCheckbox" checked>
@@ -5458,6 +5824,43 @@
                 <button type="button" id="bookmarksCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
             </div>
             <div id="bookmarksModalBody" class="nav-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="notesModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
+                <div id="notesModalTitle" class="nav-modal-title">Нотатки</div>
+                <button type="button" id="notesCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="notesModalBody" class="nav-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="noteEditorModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="noteEditorTitle" style="display: none;">
+        <div class="modal-card note-editor-card">
+            <div class="verse-action-header" style="margin-bottom: 0; padding-bottom: 8px;">
+                <button type="button" id="noteEditorTitle" class="note-editor-ref-btn">Нотатка</button>
+                <button type="button" id="noteEditorCloseBtn" class="verse-action-close" aria-label="Закрити">✕</button>
+            </div>
+            <div id="noteEditorViewText" class="note-editor-view-text" style="display: none;"></div>
+            <textarea id="noteEditorInput" class="note-editor-input" maxlength="2000" placeholder="Напишіть нотатку до цього вірша..."></textarea>
+            <div id="noteEditorMeta" class="note-editor-meta"><span id="noteEditorCounter">0 / 2000</span></div>
+            <div id="noteEditorDeleteConfirm" class="note-editor-confirm" style="display: none;" role="alert">
+                <span id="noteEditorDeleteConfirmText">Видалити цю нотатку?</span>
+                <div class="note-editor-confirm-actions">
+                    <button type="button" id="noteEditorDeleteCancelBtn" class="note-editor-btn">Скасувати</button>
+                    <button type="button" id="noteEditorDeleteConfirmBtn" class="note-editor-btn danger-solid">Видалити</button>
+                </div>
+            </div>
+            <div class="note-editor-footer">
+                <button type="button" id="noteEditorEditBtn" class="note-editor-btn primary" style="display: none;">Редагувати</button>
+                <button type="button" id="noteEditorCopyBtn" class="note-editor-btn" style="display: none;">Копіювати</button>
+                <button type="button" id="noteEditorDeleteBtn" class="note-editor-btn danger" style="display: none;">Видалити</button>
+                <button type="button" id="noteEditorCancelBtn" class="note-editor-btn">Скасувати</button>
+                <button type="button" id="noteEditorSaveBtn" class="note-editor-btn primary">Зберегти</button>
+            </div>
         </div>
     </div>
 
@@ -5677,17 +6080,18 @@
     <div id="verseActionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="verseActionRef" style="display: none;">
         <div class="modal-card verse-action-card">
             <div class="verse-action-header">
-                <div id="verseActionRef" class="verse-action-ref"></div>
+                <div class="verse-action-header-main">
+                    <div id="verseActionRef" class="verse-action-ref"></div>
+                    <button type="button" id="verseActionCopyBtn" class="verse-action-close verse-action-copy-icon" aria-label="Копіювати" title="Копіювати">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
                 <button type="button" id="verseActionCloseBtn" class="verse-action-close" aria-label="Закрити">✕</button>
             </div>
             <div class="verse-action-list">
-                <button type="button" id="verseActionCopyBtn" class="verse-action-btn">
-                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span id="verseActionCopyLabel" class="verse-action-label">Копіювати</span>
-                </button>
                 <button type="button" id="verseActionSelectBtn" class="verse-action-btn">
                     <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="9 11 12 14 22 4"></polyline>
@@ -5700,6 +6104,16 @@
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                     </svg>
                     <span id="verseActionBookmarkLabel" class="verse-action-label">Закладка</span>
+                </button>
+                <button type="button" id="verseActionNoteBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                    <span id="verseActionNoteLabel" class="verse-action-label">Нотатка</span>
+                    <span id="verseNoteDotPreview" class="verse-color-dot-preview" aria-hidden="true" style="background-color: #d97706;"></span>
                 </button>
                 <button type="button" id="verseActionPaintBtn" class="verse-action-btn" aria-expanded="false" aria-controls="verseColorRow">
                     <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5776,6 +6190,9 @@
             <div class="simple-sheet-two-col">
                 <button type="button" id="simpleBookmarksBtn" class="simple-sheet-btn">
                     <span id="simpleBookmarksLabel">Закладки</span>
+                </button>
+                <button type="button" id="simpleNotesBtn" class="simple-sheet-btn">
+                    <span id="simpleNotesLabel">Нотатки</span>
                 </button>
                 <button type="button" id="simpleHistoryBtn" class="simple-sheet-btn">
                     <span id="simpleHistoryLabel">Історія</span>
@@ -5899,6 +6316,7 @@
                 <div class="sync-prefs-grid">
                     <label class="sync-prefs-item"><span data-sync-label="reading">Відкрите місце</span><input type="checkbox" data-sync-cat="reading"></label>
                     <label class="sync-prefs-item"><span data-sync-label="bookmarks">Закладки</span><input type="checkbox" data-sync-cat="bookmarks"></label>
+                    <label class="sync-prefs-item"><span data-sync-label="notes">Нотатки</span><input type="checkbox" data-sync-cat="notes"></label>
                     <label class="sync-prefs-item"><span data-sync-label="highlights">Колір віршів</span><input type="checkbox" data-sync-cat="highlights"></label>
                     <label class="sync-prefs-item"><span data-sync-label="history">Історія</span><input type="checkbox" data-sync-cat="history"></label>
                     <label class="sync-prefs-item"><span data-sync-label="plans">Плани читання</span><input type="checkbox" data-sync-cat="plans"></label>
