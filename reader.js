@@ -139,6 +139,7 @@ const LANG_CONFIG = {
         planDaysWord: 'дн.',
         planBooksWord: 'кн.',
         planParallelTag: 'паралельно',
+        planHoverEstimate: 'На читання цього плану потрібно приблизно {m} хв. в день. Ви читатимете орієнтовно {c} {w} за день.',
         planErrorNoBooks: 'Оберіть хоча б одну книгу для читання.',
         planErrorNoBooks2: 'Оберіть книги для паралельного читання.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
@@ -306,6 +307,7 @@ const LANG_CONFIG = {
         planDaysWord: 'дн.',
         planBooksWord: 'кн.',
         planParallelTag: 'параллельно',
+        planHoverEstimate: 'На чтение этого плана нужно примерно {m} мин. в день. Вы будете читать ориентировочно {c} {w} за день.',
         planErrorNoBooks: 'Выберите хотя бы одну книгу для чтения.',
         planErrorNoBooks2: 'Выберите книги для параллельного чтения.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
@@ -473,6 +475,7 @@ const LANG_CONFIG = {
         planDaysWord: 'd.',
         planBooksWord: 'bks',
         planParallelTag: 'parallel',
+        planHoverEstimate: 'This plan takes approximately {m} min. per day. You will read about {c} {w} per day.',
         planErrorNoBooks: 'Select at least one book to read.',
         planErrorNoBooks2: 'Select books for parallel reading.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
@@ -640,6 +643,7 @@ const LANG_CONFIG = {
         planDaysWord: 'd.',
         planBooksWord: 'lib.',
         planParallelTag: 'paralelo',
+        planHoverEstimate: 'Este plan requiere aproximadamente {m} min. al día. Leerás unos {c} {w} por día.',
         planErrorNoBooks: 'Selecciona al menos un libro.',
         planErrorNoBooks2: 'Selecciona libros para lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
@@ -807,6 +811,7 @@ const LANG_CONFIG = {
         planDaysWord: 'dni',
         planBooksWord: 'ks.',
         planParallelTag: 'równolegle',
+        planHoverEstimate: 'Czytanie tego planu zajmuje około {m} min. dziennie. Będziesz czytać orientacyjnie {c} {w} dziennie.',
         planErrorNoBooks: 'Wybierz co najmniej jedną księgę.',
         planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
         planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
@@ -5135,6 +5140,13 @@ const BOOK_CHAPTER_COUNTS = [
     66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,
     28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22
 ];
+const BOOK_WORD_COUNTS_UK = [
+    30742,24231,17709,23523,21883,14208,14652,1999,19782,16109,18948,17520,15496,19809,5377,7943,4348,14038,33535,10691,4293,2095,
+    26890,31735,2490,28765,9017,3919,1454,3040,478,1059,2253,922,1091,1106,819,4673,1331,
+    17985,11562,19598,15479,18497,6875,7026,4626,2322,2206,1698,1507,1464,816,1753,1262,688,358,5048,1761,1737,1125,1987,246,229,471,8971
+];
+const PLAN_WORDS_PER_MIN_UK = 140;
+const AVG_VERSES_PER_CHAPTER = 26.16;
 
 function makeRangeArray(start, end) {
     const arr = [];
@@ -5736,7 +5748,7 @@ function positionTodayReadingPopup() {
         headerRect.width > headerRect.height &&
         headerRect.top < window.innerHeight / 2
     );
-    const topPos = isTopHeader ? Math.round(headerRect.bottom + 6) : 12;
+    const topPos = isTopHeader ? Math.round(headerRect.bottom + 16) : 22;
     todayReadingPopup.style.top = `${topPos}px`;
 
     const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
@@ -6016,6 +6028,125 @@ function createExportIconSvg() {
     return svg;
 }
 
+function getPlanDailyStats(plan) {
+    if (!plan) return null;
+    const totalDays = getPlanTotalDays(plan);
+    let totalChapters = 0;
+    let totalWords = 0;
+
+    const addBookChapter = (bookIdx, fraction) => {
+        if (!Number.isInteger(bookIdx) || bookIdx < 0 || bookIdx >= BOOKS.length) return;
+        const chCount = BOOK_CHAPTER_COUNTS[bookIdx] || 1;
+        const avgChapWords = (BOOK_WORD_COUNTS_UK[bookIdx] || 0) / chCount;
+        totalChapters += fraction;
+        totalWords += avgChapWords * fraction;
+    };
+
+    const accumulateRefs = (refs) => {
+        if (!Array.isArray(refs)) return;
+        for (let i = 0; i < refs.length; i++) {
+            const r = refs[i];
+            if (!r || !Number.isInteger(r.bookIdx) || r.bookIdx < 0 || r.bookIdx >= BOOKS.length) continue;
+            const maxChap = BOOK_CHAPTER_COUNTS[r.bookIdx] || 1;
+            const cStart = Math.min(maxChap, Math.max(1, parseInt(r.chapStart, 10) || 1));
+            const cEnd = Math.min(maxChap, Math.max(cStart, parseInt(r.chapEnd, 10) || cStart));
+            if (r.vStart !== undefined && r.vStart !== null && cStart === cEnd) {
+                const vs = Math.max(1, parseInt(r.vStart, 10) || 1);
+                const ve = Math.max(vs, parseInt(r.vEnd, 10) || vs);
+                const vCount = ve - vs + 1;
+                let chapVerses = AVG_VERSES_PER_CHAPTER;
+                const dataLang = (bibleDataCache[currentLang] && Object.keys(bibleDataCache[currentLang]).length > 0)
+                    ? currentLang
+                    : Object.keys(bibleDataCache).find(l => bibleDataCache[l] && Object.keys(bibleDataCache[l]).length > 0);
+                if (dataLang) {
+                    const bName = BOOKS[r.bookIdx] && BOOKS[r.bookIdx][dataLang];
+                    const chapMap = bName ? getBibleIndexFor(dataLang, bibleDataCache[dataLang]).get(bName) : null;
+                    const vList = chapMap ? chapMap.get(cStart) : null;
+                    if (vList && vList.length > 0) chapVerses = vList.length;
+                }
+                addBookChapter(r.bookIdx, Math.min(1, vCount / chapVerses));
+            } else {
+                addBookChapter(r.bookIdx, cEnd - cStart + 1);
+            }
+        }
+    };
+
+    if (Array.isArray(plan.customSchedule) && plan.customSchedule.length > 0) {
+        for (let i = 0; i < plan.customSchedule.length; i++) {
+            const entry = plan.customSchedule[i];
+            if (!entry) continue;
+            accumulateRefs(entry.refs1);
+            accumulateRefs(entry.refs2);
+        }
+    } else {
+        const preserveOrder = Boolean(plan.preserveOrder);
+        const accumulateTrack = (bookIndices, chapterRanges) => {
+            const chList = buildTrackChapters(bookIndices, preserveOrder, chapterRanges);
+            for (let i = 0; i < chList.length; i++) {
+                addBookChapter(chList[i].bookIdx, 1);
+            }
+        };
+        accumulateTrack(plan.track1, plan.chapterRanges);
+        if (Array.isArray(plan.track2) && plan.track2.length > 0) {
+            accumulateTrack(plan.track2, plan.chapterRanges2);
+        }
+    }
+
+    if (totalChapters <= 0 || totalWords <= 0) return null;
+    return {
+        minutesPerDay: Math.max(1, Math.round((totalWords / PLAN_WORDS_PER_MIN_UK) / totalDays)),
+        chaptersPerDay: totalChapters / totalDays
+    };
+}
+
+function getChapterWordForPlanTooltip(value, isDecimal, uiLang) {
+    if (uiLang === 'en') return (!isDecimal && value === 1) ? 'chapter' : 'chapters';
+    if (uiLang === 'es') return (!isDecimal && value === 1) ? 'capítulo' : 'capítulos';
+    if (isDecimal) {
+        if (uiLang === 'ru') return 'главы';
+        if (uiLang === 'pl') return 'rozdziału';
+        return 'розділу';
+    }
+    const n = Math.abs(Math.round(value));
+    const mod100 = n % 100;
+    const mod10 = n % 10;
+    if (uiLang === 'ru') {
+        if (mod100 >= 11 && mod100 <= 14) return 'глав';
+        if (mod10 === 1) return 'главу';
+        if (mod10 >= 2 && mod10 <= 4) return 'главы';
+        return 'глав';
+    }
+    if (uiLang === 'pl') {
+        if (n === 1) return 'rozdział';
+        if (mod100 >= 12 && mod100 <= 14) return 'rozdziałów';
+        if (mod10 >= 2 && mod10 <= 4) return 'rozdziały';
+        return 'rozdziałów';
+    }
+    if (mod100 >= 11 && mod100 <= 14) return 'розділів';
+    if (mod10 === 1) return 'розділ';
+    if (mod10 >= 2 && mod10 <= 4) return 'розділи';
+    return 'розділів';
+}
+
+function getPlanEstimateTooltip(plan, uiLang, uiCfg) {
+    const stats = getPlanDailyStats(plan);
+    if (!stats || !uiCfg || !uiCfg.planHoverEstimate) return '';
+    const roundedInt = Math.round(stats.chaptersPerDay);
+    const isInt = Math.abs(stats.chaptersPerDay - roundedInt) < 0.05 && roundedInt >= 1;
+    let chStr;
+    if (isInt) {
+        chStr = String(roundedInt);
+    } else {
+        const clamped = Math.max(0.1, stats.chaptersPerDay);
+        chStr = uiLang === 'en' ? clamped.toFixed(1) : clamped.toFixed(1).replace('.', ',');
+    }
+    const word = getChapterWordForPlanTooltip(isInt ? roundedInt : stats.chaptersPerDay, !isInt, uiLang);
+    return uiCfg.planHoverEstimate
+        .replace('{m}', String(stats.minutesPerDay))
+        .replace('{c}', chStr)
+        .replace('{w}', word);
+}
+
 function buildPlanCardElement(plan, uiLang, uiCfg) {
     const names = getLocalizedPlanNames(plan, uiLang);
     const isSelected = plan.id === selectedModalPlanId;
@@ -6023,6 +6154,8 @@ function buildPlanCardElement(plan, uiLang, uiCfg) {
 
     const card = document.createElement('div');
     card.className = 'plan-card' + (isSelected ? ' selected' : '');
+    const estimateTooltip = getPlanEstimateTooltip(plan, uiLang, uiCfg);
+    if (estimateTooltip) card.title = estimateTooltip;
     card.onclick = () => {
         selectedModalPlanId = plan.id;
         renderOpenPlanModal();
@@ -6042,7 +6175,6 @@ function buildPlanCardElement(plan, uiLang, uiCfg) {
     const titleEl = document.createElement('span');
     titleEl.className = 'plan-card-title';
     titleEl.innerText = names.fullName;
-    titleEl.title = names.fullName;
     top.appendChild(titleEl);
 
     if (isActive) {
