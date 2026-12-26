@@ -636,7 +636,8 @@
 
         .today-reading-popup {
             position: fixed;
-            top: 74px;
+            top: auto;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
             left: auto;
             right: 20px;
             z-index: 950;

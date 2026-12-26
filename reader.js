@@ -6251,16 +6251,27 @@ function clearTodayHighlightDom() {
 
 function positionTodayReadingPopup() {
     if (!todayReadingPopup || todayReadingPopup.style.display === 'none') return;
+    const vh = window.innerHeight;
+    let bottomPos = 14;
+
+    const simpleNavEl = document.getElementById('simpleBottomNav');
+    if (simpleNavEl) {
+        const navRect = simpleNavEl.getBoundingClientRect();
+        if (navRect.height > 0 && navRect.top < vh && navRect.bottom >= vh - 8 && navRect.top > vh / 2) {
+            bottomPos = Math.max(bottomPos, Math.round(vh - navRect.top + 10));
+        }
+    }
+
     const headerEl = document.querySelector('.header');
-    const headerRect = headerEl ? headerEl.getBoundingClientRect() : null;
-    const isTopHeader = Boolean(
-        headerRect &&
-        headerRect.height > 0 &&
-        headerRect.width > headerRect.height &&
-        headerRect.top < window.innerHeight / 2
-    );
-    const topPos = isTopHeader ? Math.round(headerRect.bottom + 16) : 22;
-    todayReadingPopup.style.top = `${topPos}px`;
+    if (headerEl) {
+        const headerRect = headerEl.getBoundingClientRect();
+        if (headerRect.height > 0 && headerRect.width > headerRect.height && headerRect.top > vh / 2 && headerRect.bottom >= vh - 8) {
+            bottomPos = Math.max(bottomPos, Math.round(vh - headerRect.top + 10));
+        }
+    }
+
+    todayReadingPopup.style.top = 'auto';
+    todayReadingPopup.style.bottom = `${bottomPos}px`;
 
     const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
     const layoutRect = readerLayoutEl ? readerLayoutEl.getBoundingClientRect() : null;
