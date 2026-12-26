@@ -1510,16 +1510,29 @@
             clearTimeout(saveStateTimer);
             saveStateTimer = null;
         }
-        if (searchInput && searchInput.value.trim().length >= 2) {
-            try {
-                localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
-            } catch (e) {
-                localStorage.removeItem('lastSearchResults');
+        if (searchInput && searchInput.value.trim().length >= 2 && resultsDiv && resultsDiv.innerHTML !== '') {
+            const nextHtml = resultsDiv.innerHTML;
+            if (localStorage.getItem('lastSearchResults') !== nextHtml) {
+                try {
+                    localStorage.setItem('lastSearchResults', nextHtml);
+                } catch (e) {
+                    localStorage.removeItem('lastSearchResults');
+                }
             }
-            localStorage.setItem('lastSearchQuery', searchInput.value);
-            localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
-            localStorage.setItem('lastSearchLang', window.currentLang);
-            localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
+            if (localStorage.getItem('lastSearchQuery') !== searchInput.value) {
+                localStorage.setItem('lastSearchQuery', searchInput.value);
+            }
+            const nextCount = countDisplay ? countDisplay.textContent : '0';
+            if (localStorage.getItem('lastResultCount') !== nextCount) {
+                localStorage.setItem('lastResultCount', nextCount);
+            }
+            if (localStorage.getItem('lastSearchLang') !== window.currentLang) {
+                localStorage.setItem('lastSearchLang', window.currentLang);
+            }
+            const nextExact = exactMatch && exactMatch.checked ? '1' : '0';
+            if (localStorage.getItem('lastSearchExact') !== nextExact) {
+                localStorage.setItem('lastSearchExact', nextExact);
+            }
         }
         if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
             window.AppStateStore.flushAndNavigate(url);
@@ -1872,20 +1885,24 @@
         const preSavedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
 
         let restoredSynchronously = false;
-        if (preSavedHTML && preSavedLang === normalized && resultsDiv && resultsDiv.innerHTML === '') {
-            if (preSavedScroll > 0) resultsDiv.style.visibility = 'hidden';
-            resultsDiv.innerHTML = preSavedHTML;
-            document.body.classList.add('has-results');
-            if (searchInput) searchInput.value = preSavedQuery;
-            if (exactMatch) exactMatch.checked = preSavedExact;
-            if (simpleExactCheckbox) simpleExactCheckbox.checked = preSavedExact;
-            updateRangeBtnState();
-            const restoredCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
-            window.updateCounterUI(restoredCount);
-            restoreScrollPosition(preSavedScroll);
-            resultsDiv.style.visibility = 'visible';
-            syncResultRefLinks();
-            restoredSynchronously = true;
+        if (preSavedHTML && preSavedLang === normalized && resultsDiv) {
+            if (resultsDiv.innerHTML === '') {
+                if (preSavedScroll > 0) resultsDiv.style.visibility = 'hidden';
+                resultsDiv.innerHTML = preSavedHTML;
+                document.body.classList.add('has-results');
+                if (searchInput) searchInput.value = preSavedQuery;
+                if (exactMatch) exactMatch.checked = preSavedExact;
+                if (simpleExactCheckbox) simpleExactCheckbox.checked = preSavedExact;
+                updateRangeBtnState();
+                const restoredCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
+                window.updateCounterUI(restoredCount);
+                restoreScrollPosition(preSavedScroll);
+                resultsDiv.style.visibility = 'visible';
+                syncResultRefLinks();
+                restoredSynchronously = true;
+            } else if (resultsDiv.innerHTML === preSavedHTML && (!searchInput || searchInput.value === preSavedQuery)) {
+                restoredSynchronously = true;
+            }
         }
 
         const scheduleWarmSearchIndex = (lang, data) => {
@@ -2792,11 +2809,23 @@
                     window.currentLang
                 );
                 const recoveredExact = localStorage.getItem('lastSearchExact') === '1';
+                const prevExact = Boolean(exactMatch && exactMatch.checked);
                 if (exactMatch) exactMatch.checked = recoveredExact;
                 if (simpleExactCheckbox) simpleExactCheckbox.checked = recoveredExact;
                 updateRangeBtnState();
                 const recoveredResults = localStorage.getItem('lastSearchResults') || '';
-                if (searchInput && recoveredQuery.trim().length >= 2) {
+                const alreadyMatching =
+                    Boolean(resultsDiv && recoveredResults && resultsDiv.innerHTML === recoveredResults) &&
+                    recoveredLang === window.currentLang &&
+                    recoveredExact === prevExact &&
+                    (!searchInput || searchInput.value === recoveredQuery);
+
+                if (alreadyMatching) {
+                    if (keys.has('lastSearchScroll')) {
+                        const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
+                        if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 8) restoreScrollPosition(savedScroll);
+                    }
+                } else if (searchInput && recoveredQuery.trim().length >= 2) {
                     searchInput.value = recoveredQuery;
                     if (resultsDiv) resultsDiv.textContent = '';
                     window.loadLanguage(recoveredLang);

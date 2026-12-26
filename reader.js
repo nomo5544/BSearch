@@ -2279,6 +2279,17 @@ function applyVerseNotesToDOM() {
     });
 }
 
+function applyTodayPlanHighlightsToDOM() {
+    if (!readerLayoutEl) return;
+    const items = readerLayoutEl.querySelectorAll('.verse-item[data-vnum]');
+    items.forEach((item) => {
+        const b = item.dataset.book || bookName;
+        const ch = item.dataset.chap || chapterNum;
+        const vn = parseInt(item.dataset.vnum, 10);
+        item.classList.toggle('plan-today-verse', Number.isFinite(vn) ? isVerseInTodayPlan(b, ch, vn) : false);
+    });
+}
+
 function upsertNoteByKey(key, ref, langCode, rawText) {
     const cleanKey = typeof key === 'string' ? key.trim().slice(0, 32) : '';
     if (!cleanKey) return false;
@@ -3303,14 +3314,15 @@ function renderAll() {
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
 
-            readerLayoutEl.textContent = '';
-
             if (!parallelMode) {
                 readerLayoutEl.classList.remove('async-panes');
-                if (vStart !== null) {
+                const offscreen = document.createElement('div');
+                buildSinglePaneContent(offscreen, currentLang, bookName, chapterNum, vStart, vEnd, true, shouldHighlightVerseForPane('pane1'));
+
+                if (vStart !== null && !hasRenderedChapterOnce) {
                     readerLayoutEl.style.visibility = 'hidden';
                 }
-                buildSinglePaneContent(readerLayoutEl, currentLang, bookName, chapterNum, vStart, vEnd, true, shouldHighlightVerseForPane('pane1'));
+                readerLayoutEl.replaceChildren(...offscreen.childNodes);
 
                 if (vStart !== null) {
                     const el = document.getElementById('target');
@@ -3328,6 +3340,7 @@ function renderAll() {
                         window.scrollTo(0, savedScroll);
                         requestAnimationFrame(() => window.scrollTo(0, savedScroll));
                     }
+                    readerLayoutEl.style.visibility = 'visible';
                 }
                 hasRenderedChapterOnce = true;
                 reconcileVerseSelectionAfterRender();
@@ -3352,6 +3365,7 @@ function renderAll() {
 
                 if (verses1.length === 0 && verses2.length === 0) {
                     readerLayoutEl.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.5;">${uiCfg.notFound}</div>`;
+                    readerLayoutEl.style.visibility = 'visible';
                     return;
                 }
 
@@ -3360,7 +3374,7 @@ function renderAll() {
                 for (let i = 0; i < verses2.length; i++) verseSet.add(verses2[i]);
                 const allVerses = Array.from(verseSet).sort((a, b) => a - b);
 
-                if (vStart !== null) readerLayoutEl.style.visibility = 'hidden';
+                if (vStart !== null && !hasRenderedChapterOnce) readerLayoutEl.style.visibility = 'hidden';
 
                 const syncGrid = document.createElement('div');
                 syncGrid.className = 'parallel-sync-grid';
@@ -3396,7 +3410,7 @@ function renderAll() {
                     syncGrid.appendChild(row);
                 }
 
-                readerLayoutEl.appendChild(syncGrid);
+                readerLayoutEl.replaceChildren(syncGrid);
 
                 if (vStart !== null) {
                     const el = document.getElementById('target');
@@ -3462,7 +3476,8 @@ function renderAll() {
                 asyncGrid.appendChild(pane1);
                 asyncGrid.appendChild(divider);
                 asyncGrid.appendChild(pane2);
-                readerLayoutEl.appendChild(asyncGrid);
+                readerLayoutEl.replaceChildren(asyncGrid);
+                readerLayoutEl.style.visibility = 'visible';
 
                 const pane1Items = Array.from(pane1.querySelectorAll('.verse-item[data-vnum]'));
                 const pane2Items = Array.from(pane2.querySelectorAll('.verse-item[data-vnum]'));
@@ -5493,6 +5508,8 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             return;
         }
         let needsRerender = false;
+        let needsScrollOnly = false;
+        let refChanged = false;
         const keys = new Set(res.changedKeys || []);
 
         if (keys.has('readerFontSize') && fontSizeRange) {
@@ -5500,8 +5517,12 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             if (restoredSize) applyReaderFontSize(restoredSize);
         }
         if (keys.has('uiLang')) {
-            window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
-            needsRerender = true;
+            const nextUiLang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+            if (nextUiLang !== window.currentUILang) {
+                window.currentUILang = nextUiLang;
+                applyReaderUILanguage(nextUiLang);
+                syncActiveHeaderText();
+            }
         }
         if (keys.has('nightMode')) {
             if (window.BibleTheme) window.BibleTheme.refresh();
@@ -5511,45 +5532,66 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             applyToolbarMode(getToolbarMode());
         }
         if (keys.has('parallelMode')) {
-            parallelMode = localStorage.getItem('parallelMode') === '1';
-            needsRerender = true;
-        }
-        if (keys.has('syncParallel')) {
-            syncParallel = localStorage.getItem('syncParallel') !== '0';
-            needsRerender = true;
-        }
-        if (keys.has('activeParallelPane')) {
-            activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
-            needsRerender = true;
-        }
-        if (keys.has('parallelLang')) {
-            parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
-            needsRerender = true;
-        }
-        if (keys.has('parallelRef')) {
-            const nextPR = localStorage.getItem('parallelRef');
-            if (nextPR && parseRefString(nextPR).bookName) {
-                parallelRef = nextPR;
+            const nextParallelMode = localStorage.getItem('parallelMode') === '1';
+            if (nextParallelMode !== parallelMode) {
+                parallelMode = nextParallelMode;
                 needsRerender = true;
             }
         }
+        if (keys.has('syncParallel')) {
+            const nextSyncParallel = localStorage.getItem('syncParallel') !== '0';
+            if (nextSyncParallel !== syncParallel) {
+                syncParallel = nextSyncParallel;
+                if (parallelMode) needsRerender = true;
+            }
+        }
+        if (keys.has('activeParallelPane')) {
+            const nextActivePane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
+            if (nextActivePane !== activeParallelPane) {
+                activeParallelPane = nextActivePane;
+                syncParallelUIState();
+            }
+        }
+        if (keys.has('parallelLang')) {
+            const nextParallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+            if (nextParallelLang !== parallelLang) {
+                parallelLang = nextParallelLang;
+                if (parallelMode) needsRerender = true;
+            }
+        }
+        if (keys.has('parallelRef')) {
+            const nextPR = localStorage.getItem('parallelRef');
+            if (nextPR && parseRefString(nextPR).bookName && nextPR !== parallelRef) {
+                parallelRef = nextPR;
+                if (parallelMode && !syncParallel) needsRerender = true;
+            }
+        }
         if (!urlTargetsPane1 && (keys.has('lastBibleRef') || keys.has('lastBibleLang') || keys.has('lastBibleScroll'))) {
-            const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
-            const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
-            const parsedNext = parseRefString(nextRef);
-            if (parsedNext.bookName) {
-                currentLang = nextLang;
-                const aligned = getTranslatedBookName(parsedNext.bookName, currentLang);
-                const vPart = parsedNext.vStart !== null
-                    ? `:${parsedNext.vStart}${parsedNext.vEnd !== parsedNext.vStart ? '-' + parsedNext.vEnd : ''}`
-                    : '';
-                fullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
-                const finalParsed = parseRefString(fullRef);
-                bookName = finalParsed.bookName;
-                chapterNum = finalParsed.chapterNum;
-                vStart = finalParsed.vStart;
-                vEnd = finalParsed.vEnd;
-                needsRerender = true;
+            if (keys.has('lastBibleRef') || keys.has('lastBibleLang')) {
+                const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
+                const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
+                const parsedNext = parseRefString(nextRef);
+                if (parsedNext.bookName) {
+                    const aligned = getTranslatedBookName(parsedNext.bookName, nextLang);
+                    const vPart = parsedNext.vStart !== null
+                        ? `:${parsedNext.vStart}${parsedNext.vEnd !== parsedNext.vStart ? '-' + parsedNext.vEnd : ''}`
+                        : '';
+                    const nextFullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
+                    if (nextLang !== currentLang || nextFullRef !== fullRef) {
+                        currentLang = nextLang;
+                        fullRef = nextFullRef;
+                        const finalParsed = parseRefString(fullRef);
+                        bookName = finalParsed.bookName;
+                        chapterNum = finalParsed.chapterNum;
+                        vStart = finalParsed.vStart;
+                        vEnd = finalParsed.vEnd;
+                        refChanged = true;
+                        needsRerender = true;
+                    }
+                }
+            }
+            if (keys.has('lastBibleScroll') && !needsRerender && vStart === null) {
+                needsScrollOnly = true;
             }
         }
         if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
@@ -5570,9 +5612,9 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             loadReadingPlansState();
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
+            applyTodayPlanHighlightsToDOM();
             if (isPlanProgressModalOpen()) renderPlanProgressModal();
             if (isOpenPlanModalOpen()) renderOpenPlanModal();
-            needsRerender = true;
         }
         if (keys.has(RECENT_VIEWS_KEY)) {
             loadRecentViewsState();
@@ -5591,8 +5633,13 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
             window.AppStateStore.persistNow();
         }
         if (needsRerender) {
-            hasRenderedChapterOnce = false;
+            if (refChanged) hasRenderedChapterOnce = false;
             renderAll();
+        } else if (needsScrollOnly) {
+            const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+            if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 8) {
+                window.scrollTo(0, savedScroll);
+            }
         }
         maybeAutoOpenCompanionReading();
     });
@@ -9387,6 +9434,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
         if (changedKeys.length === 0) return;
         const keys = new Set(changedKeys);
         let needsRerender = false;
+        let refChanged = false;
 
         if (keys.has('toolbarMode') && typeof applyToolbarMode === 'function' && typeof getToolbarMode === 'function') {
             applyToolbarMode(getToolbarMode());
@@ -9396,34 +9444,50 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             if (restoredSize) applyReaderFontSize(restoredSize);
         }
         if (keys.has('uiLang')) {
-            window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
-            needsRerender = true;
+            const nextUiLang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+            if (nextUiLang !== window.currentUILang) {
+                window.currentUILang = nextUiLang;
+                applyReaderUILanguage(nextUiLang);
+                syncActiveHeaderText();
+            }
         }
         if (keys.has('nightMode')) {
             if (window.BibleTheme) window.BibleTheme.refresh();
             syncNightModeMenuUI();
         }
         if (keys.has('parallelMode')) {
-            parallelMode = localStorage.getItem('parallelMode') === '1';
-            needsRerender = true;
+            const nextParallelMode = localStorage.getItem('parallelMode') === '1';
+            if (nextParallelMode !== parallelMode) {
+                parallelMode = nextParallelMode;
+                needsRerender = true;
+            }
         }
         if (keys.has('syncParallel')) {
-            syncParallel = localStorage.getItem('syncParallel') !== '0';
-            needsRerender = true;
+            const nextSyncParallel = localStorage.getItem('syncParallel') !== '0';
+            if (nextSyncParallel !== syncParallel) {
+                syncParallel = nextSyncParallel;
+                if (parallelMode) needsRerender = true;
+            }
         }
         if (keys.has('activeParallelPane')) {
-            activeParallelPane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
-            needsRerender = true;
+            const nextActivePane = (parallelMode && !syncParallel && localStorage.getItem('activeParallelPane') === 'pane2') ? 'pane2' : 'pane1';
+            if (nextActivePane !== activeParallelPane) {
+                activeParallelPane = nextActivePane;
+                syncParallelUIState();
+            }
         }
         if (keys.has('parallelLang')) {
-            parallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
-            needsRerender = true;
+            const nextParallelLang = normalizeLang(localStorage.getItem('parallelLang') || (currentLang === 'ukr' ? 'en' : 'ukr'));
+            if (nextParallelLang !== parallelLang) {
+                parallelLang = nextParallelLang;
+                if (parallelMode) needsRerender = true;
+            }
         }
         if (keys.has('parallelRef')) {
             const nextPR = localStorage.getItem('parallelRef');
-            if (nextPR && parseRefString(nextPR).bookName) {
+            if (nextPR && parseRefString(nextPR).bookName && nextPR !== parallelRef) {
                 parallelRef = nextPR;
-                needsRerender = true;
+                if (parallelMode && !syncParallel) needsRerender = true;
             }
         }
         if (!urlTargetsPane1 && (keys.has('lastBibleRef') || keys.has('lastBibleLang'))) {
@@ -9431,18 +9495,22 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
             const parsedNext = parseRefString(nextRef);
             if (parsedNext.bookName) {
-                currentLang = nextLang;
-                const aligned = getTranslatedBookName(parsedNext.bookName, currentLang);
+                const aligned = getTranslatedBookName(parsedNext.bookName, nextLang);
                 const vPart = parsedNext.vStart !== null
                     ? `:${parsedNext.vStart}${parsedNext.vEnd !== parsedNext.vStart ? '-' + parsedNext.vEnd : ''}`
                     : '';
-                fullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
-                const finalParsed = parseRefString(fullRef);
-                bookName = finalParsed.bookName;
-                chapterNum = finalParsed.chapterNum;
-                vStart = finalParsed.vStart;
-                vEnd = finalParsed.vEnd;
-                needsRerender = true;
+                const nextFullRef = `${aligned || parsedNext.bookName} ${parsedNext.chapterNum}${vPart}`;
+                if (nextLang !== currentLang || nextFullRef !== fullRef) {
+                    currentLang = nextLang;
+                    fullRef = nextFullRef;
+                    const finalParsed = parseRefString(fullRef);
+                    bookName = finalParsed.bookName;
+                    chapterNum = finalParsed.chapterNum;
+                    vStart = finalParsed.vStart;
+                    vEnd = finalParsed.vEnd;
+                    refChanged = true;
+                    needsRerender = true;
+                }
             }
         }
         if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
@@ -9463,16 +9531,16 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             loadReadingPlansState();
             rebuildTodayPlanHighlightCache();
             syncReadingPlanUI();
+            applyTodayPlanHighlightsToDOM();
             if (isPlanProgressModalOpen()) renderPlanProgressModal();
             if (isOpenPlanModalOpen()) renderOpenPlanModal();
-            needsRerender = true;
         }
         if (keys.has(RECENT_VIEWS_KEY)) {
             loadRecentViewsState();
             if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
         }
         if (needsRerender) {
-            hasRenderedChapterOnce = false;
+            if (refChanged) hasRenderedChapterOnce = false;
             renderAll();
         }
         renderSyncUI();
