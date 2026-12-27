@@ -484,6 +484,8 @@
             text-overflow: ellipsis;
         }
         .nav-modal-body {
+            flex: 1;
+            min-height: 0;
             padding: 12px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -550,6 +552,29 @@
         .nav-grid-btn.active:hover {
             background: #187bcd;
             border-color: #187bcd;
+        }
+
+        @media (min-width: 601px) {
+            #searchRangeModal .nav-books-grid {
+                gap: 4px;
+            }
+            #searchRangeModal .nav-books-grid + .nav-books-grid {
+                margin-top: 12px;
+            }
+            #searchRangeModal .nav-books-grid .nav-grid-btn {
+                height: 26px;
+                min-height: 26px;
+                padding: 1px 4px;
+                border-radius: 6px;
+                font-size: 16px;
+                line-height: 1;
+            }
+            #searchRangeModal .nav-books-grid .nav-testament-btn {
+                font-size: 15px;
+            }
+            html[lang="es"] #searchRangeModal .nav-books-grid .nav-testament-btn {
+                font-size: 14px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1286,19 +1311,19 @@
             margin-bottom: 12px;
         }
         .simple-search-top-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 6px;
+            display: flex;
             align-items: stretch;
+            gap: 6px;
         }
         .simple-search-inline-tile {
+            flex: 0 0 auto;
+            min-width: 43%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            min-width: 0;
-            min-height: 42px;
-            padding: 6px 10px;
+            min-height: 32px;
+            padding: 4px 10px;
             border: 1px solid #dedede;
             border-radius: 10px;
             background: #fafafa;
@@ -1310,9 +1335,11 @@
             cursor: pointer;
             user-select: none;
             box-sizing: border-box;
+            white-space: nowrap;
         }
         .simple-search-inline-tile span {
             min-width: 0;
+            white-space: nowrap;
         }
         .simple-search-inline-tile input[type="checkbox"] {
             -webkit-appearance: none;
@@ -1367,16 +1394,28 @@
             background: var(--accent-color);
             border-color: var(--accent-color);
         }
-        .simple-search-inline-copy {
+        .simple-sheet-btn.simple-search-inline-copy {
+            flex: 1 1 auto;
             min-width: 0;
-            min-height: 42px;
-            padding: 6px 10px;
+            min-height: 32px;
+            padding: 4px 9px;
+            gap: 6px;
             font-size: 13.5px;
             line-height: 1.2;
+            white-space: nowrap;
+        }
+        .simple-search-inline-copy > span:first-child {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .simple-search-inline-copy .simple-sheet-btn-sub {
             max-width: none;
             flex-shrink: 0;
+        }
+        .simple-search-inline-copy .simple-sheet-btn-sub:empty {
+            display: none;
         }
         html[data-toolbar-mode="simple"] .simple-books-heading {
             display: block;
@@ -1396,6 +1435,16 @@
         html[data-toolbar-mode="simple"] #results:not(:empty) {
             padding-bottom: calc(50vh + 60px + env(safe-area-inset-bottom, 0px));
             padding-bottom: calc(50dvh + 60px + env(safe-area-inset-bottom, 0px));
+        }
+
+        html[data-toolbar-mode="simple"] #searchRangeModal {
+            align-items: flex-start;
+            padding-top: 40px;
+            padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-mode="simple"] #searchRangeModal .nav-modal {
+            max-height: calc(100vh - 102px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 102px - env(safe-area-inset-bottom, 0px));
         }
 
         html[data-toolbar-mode="simple"] .simple-bottom-nav {
@@ -1633,6 +1682,13 @@
                 bottom: calc(68px + env(safe-area-inset-bottom, 0px));
                 max-height: calc(100vh - 138px - env(safe-area-inset-bottom, 0px));
                 max-height: calc(100dvh - 138px - env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #searchRangeModal {
+                padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #searchRangeModal .nav-modal {
+                max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
             }
         }
         @media (max-width: 380px) {
