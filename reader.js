@@ -4378,7 +4378,7 @@ function syncSimpleQuickAccessUI() {
         simpleQuickSavedRow.querySelectorAll('.simple-seg-btn[data-quicksaved]').forEach(btn => {
             const k = btn.dataset.quicksaved;
             if (labels[k]) btn.innerText = labels[k];
-            btn.classList.toggle('active', k === target);
+            btn.classList.remove('active');
         });
     }
 }
