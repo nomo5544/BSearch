@@ -752,7 +752,8 @@
         const keys = Object.keys(updatesMap);
         if (keys.length === 0) return [];
         const prevTs = lastSyncedState.ts || 0;
-        const stamp = Math.max(Number(stampMs) || Date.now(), prevTs + 1);
+        const remoteStamp = Math.max(1, Number(stampMs) || Date.now());
+        const snapshotStamp = Math.max(remoteStamp, prevTs + 1);
         const changedKeys = [];
 
         suppressCloudNotify = true;
@@ -770,15 +771,15 @@
                 if (nextVal === null) {
                     delete lastSyncedState.data[k];
                     delete lastSyncedState.keyTs[k];
-                    lastSyncedState.deleted[k] = stamp;
+                    lastSyncedState.deleted[k] = Math.max(remoteStamp, Number(lastSyncedState.deleted[k]) || 0);
                 } else {
                     lastSyncedState.data[k] = nextVal;
-                    lastSyncedState.keyTs[k] = stamp;
+                    lastSyncedState.keyTs[k] = Math.max(remoteStamp, Number(lastSyncedState.keyTs[k]) || 0);
                     delete lastSyncedState.deleted[k];
                 }
             }
             if (changedKeys.length > 0) {
-                lastSyncedState.ts = stamp;
+                lastSyncedState.ts = snapshotStamp;
                 writeLocalMeta(lastSyncedState);
                 writeCookieObj(buildCookieObjFromState(lastSyncedState));
                 if (hydrationDone) {
@@ -799,6 +800,10 @@
 
     function getKeyTsMap() {
         return Object.assign({}, lastSyncedState.keyTs);
+    }
+
+    function getDeletedMap() {
+        return Object.assign({}, lastSyncedState.deleted);
     }
 
     function persistNow() {
@@ -864,14 +869,20 @@
     function flushAndNavigate(url) {
         if (!url) return;
         const persistPromise = persistNow();
+        const cloudFlushPromise = (global.BibleCloudSync && typeof global.BibleCloudSync.flushNow === 'function')
+            ? Promise.resolve(global.BibleCloudSync.flushNow()).catch(() => {})
+            : Promise.resolve();
         let navigated = false;
         const go = () => {
             if (navigated) return;
             navigated = true;
             global.location.href = url;
         };
-        const timer = setTimeout(go, 120);
-        Promise.resolve(persistPromise).then(() => {
+        const timer = setTimeout(go, 280);
+        Promise.all([
+            Promise.resolve(persistPromise).catch(() => {}),
+            cloudFlushPromise
+        ]).then(() => {
             clearTimeout(timer);
             go();
         }, () => {
@@ -911,7 +922,7 @@
                 const hasAnyLocal = Object.keys(lastSyncedState.data).length > 0;
                 if (hasAnyLocal) {
                     if (!lastSyncedState.ts) {
-                        const fallbackTs = Date.now();
+                        const fallbackTs = 1;
                         lastSyncedState.ts = fallbackTs;
                         Object.keys(lastSyncedState.data).forEach((k) => {
                             if (!lastSyncedState.keyTs[k]) lastSyncedState.keyTs[k] = fallbackTs;
@@ -1086,7 +1097,8 @@
         schedulePersist,
         flushAndNavigate,
         applyExternalChanges,
-        getKeyTsMap
+        getKeyTsMap,
+        getDeletedMap
     };
 
     // Менеджер теми (light | paper | dark | auto | system)

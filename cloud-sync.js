@@ -37,12 +37,15 @@ const VALID_TOOLBAR_MODES = new Set(['simple', 'detailed']);
 
 const SECTION_TS_KEY = 'bsCloudSectionTs';
 const CAT_TS_KEY = 'bsCloudCatTs';
+const DIRTY_CATS_KEY = 'bsCloudDirtyCats';
+const LAST_HASHES_KEY = 'bsCloudLastHashes';
+const LAST_UID_KEY = 'bsCloudLastUid';
 const SYNC_PREFS_KEY = 'bsCloudSyncPrefs';
 const DEVICE_ID_KEY = 'bsDeviceId';
 const MAX_LOCAL_HISTORY = 150;
 const MAX_OTHER_HISTORY = 150;
 const MAX_TOTAL_HISTORY = 300;
-const DEBOUNCE_MS = 1500;
+const DEBOUNCE_MS = 1200;
 
 const SYNC_CATEGORIES = Object.freeze([
     'reading',
@@ -178,6 +181,8 @@ let unsubscribeSync = null;
 let initialSnapshotDone = false;
 let pushTimer = null;
 let flushInFlight = false;
+let flushInFlightPromise = null;
+let consecutiveTransientErrors = 0;
 let syncPrefs = loadSyncPrefs();
 
 const dirtySections = new Set();
@@ -197,7 +202,11 @@ function safeLSGet(key) {
 
 function safeLSSet(key, val) {
     try {
-        localStorage.setItem(key, val);
+        if (val === null || val === undefined) {
+            localStorage.removeItem(key);
+        } else {
+            localStorage.setItem(key, val);
+        }
     } catch (e) {}
 }
 
@@ -239,34 +248,106 @@ function readJsonMap(storageKey) {
     try {
         const raw = safeLSGet(storageKey);
         const parsed = raw ? JSON.parse(raw) : {};
-        return (parsed && typeof parsed === 'object') ? parsed : {};
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
     } catch (e) {
         return {};
     }
+}
+
+function writeJsonMap(storageKey, map) {
+    safeLSSet(storageKey, JSON.stringify(map || {}));
 }
 
 function writeLocalSectionTs(section, tsMs) {
     const map = readJsonMap(SECTION_TS_KEY);
     const num = Math.max(0, Math.min(9999999999999, Math.round(Number(tsMs) || 0)));
     map[section] = num;
-    safeLSSet(SECTION_TS_KEY, JSON.stringify(map));
+    writeJsonMap(SECTION_TS_KEY, map);
 }
 
 function writeLocalCatTs(cat, tsMs) {
     const map = readJsonMap(CAT_TS_KEY);
     const num = Math.max(0, Math.min(9999999999999, Math.round(Number(tsMs) || 0)));
     map[cat] = num;
-    safeLSSet(CAT_TS_KEY, JSON.stringify(map));
+    writeJsonMap(CAT_TS_KEY, map);
+}
+
+function getDirtyCatsMap() {
+    return readJsonMap(DIRTY_CATS_KEY);
+}
+
+function markCategoryDirty(cat, tsMs) {
+    if (!cat) return;
+    const map = getDirtyCatsMap();
+    const num = Math.max(1, Math.min(9999999999999, Math.round(Number(tsMs) || Date.now())));
+    map[cat] = Math.max(Number(map[cat]) || 0, num);
+    writeJsonMap(DIRTY_CATS_KEY, map);
+}
+
+function clearDirtyCategories(cats) {
+    if (!Array.isArray(cats) || cats.length === 0) return;
+    const map = getDirtyCatsMap();
+    let changed = false;
+    cats.forEach((cat) => {
+        if (Object.prototype.hasOwnProperty.call(map, cat)) {
+            delete map[cat];
+            changed = true;
+        }
+    });
+    if (changed) writeJsonMap(DIRTY_CATS_KEY, map);
+}
+
+function getLastSyncedCatHashes() {
+    return readJsonMap(LAST_HASHES_KEY);
+}
+
+function setLastSyncedCatHashes(updates) {
+    if (!updates || typeof updates !== 'object') return;
+    const map = getLastSyncedCatHashes();
+    let changed = false;
+    Object.keys(updates).forEach((cat) => {
+        const val = String(updates[cat] || '');
+        if (map[cat] !== val) {
+            map[cat] = val;
+            changed = true;
+        }
+    });
+    if (changed) writeJsonMap(LAST_HASHES_KEY, map);
+}
+
+function ensureLastHashesUid(uid) {
+    const prevUid = safeLSGet(LAST_UID_KEY) || '';
+    if (prevUid !== uid) {
+        if (prevUid) {
+            writeJsonMap(LAST_HASHES_KEY, {});
+        }
+        safeLSSet(LAST_UID_KEY, uid);
+    }
+}
+
+function getExplicitLocalDeletionTs(cat) {
+    if (!window.AppStateStore || typeof window.AppStateStore.getDeletedMap !== 'function') return 0;
+    const delMap = window.AppStateStore.getDeletedMap();
+    const keys = CATEGORY_KEYS[cat] || [];
+    let best = 0;
+    for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (safeLSGet(k) === null) {
+            const dt = Number(delMap[k]) || 0;
+            if (dt > best) best = dt;
+        }
+    }
+    return best;
 }
 
 function getEffectiveLocalCatTs(cat) {
     const catMap = readJsonMap(CAT_TS_KEY);
-    let best = Number(catMap[cat]) || 0;
+    const dirtyMap = getDirtyCatsMap();
+    let best = Math.max(Number(catMap[cat]) || 0, Number(dirtyMap[cat]) || 0);
     const secMap = readJsonMap(SECTION_TS_KEY);
     const secs = CATEGORY_TO_SECTIONS[cat] || [];
     for (let i = 0; i < secs.length; i++) {
         const s = secs[i];
-        // Fall back to legacy section timestamp when category timestamp wasn't recorded yet
         if (!catMap[cat]) {
             const st = Number(secMap[s]) || 0;
             if (st > best) best = st;
@@ -280,16 +361,8 @@ function getEffectiveLocalCatTs(cat) {
             if (t > best) best = t;
         }
     }
-    return best;
-}
-
-function getEffectiveLocalSectionTs(section, onlyCats) {
-    const cats = Array.isArray(onlyCats) ? onlyCats : (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
-    let best = 0;
-    for (let i = 0; i < cats.length; i++) {
-        const t = getEffectiveLocalCatTs(cats[i]);
-        if (t > best) best = t;
-    }
+    const delTs = getExplicitLocalDeletionTs(cat);
+    if (delTs > best) best = delTs;
     return best;
 }
 
@@ -403,6 +476,15 @@ function mergeHistoryItems(localRaw, remoteRaw, myDeviceId) {
     return myItems.slice(0, MAX_LOCAL_HISTORY).concat(otherItems.slice(0, MAX_OTHER_HISTORY)).slice(0, MAX_TOTAL_HISTORY);
 }
 
+function extractOwnHistoryItems(items, myDeviceId) {
+    const devId = sanitizeDeviceId(myDeviceId || getOrCreateDeviceId());
+    const norm = sanitizeListEntries(items, MAX_TOTAL_HISTORY, true);
+    return norm
+        .filter((it) => (sanitizeDeviceId(it.deviceId || '') === devId))
+        .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0))
+        .slice(0, MAX_LOCAL_HISTORY);
+}
+
 function sanitizeColorsMap(rawJson) {
     try {
         const obj = rawJson ? JSON.parse(rawJson) : {};
@@ -478,7 +560,7 @@ function sanitizeActivePlan(rawJson) {
         } else if (Number.isInteger(p.bannerDay) && p.bannerDay >= 1 && p.bannerDay <= 2000) {
             ap.bannerDay = p.bannerDay;
         }
-        if (p.bannerPart === 1 || p.bannerPart === 2) ap.bannerPart = p.bannerPart;
+        if (Number.isInteger(p.bannerPart) && p.bannerPart >= 1) ap.bannerPart = Math.min(50, p.bannerPart);
         if (Array.isArray(p.completedDays)) {
             ap.completedDays = p.completedDays
                 .filter((d) => Number.isInteger(d) && d >= 1 && d <= 2000)
@@ -490,6 +572,14 @@ function sanitizeActivePlan(rawJson) {
     } catch (e) {
         return null;
     }
+}
+
+function hasLocalCategoryData(cat) {
+    const keys = CATEGORY_KEYS[cat] || [];
+    for (let i = 0; i < keys.length; i++) {
+        if (safeLSGet(keys[i]) !== null) return true;
+    }
+    return getExplicitLocalDeletionTs(cat) > 0;
 }
 
 function hasMeaningfulLocalCategory(cat) {
@@ -511,35 +601,60 @@ function hasMeaningfulLocalCategory(cat) {
 
 function hasMeaningfulEnabledLocalSection(section) {
     const cats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
-    return cats.some(hasMeaningfulLocalCategory);
+    const dirtyMap = getDirtyCatsMap();
+    return cats.some((cat) => hasMeaningfulLocalCategory(cat) || Boolean(dirtyMap[cat]));
 }
 
-function buildLocalSectionFields(section) {
+function buildLocalSectionFields(section, fillDefaults) {
     if (section === 'preferences') {
-        const out = {
-            uiLang: normLang(safeLSGet('uiLang') || 'ukr'),
-            readerFontSize: clampFontSize(safeLSGet('readerFontSize') || 22),
-            nightMode: normNightMode(safeLSGet('nightMode') || 'light'),
-            selectedLang: normLang(safeLSGet('selectedLang') || safeLSGet('lastBibleLang') || 'ukr'),
-            parallelMode: safeLSGet('parallelMode') === '1',
-            syncParallel: safeLSGet('syncParallel') !== '0',
-            parallelLang: normLang(safeLSGet('parallelLang') || 'en')
-        };
+        const out = {};
+        const rawUi = safeLSGet('uiLang');
+        if (rawUi !== null || fillDefaults) out.uiLang = normLang(rawUi || 'ukr');
+
+        const rawFs = safeLSGet('readerFontSize');
+        if (rawFs !== null || fillDefaults) out.readerFontSize = clampFontSize(rawFs || 22);
+
+        const rawNm = safeLSGet('nightMode');
+        if (rawNm !== null || fillDefaults) out.nightMode = normNightMode(rawNm || 'light');
+
+        const rawSl = safeLSGet('selectedLang');
+        const rawLbp = safeLSGet('lastBibleLang');
+        if (rawSl !== null || fillDefaults) out.selectedLang = normLang(rawSl || rawLbp || 'ukr');
+
+        const rawPm = safeLSGet('parallelMode');
+        if (rawPm !== null || fillDefaults) out.parallelMode = rawPm === '1';
+
+        const rawSp = safeLSGet('syncParallel');
+        if (rawSp !== null || fillDefaults) out.syncParallel = rawSp !== '0';
+
+        const rawPl = safeLSGet('parallelLang');
+        if (rawPl !== null || fillDefaults) out.parallelLang = normLang(rawPl || 'en');
+
         const tb = normToolbarMode(safeLSGet('toolbarMode'));
         if (tb !== undefined) out.toolbarMode = tb;
+
         const range = sanitizeRangeBooks(safeLSGet('searchRangeBooks'));
         if (range !== undefined) out.searchRangeBooks = range;
+
         const rawExact = safeLSGet('lastSearchExact');
         if (rawExact === '1' || rawExact === '0') out.lastSearchExact = rawExact === '1';
         return out;
     }
     if (section === 'reading') {
-        return {
-            lastBibleRef: sanitizeRefStr(safeLSGet('lastBibleRef') || ''),
-            lastBibleLang: normLang(safeLSGet('lastBibleLang') || safeLSGet('selectedLang') || 'ukr'),
-            parallelRef: sanitizeRefStr(safeLSGet('parallelRef') || ''),
-            activeParallelPane: safeLSGet('activeParallelPane') === 'pane2' ? 'pane2' : 'pane1'
-        };
+        const out = {};
+        const rawRef = safeLSGet('lastBibleRef');
+        if (rawRef !== null || fillDefaults) out.lastBibleRef = sanitizeRefStr(rawRef || '');
+
+        const rawLang = safeLSGet('lastBibleLang');
+        const rawSl = safeLSGet('selectedLang');
+        if (rawLang !== null || fillDefaults) out.lastBibleLang = normLang(rawLang || rawSl || 'ukr');
+
+        const rawPr = safeLSGet('parallelRef');
+        if (rawPr !== null || fillDefaults) out.parallelRef = sanitizeRefStr(rawPr || '');
+
+        const rawPane = safeLSGet('activeParallelPane');
+        if (rawPane !== null || fillDefaults) out.activeParallelPane = rawPane === 'pane2' ? 'pane2' : 'pane1';
+        return out;
     }
     if (section === 'bookmarks') {
         return { items: sanitizeListEntries(safeLSGet('bibleBookmarks'), 100) };
@@ -593,7 +708,7 @@ function getSafeDefaultSectionFields(section) {
 
 function buildSectionCreatePayload(section, uid, updatedAtMs) {
     const safeTs = Math.max(0, Math.min(9999999999999, Math.round(Number(updatedAtMs) || Date.now())));
-    const localFields = buildLocalSectionFields(section);
+    const localFields = buildLocalSectionFields(section, false);
     if (!localFields) return null;
     const defaults = getSafeDefaultSectionFields(section);
     const fieldMap = SECTION_CATEGORY_FIELDS[section] || {};
@@ -611,29 +726,51 @@ function buildSectionCreatePayload(section, uid, updatedAtMs) {
     return payload;
 }
 
-function buildSectionUpdatePayload(section, remoteDoc, updatedAtMs) {
+function buildSectionUpdatePayload(section, remoteDoc, updatedAtMs, explicitCatsSet) {
     const safeTs = Math.max(0, Math.min(9999999999999, Math.round(Number(updatedAtMs) || Date.now())));
-    const localFields = buildLocalSectionFields(section);
+    const localFields = buildLocalSectionFields(section, false);
     if (!localFields) return null;
+    const defaults = getSafeDefaultSectionFields(section);
     const fieldMap = SECTION_CATEGORY_FIELDS[section] || {};
+    const dirtyMap = getDirtyCatsMap();
     const updatePayload = {};
+    const pushedCats = [];
     let changed = false;
 
     Object.keys(fieldMap).forEach((cat) => {
         if (!isCategoryEnabled(cat)) return;
+        const hasMissingRemoteField = fieldMap[cat].some((f) => {
+            if (!Object.prototype.hasOwnProperty.call(defaults, f)) return false;
+            return !remoteDoc || remoteDoc[f] === undefined;
+        });
+        const isAllowed = Boolean(dirtyMap[cat]) ||
+            (explicitCatsSet && explicitCatsSet.has(cat)) ||
+            hasMissingRemoteField ||
+            section === 'history';
+        if (!isAllowed) return;
+
+        let catChanged = false;
         fieldMap[cat].forEach((f) => {
-            if (!Object.prototype.hasOwnProperty.call(localFields, f) || localFields[f] === undefined) return;
+            let nextVal = Object.prototype.hasOwnProperty.call(localFields, f) ? localFields[f] : undefined;
+            if (nextVal === undefined && hasMissingRemoteField && Object.prototype.hasOwnProperty.call(defaults, f)) {
+                nextVal = defaults[f];
+            }
+            if (nextVal === undefined) return;
             const prevVal = remoteDoc ? remoteDoc[f] : undefined;
-            if (JSON.stringify(prevVal) !== JSON.stringify(localFields[f])) {
-                updatePayload[f] = localFields[f];
+            if (JSON.stringify(prevVal) !== JSON.stringify(nextVal)) {
+                updatePayload[f] = nextVal;
                 changed = true;
+                catChanged = true;
             }
         });
+        if (catChanged || dirtyMap[cat]) {
+            pushedCats.push(cat);
+        }
     });
 
-    if (!changed) return null;
+    if (!changed) return { payload: null, pushedCats };
     updatePayload.updatedAtMs = safeTs;
-    return updatePayload;
+    return { payload: updatePayload, pushedCats };
 }
 
 function pickEnabledFields(section, data, onlyCats) {
@@ -691,7 +828,7 @@ function remoteToLocalUpdates(section, data, onlyCats) {
         return out;
     }
     if (section === 'bookmarks' && allow('bookmarks')) {
-        const items = Array.isArray(data.items) ? data.items.slice(0, 100) : [];
+        const items = sanitizeListEntries(Array.isArray(data.items) ? data.items : [], 100);
         out.bibleBookmarks = JSON.stringify(items);
         if (items.length > 0 && items[0] && items[0].ref) {
             out.bibleBookmarkRef = String(items[0].ref);
@@ -727,9 +864,19 @@ function remoteToLocalUpdates(section, data, onlyCats) {
     return out;
 }
 
+function isNonTransientFirestoreError(error) {
+    const code = error && error.code ? String(error.code) : '';
+    const msg = error && error.message ? String(error.message).toLowerCase() : '';
+    return code === 'permission-denied' ||
+        code === 'invalid-argument' ||
+        code === 'failed-precondition' ||
+        msg.includes('missing or insufficient permissions');
+}
+
 function handleFirestoreError(error, operationType, path) {
     const errInfo = {
         error: error instanceof Error ? error.message : String(error),
+        code: error && error.code ? String(error.code) : '',
         authInfo: {
             userId: auth && auth.currentUser ? auth.currentUser.uid : null,
             email: auth && auth.currentUser ? auth.currentUser.email : null,
@@ -755,7 +902,9 @@ function handleFirestoreError(error, operationType, path) {
         setSyncState('error', 'firestore_error');
     }
     console.error('Firestore Error: ', JSON.stringify(errInfo));
-    throw new Error(JSON.stringify(errInfo));
+    const wrapped = new Error(JSON.stringify(errInfo));
+    wrapped.isNonTransient = isNonTransientFirestoreError(error);
+    throw wrapped;
 }
 
 function getPublicState() {
@@ -833,25 +982,39 @@ async function ensureUserProfile(user) {
     }
 }
 
-async function pushSection(section) {
+async function pushSection(section, explicitCatsSet) {
     if (!db || !currentUser || !currentUser.uid) return;
     const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
     if (enabledCats.length === 0) return;
 
     const uid = currentUser.uid;
-    const tsMs = Date.now();
+    const prevRemoteTs = Number(lastRemoteDocs[section] && lastRemoteDocs[section].updatedAtMs) || 0;
+    const tsMs = Math.max(Date.now(), prevRemoteTs + 1);
     const path = `users/${uid}/sync/${section}`;
     const ref = doc(db, 'users', uid, 'sync', section);
 
     try {
+        let pushedCats = [];
         if (existingRemoteDocs.has(section)) {
-            const updatePayload = buildSectionUpdatePayload(section, lastRemoteDocs[section], tsMs);
-            if (!updatePayload) return;
+            const res = buildSectionUpdatePayload(section, lastRemoteDocs[section], tsMs, explicitCatsSet);
+            if (!res) return;
+            pushedCats = res.pushedCats || [];
+            if (!res.payload) {
+                if (pushedCats.length > 0) {
+                    const hashUpdates = {};
+                    pushedCats.forEach((cat) => {
+                        hashUpdates[cat] = stableHashForCats(section, lastRemoteDocs[section] || {}, [cat]);
+                    });
+                    setLastSyncedCatHashes(hashUpdates);
+                    clearDirtyCategories(pushedCats);
+                }
+                return;
+            }
             try {
-                await updateDoc(ref, Object.assign({}, updatePayload, {
+                await updateDoc(ref, Object.assign({}, res.payload, {
                     updatedAt: serverTimestamp()
                 }));
-                lastRemoteDocs[section] = Object.assign({}, lastRemoteDocs[section] || {}, updatePayload);
+                lastRemoteDocs[section] = Object.assign({}, lastRemoteDocs[section] || {}, res.payload);
             } catch (err) {
                 if (err && (err.code === 'not-found' || String(err.message || '').includes('No document to update'))) {
                     const createPayload = buildSectionCreatePayload(section, uid, tsMs);
@@ -861,6 +1024,7 @@ async function pushSection(section) {
                         updatedAt: serverTimestamp()
                     }));
                     lastRemoteDocs[section] = createPayload;
+                    pushedCats = enabledCats.slice();
                 } else {
                     throw err;
                 }
@@ -873,19 +1037,27 @@ async function pushSection(section) {
                 updatedAt: serverTimestamp()
             }));
             lastRemoteDocs[section] = createPayload;
+            pushedCats = enabledCats.slice();
         }
         existingRemoteDocs.add(section);
         lastSyncedHashes[section] = stableHashForCats(section, lastRemoteDocs[section]);
-        lastAppliedRemoteTs[section] = tsMs;
+        lastAppliedRemoteTs[section] = Math.max(Number(lastAppliedRemoteTs[section]) || 0, tsMs);
         writeLocalSectionTs(section, tsMs);
-        enabledCats.forEach((cat) => writeLocalCatTs(cat, tsMs));
+        const hashUpdates = {};
+        pushedCats.forEach((cat) => {
+            writeLocalCatTs(cat, tsMs);
+            hashUpdates[cat] = stableHashForCats(section, lastRemoteDocs[section], [cat]);
+        });
+        setLastSyncedCatHashes(hashUpdates);
+        clearDirtyCategories(pushedCats);
     } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, path);
     }
 }
 
 async function flushDirtySections() {
-    if (!db || !currentUser || flushInFlight || dirtySections.size === 0) return;
+    if (!db || !currentUser || dirtySections.size === 0) return;
+    if (flushInFlight) return flushInFlightPromise || Promise.resolve();
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncState('offline', 'offline');
         return;
@@ -894,28 +1066,64 @@ async function flushDirtySections() {
     const toPush = Array.from(dirtySections);
     dirtySections.clear();
     setSyncState('syncing');
-    try {
-        for (let i = 0; i < toPush.length; i++) {
-            await pushSection(toPush[i]);
+
+    flushInFlightPromise = (async () => {
+        let hadTransientError = false;
+        try {
+            for (let i = 0; i < toPush.length; i++) {
+                const sec = toPush[i];
+                try {
+                    await pushSection(sec);
+                } catch (err) {
+                    if (err && err.isNonTransient) {
+                        // Do not re-queue schema/permission rejections into an infinite loop
+                    } else {
+                        dirtySections.add(sec);
+                        hadTransientError = true;
+                    }
+                }
+            }
+            if (hadTransientError) {
+                consecutiveTransientErrors = Math.min(5, consecutiveTransientErrors + 1);
+            } else {
+                consecutiveTransientErrors = 0;
+                if (syncStatus === 'syncing') {
+                    setSyncState('synced');
+                }
+            }
+        } finally {
+            flushInFlight = false;
+            flushInFlightPromise = null;
+            if (dirtySections.size > 0 && currentUser) {
+                const backoff = hadTransientError
+                    ? Math.min(30000, 1500 * Math.pow(2, consecutiveTransientErrors))
+                    : 150;
+                schedulePush(backoff);
+            }
         }
-        setSyncState('synced');
-    } catch (e) {
-        toPush.forEach((sec) => dirtySections.add(sec));
-    } finally {
-        flushInFlight = false;
-        if (dirtySections.size > 0 && currentUser) {
-            schedulePush();
-        }
-    }
+    })();
+
+    return flushInFlightPromise;
 }
 
 function schedulePush(delayMs) {
-    if (!currentUser || !firebaseReady) return;
+    if (!currentUser || !firebaseReady || !initialSnapshotDone) return;
     if (pushTimer) clearTimeout(pushTimer);
     pushTimer = setTimeout(() => {
         pushTimer = null;
         flushDirtySections();
     }, typeof delayMs === 'number' ? delayMs : DEBOUNCE_MS);
+}
+
+async function flushNow() {
+    if (pushTimer) {
+        clearTimeout(pushTimer);
+        pushTimer = null;
+    }
+    if (!db || !currentUser || !initialSnapshotDone) return;
+    if (flushInFlight) return flushInFlightPromise || Promise.resolve();
+    if (dirtySections.size === 0) return;
+    return flushDirtySections();
 }
 
 function notifyLocalChanges(changedKeys, stampMs) {
@@ -927,6 +1135,7 @@ function notifyLocalChanges(changedKeys, stampMs) {
         const cat = KEY_TO_CATEGORY[key];
         if (cat) {
             writeLocalCatTs(cat, now);
+            markCategoryDirty(cat, now);
             if (!isCategoryEnabled(cat)) continue;
         }
         const secs = KEY_TO_SECTIONS[key] || [];
@@ -943,10 +1152,51 @@ function notifyLocalChanges(changedKeys, stampMs) {
     }
 }
 
+function decideCategoryDirection(section, cat, remoteData, localFieldsWithDefaults, dirtyMap, lastHashesMap) {
+    const rCatHash = stableHashForCats(section, remoteData, [cat]);
+    const lCatHash = stableHashForCats(section, localFieldsWithDefaults, [cat]);
+    if (rCatHash === lCatHash) {
+        return { action: 'equal', rCatHash };
+    }
+
+    const remoteTs = Number(remoteData.updatedAtMs) || 0;
+    const isLocallyDirty = Boolean(dirtyMap[cat]);
+    const hasPrevSync = Object.prototype.hasOwnProperty.call(lastHashesMap, cat);
+    const localChangedSinceSync = hasPrevSync ? (lCatHash !== lastHashesMap[cat]) : hasLocalCategoryData(cat);
+    const remoteChangedSinceSync = hasPrevSync ? (rCatHash !== lastHashesMap[cat]) : true;
+
+    if (!hasLocalCategoryData(cat) && !isLocallyDirty) {
+        return { action: 'pull', rCatHash };
+    }
+    if (hasPrevSync && !isLocallyDirty && !localChangedSinceSync && remoteChangedSinceSync) {
+        return { action: 'pull', rCatHash };
+    }
+    if (hasPrevSync && (isLocallyDirty || localChangedSinceSync) && !remoteChangedSinceSync) {
+        return { action: 'push', rCatHash };
+    }
+
+    const catTs = getEffectiveLocalCatTs(cat);
+    const delTs = getExplicitLocalDeletionTs(cat);
+    if (isLocallyDirty || delTs > 0) {
+        return (remoteTs === 0 || catTs >= remoteTs)
+            ? { action: 'push', rCatHash }
+            : { action: 'pull', rCatHash };
+    }
+    // Upgrading from older builds without bsCloudDirtyCats: push only if meaningfully edited locally more recently
+    if (!hasPrevSync && hasMeaningfulLocalCategory(cat) && catTs > remoteTs && remoteTs > 0) {
+        return { action: 'push', rCatHash };
+    }
+    return { action: 'pull', rCatHash };
+}
+
 function reconcileNewlyEnabledCategories(cats) {
     if (!currentUser || !initialSnapshotDone || !Array.isArray(cats) || cats.length === 0) return;
     const localUpdates = {};
     const sectionsToPush = new Set();
+    const dirtyMap = getDirtyCatsMap();
+    const lastHashesMap = getLastSyncedCatHashes();
+    const hashUpdates = {};
+    const catsToClearDirty = [];
     let maxStamp = 0;
 
     cats.forEach((cat) => {
@@ -955,15 +1205,34 @@ function reconcileNewlyEnabledCategories(cats) {
         secs.forEach((section) => {
             const remoteData = lastRemoteDocs[section];
             if (existingRemoteDocs.has(section) && remoteData) {
-                const remoteHash = stableHashForCats(section, remoteData, [cat]);
-                const localFields = buildLocalSectionFields(section) || {};
-                const localHash = stableHashForCats(section, localFields, [cat]);
-                if (remoteHash === localHash) {
+                const remoteTs = Number(remoteData.updatedAtMs) || 0;
+                if (section === 'history') {
+                    const devId = getOrCreateDeviceId();
+                    const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), remoteData.items, devId);
+                    const localClean = sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true);
+                    if (JSON.stringify(merged) !== JSON.stringify(localClean)) {
+                        localUpdates.recentBibleViews = JSON.stringify(merged);
+                        writeLocalCatTs('history', remoteTs || Date.now());
+                        if (remoteTs > maxStamp) maxStamp = remoteTs;
+                    }
+                    const remoteOwn = extractOwnHistoryItems(remoteData.items, devId);
+                    const mergedOwn = extractOwnHistoryItems(merged, devId);
+                    if (JSON.stringify(mergedOwn) !== JSON.stringify(remoteOwn)) {
+                        markCategoryDirty('history', Date.now());
+                        sectionsToPush.add('history');
+                    } else {
+                        catsToClearDirty.push('history');
+                        hashUpdates.history = stableHashForCats('history', remoteData, ['history']);
+                    }
                     return;
                 }
-                const remoteTs = Number(remoteData.updatedAtMs) || 0;
-                const localCatTs = getEffectiveLocalCatTs(cat);
-                if (hasMeaningfulLocalCategory(cat) && localCatTs > remoteTs && remoteTs > 0) {
+                const localFields = buildLocalSectionFields(section, true) || {};
+                const decision = decideCategoryDirection(section, cat, remoteData, localFields, dirtyMap, lastHashesMap);
+                if (decision.action === 'equal') {
+                    catsToClearDirty.push(cat);
+                    hashUpdates[cat] = decision.rCatHash;
+                } else if (decision.action === 'push') {
+                    markCategoryDirty(cat, getEffectiveLocalCatTs(cat) || Date.now());
                     sectionsToPush.add(section);
                 } else {
                     const updates = remoteToLocalUpdates(section, remoteData, [cat]);
@@ -971,16 +1240,21 @@ function reconcileNewlyEnabledCategories(cats) {
                         Object.assign(localUpdates, updates);
                         writeLocalCatTs(cat, remoteTs || Date.now());
                         if (remoteTs > maxStamp) maxStamp = remoteTs;
+                        catsToClearDirty.push(cat);
+                        hashUpdates[cat] = decision.rCatHash;
                     } else if (hasMeaningfulLocalCategory(cat)) {
-                        // Optional field not yet present on remote doc
+                        markCategoryDirty(cat, getEffectiveLocalCatTs(cat) || Date.now());
                         sectionsToPush.add(section);
                     }
                 }
-            } else if (hasMeaningfulLocalCategory(cat)) {
+            } else if (hasMeaningfulLocalCategory(cat) || dirtyMap[cat]) {
                 sectionsToPush.add(section);
             }
         });
     });
+
+    if (Object.keys(hashUpdates).length > 0) setLastSyncedCatHashes(hashUpdates);
+    if (catsToClearDirty.length > 0) clearDirtyCategories(catsToClearDirty);
 
     if (Object.keys(localUpdates).length > 0 && window.AppStateStore && typeof window.AppStateStore.applyExternalChanges === 'function') {
         window.AppStateStore.applyExternalChanges(localUpdates, maxStamp || Date.now());
@@ -1026,6 +1300,8 @@ function attachSyncListener(user) {
     Object.keys(lastAppliedRemoteTs).forEach((k) => delete lastAppliedRemoteTs[k]);
 
     const uid = user.uid;
+    ensureLastHashesUid(uid);
+
     const syncColPath = `users/${uid}/sync`;
     const q = query(
         collection(db, syncColPath),
@@ -1035,22 +1311,28 @@ function attachSyncListener(user) {
 
     setSyncState('syncing');
     unsubscribeSync = onSnapshot(q, (snapshot) => {
-        if (snapshot.metadata && snapshot.metadata.hasPendingWrites) {
-            return;
-        }
-
         const sectionsToPushLater = [];
         const localUpdates = {};
-        let maxStamp = 0;
         const remoteSeen = new Set();
+        const dirtyMap = getDirtyCatsMap();
+        const lastHashesMap = getLastSyncedCatHashes();
+        const hashUpdates = {};
+        const catsToClearDirty = [];
+        const devId = getOrCreateDeviceId();
+        let maxStamp = 0;
 
         snapshot.docs.forEach((docSnap) => {
             const section = docSnap.id;
             if (!SECTION_KEYS[section]) return;
+            const hasPending = Boolean(docSnap.metadata && docSnap.metadata.hasPendingWrites);
             const data = docSnap.data() || {};
             remoteSeen.add(section);
             existingRemoteDocs.add(section);
             lastRemoteDocs[section] = data;
+
+            if (initialSnapshotDone && hasPending) {
+                return;
+            }
 
             const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
             if (enabledCats.length === 0) return;
@@ -1059,74 +1341,119 @@ function attachSyncListener(user) {
             const remoteHash = stableHashForCats(section, data, enabledCats);
 
             if (!initialSnapshotDone) {
-                const localFields = buildLocalSectionFields(section) || {};
-                const localHash = stableHashForCats(section, localFields, enabledCats);
-                const localTs = getEffectiveLocalSectionTs(section, enabledCats);
-                if (remoteHash === localHash) {
-                    lastSyncedHashes[section] = remoteHash;
-                    lastAppliedRemoteTs[section] = Math.max(remoteTs, localTs);
-                    if (remoteTs > localTs) {
-                        writeLocalSectionTs(section, remoteTs);
-                        enabledCats.forEach((cat) => writeLocalCatTs(cat, remoteTs));
-                    }
-                } else {
-                    let pushedAny = false;
-                    enabledCats.forEach((cat) => {
-                        const rCatHash = stableHashForCats(section, data, [cat]);
-                        const lCatHash = stableHashForCats(section, localFields, [cat]);
-                        if (rCatHash === lCatHash) return;
-                        const catTs = getEffectiveLocalCatTs(cat);
-                        const catUpdates = remoteToLocalUpdates(section, data, [cat]);
-                        if (Object.keys(catUpdates).length === 0) {
-                            if (hasMeaningfulLocalCategory(cat)) {
-                                pushedAny = true;
-                            }
-                            return;
+                const localFields = buildLocalSectionFields(section, true) || {};
+                let pushedAny = false;
+
+                enabledCats.forEach((cat) => {
+                    if (section === 'history') {
+                        const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), data.items, devId);
+                        const localClean = sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true);
+                        if (JSON.stringify(merged) !== JSON.stringify(localClean)) {
+                            localUpdates.recentBibleViews = JSON.stringify(merged);
+                            writeLocalCatTs('history', remoteTs || Date.now());
+                            if (remoteTs > maxStamp) maxStamp = remoteTs;
                         }
-                        if (section === 'history') {
-                            const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), data.items, getOrCreateDeviceId());
-                            const localClean = sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true);
-                            if (JSON.stringify(merged) !== JSON.stringify(localClean)) {
-                                Object.assign(localUpdates, { recentBibleViews: JSON.stringify(merged) });
-                                writeLocalCatTs(cat, remoteTs || Date.now());
-                                if (remoteTs > maxStamp) maxStamp = remoteTs;
-                            }
-                            const remoteNorm = sanitizeListEntries(data.items, MAX_TOTAL_HISTORY, true);
-                            if (JSON.stringify(merged) !== JSON.stringify(remoteNorm)) {
-                                pushedAny = true;
-                            }
-                            return;
-                        }
-                        if (hasMeaningfulLocalCategory(cat) && catTs > remoteTs && remoteTs > 0) {
+                        const remoteOwn = extractOwnHistoryItems(data.items, devId);
+                        const mergedOwn = extractOwnHistoryItems(merged, devId);
+                        if (JSON.stringify(mergedOwn) !== JSON.stringify(remoteOwn)) {
+                            markCategoryDirty('history', Date.now());
                             pushedAny = true;
                         } else {
+                            catsToClearDirty.push('history');
+                            hashUpdates.history = stableHashForCats('history', data, ['history']);
+                        }
+                        return;
+                    }
+
+                    const decision = decideCategoryDirection(section, cat, data, localFields, dirtyMap, lastHashesMap);
+                    if (decision.action === 'equal') {
+                        catsToClearDirty.push(cat);
+                        hashUpdates[cat] = decision.rCatHash;
+                        const localTs = getEffectiveLocalCatTs(cat);
+                        if (remoteTs > localTs) writeLocalCatTs(cat, remoteTs);
+                    } else if (decision.action === 'push') {
+                        markCategoryDirty(cat, getEffectiveLocalCatTs(cat) || Date.now());
+                        pushedAny = true;
+                    } else {
+                        const catUpdates = remoteToLocalUpdates(section, data, [cat]);
+                        if (Object.keys(catUpdates).length > 0) {
+                            Object.assign(localUpdates, catUpdates);
+                            writeLocalCatTs(cat, remoteTs || Date.now());
+                            if (remoteTs > maxStamp) maxStamp = remoteTs;
+                            catsToClearDirty.push(cat);
+                            hashUpdates[cat] = decision.rCatHash;
+                        } else if (hasMeaningfulLocalCategory(cat) || dirtyMap[cat]) {
+                            markCategoryDirty(cat, getEffectiveLocalCatTs(cat) || Date.now());
+                            pushedAny = true;
+                        } else {
+                            catsToClearDirty.push(cat);
+                            hashUpdates[cat] = decision.rCatHash;
+                        }
+                    }
+                });
+
+                if (pushedAny) {
+                    sectionsToPushLater.push(section);
+                } else {
+                    lastSyncedHashes[section] = remoteHash;
+                    lastAppliedRemoteTs[section] = remoteTs;
+                    writeLocalSectionTs(section, remoteTs || Date.now());
+                }
+            } else {
+                const localFields = buildLocalSectionFields(section, true) || {};
+                if (section === 'history') {
+                    if (lastSyncedHashes.history === remoteHash && !dirtySections.has('history')) {
+                        return;
+                    }
+                    const merged = mergeHistoryItems(safeLSGet('recentBibleViews'), data.items, devId);
+                    const localClean = sanitizeListEntries(safeLSGet('recentBibleViews'), MAX_TOTAL_HISTORY, true);
+                    if (JSON.stringify(merged) !== JSON.stringify(localClean)) {
+                        localUpdates.recentBibleViews = JSON.stringify(merged);
+                        writeLocalCatTs('history', remoteTs || Date.now());
+                        if (remoteTs > maxStamp) maxStamp = remoteTs;
+                    }
+                    const remoteOwn = extractOwnHistoryItems(data.items, devId);
+                    const mergedOwn = extractOwnHistoryItems(merged, devId);
+                    if (JSON.stringify(mergedOwn) !== JSON.stringify(remoteOwn)) {
+                        markCategoryDirty('history', Date.now());
+                        sectionsToPushLater.push('history');
+                    } else {
+                        catsToClearDirty.push('history');
+                        hashUpdates.history = remoteHash;
+                        lastSyncedHashes.history = remoteHash;
+                        lastAppliedRemoteTs.history = Math.max(Number(lastAppliedRemoteTs.history) || 0, remoteTs);
+                        writeLocalSectionTs('history', remoteTs || Date.now());
+                    }
+                    return;
+                }
+
+                if (lastSyncedHashes[section] === remoteHash && !dirtySections.has(section)) {
+                    return;
+                }
+
+                let sectionStillPendingLocalPush = false;
+                enabledCats.forEach((cat) => {
+                    if (dirtyMap[cat] && dirtySections.has(section)) {
+                        sectionStillPendingLocalPush = true;
+                        return;
+                    }
+                    const rCatHash = stableHashForCats(section, data, [cat]);
+                    const lCatHash = stableHashForCats(section, localFields, [cat]);
+                    if (rCatHash !== lCatHash) {
+                        const catUpdates = remoteToLocalUpdates(section, data, [cat]);
+                        if (Object.keys(catUpdates).length > 0) {
                             Object.assign(localUpdates, catUpdates);
                             writeLocalCatTs(cat, remoteTs || Date.now());
                             if (remoteTs > maxStamp) maxStamp = remoteTs;
                         }
-                    });
-                    if (pushedAny) {
-                        sectionsToPushLater.push(section);
-                    } else {
-                        lastSyncedHashes[section] = remoteHash;
-                        lastAppliedRemoteTs[section] = remoteTs;
-                        writeLocalSectionTs(section, remoteTs || Date.now());
                     }
-                }
-            } else {
-                const prevTs = Number(lastAppliedRemoteTs[section]) || 0;
-                if (remoteTs <= prevTs && lastSyncedHashes[section] === remoteHash) {
-                    return;
-                }
-                if (lastSyncedHashes[section] !== remoteHash && remoteTs >= prevTs) {
-                    const updates = remoteToLocalUpdates(section, data, enabledCats);
-                    if (Object.keys(updates).length > 0) {
-                        Object.assign(localUpdates, updates);
-                        enabledCats.forEach((cat) => writeLocalCatTs(cat, remoteTs || Date.now()));
-                        if (remoteTs > maxStamp) maxStamp = remoteTs;
-                    }
+                    catsToClearDirty.push(cat);
+                    hashUpdates[cat] = rCatHash;
+                });
+
+                if (!sectionStillPendingLocalPush) {
                     lastSyncedHashes[section] = remoteHash;
-                    lastAppliedRemoteTs[section] = remoteTs;
+                    lastAppliedRemoteTs[section] = Math.max(Number(lastAppliedRemoteTs[section]) || 0, remoteTs);
                     writeLocalSectionTs(section, remoteTs || Date.now());
                 }
             }
@@ -1135,11 +1462,29 @@ function attachSyncListener(user) {
         if (!initialSnapshotDone) {
             Object.keys(SECTION_KEYS).forEach((section) => {
                 if (!remoteSeen.has(section) && hasMeaningfulEnabledLocalSection(section)) {
+                    const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+                    enabledCats.forEach((cat) => {
+                        if (hasLocalCategoryData(cat) || dirtyMap[cat]) {
+                            markCategoryDirty(cat, getEffectiveLocalCatTs(cat) || Date.now());
+                        }
+                    });
                     sectionsToPushLater.push(section);
+                }
+            });
+            // Re-queue any persisted dirty categories whose remote doc doesn't exist yet or wasn't cleared
+            Object.keys(SECTION_KEYS).forEach((section) => {
+                const enabledCats = (SECTION_CATEGORIES[section] || []).filter(isCategoryEnabled);
+                if (enabledCats.some((cat) => Boolean(dirtyMap[cat]) && !catsToClearDirty.includes(cat))) {
+                    if (!sectionsToPushLater.includes(section)) {
+                        sectionsToPushLater.push(section);
+                    }
                 }
             });
             initialSnapshotDone = true;
         }
+
+        if (Object.keys(hashUpdates).length > 0) setLastSyncedCatHashes(hashUpdates);
+        if (catsToClearDirty.length > 0) clearDirtyCategories(catsToClearDirty);
 
         if (Object.keys(localUpdates).length > 0 && window.AppStateStore && typeof window.AppStateStore.applyExternalChanges === 'function') {
             window.AppStateStore.applyExternalChanges(localUpdates, maxStamp || Date.now());
@@ -1147,8 +1492,11 @@ function attachSyncListener(user) {
 
         if (sectionsToPushLater.length > 0) {
             sectionsToPushLater.forEach((sec) => dirtySections.add(sec));
-            setTimeout(() => schedulePush(50), 50);
-        } else if (dirtySections.size === 0) {
+        }
+
+        if (dirtySections.size > 0) {
+            schedulePush(50);
+        } else {
             setSyncState('synced');
         }
     }, (error) => {
@@ -1192,6 +1540,7 @@ async function signIn() {
 
 async function signOut() {
     if (!auth) return;
+    await flushNow().catch(() => {});
     detachSyncListener();
     try {
         await firebaseSignOut(auth);
@@ -1246,16 +1595,31 @@ const initPromise = (async () => {
 })();
 
 window.addEventListener('online', () => {
-    if (currentUser && dirtySections.size > 0) {
-        schedulePush(300);
+    if (currentUser && initialSnapshotDone && dirtySections.size > 0) {
+        schedulePush(200);
     }
 });
+
+const flushSyncOnHide = () => {
+    flushNow().catch(() => {});
+};
+window.addEventListener('pagehide', flushSyncOnHide);
+window.addEventListener('beforeunload', flushSyncOnHide);
+if (typeof document !== 'undefined') {
+    document.addEventListener('freeze', flushSyncOnHide);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+            flushSyncOnHide();
+        }
+    });
+}
 
 window.BibleCloudSync = {
     initPromise,
     signIn,
     signOut,
     syncNow,
+    flushNow,
     notifyLocalChanges,
     getState: getPublicState,
     onStateChange,

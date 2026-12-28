@@ -155,7 +155,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Оберіть книги для паралельного читання.',
         planErrorDays: 'Вкажіть кількість днів від 1 до 1095.',
         planPopupHint: 'Натисніть, щоб відмітити прочитаним і приховати',
-        planPopupNextHint: 'Натисніть, щоб відкрити другу частину читання',
+        planPopupNextHint: 'Натисніть, щоб відкрити наступну частину читання',
         exportPlanTitle: 'Вивантажити план',
         exportJsonBtn: 'Формат програми (JSON)',
         exportPdfBtn: 'PDF-розклад (.pdf)',
@@ -334,7 +334,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Выберите книги для параллельного чтения.',
         planErrorDays: 'Укажите количество дней от 1 до 1095.',
         planPopupHint: 'Нажмите, чтобы отметить прочитанным и скрыть',
-        planPopupNextHint: 'Нажмите, чтобы открыть вторую часть чтения',
+        planPopupNextHint: 'Нажмите, чтобы открыть следующую часть чтения',
         exportPlanTitle: 'Выгрузить план',
         exportJsonBtn: 'Формат программы (JSON)',
         exportPdfBtn: 'PDF-расписание (.pdf)',
@@ -513,7 +513,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Select books for parallel reading.',
         planErrorDays: 'Enter a number of days between 1 and 1095.',
         planPopupHint: 'Tap to mark as read and hide',
-        planPopupNextHint: 'Tap to open the second part',
+        planPopupNextHint: 'Tap to open the next part',
         exportPlanTitle: 'Export plan',
         exportJsonBtn: 'App format (JSON)',
         exportPdfBtn: 'PDF schedule (.pdf)',
@@ -692,7 +692,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Selecciona libros para lectura paralela.',
         planErrorDays: 'Indica entre 1 y 1095 días.',
         planPopupHint: 'Toca para marcar como leído y ocultar',
-        planPopupNextHint: 'Toca para abrir la segunda parte',
+        planPopupNextHint: 'Toca para abrir la siguiente parte',
         exportPlanTitle: 'Exportar plan',
         exportJsonBtn: 'Formato de la app (JSON)',
         exportPdfBtn: 'Horario en PDF (.pdf)',
@@ -871,7 +871,7 @@ const LANG_CONFIG = {
         planErrorNoBooks2: 'Wybierz księgi do czytania równoległego.',
         planErrorDays: 'Podaj liczbę dni od 1 do 1095.',
         planPopupHint: 'Dotknij, aby oznaczyć jako przeczytane i ukryć',
-        planPopupNextHint: 'Dotknij, aby otworzyć drugą część',
+        planPopupNextHint: 'Dotknij, aby otworzyć następną część',
         exportPlanTitle: 'Eksportuj plan',
         exportJsonBtn: 'Format aplikacji (JSON)',
         exportPdfBtn: 'Harmonogram PDF (.pdf)',
@@ -1101,7 +1101,6 @@ let parallelLang = normalizeLang(
     (currentLang === 'ukr' ? 'en' : 'ukr')
 );
 
-const hadSavedBibleRefAtStart = Boolean(localStorage.getItem('lastBibleRef'));
 let fullRef = (urlTargetsPane1 ? rawUrlRef : '') || localStorage.getItem('lastBibleRef') || LANG_CONFIG[currentLang].firstChapterRef;
 let parsedMain = parseRefString(fullRef);
 if (!parsedMain.bookName) {
@@ -1129,13 +1128,6 @@ if (urlTargetsPane1) {
     localStorage.setItem('lastBibleLang', currentLang);
     localStorage.setItem('lastBibleScroll', '0');
     if (window.AppStateStore) window.AppStateStore.persistNow();
-} else if (hadSavedBibleRefAtStart) {
-    if (localStorage.getItem('lastBibleRef') !== fullRef) {
-        localStorage.setItem('lastBibleRef', fullRef);
-    }
-    if (localStorage.getItem('lastBibleLang') !== currentLang) {
-        localStorage.setItem('lastBibleLang', currentLang);
-    }
 }
 
 let parallelRef = (urlTargetsPane2 ? rawUrlRef : '') || localStorage.getItem('parallelRef') || '';
@@ -1149,9 +1141,6 @@ if (!parallelRef || !parseRefString(parallelRef).bookName) {
             ? `:${p2Parsed.vStart}${p2Parsed.vEnd !== p2Parsed.vStart ? '-' + p2Parsed.vEnd : ''}`
             : '';
         parallelRef = `${p2Aligned} ${p2Parsed.chapterNum}${p2VPart}`;
-        if (!urlTargetsPane2) {
-            localStorage.setItem('parallelRef', parallelRef);
-        }
     }
 }
 if (urlTargetsPane2) {
@@ -5495,19 +5484,6 @@ window.addEventListener('orientationchange', () => {
 if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
     window.AppStateStore.hydrate().then((res) => {
         if (!res || !res.restored) {
-            if (!hasUrlRef && !localStorage.getItem('lastBibleRef')) {
-                localStorage.setItem('lastBibleRef', fullRef);
-                localStorage.setItem('lastBibleLang', currentLang);
-                window.AppStateStore.persistNow();
-            }
-            if (!localStorage.getItem(RECENT_VIEWS_KEY)) {
-                recordRecentView(fullRef, currentLang, true);
-                if (parallelMode && !syncParallel && parallelRef) {
-                    recordRecentView(parallelRef, parallelLang, true);
-                }
-                window.AppStateStore.persistNow();
-                if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
-            }
             maybeAutoOpenCompanionReading();
             return;
         }
@@ -5623,18 +5599,6 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         if (keys.has(RECENT_VIEWS_KEY)) {
             loadRecentViewsState();
             if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
-        } else if (!localStorage.getItem(RECENT_VIEWS_KEY)) {
-            recordRecentView(fullRef, currentLang, true);
-            if (parallelMode && !syncParallel && parallelRef) {
-                recordRecentView(parallelRef, parallelLang, true);
-            }
-            window.AppStateStore.persistNow();
-            if (isRecentHistoryModalOpen()) renderRecentHistoryModal();
-        }
-        if (!hasUrlRef && !localStorage.getItem('lastBibleRef')) {
-            localStorage.setItem('lastBibleRef', fullRef);
-            localStorage.setItem('lastBibleLang', currentLang);
-            window.AppStateStore.persistNow();
         }
         if (needsRerender) {
             if (refChanged) hasRenderedChapterOnce = false;
@@ -5895,13 +5859,14 @@ function loadReadingPlansState() {
         const parsedActive = rawActive ? JSON.parse(rawActive) : null;
         if (parsedActive && parsedActive.planId) {
             const parsedBannerDay = parseInt(parsedActive.bannerDay, 10);
+            const parsedBannerPart = parseInt(parsedActive.bannerPart, 10);
             const rawStart = typeof parsedActive.startDate === 'string' ? parsedActive.startDate.trim() : '';
             activeReadingPlanState = {
                 planId: String(parsedActive.planId),
                 startDate: parseYmdDate(rawStart) ? rawStart : getLocalDateKey(),
                 bannerVisible: parsedActive.bannerVisible !== false,
                 bannerDay: (Number.isInteger(parsedBannerDay) && parsedBannerDay >= 1) ? parsedBannerDay : null,
-                bannerPart: parsedActive.bannerPart === 2 ? 2 : 1,
+                bannerPart: (Number.isInteger(parsedBannerPart) && parsedBannerPart >= 1) ? parsedBannerPart : 1,
                 completedDays: normalizeCompletedDays(parsedActive.completedDays),
                 companionEnabled: Boolean(parsedActive.companionEnabled),
                 lastCompanionDate: typeof parsedActive.lastCompanionDate === 'string' ? parsedActive.lastCompanionDate : ''
@@ -6162,18 +6127,108 @@ function formatPortionRange(portion, langCode, compact) {
     }
 
     if (portion.mode === 'verses' && portion.verses && portion.verses.length > 0) {
-        const first = portion.verses[0];
-        const last = portion.verses[portion.verses.length - 1];
-        if (first.bookIdx === last.bookIdx && first.chap === last.chap) {
-            if (first.verse === last.verse) {
-                return `${getName(first.bookIdx)} ${first.chap}:${first.verse}`;
+        const segments = [];
+        for (let i = 0; i < portion.verses.length; i++) {
+            const v = portion.verses[i];
+            const lastSeg = segments[segments.length - 1];
+            const isContiguousWithPrev = Boolean(
+                lastSeg && (
+                    (v.bookIdx === lastSeg.lastBookIdx && v.chap === lastSeg.lastChap && v.verse === lastSeg.lastVerse + 1) ||
+                    (v.bookIdx === lastSeg.lastBookIdx && v.chap === lastSeg.lastChap + 1 && v.verse === 1) ||
+                    (v.bookIdx === lastSeg.lastBookIdx + 1 && lastSeg.lastChap === (BOOK_CHAPTER_COUNTS[lastSeg.lastBookIdx] || 1) && v.chap === 1 && v.verse === 1)
+                )
+            );
+            if (isContiguousWithPrev) {
+                lastSeg.lastBookIdx = v.bookIdx;
+                lastSeg.lastChap = v.chap;
+                lastSeg.lastVerse = v.verse;
+            } else {
+                segments.push({
+                    firstBookIdx: v.bookIdx,
+                    firstChap: v.chap,
+                    firstVerse: v.verse,
+                    lastBookIdx: v.bookIdx,
+                    lastChap: v.chap,
+                    lastVerse: v.verse
+                });
             }
-            return `${getName(first.bookIdx)} ${first.chap}:${first.verse}–${last.verse}`;
         }
-        return `${getName(first.bookIdx)} ${first.chap}:${first.verse} – ${getName(last.bookIdx)} ${last.chap}:${last.verse}`;
+        return segments.map((seg) => {
+            if (seg.firstBookIdx === seg.lastBookIdx && seg.firstChap === seg.lastChap) {
+                if (seg.firstVerse === seg.lastVerse) {
+                    return `${getName(seg.firstBookIdx)} ${seg.firstChap}:${seg.firstVerse}`;
+                }
+                return `${getName(seg.firstBookIdx)} ${seg.firstChap}:${seg.firstVerse}–${seg.lastVerse}`;
+            }
+            return `${getName(seg.firstBookIdx)} ${seg.firstChap}:${seg.firstVerse} – ${getName(seg.lastBookIdx)} ${seg.lastChap}:${seg.lastVerse}`;
+        }).join(', ');
     }
 
     return portion.customText || '';
+}
+
+function splitPortionIntoParts(portion) {
+    if (!portion) return [];
+    if (portion.mode === 'chapters' && Array.isArray(portion.chapters) && portion.chapters.length > 0) {
+        const groups = [];
+        for (let i = 0; i < portion.chapters.length; i++) {
+            const curr = portion.chapters[i];
+            const lastGroup = groups[groups.length - 1];
+            const prev = lastGroup ? lastGroup[lastGroup.length - 1] : null;
+            const isContiguousWithPrev = Boolean(
+                prev && (
+                    (curr.bookIdx === prev.bookIdx && curr.chap === prev.chap + 1) ||
+                    (curr.bookIdx === prev.bookIdx + 1 && prev.chap === (BOOK_CHAPTER_COUNTS[prev.bookIdx] || 1) && curr.chap === 1)
+                )
+            );
+            if (isContiguousWithPrev) {
+                lastGroup.push(curr);
+            } else {
+                groups.push([curr]);
+            }
+        }
+        return groups.map(chList => ({
+            mode: 'chapters',
+            chapters: chList,
+            verses: null,
+            customText: portion.customText || ''
+        }));
+    }
+    if (portion.mode === 'verses' && Array.isArray(portion.verses) && portion.verses.length > 0) {
+        const groups = [];
+        for (let i = 0; i < portion.verses.length; i++) {
+            const curr = portion.verses[i];
+            const lastGroup = groups[groups.length - 1];
+            const prev = lastGroup ? lastGroup[lastGroup.length - 1] : null;
+            const isContiguousWithPrev = Boolean(
+                prev && (
+                    (curr.bookIdx === prev.bookIdx && curr.chap === prev.chap && curr.verse === prev.verse + 1) ||
+                    (curr.bookIdx === prev.bookIdx && curr.chap === prev.chap + 1 && curr.verse === 1) ||
+                    (curr.bookIdx === prev.bookIdx + 1 && prev.chap === (BOOK_CHAPTER_COUNTS[prev.bookIdx] || 1) && curr.chap === 1 && curr.verse === 1)
+                )
+            );
+            if (isContiguousWithPrev) {
+                lastGroup.push(curr);
+            } else {
+                groups.push([curr]);
+            }
+        }
+        return groups.map(vList => ({
+            mode: 'verses',
+            chapters: null,
+            verses: vList,
+            customText: portion.customText || ''
+        }));
+    }
+    return [portion];
+}
+
+function getTodayPlanParts(info) {
+    if (!info) return [];
+    const parts = [];
+    if (info.track1) parts.push(...splitPortionIntoParts(info.track1));
+    if (info.track2) parts.push(...splitPortionIntoParts(info.track2));
+    return parts;
 }
 
 function getTodayPlanPortions(plan, dayOverride, langOverride) {
@@ -6223,15 +6278,11 @@ function rebuildTodayPlanHighlightCache() {
         }
     };
 
-    if (info.track2) {
-        if (activeReadingPlanState.bannerPart === 2) {
-            addPortion(info.track2);
-        } else {
-            addPortion(info.track1);
-        }
-    } else {
-        addPortion(info.track1);
-    }
+    const parts = getTodayPlanParts(info);
+    if (parts.length === 0) return;
+    const reqPart = parseInt(activeReadingPlanState.bannerPart, 10);
+    const activeIdx = Math.min(parts.length - 1, Math.max(0, (Number.isInteger(reqPart) ? reqPart : 1) - 1));
+    addPortion(parts[activeIdx]);
 }
 
 function isVerseInTodayPlan(bName, chapStr, vNum) {
@@ -6353,20 +6404,25 @@ function syncReadingPlanUI() {
     const dayText = uiCfg.planDayOf
         .replace('{d}', String(info.dayNum))
         .replace('{n}', String(info.totalDays));
-    const hasTwoParts = Boolean(info.track2);
-    const activePart = (hasTwoParts && activeReadingPlanState.bannerPart === 2) ? 2 : 1;
+    const parts = getTodayPlanParts(info);
+    const totalParts = parts.length;
+    const hasMultipleParts = totalParts > 1;
+    const rawPart = parseInt(activeReadingPlanState.bannerPart, 10);
+    const activePart = hasMultipleParts
+        ? Math.min(totalParts, Math.max(1, Number.isInteger(rawPart) ? rawPart : 1))
+        : 1;
 
     if (todayReadingMeta) {
-        todayReadingMeta.innerText = hasTwoParts
-            ? `${names.shortName} • ${dayText} • ${activePart}/2`
+        todayReadingMeta.innerText = hasMultipleParts
+            ? `${names.shortName} • ${dayText} • ${activePart}/${totalParts}`
             : `${names.shortName} • ${dayText}`;
     }
 
-    const activePortion = (hasTwoParts && activePart === 2) ? info.track2 : info.track1;
+    const activePortion = parts[activePart - 1] || info.track1;
     if (todayReadingText) {
         todayReadingText.innerText = formatPortionRange(activePortion, uiLang, false);
     }
-    todayReadingPopup.title = (hasTwoParts && activePart === 1)
+    todayReadingPopup.title = (hasMultipleParts && activePart < totalParts)
         ? (uiCfg.planPopupNextHint || uiCfg.planPopupHint)
         : uiCfg.planPopupHint;
     todayReadingPopup.style.display = 'block';
@@ -6424,8 +6480,11 @@ function handleTodayReadingPopupClick() {
     if (activePlan) {
         const dayToRead = getActivePlanBannerDay(activePlan);
         const info = getTodayPlanPortions(activePlan, dayToRead);
-        if (info && info.track2 && activeReadingPlanState.bannerPart !== 2) {
-            openPlanDayReading(dayToRead, 2);
+        const parts = getTodayPlanParts(info);
+        const rawPart = parseInt(activeReadingPlanState.bannerPart, 10);
+        const curPart = Math.min(Math.max(1, Number.isInteger(rawPart) ? rawPart : 1), Math.max(1, parts.length));
+        if (parts.length > 1 && curPart < parts.length) {
+            openPlanDayReading(dayToRead, curPart + 1);
             return;
         }
     }
@@ -6461,14 +6520,19 @@ function openPlanDayReading(dayOverride, partOverride) {
         if (!activeReadingPlanState) return;
         const info = getTodayPlanPortions(plan, targetDay);
         if (!info || !info.track1) return;
+        const parts = getTodayPlanParts(info);
+        if (parts.length === 0) return;
 
-        const targetPart = (info.track2 && partOverride === 2) ? 2 : 1;
+        const reqPart = parseInt(partOverride, 10);
+        const targetPart = (Number.isInteger(reqPart) && reqPart >= 1 && reqPart <= parts.length)
+            ? reqPart
+            : 1;
         activeReadingPlanState.bannerVisible = true;
         activeReadingPlanState.bannerDay = (targetDay === todayDay) ? null : targetDay;
         activeReadingPlanState.bannerPart = targetPart;
         saveActivePlanState();
 
-        const activePortion = (targetPart === 2 && info.track2) ? info.track2 : info.track1;
+        const activePortion = parts[targetPart - 1] || info.track1;
         let targetRef = '';
         if (activePortion.mode === 'chapters' && activePortion.chapters && activePortion.chapters.length > 0) {
             const first = activePortion.chapters[0];

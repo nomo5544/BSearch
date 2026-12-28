@@ -162,7 +162,7 @@ service cloud.firestore {
         (!('startDate' in ap) || (ap.startDate is string && ap.startDate.size() <= 20)) &&
         (!('bannerVisible' in ap) || ap.bannerVisible is bool) &&
         (!('bannerDay' in ap) || ap.bannerDay == null || (ap.bannerDay is int && ap.bannerDay >= 1 && ap.bannerDay <= 2000)) &&
-        (!('bannerPart' in ap) || (ap.bannerPart is int && ap.bannerPart in [1, 2])) &&
+        (!('bannerPart' in ap) || (ap.bannerPart is int && ap.bannerPart >= 1 && ap.bannerPart <= 50)) &&
         (!('completedDays' in ap) || (ap.completedDays is list && ap.completedDays.size() <= 1095)) &&
         (!('companionEnabled' in ap) || ap.companionEnabled is bool) &&
         (!('lastCompanionDate' in ap) || (ap.lastCompanionDate is string && ap.lastCompanionDate.size() <= 20))
