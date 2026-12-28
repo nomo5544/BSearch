@@ -76,6 +76,18 @@
     const simpleUiLangRow = document.getElementById('simpleUiLangRow');
     const simpleToolbarModeLabel = document.getElementById('simpleToolbarModeLabel');
     const simpleToolbarModeRow = document.getElementById('simpleToolbarModeRow');
+    const simpleQuickAccessLabel = document.getElementById('simpleQuickAccessLabel');
+    const simpleQuickAccessHint = document.getElementById('simpleQuickAccessHint');
+    const simpleQuickReadCheck = document.getElementById('simpleQuickReadCheck');
+    const simpleQuickReadLabel = document.getElementById('simpleQuickReadLabel');
+    const simpleQuickSearchCheck = document.getElementById('simpleQuickSearchCheck');
+    const simpleQuickSearchLabel = document.getElementById('simpleQuickSearchLabel');
+    const simpleQuickViewCheck = document.getElementById('simpleQuickViewCheck');
+    const simpleQuickViewLabel = document.getElementById('simpleQuickViewLabel');
+    const simpleQuickSavedCheck = document.getElementById('simpleQuickSavedCheck');
+    const simpleQuickSavedSub = document.getElementById('simpleQuickSavedSub');
+    const simpleQuickSavedLabel = document.getElementById('simpleQuickSavedLabel');
+    const simpleQuickSavedRow = document.getElementById('simpleQuickSavedRow');
     const simpleAboutBtn = document.getElementById('simpleAboutBtn');
     const simpleAboutLabel = document.getElementById('simpleAboutLabel');
     const simpleBottomNav = document.getElementById('simpleBottomNav');
@@ -158,6 +170,14 @@
             nightModeAuto: 'Автоматично',
             nightModeSystem: 'Як у пристрої',
             simpleUiLangLabel: 'Мова меню',
+            simpleQuickAccessLabel: 'Швидкий доступ',
+            simpleQuickAccessHint: 'Подвійний натиск на панелі',
+            simpleQuickReadLabel: 'Читати — вибір книг',
+            simpleQuickSearchLabel: 'Пошук — діапазон пошуку',
+            simpleQuickViewLabel: 'Вигляд — роздільне читання',
+            simpleQuickSavedLabel: 'Вибране',
+            quickParallelOn: 'Паралельне читання: увімкнено',
+            quickParallelOff: 'Паралельне читання: вимкнено',
             toolbarModeBtnText: 'Вигляд панелі',
             toolbarModeSimple: 'Проста',
             toolbarModeDetailed: 'Розширена',
@@ -182,7 +202,16 @@
             noteDeleteText: 'Видалити',
             noteSavedNotice: 'Нотатку збережено!',
             noteDeletedNotice: 'Нотатку видалено!',
-            noteDeleteConfirmText: 'Видалити цю нотатку?'
+            noteDeleteConfirmText: 'Видалити цю нотатку?',
+            planDayOf: 'День {d}/{n}',
+            presetPlans: {
+                bible_365: { shortName: 'Біблія 365', days: 365 },
+                nt_ps_90: { shortName: 'НЗ + Пс 90', days: 90 },
+                nt_90: { shortName: 'НЗ 90', days: 90 },
+                ps_30: { shortName: 'Псалми 30', days: 30 },
+                ot_nt_365: { shortName: 'СЗ + НЗ 365', days: 365 },
+                chrono_365: { shortName: 'Хронологія 365', days: 365 }
+            }
         },
         ru: {
             label: 'RU',
@@ -250,6 +279,14 @@
             nightModeAuto: 'Автоматически',
             nightModeSystem: 'Как в устройстве',
             simpleUiLangLabel: 'Язык меню',
+            simpleQuickAccessLabel: 'Быстрый доступ',
+            simpleQuickAccessHint: 'Двойное нажатие на панели',
+            simpleQuickReadLabel: 'Читать — выбор книг',
+            simpleQuickSearchLabel: 'Поиск — диапазон поиска',
+            simpleQuickViewLabel: 'Вид — раздельное чтение',
+            simpleQuickSavedLabel: 'Избранное',
+            quickParallelOn: 'Параллельное чтение: включено',
+            quickParallelOff: 'Параллельное чтение: выключено',
             toolbarModeBtnText: 'Вид панели',
             toolbarModeSimple: 'Простая',
             toolbarModeDetailed: 'Расширенная',
@@ -274,7 +311,16 @@
             noteDeleteText: 'Удалить',
             noteSavedNotice: 'Заметка сохранена!',
             noteDeletedNotice: 'Заметка удалена!',
-            noteDeleteConfirmText: 'Удалить эту заметку?'
+            noteDeleteConfirmText: 'Удалить эту заметку?',
+            planDayOf: 'День {d}/{n}',
+            presetPlans: {
+                bible_365: { shortName: 'Библия 365', days: 365 },
+                nt_ps_90: { shortName: 'НЗ + Пс 90', days: 90 },
+                nt_90: { shortName: 'НЗ 90', days: 90 },
+                ps_30: { shortName: 'Псалтирь 30', days: 30 },
+                ot_nt_365: { shortName: 'ВЗ + НЗ 365', days: 365 },
+                chrono_365: { shortName: 'Хронология 365', days: 365 }
+            }
         },
         en: {
             label: 'EN',
@@ -342,6 +388,14 @@
             nightModeAuto: 'Automatic',
             nightModeSystem: 'Device setting',
             simpleUiLangLabel: 'Menu language',
+            simpleQuickAccessLabel: 'Quick access',
+            simpleQuickAccessHint: 'Double tap on control bar',
+            simpleQuickReadLabel: 'Read — book menu',
+            simpleQuickSearchLabel: 'Search — search range',
+            simpleQuickViewLabel: 'Appearance — split reading',
+            simpleQuickSavedLabel: 'Saved',
+            quickParallelOn: 'Parallel reading: on',
+            quickParallelOff: 'Parallel reading: off',
             toolbarModeBtnText: 'Toolbar layout',
             toolbarModeSimple: 'Simple',
             toolbarModeDetailed: 'Extended',
@@ -366,7 +420,16 @@
             noteDeleteText: 'Delete',
             noteSavedNotice: 'Note saved!',
             noteDeletedNotice: 'Note deleted!',
-            noteDeleteConfirmText: 'Delete this note?'
+            noteDeleteConfirmText: 'Delete this note?',
+            planDayOf: 'Day {d}/{n}',
+            presetPlans: {
+                bible_365: { shortName: 'Bible 365', days: 365 },
+                nt_ps_90: { shortName: 'NT + Ps 90', days: 90 },
+                nt_90: { shortName: 'NT 90', days: 90 },
+                ps_30: { shortName: 'Psalms 30', days: 30 },
+                ot_nt_365: { shortName: 'OT + NT 365', days: 365 },
+                chrono_365: { shortName: 'Chrono 365', days: 365 }
+            }
         },
         es: {
             label: 'ES',
@@ -434,6 +497,14 @@
             nightModeAuto: 'Automático',
             nightModeSystem: 'Como el dispositivo',
             simpleUiLangLabel: 'Idioma del menú',
+            simpleQuickAccessLabel: 'Acceso rápido',
+            simpleQuickAccessHint: 'Doble toque en la barra',
+            simpleQuickReadLabel: 'Leer — menú de libros',
+            simpleQuickSearchLabel: 'Buscar — rango de búsqueda',
+            simpleQuickViewLabel: 'Aspecto — lectura dividida',
+            simpleQuickSavedLabel: 'Favoritos',
+            quickParallelOn: 'Lectura paralela: activada',
+            quickParallelOff: 'Lectura paralela: desactivada',
             toolbarModeBtnText: 'Vista del panel',
             toolbarModeSimple: 'Simple',
             toolbarModeDetailed: 'Extendida',
@@ -458,7 +529,16 @@
             noteDeleteText: 'Eliminar',
             noteSavedNotice: '¡Nota guardada!',
             noteDeletedNotice: '¡Nota eliminada!',
-            noteDeleteConfirmText: '¿Eliminar esta nota?'
+            noteDeleteConfirmText: '¿Eliminar esta nota?',
+            planDayOf: 'Día {d}/{n}',
+            presetPlans: {
+                bible_365: { shortName: 'Biblia 365', days: 365 },
+                nt_ps_90: { shortName: 'NT + Sal 90', days: 90 },
+                nt_90: { shortName: 'NT 90', days: 90 },
+                ps_30: { shortName: 'Salmos 30', days: 30 },
+                ot_nt_365: { shortName: 'AT + NT 365', days: 365 },
+                chrono_365: { shortName: 'Cronología 365', days: 365 }
+            }
         },
         pl: {
             label: 'PL',
@@ -526,6 +606,14 @@
             nightModeAuto: 'Automatycznie',
             nightModeSystem: 'Jak w urządzeniu',
             simpleUiLangLabel: 'Język menu',
+            simpleQuickAccessLabel: 'Szybki dostęp',
+            simpleQuickAccessHint: 'Podwójne stuknięcie na pasku',
+            simpleQuickReadLabel: 'Czytaj — wybór ksiąg',
+            simpleQuickSearchLabel: 'Szukaj — zakres wyszukiwania',
+            simpleQuickViewLabel: 'Wygląd — czytanie dzielone',
+            simpleQuickSavedLabel: 'Ulubione',
+            quickParallelOn: 'Czytanie równoległe: włączone',
+            quickParallelOff: 'Czytanie równoległe: wyłączone',
             toolbarModeBtnText: 'Widok panelu',
             toolbarModeSimple: 'Prosty',
             toolbarModeDetailed: 'Rozszerzony',
@@ -550,7 +638,16 @@
             noteDeleteText: 'Usuń',
             noteSavedNotice: 'Notatka zapisana!',
             noteDeletedNotice: 'Notatka usunięta!',
-            noteDeleteConfirmText: 'Usunąć tę notatkę?'
+            noteDeleteConfirmText: 'Usunąć tę notatkę?',
+            planDayOf: 'Dzień {d}/{n}',
+            presetPlans: {
+                bible_365: { shortName: 'Biblia 365', days: 365 },
+                nt_ps_90: { shortName: 'NT + Ps 90', days: 90 },
+                nt_90: { shortName: 'NT 90', days: 90 },
+                ps_30: { shortName: 'Psalmy 30', days: 30 },
+                ot_nt_365: { shortName: 'ST + NT 365', days: 365 },
+                chrono_365: { shortName: 'Chronologia 365', days: 365 }
+            }
         }
     };
 
@@ -3139,25 +3236,65 @@
         let subText = '';
         try {
             const raw = localStorage.getItem('activeReadingPlan');
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (parsed && parsed.planId) {
-                    hasActivePlan = true;
-                    isBannerVisible = Boolean(parsed.bannerVisible);
-                    const completedCount = parsed.completedDays && typeof parsed.completedDays === 'object'
-                        ? Object.keys(parsed.completedDays).length
-                        : 0;
-                    if (completedCount > 0) {
-                        subText = String(completedCount);
+            const parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && parsed.planId) {
+                const uiLang = normalizeLang(window.currentUILang || 'ukr');
+                const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
+                const planId = String(parsed.planId);
+                let shortName = '';
+                let totalDays = 0;
+
+                if (uiCfg.presetPlans && uiCfg.presetPlans[planId]) {
+                    shortName = uiCfg.presetPlans[planId].shortName || '';
+                    totalDays = uiCfg.presetPlans[planId].days || 1;
+                } else {
+                    const rawPlans = localStorage.getItem('bibleReadingPlans');
+                    const customPlans = rawPlans ? JSON.parse(rawPlans) : [];
+                    if (Array.isArray(customPlans)) {
+                        const found = customPlans.find(p => p && String(p.id) === planId);
+                        if (found) {
+                            shortName = found.shortName || found.fullName || uiCfg.readingPlanText || '';
+                            totalDays = Math.max(
+                                1,
+                                parseInt(found.days, 10) || (Array.isArray(found.customSchedule) ? found.customSchedule.length : 1)
+                            );
+                        }
                     }
+                }
+
+                hasActivePlan = Boolean(shortName || totalDays > 0);
+                if (hasActivePlan) {
+                    isBannerVisible = parsed.bannerVisible !== false;
+                    const parsedBannerDay = parseInt(parsed.bannerDay, 10);
+                    let dayNum = 1;
+                    if (Number.isInteger(parsedBannerDay) && parsedBannerDay >= 1 && parsedBannerDay <= totalDays) {
+                        dayNum = parsedBannerDay;
+                    } else if (typeof parsed.startDate === 'string' && parsed.startDate.trim()) {
+                        const m = parsed.startDate.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                        if (m) {
+                            const now = new Date();
+                            const utc1 = Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+                            const utc2 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+                            const diff = Math.floor((utc2 - utc1) / 86400000);
+                            dayNum = Math.min(Math.max(1, totalDays), Math.max(1, diff + 1));
+                        }
+                    }
+                    const dayStr = (uiCfg.planDayOf || 'День {d}/{n}')
+                        .replace('{d}', String(dayNum))
+                        .replace('{n}', String(totalDays));
+                    subText = shortName ? `${shortName} • ${dayStr}` : dayStr;
                 }
             }
         } catch (e) {}
         if (simpleReadTodayBtn) {
             simpleReadTodayBtn.disabled = !hasActivePlan;
+            simpleReadTodayBtn.setAttribute('aria-disabled', hasActivePlan ? 'false' : 'true');
             simpleReadTodayBtn.classList.toggle('active', hasActivePlan && isBannerVisible);
         }
-        if (simplePlanProgressBtn) simplePlanProgressBtn.disabled = !hasActivePlan;
+        if (simplePlanProgressBtn) {
+            simplePlanProgressBtn.disabled = !hasActivePlan;
+            simplePlanProgressBtn.setAttribute('aria-disabled', hasActivePlan ? 'false' : 'true');
+        }
         if (simpleReadTodaySub) simpleReadTodaySub.textContent = subText;
     }
 
@@ -3199,6 +3336,7 @@
                 btn.classList.toggle('active', btn.dataset.toolbarmode === activeMode);
             });
         }
+        syncSimpleQuickAccessUI();
     }
 
     function openSimpleSheet(sheetEl) {
@@ -3419,7 +3557,10 @@
                     dataCacheByLang[normalized] = data;
                     applyLoadedData(data);
                 })
-                .catch(err => console.error(err));
+                .catch((err) => {
+                    if (err && err.name === 'TypeError' && String(err.message || '').includes('Failed to fetch')) return;
+                    console.warn(err);
+                });
         };
 
         if (restoredSynchronously) {
@@ -3986,32 +4127,160 @@
     if (simpleAppearanceCloseBtn) {
         simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
     }
-    if (simpleNavReadBtn) {
-        simpleNavReadBtn.onclick = (e) => {
+    const QUICK_READ_ENABLED_KEY = 'simpleQuickReadEnabled';
+    const QUICK_SEARCH_ENABLED_KEY = 'simpleQuickSearchEnabled';
+    const QUICK_SAVED_ENABLED_KEY = 'simpleQuickSavedEnabled';
+    const QUICK_VIEW_ENABLED_KEY = 'simpleQuickViewEnabled';
+    const QUICK_SAVED_TARGET_KEY = 'simpleQuickSavedTarget';
+    const QUICK_SAVED_TARGETS = new Set(['bookmarks', 'notes', 'history', 'planProgress']);
+    const QUICK_ACCESS_TAP_MS = 280;
+
+    function isQuickReadEnabled() {
+        return localStorage.getItem(QUICK_READ_ENABLED_KEY) !== '0';
+    }
+    function isQuickSearchEnabled() {
+        return localStorage.getItem(QUICK_SEARCH_ENABLED_KEY) !== '0';
+    }
+    function isQuickViewEnabled() {
+        return localStorage.getItem(QUICK_VIEW_ENABLED_KEY) !== '0';
+    }
+    function getSimpleQuickSavedTarget() {
+        const raw = localStorage.getItem(QUICK_SAVED_TARGET_KEY);
+        return QUICK_SAVED_TARGETS.has(raw) ? raw : 'bookmarks';
+    }
+    function isQuickSavedEnabled() {
+        const stored = localStorage.getItem(QUICK_SAVED_ENABLED_KEY);
+        if (stored === '0') return false;
+        if (stored === '1') return true;
+        return localStorage.getItem(QUICK_SAVED_TARGET_KEY) !== 'off';
+    }
+    function hasAnyQuickAccessKey(keys) {
+        return (
+            keys.has(QUICK_READ_ENABLED_KEY) ||
+            keys.has(QUICK_SEARCH_ENABLED_KEY) ||
+            keys.has(QUICK_SAVED_ENABLED_KEY) ||
+            keys.has(QUICK_VIEW_ENABLED_KEY) ||
+            keys.has(QUICK_SAVED_TARGET_KEY)
+        );
+    }
+    function syncSimpleQuickAccessUI() {
+        const cfg = getActiveUIConfig();
+        const savedEnabled = isQuickSavedEnabled();
+        const target = getSimpleQuickSavedTarget();
+        const labels = {
+            bookmarks: cfg.bookmarksBtnText,
+            notes: cfg.notesBtnText,
+            history: cfg.recentHistoryText,
+            planProgress: cfg.planProgressText
+        };
+        if (simpleQuickAccessLabel) simpleQuickAccessLabel.innerText = cfg.simpleQuickAccessLabel;
+        if (simpleQuickAccessHint) simpleQuickAccessHint.innerText = cfg.simpleQuickAccessHint;
+        if (simpleQuickReadCheck) simpleQuickReadCheck.checked = isQuickReadEnabled();
+        if (simpleQuickReadLabel) simpleQuickReadLabel.innerText = cfg.simpleQuickReadLabel;
+        if (simpleQuickSearchCheck) simpleQuickSearchCheck.checked = isQuickSearchEnabled();
+        if (simpleQuickSearchLabel) simpleQuickSearchLabel.innerText = cfg.simpleQuickSearchLabel;
+        if (simpleQuickSavedCheck) simpleQuickSavedCheck.checked = savedEnabled;
+        if (simpleQuickSavedSub) simpleQuickSavedSub.classList.toggle('hidden', !savedEnabled);
+        if (simpleQuickSavedLabel) {
+            simpleQuickSavedLabel.innerText = `${cfg.simpleQuickSavedLabel} — ${labels[target] || cfg.bookmarksBtnText}`;
+        }
+        if (simpleQuickViewCheck) simpleQuickViewCheck.checked = isQuickViewEnabled();
+        if (simpleQuickViewLabel) simpleQuickViewLabel.innerText = cfg.simpleQuickViewLabel;
+        if (simpleQuickSavedRow) {
+            simpleQuickSavedRow.querySelectorAll('.simple-seg-btn[data-quicksaved]').forEach(btn => {
+                const k = btn.dataset.quicksaved;
+                if (labels[k]) btn.innerText = labels[k];
+                btn.classList.toggle('active', k === target);
+            });
+        }
+    }
+    function bindSimpleQuickAccess(btn, isEnabledFn, onSingle, onDouble) {
+        if (!btn) return;
+        let tapTimer = null;
+        let lastTapAt = 0;
+        btn.addEventListener('click', (e) => {
+            if (e && e.detail > 0) btn.blur();
+            if (!e || e.detail === 0 || !isEnabledFn()) {
+                clearTimeout(tapTimer);
+                tapTimer = null;
+                lastTapAt = 0;
+                onSingle(e);
+                return;
+            }
+            e.stopPropagation();
+            const now = Date.now();
+            if (tapTimer && (now - lastTapAt) <= QUICK_ACCESS_TAP_MS) {
+                clearTimeout(tapTimer);
+                tapTimer = null;
+                lastTapAt = 0;
+                btn.classList.remove('quick-pulse');
+                void btn.offsetWidth;
+                btn.classList.add('quick-pulse');
+                setTimeout(() => btn.classList.remove('quick-pulse'), 320);
+                onDouble(e);
+                return;
+            }
+            lastTapAt = now;
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => {
+                tapTimer = null;
+                lastTapAt = 0;
+                onSingle(e);
+            }, QUICK_ACCESS_TAP_MS);
+        });
+    }
+
+    const openReaderDeepLink = (modalName) => {
+        closeSimpleSheets();
+        if (resultsDiv && resultsDiv.innerHTML !== '') {
+            saveScrollPosition(false);
+        }
+        flushSaveStateAndNavigate(`reader.html?openModal=${encodeURIComponent(modalName)}`);
+    };
+
+    bindSimpleQuickAccess(
+        simpleNavReadBtn,
+        isQuickReadEnabled,
+        () => {
             closeSimpleSheets();
-            if (e && e.detail > 0) simpleNavReadBtn.blur();
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
             flushSaveStateAndNavigate('reader.html');
-        };
-    }
-    if (simpleNavSearchBtn) {
-        simpleNavSearchBtn.onclick = (e) => {
+        },
+        () => openReaderDeepLink('nav')
+    );
+    bindSimpleQuickAccess(
+        simpleNavSearchBtn,
+        isQuickSearchEnabled,
+        () => {
             closeSimpleSheets();
-            if (e && e.detail > 0) simpleNavSearchBtn.blur();
             if (isRangeModalOpen()) closeRangeModal();
             if (isAssistantModalOpen()) closeAssistantModal();
             if (searchInput) searchInput.focus();
-        };
-    }
-    if (simpleNavSavedBtn) {
-        simpleNavSavedBtn.onclick = (e) => {
-            e.stopPropagation();
-            openSimpleSheet(simpleFavoritesSheet);
-            if (e.detail > 0) simpleNavSavedBtn.blur();
-        };
-    }
+        },
+        () => {
+            closeSimpleSheets();
+            if (isAssistantModalOpen()) closeAssistantModal();
+            openRangeModal();
+        }
+    );
+    bindSimpleQuickAccess(
+        simpleNavSavedBtn,
+        isQuickSavedEnabled,
+        () => openSimpleSheet(simpleFavoritesSheet),
+        () => {
+            const target = getSimpleQuickSavedTarget();
+            if (target === 'planProgress') {
+                syncSimpleFavoritesState();
+                if (!simplePlanProgressBtn || simplePlanProgressBtn.disabled) {
+                    openSimpleSheet(simpleFavoritesSheet);
+                    return;
+                }
+            }
+            openReaderDeepLink(target);
+        }
+    );
     if (simpleNavAssistantBtn) {
         simpleNavAssistantBtn.onclick = (e) => {
             e.stopPropagation();
@@ -4023,21 +4292,20 @@
             if (e.detail > 0) simpleNavAssistantBtn.blur();
         };
     }
-    if (simpleNavViewBtn) {
-        simpleNavViewBtn.onclick = (e) => {
-            e.stopPropagation();
-            openSimpleSheet(simpleAppearanceSheet);
-            if (e.detail > 0) simpleNavViewBtn.blur();
-        };
-    }
-
-    const openReaderDeepLink = (modalName) => {
-        closeSimpleSheets();
-        if (resultsDiv && resultsDiv.innerHTML !== '') {
-            saveScrollPosition(false);
+    bindSimpleQuickAccess(
+        simpleNavViewBtn,
+        isQuickViewEnabled,
+        () => openSimpleSheet(simpleAppearanceSheet),
+        () => {
+            closeSimpleSheets();
+            const nextParallel = localStorage.getItem('parallelMode') !== '1';
+            localStorage.setItem('parallelMode', nextParallel ? '1' : '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            syncSimpleAppearanceState();
+            const cfg = getActiveUIConfig();
+            showSearchNotice(nextParallel ? cfg.quickParallelOn : cfg.quickParallelOff);
         }
-        flushSaveStateAndNavigate(`reader.html?openModal=${encodeURIComponent(modalName)}`);
-    };
+    );
 
     if (simpleReadTodayBtn) {
         simpleReadTodayBtn.onclick = () => {
@@ -4166,6 +4434,42 @@
             };
         });
     }
+    if (simpleQuickReadCheck) {
+        simpleQuickReadCheck.onchange = () => {
+            localStorage.setItem(QUICK_READ_ENABLED_KEY, simpleQuickReadCheck.checked ? '1' : '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+        };
+    }
+    if (simpleQuickSearchCheck) {
+        simpleQuickSearchCheck.onchange = () => {
+            localStorage.setItem(QUICK_SEARCH_ENABLED_KEY, simpleQuickSearchCheck.checked ? '1' : '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+        };
+    }
+    if (simpleQuickSavedCheck) {
+        simpleQuickSavedCheck.onchange = () => {
+            localStorage.setItem(QUICK_SAVED_ENABLED_KEY, simpleQuickSavedCheck.checked ? '1' : '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+            syncSimpleQuickAccessUI();
+        };
+    }
+    if (simpleQuickViewCheck) {
+        simpleQuickViewCheck.onchange = () => {
+            localStorage.setItem(QUICK_VIEW_ENABLED_KEY, simpleQuickViewCheck.checked ? '1' : '0');
+            if (window.AppStateStore) window.AppStateStore.persistNow();
+        };
+    }
+    if (simpleQuickSavedRow) {
+        simpleQuickSavedRow.querySelectorAll('.simple-seg-btn[data-quicksaved]').forEach(btn => {
+            btn.onclick = () => {
+                const target = btn.dataset.quicksaved;
+                if (!QUICK_SAVED_TARGETS.has(target)) return;
+                localStorage.setItem(QUICK_SAVED_TARGET_KEY, target);
+                if (window.AppStateStore) window.AppStateStore.persistNow();
+                syncSimpleQuickAccessUI();
+            };
+        });
+    }
 
     let scrollSaveTimer = null;
     window.addEventListener('scroll', () => {
@@ -4208,6 +4512,20 @@
     window.applyUILanguage(window.currentUILang);
     window.loadLanguage(window.currentLang);
 
+    (function handleDeepLinkedModal() {
+        const p = new URLSearchParams(window.location.search);
+        const openModal = p.get('openModal');
+        if (!openModal) return;
+        if (window.history && typeof window.history.replaceState === 'function') {
+            p.delete('openModal');
+            const nextSearch = p.toString();
+            window.history.replaceState(null, '', window.location.pathname + (nextSearch ? '?' + nextSearch : ''));
+        }
+        requestAnimationFrame(() => {
+            if (openModal === 'range') openRangeModal();
+        });
+    })();
+
     if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
         window.AppStateStore.hydrate().then((res) => {
             if (!res || !res.restored) return;
@@ -4215,6 +4533,9 @@
 
             if (keys.has('toolbarMode')) {
                 applyToolbarMode(getToolbarMode());
+            }
+            if (hasAnyQuickAccessKey(keys)) {
+                syncSimpleQuickAccessUI();
             }
             if (keys.has('readerFontSize')) {
                 syncSearchFontSize();
@@ -4234,7 +4555,7 @@
             if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('lastBibleLang')) {
                 syncSimpleAppearanceState();
             }
-            if (keys.has('activeReadingPlan')) {
+            if (keys.has('activeReadingPlan') || keys.has('bibleReadingPlans')) {
                 syncSimpleFavoritesState();
             }
             if (keys.has('clickedRefs')) {
@@ -4543,6 +4864,9 @@
             if (keys.has('toolbarMode')) {
                 applyToolbarMode(getToolbarMode());
             }
+            if (hasAnyQuickAccessKey(keys)) {
+                syncSimpleQuickAccessUI();
+            }
             if (keys.has('readerFontSize')) syncSearchFontSize();
             if (keys.has('nightMode')) {
                 if (window.BibleTheme) window.BibleTheme.refresh();
@@ -4566,7 +4890,7 @@
                 const nextLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);
                 if (nextLang !== window.currentLang) window.loadLanguage(nextLang);
             }
-            if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('activeReadingPlan')) {
+            if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('activeReadingPlan') || keys.has('bibleReadingPlans')) {
                 syncSimpleAppearanceState();
                 if (typeof syncSimpleFavoritesState === 'function') syncSimpleFavoritesState();
             }

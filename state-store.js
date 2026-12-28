@@ -37,6 +37,11 @@
         'nightMode',
         'activeParallelPane',
         'toolbarMode',
+        'simpleQuickReadEnabled',
+        'simpleQuickSearchEnabled',
+        'simpleQuickSavedEnabled',
+        'simpleQuickViewEnabled',
+        'simpleQuickSavedTarget',
         'navSelectVerse',
         'navHighlightVerse'
     ];

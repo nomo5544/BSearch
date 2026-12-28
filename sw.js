@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biblers-v2.29.72';
+const CACHE_NAME = 'biblers-v2.29.77';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -98,7 +98,13 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.endsWith('/sw.js') || url.pathname.startsWith('/api/')) {
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.endsWith('/sw.js') ||
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/_aistudio-') ||
+    url.pathname.startsWith('/__')
+  ) {
     return;
   }
 
@@ -139,7 +145,7 @@ self.addEventListener('fetch', (event) => {
 
       const netRes = await revalidate();
       if (netRes) return netRes;
-      return fetch(event.request);
+      return new Response('', { status: 503, statusText: 'Offline' });
     })());
     return;
   }
@@ -171,7 +177,7 @@ self.addEventListener('fetch', (event) => {
             cache.put(url.origin + url.pathname, networkResponse.clone());
           }
           return networkResponse;
-        }).catch(() => cachedResponse);
+        }).catch(() => cachedResponse || new Response('', { status: 503, statusText: 'Offline' }));
 
         return cachedResponse || fetchPromise;
       });

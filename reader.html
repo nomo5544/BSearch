@@ -4658,9 +4658,18 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
             border-radius: 7px;
             box-sizing: border-box;
             transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+        @keyframes simpleQuickPulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(0.92); background: rgba(26, 115, 232, 0.14); }
+            100% { transform: scale(1); }
+        }
+        .simple-nav-btn.quick-pulse {
+            animation: simpleQuickPulse 0.28s ease;
         }
         .simple-nav-btn:focus {
             outline: none;
@@ -5271,6 +5280,36 @@
         #simpleAppearanceSheet .simple-parallel-sub {
             gap: 4px;
             padding-top: 3px;
+        }
+        .simple-quick-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .simple-quick-saved-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+        }
+        #simpleAppearanceSheet .simple-quick-saved-row .simple-seg-btn {
+            min-width: 0;
+            width: 100%;
+            padding: 2px 3px;
+            font-size: 11.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .simple-quick-saved-sub {
+            padding-top: 2px;
+            padding-bottom: 4px;
+        }
+        .simple-quick-hint {
+            font-size: 11px;
+            line-height: 1.2;
+            opacity: 0.68;
+            white-space: nowrap;
         }
         #simpleAppearanceSheet .app-menu-range-row {
             padding: 2px 0;
@@ -6310,6 +6349,36 @@
                     <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Проста</button>
                     <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Розширена</button>
                 </div>
+            </div>
+            <div class="simple-sheet-group">
+                <div class="simple-quick-header">
+                    <div id="simpleQuickAccessLabel" class="simple-sheet-group-label">Швидкий доступ</div>
+                    <span id="simpleQuickAccessHint" class="simple-quick-hint">Подвійний натиск на панелі</span>
+                </div>
+                <label class="simple-sheet-row" for="simpleQuickReadCheck">
+                    <span id="simpleQuickReadLabel">Читати — вибір книг</span>
+                    <input type="checkbox" id="simpleQuickReadCheck" checked>
+                </label>
+                <label class="simple-sheet-row" for="simpleQuickSearchCheck">
+                    <span id="simpleQuickSearchLabel">Пошук — діапазон пошуку</span>
+                    <input type="checkbox" id="simpleQuickSearchCheck" checked>
+                </label>
+                <label class="simple-sheet-row" for="simpleQuickSavedCheck">
+                    <span id="simpleQuickSavedLabel">Вибране — Закладки</span>
+                    <input type="checkbox" id="simpleQuickSavedCheck" checked>
+                </label>
+                <div id="simpleQuickSavedSub" class="simple-quick-saved-sub">
+                    <div id="simpleQuickSavedRow" class="simple-seg-row simple-quick-saved-row">
+                        <button type="button" class="simple-seg-btn" data-quicksaved="bookmarks">Закладки</button>
+                        <button type="button" class="simple-seg-btn" data-quicksaved="notes">Нотатки</button>
+                        <button type="button" class="simple-seg-btn" data-quicksaved="history">Історія</button>
+                        <button type="button" class="simple-seg-btn" data-quicksaved="planProgress">Прогрес</button>
+                    </div>
+                </div>
+                <label class="simple-sheet-row" for="simpleQuickViewCheck">
+                    <span id="simpleQuickViewLabel">Вигляд — роздільне читання</span>
+                    <input type="checkbox" id="simpleQuickViewCheck" checked>
+                </label>
             </div>
             <div class="simple-sheet-group">
                 <div class="simple-sync-header">
