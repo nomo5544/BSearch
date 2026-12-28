@@ -1339,7 +1339,7 @@ function getOrCreateReaderDeviceId() {
 }
 
 const BOOKMARKS_KEY = 'bibleBookmarks';
-const MAX_BOOKMARKS = 10;
+const MAX_BOOKMARKS = 20;
 let bookmarksList = [];
 
 const NOTES_KEY = 'bibleNotes';
