@@ -37,7 +37,7 @@
 | Поле | Значення |
 | :--- | :--- |
 | `id` | `"./"` (відносний ідентифікатор для ізоляції від інших PWA на тому самому домені) |
-| `name` / `short_name` | `"Bible Read and Search"` / `"BibleRS"` |
+| `name` / `short_name` | `"Bible: Read & Search"` / `"BibleRS"` |
 | `start_url` / `scope` | `"./reader.html"` / `"./"` |
 | `display` | `"standalone"` |
 | `background_color` / `theme_color` | `"#ffffff"` / `"#efefef"` |

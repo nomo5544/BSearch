@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Bible Read and Search",
+  "name": "Bible: Read & Search",
   "short_name": "BibleRS",
   "description": "Зручне читання та пошук у Біблії",
   "start_url": "./reader.html",

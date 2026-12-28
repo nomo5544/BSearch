@@ -1,4 +1,4 @@
-# Bible Read and Search (BibleRS)
+# Bible: Read & Search (BibleRS)
 
 Версія: **2.29.64** · Вебзастосунок і PWA для читання, паралельного вивчення та пошуку в Біблії п’ятьма мовами (`ukr`, `ru`, `en`, `es`, `pl`).
 

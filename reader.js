@@ -3,7 +3,7 @@ const LANG_CONFIG = {
     ukr: {
         label: 'UA',
         htmlLang: 'uk',
-        readerTitle: 'Bible Read and Search',
+        readerTitle: 'Bible: Read & Search',
         file: 'bibleTextUK.json',
         firstChapterRef: 'Буття 1',
         notFound: 'Розділ не знайдено.',
@@ -182,7 +182,7 @@ const LANG_CONFIG = {
     ru: {
         label: 'RU',
         htmlLang: 'ru',
-        readerTitle: 'Bible Read and Search',
+        readerTitle: 'Bible: Read & Search',
         file: 'bibleTextRU.json',
         firstChapterRef: 'Бытие 1',
         notFound: 'Глава не найдена.',
@@ -361,7 +361,7 @@ const LANG_CONFIG = {
     en: {
         label: 'EN',
         htmlLang: 'en',
-        readerTitle: 'Bible Read and Search',
+        readerTitle: 'Bible: Read & Search',
         file: 'bibleTextEN.json',
         firstChapterRef: 'Genesis 1',
         notFound: 'Chapter not found.',
@@ -540,7 +540,7 @@ const LANG_CONFIG = {
     es: {
         label: 'ES',
         htmlLang: 'es',
-        readerTitle: 'Bible Read and Search',
+        readerTitle: 'Bible: Read & Search',
         file: 'bibleTextES.json',
         firstChapterRef: 'Génesis 1',
         notFound: 'Capítulo no encontrado.',
@@ -719,7 +719,7 @@ const LANG_CONFIG = {
     pl: {
         label: 'PL',
         htmlLang: 'pl',
-        readerTitle: 'Bible Read and Search',
+        readerTitle: 'Bible: Read & Search',
         file: 'bibleTextPL.json',
         firstChapterRef: '1 Mojżeszowa – Rodzaju 1',
         notFound: 'Nie znaleziono rozdziału.',
