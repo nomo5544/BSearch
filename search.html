@@ -2014,16 +2014,37 @@
             grid-column: span 3;
         }
         .simple-swap-btn {
-            flex: 0 0 38px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            flex: none;
+            width: 38px;
             min-width: 38px;
-            font-size: 16px;
+            height: 36px;
+            min-height: 36px;
+            padding: 0;
+            font-size: 17px;
+            line-height: 1;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: center center;
         }
         .simple-parallel-sub {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            padding-top: 4px;
-            border-top: 1px solid #e4e4e4;
+            padding-top: 5px;
+        }
+        .simple-parallel-sub::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 48px;
+            height: 1px;
+            background: #e4e4e4;
+            pointer-events: none;
         }
         #simpleAppearanceSheet.open {
             gap: 6px;
@@ -2059,9 +2080,22 @@
             font-size: 12.5px;
             border-radius: 7px;
         }
+        #simpleAppearanceSheet .simple-parallel-group .simple-sheet-row {
+            justify-content: space-between;
+            gap: 10px;
+            padding-right: 52px;
+        }
         #simpleAppearanceSheet .simple-parallel-sub {
             gap: 4px;
-            padding-top: 3px;
+            padding-top: 5px;
+        }
+        #simpleAppearanceSheet .simple-swap-btn {
+            width: 38px;
+            min-width: 38px;
+            height: 36px;
+            min-height: 36px;
+            padding: 0;
+            font-size: 17px;
         }
         .simple-quick-header {
             display: flex;
@@ -2318,11 +2352,11 @@
             background: #7c552d;
             border-color: #7c552d;
         }
-        html.dark-theme .simple-parallel-sub {
-            border-top-color: #2e333b;
+        html.dark-theme .simple-parallel-sub::before {
+            background: #2e333b;
         }
-        html.paper-theme .simple-parallel-sub {
-            border-top-color: #dcdcc8;
+        html.paper-theme .simple-parallel-sub::before {
+            background: #dcdcc8;
         }
         .simple-parallel-sub.hidden {
             display: none;
@@ -3460,12 +3494,13 @@
                     <button type="button" class="simple-seg-btn" data-lang="pl">PL</button>
                 </div>
             </div>
-            <div class="simple-sheet-group">
+            <div class="simple-sheet-group simple-parallel-group">
                 <label class="simple-sheet-row" for="simpleParallelCheckbox">
                     <span id="simpleParallelLabel">Паралельне читання</span>
                     <input type="checkbox" id="simpleParallelCheckbox">
                 </label>
                 <div id="simpleParallelSub" class="simple-parallel-sub hidden">
+                    <button type="button" id="simpleSwapLangsBtn" class="simple-seg-btn simple-swap-btn" title="⇄">⇄</button>
                     <label class="simple-sheet-row" for="simpleSyncParallelCheckbox">
                         <span id="simpleSyncParallelLabel">Синхронізувати тексти</span>
                         <input type="checkbox" id="simpleSyncParallelCheckbox" checked>
@@ -3477,7 +3512,6 @@
                         <button type="button" class="simple-seg-btn" data-lang2="en">EN</button>
                         <button type="button" class="simple-seg-btn" data-lang2="es">ES</button>
                         <button type="button" class="simple-seg-btn" data-lang2="pl">PL</button>
-                        <button type="button" id="simpleSwapLangsBtn" class="simple-seg-btn simple-swap-btn" title="⇄">⇄</button>
                     </div>
                 </div>
             </div>

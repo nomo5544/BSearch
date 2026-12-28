@@ -1,6 +1,6 @@
 {
   "name": "bible-read-and-search",
-  "version": "2.30.1",
+  "version": "2.30.3",
   "description": "Bible: Read & Search (BibleRS)",
   "main": "server.js",
   "scripts": {
