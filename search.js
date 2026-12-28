@@ -161,7 +161,28 @@
             toolbarModeBtnText: 'Вигляд панелі',
             toolbarModeSimple: 'Проста',
             toolbarModeDetailed: 'Розширена',
-            aboutBtnText: 'Про програму'
+            aboutBtnText: 'Про програму',
+            copied: 'Текст скопійовано!',
+            shareTitle: 'Біблія',
+            verseActionCopy: 'Копіювати',
+            verseActionSelect: 'Вибрати',
+            verseActionBookmark: 'Закладка',
+            verseActionPaint: 'Колір',
+            verseActionShare: 'Надіслати',
+            verseActionClearColor: 'Прибрати колір',
+            verseSelectionAriaLabel: 'Вибрані вірші',
+            verseSelectionCountLabel: 'Вибрано: {n}',
+            verseSelectionCancelTitle: 'Скасувати вибір',
+            bookmarkAdded: 'Закладку додано!',
+            noteActionLabel: 'Нотатка',
+            noteEditLabel: 'Редагувати',
+            noteEditorPlaceholder: 'Напишіть нотатку до цього вірша...',
+            noteSaveText: 'Зберегти',
+            noteCancelText: 'Скасувати',
+            noteDeleteText: 'Видалити',
+            noteSavedNotice: 'Нотатку збережено!',
+            noteDeletedNotice: 'Нотатку видалено!',
+            noteDeleteConfirmText: 'Видалити цю нотатку?'
         },
         ru: {
             label: 'RU',
@@ -232,7 +253,28 @@
             toolbarModeBtnText: 'Вид панели',
             toolbarModeSimple: 'Простая',
             toolbarModeDetailed: 'Расширенная',
-            aboutBtnText: 'О программе'
+            aboutBtnText: 'О программе',
+            copied: 'Текст скопирован!',
+            shareTitle: 'Библия',
+            verseActionCopy: 'Копировать',
+            verseActionSelect: 'Выбрать',
+            verseActionBookmark: 'Закладка',
+            verseActionPaint: 'Цвет',
+            verseActionShare: 'Отправить',
+            verseActionClearColor: 'Убрать цвет',
+            verseSelectionAriaLabel: 'Выбранные стихи',
+            verseSelectionCountLabel: 'Выбрано: {n}',
+            verseSelectionCancelTitle: 'Отменить выбор',
+            bookmarkAdded: 'Закладка добавлена!',
+            noteActionLabel: 'Заметка',
+            noteEditLabel: 'Редактировать',
+            noteEditorPlaceholder: 'Напишите заметку к этому стиху...',
+            noteSaveText: 'Сохранить',
+            noteCancelText: 'Отмена',
+            noteDeleteText: 'Удалить',
+            noteSavedNotice: 'Заметка сохранена!',
+            noteDeletedNotice: 'Заметка удалена!',
+            noteDeleteConfirmText: 'Удалить эту заметку?'
         },
         en: {
             label: 'EN',
@@ -303,7 +345,28 @@
             toolbarModeBtnText: 'Toolbar layout',
             toolbarModeSimple: 'Simple',
             toolbarModeDetailed: 'Extended',
-            aboutBtnText: 'About'
+            aboutBtnText: 'About',
+            copied: 'Text copied!',
+            shareTitle: 'Bible',
+            verseActionCopy: 'Copy',
+            verseActionSelect: 'Select',
+            verseActionBookmark: 'Bookmark',
+            verseActionPaint: 'Color',
+            verseActionShare: 'Share',
+            verseActionClearColor: 'Remove color',
+            verseSelectionAriaLabel: 'Selected verses',
+            verseSelectionCountLabel: 'Selected: {n}',
+            verseSelectionCancelTitle: 'Cancel selection',
+            bookmarkAdded: 'Bookmark added!',
+            noteActionLabel: 'Note',
+            noteEditLabel: 'Edit',
+            noteEditorPlaceholder: 'Write a note for this verse...',
+            noteSaveText: 'Save',
+            noteCancelText: 'Cancel',
+            noteDeleteText: 'Delete',
+            noteSavedNotice: 'Note saved!',
+            noteDeletedNotice: 'Note deleted!',
+            noteDeleteConfirmText: 'Delete this note?'
         },
         es: {
             label: 'ES',
@@ -374,7 +437,28 @@
             toolbarModeBtnText: 'Vista del panel',
             toolbarModeSimple: 'Simple',
             toolbarModeDetailed: 'Extendida',
-            aboutBtnText: 'Acerca de'
+            aboutBtnText: 'Acerca de',
+            copied: '¡Texto copiado!',
+            shareTitle: 'Biblia',
+            verseActionCopy: 'Copiar',
+            verseActionSelect: 'Elegir',
+            verseActionBookmark: 'Marcador',
+            verseActionPaint: 'Color',
+            verseActionShare: 'Enviar',
+            verseActionClearColor: 'Quitar color',
+            verseSelectionAriaLabel: 'Versículos seleccionados',
+            verseSelectionCountLabel: 'Elegidos: {n}',
+            verseSelectionCancelTitle: 'Cancelar selección',
+            bookmarkAdded: '¡Marcador añadido!',
+            noteActionLabel: 'Nota',
+            noteEditLabel: 'Editar',
+            noteEditorPlaceholder: 'Escribe una nota para este versículo...',
+            noteSaveText: 'Guardar',
+            noteCancelText: 'Cancelar',
+            noteDeleteText: 'Eliminar',
+            noteSavedNotice: '¡Nota guardada!',
+            noteDeletedNotice: '¡Nota eliminada!',
+            noteDeleteConfirmText: '¿Eliminar esta nota?'
         },
         pl: {
             label: 'PL',
@@ -445,7 +529,28 @@
             toolbarModeBtnText: 'Widok panelu',
             toolbarModeSimple: 'Prosty',
             toolbarModeDetailed: 'Rozszerzony',
-            aboutBtnText: 'O programie'
+            aboutBtnText: 'O programie',
+            copied: 'Tekst skopiowany!',
+            shareTitle: 'Biblia',
+            verseActionCopy: 'Kopiuj',
+            verseActionSelect: 'Wybierz',
+            verseActionBookmark: 'Zakładka',
+            verseActionPaint: 'Kolor',
+            verseActionShare: 'Wyślij',
+            verseActionClearColor: 'Usuń kolor',
+            verseSelectionAriaLabel: 'Wybrane wersety',
+            verseSelectionCountLabel: 'Wybrano: {n}',
+            verseSelectionCancelTitle: 'Anuluj wybór',
+            bookmarkAdded: 'Zakładka dodana!',
+            noteActionLabel: 'Notatka',
+            noteEditLabel: 'Edytuj',
+            noteEditorPlaceholder: 'Napisz notatkę do tego wersetu...',
+            noteSaveText: 'Zapisz',
+            noteCancelText: 'Anuluj',
+            noteDeleteText: 'Usuń',
+            noteSavedNotice: 'Notatka zapisana!',
+            noteDeletedNotice: 'Notatka usunięta!',
+            noteDeleteConfirmText: 'Usunąć tę notatkę?'
         }
     };
 
@@ -1334,12 +1439,1330 @@
         const clickedRefs = getClickedRefs();
         const isClicked = clickedRefs.includes(ref) ? ' clicked' : '';
         resultsDiv.innerHTML = `<div class="verse"><span class="ref${isClicked}">${ref}</span> ${text}</div>`;
+        applyVerseMetaToDOM();
     }
 
+    // --- Меню вірша, закладки, нотатки, кольорові виділення та мульти-вибір ---
+    const BOOKMARKS_KEY = 'bibleBookmarks';
+    const MAX_BOOKMARKS = 20;
+    const VERSE_COLORS_KEY = 'bibleVerseColors';
+    const VERSE_COLOR_KEYS = ['yellow', 'green', 'blue', 'pink', 'lavender'];
+    const NOTES_KEY = 'bibleNotes';
+    const MAX_NOTES = 200;
+    const MAX_NOTE_TEXT_LEN = 2000;
+
+    const searchToastEl = document.getElementById('searchToast');
+    const verseActionModal = document.getElementById('verseActionModal');
+    const verseActionRefEl = document.getElementById('verseActionRef');
+    const verseActionCloseBtn = document.getElementById('verseActionCloseBtn');
+    const verseActionCopyBtn = document.getElementById('verseActionCopyBtn');
+    const verseActionSelectBtn = document.getElementById('verseActionSelectBtn');
+    const verseActionSelectLabel = document.getElementById('verseActionSelectLabel');
+    const verseActionBookmarkBtn = document.getElementById('verseActionBookmarkBtn');
+    const verseActionBookmarkLabel = document.getElementById('verseActionBookmarkLabel');
+    const verseActionNoteBtn = document.getElementById('verseActionNoteBtn');
+    const verseActionNoteLabel = document.getElementById('verseActionNoteLabel');
+    const verseNoteDotPreview = document.getElementById('verseNoteDotPreview');
+    const verseActionPaintBtn = document.getElementById('verseActionPaintBtn');
+    const verseActionPaintLabel = document.getElementById('verseActionPaintLabel');
+    const verseColorDotPreview = document.getElementById('verseColorDotPreview');
+    const verseColorRow = document.getElementById('verseColorRow');
+    const verseColorClearBtn = document.getElementById('verseColorClearBtn');
+    const verseActionShareBtn = document.getElementById('verseActionShareBtn');
+    const verseActionShareLabel = document.getElementById('verseActionShareLabel');
+    const verseColorSwatches = verseActionModal ? Array.from(verseActionModal.querySelectorAll('.verse-color-swatch')) : [];
+
+    const verseSelectionBar = document.getElementById('verseSelectionBar');
+    const verseSelectionCountEl = document.getElementById('verseSelectionCount');
+    const verseSelectionCopyBtn = document.getElementById('verseSelectionCopyBtn');
+    const verseSelectionCopyLabel = document.getElementById('verseSelectionCopyLabel');
+    const verseSelectionShareBtn = document.getElementById('verseSelectionShareBtn');
+    const verseSelectionShareLabel = document.getElementById('verseSelectionShareLabel');
+    const verseSelectionCancelBtn = document.getElementById('verseSelectionCancelBtn');
+
+    const noteEditorModal = document.getElementById('noteEditorModal');
+    const noteEditorTitle = document.getElementById('noteEditorTitle');
+    const noteEditorCloseBtn = document.getElementById('noteEditorCloseBtn');
+    const noteEditorViewText = document.getElementById('noteEditorViewText');
+    const noteEditorInput = document.getElementById('noteEditorInput');
+    const noteEditorMeta = document.getElementById('noteEditorMeta');
+    const noteEditorCounter = document.getElementById('noteEditorCounter');
+    const noteEditorDeleteConfirm = document.getElementById('noteEditorDeleteConfirm');
+    const noteEditorDeleteConfirmText = document.getElementById('noteEditorDeleteConfirmText');
+    const noteEditorDeleteCancelBtn = document.getElementById('noteEditorDeleteCancelBtn');
+    const noteEditorDeleteConfirmBtn = document.getElementById('noteEditorDeleteConfirmBtn');
+    const noteEditorEditBtn = document.getElementById('noteEditorEditBtn');
+    const noteEditorCopyBtn = document.getElementById('noteEditorCopyBtn');
+    const noteEditorDeleteBtn = document.getElementById('noteEditorDeleteBtn');
+    const noteEditorCancelBtn = document.getElementById('noteEditorCancelBtn');
+    const noteEditorSaveBtn = document.getElementById('noteEditorSaveBtn');
+
+    let bookmarksList = [];
+    let verseColorsMap = {};
+    let notesList = [];
+    let notesByKeyMap = {};
+    let activeVerseAction = null;
+    let activeNoteEditor = null;
+    let verseSelectionMode = false;
+    const selectedVerseRefs = new Set();
+    const sharedFlashTimers = new WeakMap();
+    let searchToastTimer = null;
+    let suppressNextResultClick = false;
+    let suppressClickResetTimer = null;
+
+    function getActiveUIConfig() {
+        return LANG_CONFIG[normalizeLang(window.currentUILang)] || LANG_CONFIG.ukr;
+    }
+
+    function showSearchNotice(message) {
+        if (!searchToastEl || !message) return;
+        clearTimeout(searchToastTimer);
+        searchToastEl.textContent = message;
+        searchToastEl.classList.add('visible');
+        searchToastEl.setAttribute('aria-hidden', 'false');
+        searchToastTimer = setTimeout(() => {
+            searchToastTimer = null;
+            searchToastEl.classList.remove('visible');
+            searchToastEl.setAttribute('aria-hidden', 'true');
+        }, 1600);
+    }
+
+    function setSuppressNextClick(ms) {
+        suppressNextResultClick = true;
+        clearTimeout(suppressClickResetTimer);
+        suppressClickResetTimer = setTimeout(() => {
+            suppressClickResetTimer = null;
+            suppressNextResultClick = false;
+        }, ms || 550);
+    }
+
+    function getBookIndexByName(rawName) {
+        if (!rawName) return -1;
+        const trimmed = String(rawName).trim();
+        const lower = trimmed.toLowerCase();
+        const norm = normalizeAscii(trimmed);
+        for (let i = 0; i < BOOKS.length; i++) {
+            const entry = BOOKS[i];
+            for (const langKey of ['ukr', 'ru', 'en', 'es', 'pl']) {
+                const candidate = entry[langKey];
+                if (!candidate) continue;
+                if (candidate === trimmed || candidate.toLowerCase() === lower || normalizeAscii(candidate) === norm) {
+                    return i;
+                }
+            }
+        }
+        for (const langKey of ['ukr', 'ru', 'en', 'es', 'pl']) {
+            const looked = lookupBook(trimmed, langKey);
+            if (looked) {
+                const idx = BOOKS.findIndex(b => b[langKey] === looked);
+                if (idx >= 0) return idx;
+            }
+        }
+        return -1;
+    }
+
+    function getTranslatedBookName(rawName, targetLang) {
+        const idx = getBookIndexByName(rawName);
+        if (idx < 0 || !BOOKS[idx]) return rawName;
+        const lang = normalizeLang(targetLang);
+        return BOOKS[idx][lang] || rawName;
+    }
+
+    function parseVerseRefString(refStr) {
+        const clean = (refStr || '').replace('● ', '').trim();
+        if (!clean) return { bookName: '', chapterNum: null, vStart: null, vEnd: null, bookIdx: -1, ref: '' };
+        const m = clean.match(/^(.+?)\s+(\d+)(?::(\d+)(?:\s*[-–]\s*(\d+))?)?$/);
+        if (!m) return { bookName: '', chapterNum: null, vStart: null, vEnd: null, bookIdx: -1, ref: clean };
+        const rawBook = m[1].trim();
+        const bookIdx = getBookIndexByName(rawBook);
+        const chapterNum = parseInt(m[2], 10);
+        const vStart = m[3] !== undefined ? parseInt(m[3], 10) : null;
+        const vEnd = m[4] !== undefined ? parseInt(m[4], 10) : vStart;
+        return {
+            bookName: bookIdx >= 0 ? (BOOKS[bookIdx][normalizeLang(window.currentLang)] || rawBook) : rawBook,
+            rawBookName: rawBook,
+            chapterNum: Number.isFinite(chapterNum) ? chapterNum : null,
+            vStart: Number.isFinite(vStart) ? vStart : null,
+            vEnd: Number.isFinite(vEnd) ? vEnd : (Number.isFinite(vStart) ? vStart : null),
+            bookIdx,
+            ref: clean
+        };
+    }
+
+    function getCanonicalVerseKey(bookIdx, chap, vnum) {
+        const b = parseInt(bookIdx, 10);
+        const c = parseInt(chap, 10);
+        const v = parseInt(vnum, 10);
+        if (!Number.isInteger(b) || b < 0 || b >= BOOKS.length) return '';
+        if (!Number.isFinite(c) || !Number.isFinite(v)) return '';
+        return `${b}:${c}:${v}`;
+    }
+
+    function getRecentViewKeyFromParsed(parsed, lang) {
+        if (!parsed || parsed.bookIdx < 0 || parsed.chapterNum === null) return '';
+        const l = normalizeLang(lang || window.currentLang);
+        return `${l}|${parsed.bookIdx}|${parsed.chapterNum}|${parsed.vStart !== null ? parsed.vStart : ''}|${parsed.vEnd !== null ? parsed.vEnd : ''}`;
+    }
+
+    function extractVerseInfoFromElement(verseEl) {
+        if (!verseEl) return null;
+        const refEl = verseEl.querySelector('.ref');
+        if (!refEl) return null;
+        const rawRef = (refEl.textContent || '').replace('● ', '').trim();
+        if (!rawRef) return null;
+        const parsed = parseVerseRefString(rawRef);
+        const lang = normalizeLang(window.currentLang);
+        const bookIdx = parsed.bookIdx >= 0 ? parsed.bookIdx : getBookIndexByName(parsed.rawBookName || parsed.bookName);
+        const bookName = bookIdx >= 0 ? (BOOKS[bookIdx][lang] || parsed.rawBookName || parsed.bookName) : (parsed.rawBookName || parsed.bookName);
+        const vNum = parsed.vStart !== null ? parsed.vStart : 1;
+        const isRange = parsed.vStart !== null && parsed.vEnd !== null && parsed.vEnd !== parsed.vStart;
+        const canonicalKey = getCanonicalVerseKey(bookIdx, parsed.chapterNum, vNum);
+
+        let text = '';
+        if (!isRange && window.currentLangData) {
+            const direct = window.currentLangData[rawRef];
+            if (typeof direct === 'string' && direct.trim()) {
+                text = direct.trim();
+            }
+        }
+        if (!text) {
+            const clone = verseEl.cloneNode(true);
+            const cloneRef = clone.querySelector('.ref');
+            if (cloneRef) cloneRef.remove();
+            text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        return {
+            el: verseEl,
+            refEl,
+            ref: rawRef,
+            lang,
+            bookIdx,
+            book: bookName,
+            chap: parsed.chapterNum,
+            vnum: vNum,
+            vEnd: parsed.vEnd !== null ? parsed.vEnd : vNum,
+            isRange,
+            key: canonicalKey,
+            text
+        };
+    }
+
+    // --- Bookmarks (shared key with reader.js) ---
+    function syncPrimaryBookmarkFromList(writeLegacyKeys) {
+        const latest = bookmarksList[0] || null;
+        if (writeLegacyKeys) {
+            try {
+                if (latest) {
+                    localStorage.setItem('bibleBookmarkRef', latest.ref);
+                    localStorage.setItem('bibleBookmarkLang', normalizeLang(latest.lang || window.currentLang));
+                } else {
+                    localStorage.removeItem('bibleBookmarkRef');
+                    localStorage.removeItem('bibleBookmarkLang');
+                }
+            } catch (e) {}
+        }
+    }
+
+    function loadBookmarksState() {
+        try {
+            const raw = localStorage.getItem(BOOKMARKS_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    const seen = new Set();
+                    const cleaned = [];
+                    for (const item of parsed) {
+                        if (!item || typeof item !== 'object' || typeof item.ref !== 'string') continue;
+                        const refParsed = parseVerseRefString(item.ref);
+                        if (refParsed.bookIdx < 0 || refParsed.chapterNum === null) continue;
+                        const lang = normalizeLang(item.lang || 'ukr');
+                        const alignedBook = BOOKS[refParsed.bookIdx][lang] || refParsed.rawBookName || refParsed.bookName;
+                        const vPart = refParsed.vStart !== null
+                            ? `:${refParsed.vStart}${refParsed.vEnd !== refParsed.vStart ? '-' + refParsed.vEnd : ''}`
+                            : '';
+                        const canonicalRef = `${alignedBook} ${refParsed.chapterNum}${vPart}`;
+                        const canonicalParsed = parseVerseRefString(canonicalRef);
+                        const key = getRecentViewKeyFromParsed(canonicalParsed, lang);
+                        if (!key || seen.has(key)) continue;
+                        seen.add(key);
+                        cleaned.push({ ref: canonicalRef, lang, ts: Number(item.ts) || 0 });
+                        if (cleaned.length >= MAX_BOOKMARKS) break;
+                    }
+                    bookmarksList = cleaned;
+                    return;
+                }
+            }
+        } catch (e) {}
+
+        const legacyRef = localStorage.getItem('bibleBookmarkRef') || '';
+        const legacyParsed = parseVerseRefString(legacyRef);
+        if (legacyRef && legacyParsed.bookIdx >= 0 && legacyParsed.chapterNum !== null) {
+            const lang = normalizeLang(localStorage.getItem('bibleBookmarkLang') || window.currentLang);
+            const alignedBook = BOOKS[legacyParsed.bookIdx][lang] || legacyParsed.rawBookName || legacyParsed.bookName;
+            const vPart = legacyParsed.vStart !== null
+                ? `:${legacyParsed.vStart}${legacyParsed.vEnd !== legacyParsed.vStart ? '-' + legacyParsed.vEnd : ''}`
+                : '';
+            bookmarksList = [{ ref: `${alignedBook} ${legacyParsed.chapterNum}${vPart}`, lang, ts: 0 }];
+        } else {
+            bookmarksList = [];
+        }
+    }
+
+    function saveBookmarksState() {
+        try {
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarksList));
+            syncPrimaryBookmarkFromList(true);
+            if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
+                window.AppStateStore.persistNow();
+            }
+        } catch (e) {}
+    }
+
+    function addBookmarkEntry(refStr, langCode) {
+        if (!refStr) return false;
+        const parsed = parseVerseRefString(refStr);
+        if (parsed.bookIdx < 0 || parsed.chapterNum === null) return false;
+        const lang = normalizeLang(langCode || window.currentLang);
+        const alignedBook = BOOKS[parsed.bookIdx][lang] || parsed.rawBookName || parsed.bookName;
+        const vPart = parsed.vStart !== null
+            ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
+            : '';
+        const canonicalRef = `${alignedBook} ${parsed.chapterNum}${vPart}`;
+        const canonicalParsed = parseVerseRefString(canonicalRef);
+        const targetKey = getRecentViewKeyFromParsed(canonicalParsed, lang);
+        if (!targetKey) return false;
+
+        const filtered = bookmarksList.filter(item => {
+            const p = parseVerseRefString(item.ref);
+            return getRecentViewKeyFromParsed(p, item.lang) !== targetKey;
+        });
+        filtered.unshift({ ref: canonicalRef, lang, ts: Date.now() });
+        bookmarksList = filtered.slice(0, MAX_BOOKMARKS);
+        saveBookmarksState();
+        return true;
+    }
+
+    // --- Verse Highlight Colors (shared key with reader.js) ---
+    function loadVerseColorsState() {
+        try {
+            const raw = localStorage.getItem(VERSE_COLORS_KEY);
+            if (!raw) {
+                verseColorsMap = {};
+                return;
+            }
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                verseColorsMap = {};
+                return;
+            }
+            const clean = {};
+            for (const [k, v] of Object.entries(parsed)) {
+                if (typeof k === 'string' && VERSE_COLOR_KEYS.includes(v)) {
+                    clean[k] = v;
+                }
+            }
+            verseColorsMap = clean;
+        } catch (e) {
+            verseColorsMap = {};
+        }
+    }
+
+    function saveVerseColorsState() {
+        try {
+            if (Object.keys(verseColorsMap).length === 0) {
+                localStorage.removeItem(VERSE_COLORS_KEY);
+            } else {
+                localStorage.setItem(VERSE_COLORS_KEY, JSON.stringify(verseColorsMap));
+            }
+        } catch (e) {}
+        if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
+            try { window.AppStateStore.persistNow(); } catch (e) {}
+        }
+    }
+
+    function setVerseHighlightColorByKey(key, color) {
+        if (!key) return;
+        if (color && VERSE_COLOR_KEYS.includes(color)) {
+            verseColorsMap[key] = color;
+        } else {
+            delete verseColorsMap[key];
+        }
+        saveVerseColorsState();
+        applyVerseMetaToDOM();
+    }
+
+    // --- Notes (shared key with reader.js) ---
+    function rebuildNotesByKeyMap() {
+        const map = {};
+        for (let i = 0; i < notesList.length; i++) {
+            const item = notesList[i];
+            if (item && item.key) map[item.key] = item;
+        }
+        notesByKeyMap = map;
+    }
+
+    function getNoteSortCoords(item) {
+        if (item && typeof item.key === 'string') {
+            const parts = item.key.split(':');
+            if (parts.length === 3) {
+                const b = parseInt(parts[0], 10);
+                const c = parseInt(parts[1], 10);
+                const v = parseInt(parts[2], 10);
+                if (Number.isFinite(b) && Number.isFinite(c) && Number.isFinite(v)) {
+                    return [b, c, v];
+                }
+            }
+        }
+        if (item && typeof item.ref === 'string') {
+            const parsed = parseVerseRefString(item.ref);
+            if (parsed.bookIdx >= 0 && parsed.chapterNum !== null) {
+                return [parsed.bookIdx, parsed.chapterNum, parsed.vStart !== null ? parsed.vStart : 0];
+            }
+        }
+        return [999999, 999999, 999999];
+    }
+
+    function compareNotesByBibleOrder(a, b) {
+        const [ab, ac, av] = getNoteSortCoords(a);
+        const [bb, bc, bv] = getNoteSortCoords(b);
+        if (ab !== bb) return ab - bb;
+        if (ac !== bc) return ac - bc;
+        if (av !== bv) return av - bv;
+        return String((a && a.ref) || '').localeCompare(String((b && b.ref) || ''));
+    }
+
+    function loadNotesState() {
+        try {
+            const raw = localStorage.getItem(NOTES_KEY);
+            if (!raw) {
+                notesList = [];
+                notesByKeyMap = {};
+                return;
+            }
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) {
+                notesList = [];
+                notesByKeyMap = {};
+                return;
+            }
+            const seen = new Set();
+            const clean = [];
+            for (let i = 0; i < parsed.length && clean.length < MAX_NOTES; i++) {
+                const item = parsed[i];
+                if (!item || typeof item !== 'object') continue;
+                const key = typeof item.key === 'string' ? item.key.trim().slice(0, 32) : '';
+                const ref = typeof item.ref === 'string' ? item.ref.trim().slice(0, 120) : '';
+                const text = typeof item.text === 'string' ? item.text.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
+                if (!key || !ref || !text || seen.has(key)) continue;
+                seen.add(key);
+                const lang = normalizeLang(item.lang || 'ukr');
+                const tsNum = Number(item.ts);
+                const ts = Number.isFinite(tsNum) && tsNum >= 0 ? Math.round(tsNum) : 0;
+                clean.push({ key, ref, lang, text, ts });
+            }
+            clean.sort(compareNotesByBibleOrder);
+            notesList = clean;
+            rebuildNotesByKeyMap();
+        } catch (e) {
+            notesList = [];
+            notesByKeyMap = {};
+        }
+    }
+
+    function saveNotesState() {
+        try {
+            if (!notesList || notesList.length === 0) {
+                localStorage.removeItem(NOTES_KEY);
+            } else {
+                localStorage.setItem(NOTES_KEY, JSON.stringify(notesList));
+            }
+        } catch (e) {}
+        if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
+            try { window.AppStateStore.persistNow(); } catch (e) {}
+        }
+    }
+
+    function deleteNoteByKey(key) {
+        const prevLen = notesList.length;
+        notesList = notesList.filter((item) => item.key !== key);
+        if (notesList.length === prevLen) return false;
+        rebuildNotesByKeyMap();
+        saveNotesState();
+        applyVerseMetaToDOM();
+        return true;
+    }
+
+    function upsertNoteByKey(key, ref, langCode, rawText) {
+        const cleanKey = (typeof key === 'string' ? key.trim() : '').slice(0, 32);
+        if (!cleanKey) return false;
+        const text = typeof rawText === 'string' ? rawText.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
+        if (!text) return deleteNoteByKey(cleanKey);
+        const cleanRef = (typeof ref === 'string' ? ref.trim() : '').slice(0, 120);
+        if (!cleanRef) return false;
+        const lang = normalizeLang(langCode || window.currentLang);
+        const ts = Date.now();
+        notesList = notesList.filter((item) => item.key !== cleanKey);
+        notesList.unshift({ key: cleanKey, ref: cleanRef, lang, text, ts });
+        if (notesList.length > MAX_NOTES) {
+            notesList = notesList.slice(0, MAX_NOTES);
+        }
+        notesList.sort(compareNotesByBibleOrder);
+        rebuildNotesByKeyMap();
+        saveNotesState();
+        applyVerseMetaToDOM();
+        return true;
+    }
+
+    function applyVerseMetaToDOM() {
+        if (!resultsDiv) return;
+        const verses = resultsDiv.querySelectorAll('.verse');
+        verses.forEach((el) => {
+            const refEl = el.querySelector('.ref');
+            const rawRef = refEl ? (refEl.textContent || '').replace('● ', '').trim() : '';
+            const parsed = parseVerseRefString(rawRef);
+            const canonicalKey = getCanonicalVerseKey(parsed.bookIdx, parsed.chapterNum, parsed.vStart !== null ? parsed.vStart : 1);
+            const color = canonicalKey ? (verseColorsMap[canonicalKey] || '') : '';
+            for (const c of VERSE_COLOR_KEYS) {
+                el.classList.remove(`vc-${c}`);
+            }
+            if (color && VERSE_COLOR_KEYS.includes(color)) {
+                el.classList.add(`vc-${color}`);
+            }
+            el.classList.toggle('has-note', Boolean(canonicalKey && notesByKeyMap[canonicalKey]));
+            el.classList.toggle('verse-selected', Boolean(verseSelectionMode && rawRef && selectedVerseRefs.has(rawRef)));
+        });
+    }
+
+    function getCleanResultsHTML() {
+        if (!resultsDiv) return '';
+        const hasTransient = Boolean(resultsDiv.querySelector('.verse.pressing, .verse.shared-flash, .verse.verse-selected'));
+        if (!hasTransient) return resultsDiv.innerHTML;
+        const clone = resultsDiv.cloneNode(true);
+        clone.querySelectorAll('.verse').forEach((el) => {
+            el.classList.remove('pressing', 'shared-flash', 'verse-selected');
+        });
+        return clone.innerHTML;
+    }
+
+    async function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (err) {}
+        }
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return Boolean(ok);
+        } catch (err) {
+            return false;
+        }
+    }
+
+    async function shareVerseText(text, ref) {
+        const uiCfg = getActiveUIConfig();
+        const shareText = `«${text}» (${ref})\n\n`;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: uiCfg.shareTitle, text: shareText });
+                return 'shared';
+            } catch (err) {
+                return err && err.name === 'AbortError' ? 'cancelled' : 'error';
+            }
+        }
+        const ok = await copyTextToClipboard(shareText);
+        if (ok) {
+            showSearchNotice(uiCfg.copied);
+            return 'copied';
+        }
+        return 'error';
+    }
+
+    function clearSharedFlashTimer(el) {
+        if (!el) return;
+        const timerId = sharedFlashTimers.get(el);
+        if (timerId) {
+            clearTimeout(timerId);
+            sharedFlashTimers.delete(el);
+        }
+    }
+
+    function scheduleSharedFlashFade(el, delayMs) {
+        if (!el) return;
+        clearSharedFlashTimer(el);
+        const timerId = setTimeout(() => {
+            sharedFlashTimers.delete(el);
+            el.classList.remove('shared-flash');
+        }, delayMs);
+        sharedFlashTimers.set(el, timerId);
+    }
+
+    function isVerseActionModalOpen() {
+        return Boolean(verseActionModal && verseActionModal.style.display === 'flex');
+    }
+
+    function isNoteEditorModalOpen() {
+        return Boolean(noteEditorModal && noteEditorModal.style.display === 'flex');
+    }
+
+    function syncVerseActionLabels() {
+        const uiCfg = getActiveUIConfig();
+        if (verseActionCopyBtn) {
+            verseActionCopyBtn.setAttribute('aria-label', uiCfg.verseActionCopy);
+            verseActionCopyBtn.title = uiCfg.verseActionCopy;
+        }
+        if (verseActionSelectLabel) verseActionSelectLabel.textContent = uiCfg.verseActionSelect;
+        if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark;
+        if (verseActionNoteLabel) verseActionNoteLabel.textContent = uiCfg.noteActionLabel;
+        if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint;
+        if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare;
+        if (verseActionCloseBtn) verseActionCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+        if (verseColorClearBtn) {
+            verseColorClearBtn.setAttribute('aria-label', uiCfg.verseActionClearColor);
+            verseColorClearBtn.title = uiCfg.verseActionClearColor;
+        }
+    }
+
+    function syncVerseActionColorUI(activeColor) {
+        let previewSwatch = null;
+        verseColorSwatches.forEach((swatch) => {
+            const isActive = Boolean(activeColor && swatch.dataset.color === activeColor);
+            swatch.classList.toggle('active', isActive);
+            swatch.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) previewSwatch = swatch;
+        });
+        if (verseColorDotPreview) {
+            if (previewSwatch) {
+                verseColorDotPreview.style.backgroundColor = getComputedStyle(previewSwatch).backgroundColor;
+                verseColorDotPreview.classList.add('visible');
+            } else {
+                verseColorDotPreview.style.backgroundColor = '';
+                verseColorDotPreview.classList.remove('visible');
+            }
+        }
+    }
+
+    function closeVerseActionModal(fadeDelayMs = 280) {
+        if (!verseActionModal) return;
+        const prevEl = activeVerseAction ? activeVerseAction.el : null;
+        verseActionModal.style.display = 'none';
+        if (verseColorRow) verseColorRow.classList.remove('open');
+        if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
+        activeVerseAction = null;
+        if (prevEl && fadeDelayMs !== null) {
+            scheduleSharedFlashFade(prevEl, fadeDelayMs);
+        }
+    }
+
+    function openVerseActionModal(verseEl) {
+        if (!verseActionModal || !verseEl) return;
+        const info = extractVerseInfoFromElement(verseEl);
+        if (!info || !info.ref) return;
+
+        if (activeVerseAction && activeVerseAction.el && activeVerseAction.el !== verseEl) {
+            scheduleSharedFlashFade(activeVerseAction.el, 120);
+        }
+        closeSimpleSheets();
+        syncVerseActionLabels();
+        try {
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+        } catch (err) {}
+
+        clearSharedFlashTimer(verseEl);
+        verseEl.classList.remove('pressing');
+        verseEl.classList.add('shared-flash');
+
+        const uiBook = getTranslatedBookName(info.book, window.currentUILang) || info.book;
+        if (verseActionRefEl) {
+            if (info.chap !== null) {
+                const vPart = info.isRange ? `:${info.vnum}-${info.vEnd}` : `:${info.vnum}`;
+                verseActionRefEl.textContent = `${uiBook} ${info.chap}${vPart}`;
+            } else {
+                verseActionRefEl.textContent = info.ref;
+            }
+        }
+
+        if (verseColorRow) verseColorRow.classList.remove('open');
+        if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
+
+        activeVerseAction = info;
+        const currentColor = info.key ? (verseColorsMap[info.key] || '') : '';
+        const hasNote = Boolean(info.key && notesByKeyMap[info.key]);
+        if (verseNoteDotPreview) {
+            verseNoteDotPreview.classList.toggle('visible', hasNote);
+        }
+        verseActionModal.style.display = 'flex';
+        syncVerseActionColorUI(currentColor);
+    }
+
+    // --- Selection Mode ---
+    function syncVerseSelectionDOM() {
+        if (!resultsDiv) return;
+        resultsDiv.querySelectorAll('.verse').forEach((el) => {
+            const refEl = el.querySelector('.ref');
+            const rawRef = refEl ? (refEl.textContent || '').replace('● ', '').trim() : '';
+            el.classList.toggle('verse-selected', Boolean(verseSelectionMode && rawRef && selectedVerseRefs.has(rawRef)));
+        });
+    }
+
+    function syncVerseSelectionUI() {
+        const uiCfg = getActiveUIConfig();
+        const count = selectedVerseRefs.size;
+        if (verseSelectionBar) {
+            verseSelectionBar.setAttribute('aria-label', uiCfg.verseSelectionAriaLabel);
+            verseSelectionBar.style.display = verseSelectionMode ? 'flex' : 'none';
+        }
+        if (verseSelectionCountEl) {
+            verseSelectionCountEl.textContent = uiCfg.verseSelectionCountLabel.replace('{n}', String(count));
+        }
+        if (verseSelectionCopyLabel) verseSelectionCopyLabel.textContent = uiCfg.verseActionCopy;
+        if (verseSelectionShareLabel) verseSelectionShareLabel.textContent = uiCfg.verseActionShare;
+        if (verseSelectionCancelBtn) {
+            verseSelectionCancelBtn.setAttribute('aria-label', uiCfg.verseSelectionCancelTitle);
+            verseSelectionCancelBtn.title = uiCfg.verseSelectionCancelTitle;
+        }
+        if (verseSelectionCopyBtn) verseSelectionCopyBtn.disabled = count === 0;
+        if (verseSelectionShareBtn) verseSelectionShareBtn.disabled = count === 0;
+    }
+
+    function enterVerseSelectionMode(refStr) {
+        if (!refStr) return;
+        verseSelectionMode = true;
+        selectedVerseRefs.clear();
+        selectedVerseRefs.add(refStr);
+        document.body.classList.add('verse-selecting');
+        try {
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+        } catch (err) {}
+        syncVerseSelectionDOM();
+        syncVerseSelectionUI();
+    }
+
+    function exitVerseSelectionMode() {
+        if (!verseSelectionMode && selectedVerseRefs.size === 0) return;
+        verseSelectionMode = false;
+        selectedVerseRefs.clear();
+        document.body.classList.remove('verse-selecting');
+        syncVerseSelectionDOM();
+        syncVerseSelectionUI();
+    }
+
+    function toggleVerseSelectionFromElement(verseEl) {
+        if (!verseSelectionMode || !verseEl) return;
+        const refEl = verseEl.querySelector('.ref');
+        const rawRef = refEl ? (refEl.textContent || '').replace('● ', '').trim() : '';
+        if (!rawRef) return;
+        if (selectedVerseRefs.has(rawRef)) {
+            selectedVerseRefs.delete(rawRef);
+        } else {
+            selectedVerseRefs.add(rawRef);
+        }
+        syncVerseSelectionDOM();
+        syncVerseSelectionUI();
+    }
+
+    function buildSelectedSearchVersesText() {
+        if (!resultsDiv || selectedVerseRefs.size === 0) return '';
+        const selectedItems = [];
+        resultsDiv.querySelectorAll('.verse').forEach((el) => {
+            const info = extractVerseInfoFromElement(el);
+            if (info && info.ref && selectedVerseRefs.has(info.ref)) {
+                selectedItems.push(info);
+            }
+        });
+        if (selectedItems.length === 0) return '';
+
+        const groups = [];
+        for (const item of selectedItems) {
+            const last = groups[groups.length - 1];
+            const canMerge = last
+                && !item.isRange
+                && !last.isRange
+                && item.bookIdx >= 0
+                && last.bookIdx === item.bookIdx
+                && item.chap !== null
+                && last.chap === item.chap
+                && item.vnum === last.end + 1;
+            if (canMerge) {
+                last.end = item.vnum;
+                last.verses.push({ vnum: item.vnum, text: item.text });
+            } else {
+                groups.push({
+                    isRange: item.isRange,
+                    book: item.book,
+                    bookIdx: item.bookIdx,
+                    chap: item.chap,
+                    start: item.vnum,
+                    end: item.vEnd,
+                    ref: item.ref,
+                    verses: [{ vnum: item.vnum, text: item.text }]
+                });
+            }
+        }
+        return groups.map((g) => {
+            if (g.verses.length === 1) {
+                return `${g.ref}\n${g.verses[0].text}`;
+            }
+            const header = `${g.book} ${g.chap}:${g.start}–${g.end}`;
+            return `${header}\n${g.verses.map(v => `${v.vnum}. ${v.text}`).join('\n')}`;
+        }).join('\n\n');
+    }
+
+    // --- Note Editor Modal (shared schema with reader.js) ---
+    function formatLocalizedNoteRef(refStr) {
+        if (!refStr) return '';
+        const parsed = parseVerseRefString(refStr);
+        if (parsed.bookIdx < 0 || parsed.chapterNum === null) return refStr;
+        const uiBook = BOOKS[parsed.bookIdx][normalizeLang(window.currentUILang)] || parsed.rawBookName || parsed.bookName;
+        const vPart = parsed.vStart !== null
+            ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
+            : '';
+        return `${uiBook} ${parsed.chapterNum}${vPart}`;
+    }
+
+    function syncNoteEditorCounter() {
+        if (!noteEditorCounter || !noteEditorInput) return;
+        noteEditorCounter.textContent = `${noteEditorInput.value.length} / ${MAX_NOTE_TEXT_LEN}`;
+    }
+
+    function closeNoteEditorModal() {
+        if (!noteEditorModal) return;
+        noteEditorModal.style.display = 'none';
+        activeNoteEditor = null;
+        if (!isRangeModalOpen() && !isAssistantModalOpen()) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function syncNoteEditorUI() {
+        if (!activeNoteEditor || !noteEditorModal) return;
+        const uiCfg = getActiveUIConfig();
+        const existing = notesByKeyMap[activeNoteEditor.key] || null;
+        const isView = activeNoteEditor.mode === 'view' && Boolean(existing);
+        const confirming = Boolean(activeNoteEditor.confirmDelete && existing);
+        const displayRef = formatLocalizedNoteRef(activeNoteEditor.ref);
+
+        if (noteEditorTitle) {
+            noteEditorTitle.textContent = displayRef || uiCfg.noteActionLabel;
+            noteEditorTitle.disabled = !isView;
+            if (isView && displayRef) {
+                noteEditorTitle.title = displayRef;
+            } else {
+                noteEditorTitle.removeAttribute('title');
+            }
+        }
+        if (noteEditorViewText) {
+            if (isView) {
+                noteEditorViewText.textContent = existing.text;
+                noteEditorViewText.style.display = '';
+            } else {
+                noteEditorViewText.style.display = 'none';
+            }
+        }
+        if (noteEditorInput) {
+            noteEditorInput.style.display = isView ? 'none' : '';
+            noteEditorInput.placeholder = uiCfg.noteEditorPlaceholder;
+        }
+        if (noteEditorMeta) noteEditorMeta.style.display = isView ? 'none' : '';
+        if (noteEditorDeleteConfirm) noteEditorDeleteConfirm.style.display = confirming ? '' : 'none';
+        if (noteEditorDeleteConfirmText) noteEditorDeleteConfirmText.textContent = uiCfg.noteDeleteConfirmText;
+        if (noteEditorDeleteCancelBtn) noteEditorDeleteCancelBtn.textContent = uiCfg.noteCancelText;
+        if (noteEditorDeleteConfirmBtn) noteEditorDeleteConfirmBtn.textContent = uiCfg.noteDeleteText;
+        if (noteEditorDeleteBtn) {
+            noteEditorDeleteBtn.textContent = uiCfg.noteDeleteText;
+            noteEditorDeleteBtn.style.display = (existing && !confirming) ? '' : 'none';
+        }
+        if (noteEditorEditBtn) {
+            noteEditorEditBtn.textContent = uiCfg.noteEditLabel;
+            noteEditorEditBtn.style.display = (isView && !confirming) ? '' : 'none';
+        }
+        if (noteEditorCopyBtn) {
+            noteEditorCopyBtn.textContent = uiCfg.verseActionCopy;
+            noteEditorCopyBtn.style.display = (isView && !confirming) ? '' : 'none';
+        }
+        if (noteEditorCancelBtn) {
+            noteEditorCancelBtn.textContent = uiCfg.noteCancelText;
+            noteEditorCancelBtn.style.display = (!isView && !confirming) ? '' : 'none';
+        }
+        if (noteEditorSaveBtn) {
+            noteEditorSaveBtn.textContent = uiCfg.noteSaveText;
+            noteEditorSaveBtn.style.display = (!isView && !confirming) ? '' : 'none';
+        }
+        if (noteEditorCloseBtn) {
+            noteEditorCloseBtn.setAttribute('aria-label', uiCfg.closeLabel);
+            noteEditorCloseBtn.title = uiCfg.closeLabel;
+        }
+        if (!isView) {
+            syncNoteEditorCounter();
+            setTimeout(() => {
+                try {
+                    if (noteEditorInput && activeNoteEditor && activeNoteEditor.mode === 'edit') {
+                        noteEditorInput.focus();
+                        noteEditorInput.setSelectionRange(noteEditorInput.value.length, noteEditorInput.value.length);
+                    }
+                } catch (e) {}
+            }, 20);
+        }
+    }
+
+    function openNoteEditorModal(info) {
+        if (!noteEditorModal || !noteEditorInput || !info || !info.key) return;
+        const existing = notesByKeyMap[info.key] || null;
+        const refStr = info.ref || (existing ? existing.ref : '');
+        const langCode = normalizeLang(info.lang || (existing ? existing.lang : window.currentLang));
+        const mode = (info.mode === 'view' && existing) ? 'view' : 'edit';
+        const origin = info.origin || (existing ? 'verseView' : 'new');
+
+        activeNoteEditor = { key: info.key, ref: refStr, lang: langCode, mode, origin, confirmDelete: false };
+        noteEditorInput.value = existing ? existing.text : '';
+        noteEditorModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        syncNoteEditorUI();
+    }
+
+    function saveActiveNoteEditor() {
+        if (!activeNoteEditor || !noteEditorInput) return;
+        const uiCfg = getActiveUIConfig();
+        const { key, ref, lang, origin } = activeNoteEditor;
+        const trimmed = (noteEditorInput.value || '').trim();
+        const hadNote = Boolean(notesByKeyMap[key]);
+        if (!trimmed) {
+            if (hadNote) {
+                activeNoteEditor.confirmDelete = true;
+                syncNoteEditorUI();
+                return;
+            }
+            closeNoteEditorModal();
+            return;
+        }
+        upsertNoteByKey(key, ref, lang, trimmed);
+        showSearchNotice(uiCfg.noteSavedNotice);
+        if (origin !== 'new') {
+            activeNoteEditor.mode = 'view';
+            activeNoteEditor.confirmDelete = false;
+            syncNoteEditorUI();
+        } else {
+            closeNoteEditorModal();
+        }
+    }
+
+    function deleteActiveNoteEditor() {
+        if (!activeNoteEditor) return;
+        const uiCfg = getActiveUIConfig();
+        deleteNoteByKey(activeNoteEditor.key);
+        showSearchNotice(uiCfg.noteDeletedNotice);
+        closeNoteEditorModal();
+    }
+
+    loadBookmarksState();
+    loadVerseColorsState();
+    loadNotesState();
+
+    // Wire Verse Action Modal buttons
+    if (verseActionModal) {
+        verseActionModal.addEventListener('click', (e) => {
+            if (e.target === verseActionModal) closeVerseActionModal(280);
+        });
+    }
+    if (verseActionCloseBtn) {
+        verseActionCloseBtn.addEventListener('click', () => closeVerseActionModal(280));
+    }
+    if (verseActionCopyBtn) {
+        verseActionCopyBtn.addEventListener('click', async () => {
+            if (!activeVerseAction) return;
+            const { text, ref } = activeVerseAction;
+            const uiCfg = getActiveUIConfig();
+            const copyStr = text ? `«${text}» (${ref})\n\n` : `${ref}`;
+            const ok = await copyTextToClipboard(copyStr);
+            if (ok) showSearchNotice(uiCfg.copied);
+            closeVerseActionModal(450);
+        });
+    }
+    if (verseActionSelectBtn) {
+        verseActionSelectBtn.addEventListener('click', () => {
+            if (!activeVerseAction) return;
+            const selectedRef = activeVerseAction.ref;
+            const prevEl = activeVerseAction.el;
+            closeVerseActionModal(null);
+            if (prevEl) {
+                clearSharedFlashTimer(prevEl);
+                prevEl.classList.remove('shared-flash');
+            }
+            enterVerseSelectionMode(selectedRef);
+        });
+    }
+    if (verseActionBookmarkBtn) {
+        verseActionBookmarkBtn.addEventListener('click', () => {
+            if (!activeVerseAction) return;
+            const { ref, lang } = activeVerseAction;
+            const uiCfg = getActiveUIConfig();
+            if (addBookmarkEntry(ref, lang)) {
+                showSearchNotice(uiCfg.bookmarkAdded);
+            }
+            closeVerseActionModal(450);
+        });
+    }
+    if (verseActionNoteBtn) {
+        verseActionNoteBtn.addEventListener('click', () => {
+            if (!activeVerseAction || !activeVerseAction.key) return;
+            const key = activeVerseAction.key;
+            const existing = notesByKeyMap[key] || null;
+            const noteRef = activeVerseAction.isRange && activeVerseAction.chap !== null
+                ? `${activeVerseAction.book} ${activeVerseAction.chap}:${activeVerseAction.vnum}`
+                : activeVerseAction.ref;
+            const snapshot = {
+                key,
+                ref: noteRef,
+                lang: activeVerseAction.lang,
+                mode: existing ? 'view' : 'edit',
+                origin: existing ? 'verseView' : 'new'
+            };
+            const prevEl = activeVerseAction.el;
+            closeVerseActionModal(null);
+            if (prevEl) {
+                clearSharedFlashTimer(prevEl);
+                prevEl.classList.remove('shared-flash');
+            }
+            openNoteEditorModal(snapshot);
+        });
+    }
+    if (verseActionPaintBtn && verseColorRow) {
+        verseActionPaintBtn.addEventListener('click', () => {
+            const willOpen = !verseColorRow.classList.contains('open');
+            verseColorRow.classList.toggle('open', willOpen);
+            verseActionPaintBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+    }
+    verseColorSwatches.forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+            if (!activeVerseAction || !activeVerseAction.key) return;
+            const color = swatch.dataset.color || '';
+            setVerseHighlightColorByKey(activeVerseAction.key, color);
+            syncVerseActionColorUI(color);
+            closeVerseActionModal(180);
+        });
+    });
+    if (verseColorClearBtn) {
+        verseColorClearBtn.addEventListener('click', () => {
+            if (!activeVerseAction || !activeVerseAction.key) return;
+            setVerseHighlightColorByKey(activeVerseAction.key, '');
+            syncVerseActionColorUI('');
+            closeVerseActionModal(180);
+        });
+    }
+    if (verseActionShareBtn) {
+        verseActionShareBtn.addEventListener('click', async () => {
+            if (!activeVerseAction) return;
+            const { el, text, ref } = activeVerseAction;
+            closeVerseActionModal(null);
+            if (text) {
+                const outcome = await shareVerseText(text, ref);
+                scheduleSharedFlashFade(el, outcome === 'copied' ? 450 : 280);
+            } else {
+                scheduleSharedFlashFade(el, 280);
+            }
+        });
+    }
+
+    // Wire Selection Bar buttons
+    if (verseSelectionCopyBtn) {
+        verseSelectionCopyBtn.addEventListener('click', async () => {
+            const formatted = buildSelectedSearchVersesText();
+            if (!formatted) return;
+            const uiCfg = getActiveUIConfig();
+            const ok = await copyTextToClipboard(formatted);
+            if (ok) {
+                showSearchNotice(uiCfg.copied);
+                exitVerseSelectionMode();
+            }
+        });
+    }
+    if (verseSelectionShareBtn) {
+        verseSelectionShareBtn.addEventListener('click', async () => {
+            const formatted = buildSelectedSearchVersesText();
+            if (!formatted) return;
+            const uiCfg = getActiveUIConfig();
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: uiCfg.shareTitle, text: formatted });
+                    exitVerseSelectionMode();
+                } catch (err) {
+                    if (!err || err.name !== 'AbortError') {
+                        const ok = await copyTextToClipboard(formatted);
+                        if (ok) {
+                            showSearchNotice(uiCfg.copied);
+                            exitVerseSelectionMode();
+                        }
+                    }
+                }
+            } else {
+                const ok = await copyTextToClipboard(formatted);
+                if (ok) {
+                    showSearchNotice(uiCfg.copied);
+                    exitVerseSelectionMode();
+                }
+            }
+        });
+    }
+    if (verseSelectionCancelBtn) {
+        verseSelectionCancelBtn.addEventListener('click', () => exitVerseSelectionMode());
+    }
+
+    // Wire Note Editor Modal buttons
+    if (noteEditorCloseBtn) noteEditorCloseBtn.onclick = closeNoteEditorModal;
+    if (noteEditorModal) {
+        noteEditorModal.addEventListener('click', (e) => {
+            if (e.target === noteEditorModal) closeNoteEditorModal();
+        });
+    }
+    if (noteEditorTitle) {
+        noteEditorTitle.addEventListener('click', () => {
+            if (!activeNoteEditor || !activeNoteEditor.ref || activeNoteEditor.mode !== 'view') return;
+            const targetRef = activeNoteEditor.ref;
+            const targetLang = normalizeLang(activeNoteEditor.lang || window.currentLang);
+            closeNoteEditorModal();
+            saveScrollPosition(false);
+            flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(targetRef)}&lang=${targetLang}`);
+        });
+    }
+    if (noteEditorEditBtn) {
+        noteEditorEditBtn.addEventListener('click', () => {
+            if (!activeNoteEditor) return;
+            activeNoteEditor.confirmDelete = false;
+            activeNoteEditor.mode = 'edit';
+            syncNoteEditorUI();
+        });
+    }
+    if (noteEditorCopyBtn) {
+        noteEditorCopyBtn.addEventListener('click', async () => {
+            if (!activeNoteEditor) return;
+            const existing = notesByKeyMap[activeNoteEditor.key] || null;
+            if (!existing || !existing.text) return;
+            const uiCfg = getActiveUIConfig();
+            const ok = await copyTextToClipboard(existing.text);
+            if (ok) showSearchNotice(uiCfg.copied);
+        });
+    }
+    if (noteEditorCancelBtn) {
+        noteEditorCancelBtn.onclick = () => {
+            if (activeNoteEditor && activeNoteEditor.mode === 'edit' && notesByKeyMap[activeNoteEditor.key] && activeNoteEditor.origin !== 'new') {
+                activeNoteEditor.confirmDelete = false;
+                activeNoteEditor.mode = 'view';
+                syncNoteEditorUI();
+            } else {
+                closeNoteEditorModal();
+            }
+        };
+    }
+    if (noteEditorInput) {
+        noteEditorInput.addEventListener('input', syncNoteEditorCounter);
+        noteEditorInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                saveActiveNoteEditor();
+            }
+        });
+    }
+    if (noteEditorSaveBtn) noteEditorSaveBtn.addEventListener('click', saveActiveNoteEditor);
+    if (noteEditorDeleteBtn) {
+        noteEditorDeleteBtn.addEventListener('click', () => {
+            if (!activeNoteEditor || !notesByKeyMap[activeNoteEditor.key]) return;
+            activeNoteEditor.confirmDelete = true;
+            syncNoteEditorUI();
+        });
+    }
+    if (noteEditorDeleteCancelBtn) {
+        noteEditorDeleteCancelBtn.addEventListener('click', () => {
+            if (!activeNoteEditor) return;
+            activeNoteEditor.confirmDelete = false;
+            syncNoteEditorUI();
+        });
+    }
+    if (noteEditorDeleteConfirmBtn) {
+        noteEditorDeleteConfirmBtn.addEventListener('click', deleteActiveNoteEditor);
+    }
+
+    // Wire resultsDiv interactions: click anywhere on .verse navigates; long-press / two-finger / right-click opens verse action menu
     if (resultsDiv) {
+        let pressTimer = null;
+        let pressVisualTimer = null;
+        let activePressEl = null;
+        let pressStartX = 0;
+        let pressStartY = 0;
+        let twoFingerStart = null;
+        let mouseDownX = 0;
+        let mouseDownY = 0;
+
+        const cancelVersePress = () => {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
+            if (pressVisualTimer) {
+                clearTimeout(pressVisualTimer);
+                pressVisualTimer = null;
+            }
+            if (activePressEl) {
+                activePressEl.classList.remove('pressing');
+                activePressEl = null;
+            }
+        };
+
+        const startVersePress = (e) => {
+            if (e.type === 'mousedown' && e.button !== 0) return;
+            if (verseSelectionMode) return;
+            if (isVerseActionModalOpen() || isNoteEditorModalOpen() || isRangeModalOpen() || isAssistantModalOpen() || isAnySimpleSheetOpen()) return;
+            const item = e.target.closest('.verse');
+            if (!item || !resultsDiv.contains(item)) return;
+            cancelVersePress();
+            activePressEl = item;
+            if (e.touches && e.touches[0]) {
+                pressStartX = e.touches[0].clientX;
+                pressStartY = e.touches[0].clientY;
+            } else if (e.type === 'mousedown') {
+                pressStartX = e.clientX;
+                pressStartY = e.clientY;
+                mouseDownX = e.clientX;
+                mouseDownY = e.clientY;
+            }
+            pressVisualTimer = setTimeout(() => {
+                pressVisualTimer = null;
+                if (activePressEl === item) {
+                    item.classList.add('pressing');
+                }
+            }, 110);
+            pressTimer = setTimeout(() => {
+                pressTimer = null;
+                if (pressVisualTimer) {
+                    clearTimeout(pressVisualTimer);
+                    pressVisualTimer = null;
+                }
+                setSuppressNextClick(750);
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(40); } catch (err) {}
+                }
+                activePressEl = null;
+                openVerseActionModal(item);
+            }, 700);
+        };
+
+        resultsDiv.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 2) {
+                cancelVersePress();
+                const t0 = e.touches[0];
+                const t1 = e.touches[1];
+                const targetItem = (t0.target && t0.target.closest ? t0.target.closest('.verse') : null)
+                    || (e.target && e.target.closest ? e.target.closest('.verse') : null);
+                twoFingerStart = {
+                    time: Date.now(),
+                    x0: t0.clientX,
+                    y0: t0.clientY,
+                    x1: t1.clientX,
+                    y1: t1.clientY,
+                    moved: false,
+                    item: (targetItem && resultsDiv.contains(targetItem)) ? targetItem : null
+                };
+                return;
+            }
+            if (e.touches && e.touches.length > 2) {
+                twoFingerStart = null;
+                cancelVersePress();
+                return;
+            }
+            twoFingerStart = null;
+            startVersePress(e);
+        }, { passive: true });
+
+        resultsDiv.addEventListener('touchmove', (e) => {
+            if (twoFingerStart && e.touches && e.touches.length >= 2) {
+                const t0 = e.touches[0];
+                const t1 = e.touches[1];
+                if (Math.hypot(t0.clientX - twoFingerStart.x0, t0.clientY - twoFingerStart.y0) > 16
+                    || Math.hypot(t1.clientX - twoFingerStart.x1, t1.clientY - twoFingerStart.y1) > 16) {
+                    twoFingerStart.moved = true;
+                }
+            }
+            if (!activePressEl || !e.touches || !e.touches[0]) return;
+            if (Math.abs(e.touches[0].clientX - pressStartX) > 10 || Math.abs(e.touches[0].clientY - pressStartY) > 10) {
+                cancelVersePress();
+            }
+        }, { passive: true });
+
+        resultsDiv.addEventListener('touchend', (e) => {
+            cancelVersePress();
+            if (twoFingerStart && e.touches && e.touches.length === 0) {
+                const gesture = twoFingerStart;
+                twoFingerStart = null;
+                const elapsed = Date.now() - gesture.time;
+                if (!gesture.moved && elapsed <= 450 && gesture.item && !verseSelectionMode
+                    && !isVerseActionModalOpen() && !isNoteEditorModalOpen() && !isRangeModalOpen() && !isAssistantModalOpen() && !isAnySimpleSheetOpen()) {
+                    setSuppressNextClick(750);
+                    openVerseActionModal(gesture.item);
+                }
+            }
+        }, { passive: true });
+
+        resultsDiv.addEventListener('touchcancel', () => {
+            twoFingerStart = null;
+            cancelVersePress();
+        }, { passive: true });
+
+        resultsDiv.addEventListener('mousedown', startVersePress);
+        resultsDiv.addEventListener('mousemove', (e) => {
+            if (!activePressEl) return;
+            if (Math.abs(e.clientX - mouseDownX) > 6 || Math.abs(e.clientY - mouseDownY) > 6) {
+                cancelVersePress();
+            }
+        });
+        resultsDiv.addEventListener('mouseup', cancelVersePress);
+        resultsDiv.addEventListener('mouseleave', cancelVersePress);
+
+        resultsDiv.addEventListener('contextmenu', (e) => {
+            const item = e.target.closest('.verse');
+            if (!item || !resultsDiv.contains(item)) return;
+            e.preventDefault();
+            if (verseSelectionMode) return;
+            if (isVerseActionModalOpen() || isNoteEditorModalOpen() || isRangeModalOpen() || isAssistantModalOpen() || isAnySimpleSheetOpen()) return;
+            cancelVersePress();
+            setSuppressNextClick(500);
+            openVerseActionModal(item);
+        });
+
         resultsDiv.onclick = function(e) {
-            const refEl = e.target.closest('.ref');
-            if (!refEl || !resultsDiv.contains(refEl)) return;
+            if (suppressNextResultClick) {
+                suppressNextResultClick = false;
+                clearTimeout(suppressClickResetTimer);
+                suppressClickResetTimer = null;
+                e.preventDefault();
+                return;
+            }
+            const verseEl = e.target.closest('.verse');
+            if (!verseEl || !resultsDiv.contains(verseEl)) return;
+            if (verseSelectionMode) {
+                e.preventDefault();
+                toggleVerseSelectionFromElement(verseEl);
+                return;
+            }
+            try {
+                const sel = window.getSelection();
+                if (sel && sel.toString().trim().length > 0) return;
+            } catch (err) {}
+            const refEl = verseEl.querySelector('.ref');
+            if (!refEl) return;
             e.preventDefault();
             const ref = (refEl.textContent || '').replace('● ', '').trim();
             handleRefClick(refEl, ref);
@@ -1460,13 +2883,14 @@
         }
 
         resultsDiv.innerHTML = htmlParts.join('');
+        applyVerseMetaToDOM();
         if (countDisplay) window.updateCounterUI(count);
         scheduleSaveState();
     };
 
     function saveState() {
         try {
-            localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
+            localStorage.setItem('lastSearchResults', getCleanResultsHTML());
         } catch (e) {
             localStorage.removeItem('lastSearchResults');
         }
@@ -1511,7 +2935,7 @@
             saveStateTimer = null;
         }
         if (searchInput && searchInput.value.trim().length >= 2 && resultsDiv && resultsDiv.innerHTML !== '') {
-            const nextHtml = resultsDiv.innerHTML;
+            const nextHtml = getCleanResultsHTML();
             if (localStorage.getItem('lastSearchResults') !== nextHtml) {
                 try {
                     localStorage.setItem('lastSearchResults', nextHtml);
@@ -1549,6 +2973,7 @@
             const ref = (el.textContent || '').replace('● ', '').trim();
             el.classList.toggle('clicked', Boolean(ref && clickedSet.has(ref)));
         });
+        applyVerseMetaToDOM();
     }
 
     function applySearchLangIndicator(langCode) {
@@ -1851,6 +3276,9 @@
             });
         }
         if (simpleUiLangLabel) simpleUiLangLabel.innerText = cfg.simpleUiLangLabel;
+        if (typeof syncVerseActionLabels === 'function') syncVerseActionLabels();
+        if (typeof syncVerseSelectionUI === 'function') syncVerseSelectionUI();
+        if (typeof isNoteEditorModalOpen === 'function' && isNoteEditorModalOpen()) syncNoteEditorUI();
         if (simpleToolbarModeLabel) simpleToolbarModeLabel.innerText = cfg.toolbarModeBtnText;
         if (simpleToolbarModeRow) {
             const modeLabels = {
@@ -2236,11 +3664,12 @@
         if (searchInput) searchInput.value = '';
         resultsDiv.textContent = '';
         resultsDiv.appendChild(fragment);
+        applyVerseMetaToDOM();
         document.body.classList.add('has-results');
         if (countDisplay) window.updateCounterUI(entries.length);
         localStorage.setItem('lastSearchScroll', '0');
         try {
-            localStorage.setItem('lastSearchResults', resultsDiv.innerHTML);
+            localStorage.setItem('lastSearchResults', getCleanResultsHTML());
         } catch (e) {
             localStorage.removeItem('lastSearchResults');
         }
@@ -2391,6 +3820,18 @@
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (isNoteEditorModalOpen()) {
+                closeNoteEditorModal();
+                return;
+            }
+            if (isVerseActionModalOpen()) {
+                closeVerseActionModal(280);
+                return;
+            }
+            if (verseSelectionMode) {
+                exitVerseSelectionMode();
+                return;
+            }
             if (isAssistantModalOpen()) {
                 closeAssistantModal();
                 return;
@@ -2799,6 +4240,17 @@
             if (keys.has('clickedRefs')) {
                 syncResultRefLinks();
             }
+            if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+                loadBookmarksState();
+            }
+            if (keys.has(VERSE_COLORS_KEY)) {
+                loadVerseColorsState();
+                applyVerseMetaToDOM();
+            }
+            if (keys.has(NOTES_KEY)) {
+                loadNotesState();
+                applyVerseMetaToDOM();
+            }
 
             if (keys.has('lastSearchQuery') || keys.has('lastSearchResults') || keys.has('lastSearchLang') || keys.has('lastSearchExact')) {
                 const recoveredQuery = localStorage.getItem('lastSearchQuery') || '';
@@ -3117,6 +4569,18 @@
             if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('activeReadingPlan')) {
                 syncSimpleAppearanceState();
                 if (typeof syncSimpleFavoritesState === 'function') syncSimpleFavoritesState();
+            }
+            if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+                loadBookmarksState();
+            }
+            if (keys.has(VERSE_COLORS_KEY)) {
+                loadVerseColorsState();
+                applyVerseMetaToDOM();
+            }
+            if (keys.has(NOTES_KEY)) {
+                loadNotesState();
+                applyVerseMetaToDOM();
+                if (isNoteEditorModalOpen()) syncNoteEditorUI();
             }
             renderSyncUI();
         });

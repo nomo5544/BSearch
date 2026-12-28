@@ -2384,6 +2384,750 @@
         html.paper-theme .app-menu-range-val {
             color: #666152;
         }
+
+        /* Клікабельні вірші, виділення кольором, крапка нотатки та меню вірша */
+        #results .verse {
+            cursor: pointer;
+            padding: 2px 4px;
+            margin-left: -4px;
+            margin-right: -4px;
+            border-radius: 4px;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        #results .verse:hover {
+            background-color: rgba(30, 144, 255, 0.045);
+        }
+        html.dark-theme #results .verse:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        html.paper-theme #results .verse:hover {
+            background-color: rgba(124, 85, 45, 0.05);
+        }
+        #results .verse.vc-yellow { background-color: #FFF3B0; }
+        #results .verse.vc-green { background-color: #DCF2DC; }
+        #results .verse.vc-blue { background-color: #DCEEFF; }
+        #results .verse.vc-pink { background-color: #FCE0E8; }
+        #results .verse.vc-lavender { background-color: #EAE0FA; }
+        #results .verse.pressing {
+            background-color: rgba(242, 222, 108, 0.3) !important;
+            box-shadow: inset 0 0 0 1px rgba(196, 174, 72, 0.45);
+            transition: background-color 0.55s ease, box-shadow 0.55s ease;
+        }
+        #results .verse.shared-flash {
+            background-color: rgba(242, 222, 108, 0.56) !important;
+            box-shadow: inset 0 0 0 1px rgba(186, 162, 58, 0.65);
+            transition: background-color 0.12s ease, box-shadow 0.12s ease;
+        }
+        body.verse-selecting #results .verse {
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #results .verse.verse-selected {
+            background-color: rgba(30, 144, 255, 0.16) !important;
+            box-shadow: inset 3px 0 0 #1e90ff, inset 0 0 0 1px rgba(30, 144, 255, 0.42);
+            border-radius: 4px;
+        }
+        #results .verse.has-note .ref::after {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin-left: 3px;
+            border-radius: 50%;
+            background: #d97706;
+            vertical-align: super;
+            pointer-events: none;
+        }
+        html.dark-theme #results .verse.vc-yellow { background-color: #52461D; }
+        html.dark-theme #results .verse.vc-green { background-color: #24422C; }
+        html.dark-theme #results .verse.vc-blue { background-color: #1E3A54; }
+        html.dark-theme #results .verse.vc-pink { background-color: #4D2835; }
+        html.dark-theme #results .verse.vc-lavender { background-color: #3B2D4E; }
+        html.dark-theme #results .verse.has-note .ref::after { background: #f59e0b; }
+        html.dark-theme #results .verse.pressing {
+            background-color: rgba(242, 222, 108, 0.2) !important;
+            box-shadow: inset 0 0 0 1px rgba(242, 222, 108, 0.35);
+        }
+        html.dark-theme #results .verse.shared-flash {
+            background-color: rgba(242, 222, 108, 0.34) !important;
+            box-shadow: inset 0 0 0 1px rgba(242, 222, 108, 0.55);
+        }
+        html.dark-theme #results .verse.verse-selected {
+            background-color: rgba(59, 158, 255, 0.22) !important;
+            box-shadow: inset 3px 0 0 var(--accent-color), inset 0 0 0 1px rgba(59, 158, 255, 0.5);
+        }
+        html.paper-theme #results .verse.vc-yellow { background-color: #EFE39C; }
+        html.paper-theme #results .verse.vc-green { background-color: #D8E8C8; }
+        html.paper-theme #results .verse.vc-blue { background-color: #D6E5EB; }
+        html.paper-theme #results .verse.vc-pink { background-color: #EFE0D8; }
+        html.paper-theme #results .verse.vc-lavender { background-color: #E4DCE8; }
+        html.paper-theme #results .verse.has-note .ref::after { background: #b45309; }
+        html.paper-theme #results .verse.pressing {
+            background-color: rgba(220, 200, 102, 0.24) !important;
+            box-shadow: inset 0 0 0 1px rgba(172, 150, 68, 0.42);
+        }
+        html.paper-theme #results .verse.shared-flash {
+            background-color: rgba(220, 200, 102, 0.42) !important;
+            box-shadow: inset 0 0 0 1px rgba(162, 138, 56, 0.6);
+        }
+        html.paper-theme #results .verse.verse-selected {
+            background-color: rgba(124, 85, 45, 0.16) !important;
+            box-shadow: inset 3px 0 0 var(--accent-color), inset 0 0 0 1px rgba(124, 85, 45, 0.42);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 360px;
+            width: 100%;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+        }
+        html.dark-theme .modal-overlay {
+            background: rgba(0, 0, 0, 0.65);
+        }
+        html.dark-theme .modal-card {
+            background: #1b1e24;
+            color: #e4e6eb;
+            border: 1px solid #2e333b;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+        html.paper-theme .modal-overlay {
+            background: rgba(36, 33, 26, 0.4);
+        }
+        html.paper-theme .modal-card {
+            background: #fcfcf2;
+            color: #24211a;
+            border: 1px solid #dcdcc8;
+            box-shadow: 0 12px 32px rgba(50, 46, 30, 0.2);
+        }
+
+        /* Меню дій над віршем */
+        #verseActionModal {
+            z-index: 3300;
+        }
+        .verse-action-card {
+            width: min(408px, calc(100vw - 16px));
+            max-width: 408px;
+            padding: 12px 10px 14px;
+            border: 1px solid #e0e0e0;
+        }
+        .verse-action-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 4px 10px;
+            border-bottom: 1px solid #ececec;
+            margin-bottom: 8px;
+        }
+        .verse-action-header-main {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+            flex: 1;
+        }
+        .verse-action-ref {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a1a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .verse-action-close {
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 18px;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-action-close:hover {
+            background: #f0f0f0;
+            color: #1a1a1a;
+        }
+        .verse-action-copy-icon {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+        }
+        .verse-action-copy-icon svg {
+            width: 17px;
+            height: 17px;
+            display: block;
+        }
+        .verse-action-list {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
+        }
+        .verse-action-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 500;
+            text-align: center;
+            padding: 9px 2px 7px;
+            border-radius: 9px;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .verse-action-btn:hover {
+            background: #f2f4f7;
+            border-color: #e2e6ec;
+        }
+        .verse-action-btn:active {
+            background: #e6eaf0;
+        }
+        .verse-action-btn[aria-expanded="true"] {
+            background: #f2f4f7;
+            border-color: #d8dee6;
+        }
+        .verse-action-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: #4a5568;
+        }
+        .verse-action-label {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            font-size: 11.5px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 400px) {
+            .verse-action-label {
+                font-size: 10.5px;
+            }
+        }
+        .verse-color-dot-preview {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            flex-shrink: 0;
+            display: none;
+        }
+        .verse-color-dot-preview.visible {
+            display: inline-block;
+        }
+        .verse-color-row {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 8px 6px;
+            margin: 8px 0 0;
+            background: #f7f8fa;
+            border: 1px solid #e6e8ec;
+            border-radius: 10px;
+        }
+        .verse-color-row.open {
+            display: flex;
+        }
+        .verse-color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .verse-color-swatch:hover {
+            transform: scale(1.08);
+        }
+        .verse-color-swatch.active {
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.28);
+        }
+        .verse-color-swatch[data-color="yellow"] { background-color: #FFF3B0; }
+        .verse-color-swatch[data-color="green"] { background-color: #DCF2DC; }
+        .verse-color-swatch[data-color="blue"] { background-color: #DCEEFF; }
+        .verse-color-swatch[data-color="pink"] { background-color: #FCE0E8; }
+        .verse-color-swatch[data-color="lavender"] { background-color: #EAE0FA; }
+        .verse-color-clear {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px dashed #9aa3b2;
+            background: #ffffff;
+            color: #555;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-color-clear:hover {
+            background: #f0f0f0;
+            border-color: #666;
+            color: #1a1a1a;
+        }
+
+        /* Панель вибору кількох віршів */
+        .verse-selection-bar {
+            position: fixed;
+            left: 50%;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 1260;
+            width: min(460px, calc(100vw - 16px));
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 8px 7px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            font-family: Arial, sans-serif;
+            color: #1a1a1a;
+        }
+        html[data-toolbar-mode="simple"] .verse-selection-bar {
+            bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        }
+        @media (max-width: 600px) {
+            html[data-toolbar-mode="simple"] .verse-selection-bar {
+                bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+        }
+        .verse-selection-count {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: inherit;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+        .verse-selection-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .verse-selection-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 34px;
+            padding: 0 11px;
+            border: 1px solid #c6ccd4;
+            border-radius: 8px;
+            background: #f3f5f8;
+            color: #1a1a1a;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+        .verse-selection-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .verse-selection-btn:hover:not(:disabled) {
+            background: #e7ebf0;
+            border-color: #adb5bf;
+        }
+        .verse-selection-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .verse-selection-btn.primary:hover:not(:disabled) {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        .verse-selection-btn:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+        .verse-selection-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: #666;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .verse-selection-close:hover {
+            background: #eef0f3;
+            color: #1a1a1a;
+        }
+
+        /* Редактор нотаток */
+        #noteEditorModal {
+            z-index: 3400;
+            align-items: flex-start;
+            padding-top: 53px;
+        }
+        @media (max-width: 440px) {
+            #noteEditorModal {
+                padding-top: 51px;
+            }
+        }
+        html[data-toolbar-mode="simple"] #noteEditorModal {
+            padding-top: 40px;
+            padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        }
+        #noteEditorModal .note-editor-card {
+            max-width: 440px;
+            max-height: calc(100vh - 67px);
+            max-height: calc(100dvh - 67px);
+        }
+        html[data-toolbar-mode="simple"] #noteEditorModal .note-editor-card {
+            max-height: calc(100vh - 102px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 102px - env(safe-area-inset-bottom, 0px));
+        }
+        @media (max-width: 600px) {
+            html[data-toolbar-mode="simple"] #noteEditorModal {
+                padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #noteEditorModal .note-editor-card {
+                max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+        .note-editor-card {
+            width: min(440px, calc(100vw - 24px));
+            max-width: 440px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .note-editor-ref-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1e90ff;
+            text-align: left;
+            cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .note-editor-ref-btn:hover:not(:disabled) {
+            text-decoration: underline;
+        }
+        .note-editor-ref-btn:disabled {
+            color: #1a1a1a;
+            cursor: default;
+        }
+        .note-editor-view-text {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #1a1a1a;
+            white-space: pre-wrap;
+            word-break: break-word;
+            flex: 0 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 4px 2px 6px;
+        }
+        .note-editor-input {
+            width: 100%;
+            flex: 0 1 auto;
+            min-height: 100px;
+            max-height: 55vh;
+            max-height: 55dvh;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14.5px;
+            line-height: 1.48;
+            color: #1a1a1a;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        .note-editor-input:focus {
+            outline: none;
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.18);
+        }
+        .note-editor-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: -4px;
+        }
+        .note-editor-confirm {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            flex-wrap: wrap;
+        }
+        .note-editor-confirm-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .note-editor-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        #noteEditorDeleteBtn {
+            margin-left: auto;
+        }
+        #noteEditorDeleteBtn[style*="display: none"] ~ #noteEditorCancelBtn {
+            margin-left: auto;
+        }
+        .note-editor-btn {
+            min-height: 28px;
+            padding: 4px 10px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.2;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .note-editor-btn:hover {
+            background: rgba(15, 23, 42, 0.06);
+        }
+        .note-editor-btn.primary {
+            background: transparent;
+            border-color: #1e90ff;
+            color: #1e90ff;
+        }
+        .note-editor-btn.primary:hover {
+            background: rgba(30, 144, 255, 0.09);
+            border-color: #187bcd;
+            color: #187bcd;
+        }
+        .note-editor-btn.danger {
+            background: transparent;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+        .note-editor-btn.danger:hover {
+            background: rgba(220, 38, 38, 0.08);
+            border-color: #dc2626;
+        }
+        .note-editor-btn.danger-solid {
+            background: transparent;
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+        .note-editor-btn.danger-solid:hover {
+            background: rgba(220, 38, 38, 0.14);
+            border-color: #b91c1c;
+        }
+
+        html.dark-theme .verse-action-card { border-color: #2e333b; }
+        html.dark-theme .verse-action-header { border-bottom-color: #2e333b; }
+        html.dark-theme .verse-action-ref { color: #e4e6eb; }
+        html.dark-theme .verse-action-close { color: #9aa3b2; }
+        html.dark-theme .verse-action-close:hover { background: #2a2f38; color: #e4e6eb; }
+        html.dark-theme .verse-action-btn { color: #e4e6eb; }
+        html.dark-theme .verse-action-btn:hover,
+        html.dark-theme .verse-action-btn[aria-expanded="true"] { background: #252930; border-color: #383e48; }
+        html.dark-theme .verse-action-btn:active { background: #303640; }
+        html.dark-theme .verse-action-icon { color: #aeb6c2; }
+        html.dark-theme .verse-color-row { background: #14171c; border-color: #2e333b; }
+        html.dark-theme .verse-color-dot-preview { border-color: rgba(255, 255, 255, 0.25); }
+        html.dark-theme .verse-color-swatch { border-color: rgba(255, 255, 255, 0.22); }
+        html.dark-theme .verse-color-swatch.active { border-color: #6cb6ff; box-shadow: 0 0 0 2px rgba(108, 182, 255, 0.35); }
+        html.dark-theme .verse-color-swatch[data-color="yellow"] { background-color: #52461D; }
+        html.dark-theme .verse-color-swatch[data-color="green"] { background-color: #24422C; }
+        html.dark-theme .verse-color-swatch[data-color="blue"] { background-color: #1E3A54; }
+        html.dark-theme .verse-color-swatch[data-color="pink"] { background-color: #4D2835; }
+        html.dark-theme .verse-color-swatch[data-color="lavender"] { background-color: #3B2D4E; }
+        html.dark-theme .verse-color-clear { background: #1b1e24; border-color: #4b5362; color: #c5ccd8; }
+        html.dark-theme .verse-color-clear:hover { background: #2a2f38; border-color: #6e7788; color: #ffffff; }
+        html.dark-theme .verse-selection-bar { background: rgba(31, 36, 44, 0.98); border-color: #3a414d; color: #e4e6eb; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+        html.dark-theme .verse-selection-btn { background: #2b313c; border-color: #454d5c; color: #e4e6eb; }
+        html.dark-theme .verse-selection-btn:hover:not(:disabled) { background: #363e4c; border-color: #5a6478; }
+        html.dark-theme .verse-selection-btn.primary { background: var(--accent-color); border-color: var(--accent-color); color: #ffffff; }
+        html.dark-theme .verse-selection-btn.primary:hover:not(:disabled) { background: #2a8ae6; border-color: #2a8ae6; }
+        html.dark-theme .verse-selection-close { color: #9aa3b2; }
+        html.dark-theme .verse-selection-close:hover { background: #2b313c; color: #e4e6eb; }
+        html.dark-theme .note-editor-card { background: #1f242c; border-color: #3a414d; color: #e4e6eb; }
+        html.dark-theme .note-editor-ref-btn { color: #6cb6ff; }
+        html.dark-theme .note-editor-ref-btn:disabled { color: #e4e6eb; }
+        html.dark-theme .note-editor-view-text { color: #e4e6eb; }
+        html.dark-theme .note-editor-input { background: #161a20; border-color: #3a414d; color: #e4e6eb; }
+        html.dark-theme .note-editor-input:focus { border-color: #3b9eff; box-shadow: 0 0 0 2px rgba(59, 158, 255, 0.24); }
+        html.dark-theme .note-editor-meta { color: #9aa3b2; }
+        html.dark-theme .note-editor-confirm { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.36); color: #fca5a5; }
+        html.dark-theme .note-editor-btn { background: transparent; border-color: #4b5563; color: #e4e6eb; }
+        html.dark-theme .note-editor-btn:hover { background: rgba(255, 255, 255, 0.08); }
+        html.dark-theme .note-editor-btn.primary { background: transparent; border-color: #3b9eff; color: #6cb6ff; }
+        html.dark-theme .note-editor-btn.primary:hover { background: rgba(59, 158, 255, 0.14); border-color: #6cb6ff; }
+        html.dark-theme .note-editor-btn.danger { background: transparent; border-color: rgba(248, 113, 113, 0.55); color: #fca5a5; }
+        html.dark-theme .note-editor-btn.danger:hover { background: rgba(239, 68, 68, 0.14); border-color: #f87171; }
+        html.dark-theme .note-editor-btn.danger-solid { background: transparent; border-color: #f87171; color: #fca5a5; }
+        html.dark-theme .note-editor-btn.danger-solid:hover { background: rgba(239, 68, 68, 0.22); border-color: #fca5a5; }
+
+        html.paper-theme .verse-action-card { border-color: #dcdcc8; }
+        html.paper-theme .verse-action-header { border-bottom-color: #e2e2ce; }
+        html.paper-theme .verse-action-ref { color: #24211a; }
+        html.paper-theme .verse-action-close { color: #666152; }
+        html.paper-theme .verse-action-close:hover { background: #ececd9; color: #24211a; }
+        html.paper-theme .verse-action-btn { color: #24211a; }
+        html.paper-theme .verse-action-btn:hover,
+        html.paper-theme .verse-action-btn[aria-expanded="true"] { background: #f2f2e2; border-color: #d6d6c0; }
+        html.paper-theme .verse-action-btn:active { background: #e6e6d2; }
+        html.paper-theme .verse-action-icon { color: #5e5745; }
+        html.paper-theme .verse-color-row { background: #f5f5e6; border-color: #dcdcc6; }
+        html.paper-theme .verse-color-swatch { border-color: rgba(36, 33, 26, 0.2); }
+        html.paper-theme .verse-color-swatch.active { border-color: #7c552d; box-shadow: 0 0 0 2px rgba(124, 85, 45, 0.28); }
+        html.paper-theme .verse-color-swatch[data-color="yellow"] { background-color: #EFE39C; }
+        html.paper-theme .verse-color-swatch[data-color="green"] { background-color: #D8E8C8; }
+        html.paper-theme .verse-color-swatch[data-color="blue"] { background-color: #D6E5EB; }
+        html.paper-theme .verse-color-swatch[data-color="pink"] { background-color: #EFE0D8; }
+        html.paper-theme .verse-color-swatch[data-color="lavender"] { background-color: #E4DCE8; }
+        html.paper-theme .verse-color-clear { background: #fcfcf2; border-color: #b4af96; color: #575244; }
+        html.paper-theme .verse-color-clear:hover { background: #ececd9; border-color: #7c552d; color: #24211a; }
+        html.paper-theme .verse-selection-bar { background: rgba(252, 252, 242, 0.98); border-color: #d6d6c0; color: #24211a; box-shadow: 0 8px 24px rgba(50, 46, 30, 0.2); }
+        html.paper-theme .verse-selection-btn { background: #f0f0dd; border-color: #cfcfae; color: #24211a; }
+        html.paper-theme .verse-selection-btn:hover:not(:disabled) { background: #e5e5cf; border-color: #bebd9c; }
+        html.paper-theme .verse-selection-btn.primary { background: var(--accent-color); border-color: var(--accent-color); color: #ffffff; }
+        html.paper-theme .verse-selection-btn.primary:hover:not(:disabled) { background: #674523; border-color: #674523; }
+        html.paper-theme .verse-selection-close { color: #666152; }
+        html.paper-theme .verse-selection-close:hover { background: #ececd9; color: #24211a; }
+        html.paper-theme .note-editor-card { background: #fdfcf7; border-color: #cfcfae; color: #24211a; }
+        html.paper-theme .note-editor-ref-btn { color: #7c552d; }
+        html.paper-theme .note-editor-ref-btn:disabled { color: #24211a; }
+        html.paper-theme .note-editor-view-text { color: #24211a; }
+        html.paper-theme .note-editor-input { background: #ffffff; border-color: #cfcfae; color: #24211a; }
+        html.paper-theme .note-editor-input:focus { border-color: #7c552d; box-shadow: 0 0 0 2px rgba(124, 85, 45, 0.2); }
+        html.paper-theme .note-editor-meta { color: #6b6453; }
+        html.paper-theme .note-editor-confirm { background: #faf0ec; border-color: #dfc0b5; color: #9e3223; }
+        html.paper-theme .note-editor-btn { background: transparent; border-color: #c6c5a4; color: #24211a; }
+        html.paper-theme .note-editor-btn:hover { background: rgba(94, 87, 69, 0.08); }
+        html.paper-theme .note-editor-btn.primary { background: transparent; border-color: #7c552d; color: #7c552d; }
+        html.paper-theme .note-editor-btn.primary:hover { background: rgba(124, 85, 45, 0.1); border-color: #674523; color: #674523; }
+        html.paper-theme .note-editor-btn.danger { background: transparent; border-color: #d3a698; color: #9e3223; }
+        html.paper-theme .note-editor-btn.danger:hover { background: rgba(158, 50, 35, 0.08); border-color: #b03a2e; }
+        html.paper-theme .note-editor-btn.danger-solid { background: transparent; border-color: #b03a2e; color: #9e3223; }
+        html.paper-theme .note-editor-btn.danger-solid:hover { background: rgba(176, 58, 46, 0.14); border-color: #922b21; color: #922b21; }
+
+        /* Сповіщення про дію (копіювання, закладка, нотатка) */
+        .search-toast {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            z-index: 3600;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(26, 26, 26, 0.92);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            white-space: nowrap;
+        }
+        .search-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        html.dark-theme .search-toast {
+            background: rgba(45, 52, 64, 0.96);
+            border: 1px solid #454d5c;
+            color: #f3f4f6;
+        }
+        html.paper-theme .search-toast {
+            background: rgba(66, 52, 34, 0.94);
+            color: #fdfcf7;
+        }
     </style>
 </head>
 <body>
@@ -2449,6 +3193,129 @@
     <div class="main-container">
         <h1></h1>
         <div id="results"></div>
+    </div>
+
+    <div id="searchToast" class="search-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+    <!-- Модальне вікно дій над віршем (довге натискання / правий клік / дотик двома пальцями) -->
+    <div id="verseActionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="verseActionRef" style="display: none;">
+        <div class="modal-card verse-action-card">
+            <div class="verse-action-header">
+                <div class="verse-action-header-main">
+                    <div id="verseActionRef" class="verse-action-ref"></div>
+                    <button type="button" id="verseActionCopyBtn" class="verse-action-close verse-action-copy-icon" aria-label="Копіювати" title="Копіювати">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <button type="button" id="verseActionCloseBtn" class="verse-action-close" aria-label="Закрити">✕</button>
+            </div>
+            <div class="verse-action-list">
+                <button type="button" id="verseActionSelectBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span id="verseActionSelectLabel" class="verse-action-label">Вибрати</span>
+                </button>
+                <button type="button" id="verseActionBookmarkBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span id="verseActionBookmarkLabel" class="verse-action-label">Закладка</span>
+                </button>
+                <button type="button" id="verseActionNoteBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                    <span id="verseActionNoteLabel" class="verse-action-label">Нотатка</span>
+                    <span id="verseNoteDotPreview" class="verse-color-dot-preview" aria-hidden="true" style="background-color: #d97706;"></span>
+                </button>
+                <button type="button" id="verseActionPaintBtn" class="verse-action-btn" aria-expanded="false" aria-controls="verseColorRow">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span id="verseActionPaintLabel" class="verse-action-label">Колір</span>
+                    <span id="verseColorDotPreview" class="verse-color-dot-preview" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="verseActionShareBtn" class="verse-action-btn">
+                    <svg class="verse-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span id="verseActionShareLabel" class="verse-action-label">Надіслати</span>
+                </button>
+            </div>
+            <div id="verseColorRow" class="verse-color-row" role="group">
+                <button type="button" class="verse-color-swatch" data-color="yellow" aria-label="Yellow"></button>
+                <button type="button" class="verse-color-swatch" data-color="green" aria-label="Green"></button>
+                <button type="button" class="verse-color-swatch" data-color="blue" aria-label="Blue"></button>
+                <button type="button" class="verse-color-swatch" data-color="pink" aria-label="Pink"></button>
+                <button type="button" class="verse-color-swatch" data-color="lavender" aria-label="Lavender"></button>
+                <button type="button" id="verseColorClearBtn" class="verse-color-clear" aria-label="Прибрати колір" title="Прибрати колір">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Плаваюча панель мульти-вибору віршів -->
+    <div id="verseSelectionBar" class="verse-selection-bar" role="region" aria-label="Вибрані вірші" style="display: none;">
+        <div id="verseSelectionCount" class="verse-selection-count">Вибрано: 0</div>
+        <div class="verse-selection-actions">
+            <button type="button" id="verseSelectionCopyBtn" class="verse-selection-btn primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="verseSelectionCopyLabel">Копіювати</span>
+            </button>
+            <button type="button" id="verseSelectionShareBtn" class="verse-selection-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span id="verseSelectionShareLabel">Надіслати</span>
+            </button>
+            <button type="button" id="verseSelectionCancelBtn" class="verse-selection-close" aria-label="Скасувати вибір" title="Скасувати вибір">✕</button>
+        </div>
+    </div>
+
+    <!-- Редактор нотаток -->
+    <div id="noteEditorModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="noteEditorTitle" style="display: none;">
+        <div class="modal-card note-editor-card">
+            <div class="verse-action-header" style="margin-bottom: 0; padding-bottom: 8px;">
+                <button type="button" id="noteEditorTitle" class="note-editor-ref-btn">Нотатка</button>
+                <button type="button" id="noteEditorCloseBtn" class="verse-action-close" aria-label="Закрити">✕</button>
+            </div>
+            <div id="noteEditorViewText" class="note-editor-view-text" style="display: none;"></div>
+            <textarea id="noteEditorInput" class="note-editor-input" maxlength="2000" placeholder="Напишіть нотатку до цього вірша..."></textarea>
+            <div id="noteEditorMeta" class="note-editor-meta"><span id="noteEditorCounter">0 / 2000</span></div>
+            <div id="noteEditorDeleteConfirm" class="note-editor-confirm" style="display: none;" role="alert">
+                <span id="noteEditorDeleteConfirmText">Видалити цю нотатку?</span>
+                <div class="note-editor-confirm-actions">
+                    <button type="button" id="noteEditorDeleteCancelBtn" class="note-editor-btn">Скасувати</button>
+                    <button type="button" id="noteEditorDeleteConfirmBtn" class="note-editor-btn danger-solid">Видалити</button>
+                </div>
+            </div>
+            <div class="note-editor-footer">
+                <button type="button" id="noteEditorEditBtn" class="note-editor-btn primary" style="display: none;">Редагувати</button>
+                <button type="button" id="noteEditorCopyBtn" class="note-editor-btn" style="display: none;">Копіювати</button>
+                <button type="button" id="noteEditorDeleteBtn" class="note-editor-btn danger" style="display: none;">Видалити</button>
+                <button type="button" id="noteEditorCancelBtn" class="note-editor-btn">Скасувати</button>
+                <button type="button" id="noteEditorSaveBtn" class="note-editor-btn primary">Зберегти</button>
+            </div>
+        </div>
     </div>
 
     <div id="searchRangeModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
