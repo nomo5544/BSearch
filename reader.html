@@ -4663,14 +4663,6 @@
             box-sizing: border-box;
             transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        @keyframes simpleQuickPulse {
-            0% { transform: scale(1); }
-            45% { transform: scale(0.92); background: rgba(26, 115, 232, 0.14); }
-            100% { transform: scale(1); }
-        }
-        .simple-nav-btn.quick-pulse {
-            animation: simpleQuickPulse 0.28s ease;
-        }
         .simple-nav-btn:focus {
             outline: none;
         }
@@ -5234,7 +5226,7 @@
         .simple-swap-btn {
             position: absolute;
             top: 0;
-            right: 0;
+            right: 31px;
             z-index: 2;
             flex: none;
             width: 38px;
@@ -5259,7 +5251,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            right: 48px;
+            right: 78px;
             height: 1px;
             background: #e4e4e4;
             pointer-events: none;
@@ -5301,7 +5293,10 @@
         #simpleAppearanceSheet .simple-parallel-group .simple-sheet-row {
             justify-content: space-between;
             gap: 10px;
-            padding-right: 52px;
+            padding-right: 0;
+        }
+        #simpleAppearanceSheet .simple-parallel-group .simple-sheet-row span {
+            padding-right: 48px;
         }
         #simpleAppearanceSheet .simple-parallel-sub {
             gap: 4px;
@@ -5314,36 +5309,6 @@
             min-height: 36px;
             padding: 0;
             font-size: 17px;
-        }
-        .simple-quick-header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .simple-quick-saved-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 4px;
-        }
-        #simpleAppearanceSheet .simple-quick-saved-row .simple-seg-btn {
-            min-width: 0;
-            width: 100%;
-            padding: 2px 3px;
-            font-size: 11.5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .simple-quick-saved-sub {
-            padding-top: 2px;
-            padding-bottom: 4px;
-        }
-        .simple-quick-hint {
-            font-size: 11px;
-            line-height: 1.2;
-            opacity: 0.68;
-            white-space: nowrap;
         }
         #simpleAppearanceSheet .app-menu-range-row {
             padding: 2px 0;
@@ -6385,36 +6350,6 @@
                 </div>
             </div>
             <div class="simple-sheet-group">
-                <div class="simple-quick-header">
-                    <div id="simpleQuickAccessLabel" class="simple-sheet-group-label">Швидкий доступ</div>
-                    <span id="simpleQuickAccessHint" class="simple-quick-hint">Подвійний натиск на панелі</span>
-                </div>
-                <label class="simple-sheet-row" for="simpleQuickReadCheck">
-                    <span id="simpleQuickReadLabel">Читати — вибір книг</span>
-                    <input type="checkbox" id="simpleQuickReadCheck" checked>
-                </label>
-                <label class="simple-sheet-row" for="simpleQuickSearchCheck">
-                    <span id="simpleQuickSearchLabel">Пошук — діапазон пошуку</span>
-                    <input type="checkbox" id="simpleQuickSearchCheck" checked>
-                </label>
-                <label class="simple-sheet-row" for="simpleQuickSavedCheck">
-                    <span id="simpleQuickSavedLabel">Вибране — Закладки</span>
-                    <input type="checkbox" id="simpleQuickSavedCheck" checked>
-                </label>
-                <div id="simpleQuickSavedSub" class="simple-quick-saved-sub">
-                    <div id="simpleQuickSavedRow" class="simple-seg-row simple-quick-saved-row">
-                        <button type="button" class="simple-seg-btn" data-quicksaved="bookmarks">Закладки</button>
-                        <button type="button" class="simple-seg-btn" data-quicksaved="notes">Нотатки</button>
-                        <button type="button" class="simple-seg-btn" data-quicksaved="history">Історія</button>
-                        <button type="button" class="simple-seg-btn" data-quicksaved="planProgress">Прогрес</button>
-                    </div>
-                </div>
-                <label class="simple-sheet-row" for="simpleQuickViewCheck">
-                    <span id="simpleQuickViewLabel">Вигляд — роздільне читання</span>
-                    <input type="checkbox" id="simpleQuickViewCheck" checked>
-                </label>
-            </div>
-            <div class="simple-sheet-group">
                 <div class="simple-sync-header">
                     <div id="simpleSyncLabel" class="simple-sheet-group-label">Синхронізація пристроїв</div>
                     <span id="simpleSyncEmail" class="simple-sync-email hidden"></span>
@@ -6607,7 +6542,7 @@
             },
             {
               title: 'Налаштування та оформлення',
-              text: 'У меню (≡) або у вікні «Вигляд» (нижня панель) доступні мова тексту, паралельне читання, п’ять режимів теми («Автоматично» — темна з 20:00 до 07:00), мова інтерфейсу (UA, RU, EN, ES, PL) і перемикання вигляду панелі («Нижня» / «Верхня»).\n\nНа нижній панелі також працює «Швидкий доступ» подвійним натиском: «Читати» відкриває вибір книг, «Пошук» — діапазон пошуку, «Вибране» — вибраний розділ («Закладки», «Нотатки», «Історія» чи «Прогрес»), а «Вигляд» перемикає роздільне читання. Дію для кожної кнопки можна окремо ввімкнути або вимкнути у вікні «Вигляд».\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює програму до останньої опублікованої версії.'
+              text: 'У меню (≡) або у вікні «Вигляд» (нижня панель) доступні мова тексту, паралельне читання, п’ять режимів теми («Автоматично» — темна з 20:00 до 07:00), мова інтерфейсу (UA, RU, EN, ES, PL) і перемикання вигляду панелі («Нижня» / «Верхня»).\n\nЗастосунок можна встановити на телефон чи комп’ютер як окремий додаток (PWA). Кнопка «Оновити» у вікні «Про програму» примусово оновлює програму до останньої опублікованої версії.'
             },
             {
               title: 'Особливості та обмеження',
@@ -6648,7 +6583,7 @@
             },
             {
               title: 'Настройки и оформление',
-              text: 'В меню (≡) или в окне «Вид» (нижняя панель) доступны язык текста, параллельное чтение, пять режимов темы («Автоматически» — тёмная с 20:00 до 07:00), язык интерфейса (UA, RU, EN, ES, PL) и переключение вида панели («Нижняя» / «Верхняя»).\n\nНа нижней панели также работает «Быстрый доступ» двойным нажатием: «Читать» открывает выбор книг, «Поиск» — диапазон поиска, «Избранное» — выбранный раздел («Закладки», «Заметки», «История» или «Прогресс»), а «Вид» переключает раздельное чтение. Действие для каждой кнопки можно отдельно включить или выключить в окне «Вид».\n\nПриложение можно установить на телефон или компьютер как отдельное приложение (PWA). Кнопка «Обновить» в окне «О программе» принудительно обновляет программу до последней опубликованной версии.'
+              text: 'В меню (≡) или в окне «Вид» (нижняя панель) доступны язык текста, параллельное чтение, пять режимов темы («Автоматически» — тёмная с 20:00 до 07:00), язык интерфейса (UA, RU, EN, ES, PL) и переключение вида панели («Нижняя» / «Верхняя»).\n\nПриложение можно установить на телефон или компьютер как отдельное приложение (PWA). Кнопка «Обновить» в окне «О программе» принудительно обновляет программу до последней опубликованной версии.'
             },
             {
               title: 'Особенности и ограничения',
@@ -6689,7 +6624,7 @@
             },
             {
               title: 'Settings & Appearance',
-              text: 'In Menu (≡) or the "Appearance" sheet (bottom toolbar), you can adjust text language, parallel reading, five theme modes ("Automatic" — dark from 20:00 to 07:00), UI language (UA, RU, EN, ES, PL), and toolbar layout ("Bottom" / "Top").\n\nOn the bottom toolbar, double-tap "Quick access" shortcuts are also available: "Read" opens the book selector, "Search" opens the search range, "Saved" opens your chosen section ("Bookmarks", "Notes", "History", or "Progress"), and "Appearance" toggles split reading. Each shortcut can be enabled or disabled individually in "Appearance".\n\nThe app can be installed on a phone or computer as a standalone app (PWA). The "Update" button in "About" force-updates the app to the latest published version.'
+              text: 'In Menu (≡) or the "Appearance" sheet (bottom toolbar), you can adjust text language, parallel reading, five theme modes ("Automatic" — dark from 20:00 to 07:00), UI language (UA, RU, EN, ES, PL), and toolbar layout ("Bottom" / "Top").\n\nThe app can be installed on a phone or computer as a standalone app (PWA). The "Update" button in "About" force-updates the app to the latest published version.'
             },
             {
               title: 'Notes & Limitations',
@@ -6730,7 +6665,7 @@
             },
             {
               title: 'Ajustes y apariencia',
-              text: 'En Menú (≡) o en la ventana «Aspecto» (barra inferior) están disponibles el idioma del texto, la lectura paralela, cinco modos de tema («Automático» — oscuro de 20:00 a 07:00), el idioma de la interfaz (UA, RU, EN, ES, PL) y el cambio de vista de la barra («Inferior» / «Superior»).\n\nEn la barra inferior también funciona el «Acceso rápido» con doble toque: «Leer» abre la selección de libros, «Buscar» el rango de búsqueda, «Favoritos» la sección elegida («Marcadores», «Notas», «Historial» o «Progreso») y «Aspecto» alterna la lectura dividida. Cada botón puede activarse o desactivarse por separado en «Aspecto».\n\nLa aplicación se puede instalar en el teléfono o el ordenador como una app independiente (PWA). El botón «Actualizar» en «Acerca de» actualiza de forma forzada la aplicación a la última versión publicada.'
+              text: 'En Menú (≡) o en la ventana «Aspecto» (barra inferior) están disponibles el idioma del texto, la lectura paralela, cinco modos de tema («Automático» — oscuro de 20:00 a 07:00), el idioma de la interfaz (UA, RU, EN, ES, PL) y el cambio de vista de la barra («Inferior» / «Superior»).\n\nLa aplicación se puede instalar en el teléfono o el ordenador como una app independiente (PWA). El botón «Actualizar» en «Acerca de» actualiza de forma forzada la aplicación a la última versión publicada.'
             },
             {
               title: 'Características y limitaciones',
@@ -6771,7 +6706,7 @@
             },
             {
               title: 'Ustawienia i wygląd',
-              text: 'W menu (≡) lub w oknie «Wygląd» (dolny panel) dostępne są język tekstu, czytanie równoległe, pięć motywów («Automatycznie» — ciemny od 20:00 do 07:00), język interfejsu (UA, RU, EN, ES, PL) i przełączanie widoku panelu («Dolny» / «Górny»).\n\nNa dolnym panelu działa też «Szybki dostęp» po podwójnym stuknięciu: «Czytaj» otwiera wybór ksiąg, «Szukaj» — zakres wyszukiwania, «Ulubione» — wybraną sekcję («Zakładki», «Notatki», «Historia» lub «Postęp»), a «Wygląd» przełącza czytanie dzielone. Każdą akcję można osobno włączyć lub wyłączyć w oknie «Wygląd».\n\nAplikację można zainstalować na telefonie lub komputerze jako samodzielną aplikację (PWA). Przycisk «Aktualizuj» w oknie «O programie» wymusza aktualizację aplikacji do najnowszej opublikowanej wersji.'
+              text: 'W menu (≡) lub w oknie «Wygląd» (dolny panel) dostępne są język tekstu, czytanie równoległe, pięć motywów («Automatycznie» — ciemny od 20:00 do 07:00), język interfejsu (UA, RU, EN, ES, PL) i przełączanie widoku panelu («Dolny» / «Górny»).\n\nAplikację można zainstalować na telefonie lub komputerze jako samodzielną aplikację (PWA). Przycisk «Aktualizuj» w oknie «O programie» wymusza aktualizację aplikacji do najnowszej opublikowanej wersji.'
             },
             {
               title: 'Cechy i ograniczenia',

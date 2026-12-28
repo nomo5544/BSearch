@@ -76,18 +76,6 @@
     const simpleUiLangRow = document.getElementById('simpleUiLangRow');
     const simpleToolbarModeLabel = document.getElementById('simpleToolbarModeLabel');
     const simpleToolbarModeRow = document.getElementById('simpleToolbarModeRow');
-    const simpleQuickAccessLabel = document.getElementById('simpleQuickAccessLabel');
-    const simpleQuickAccessHint = document.getElementById('simpleQuickAccessHint');
-    const simpleQuickReadCheck = document.getElementById('simpleQuickReadCheck');
-    const simpleQuickReadLabel = document.getElementById('simpleQuickReadLabel');
-    const simpleQuickSearchCheck = document.getElementById('simpleQuickSearchCheck');
-    const simpleQuickSearchLabel = document.getElementById('simpleQuickSearchLabel');
-    const simpleQuickViewCheck = document.getElementById('simpleQuickViewCheck');
-    const simpleQuickViewLabel = document.getElementById('simpleQuickViewLabel');
-    const simpleQuickSavedCheck = document.getElementById('simpleQuickSavedCheck');
-    const simpleQuickSavedSub = document.getElementById('simpleQuickSavedSub');
-    const simpleQuickSavedLabel = document.getElementById('simpleQuickSavedLabel');
-    const simpleQuickSavedRow = document.getElementById('simpleQuickSavedRow');
     const simpleAboutBtn = document.getElementById('simpleAboutBtn');
     const simpleAboutLabel = document.getElementById('simpleAboutLabel');
     const simpleBottomNav = document.getElementById('simpleBottomNav');
@@ -170,14 +158,6 @@
             nightModeAuto: 'Автоматично',
             nightModeSystem: 'Як у пристрої',
             simpleUiLangLabel: 'Мова меню',
-            simpleQuickAccessLabel: 'Швидкий доступ',
-            simpleQuickAccessHint: 'Подвійний натиск на панелі',
-            simpleQuickReadLabel: 'Читати — вибір книг',
-            simpleQuickSearchLabel: 'Пошук — діапазон пошуку',
-            simpleQuickViewLabel: 'Вигляд — роздільне читання',
-            simpleQuickSavedLabel: 'Вибране',
-            quickParallelOn: 'Паралельне читання: увімкнено',
-            quickParallelOff: 'Паралельне читання: вимкнено',
             toolbarModeBtnText: 'Вигляд панелі',
             toolbarModeSimple: 'Нижня',
             toolbarModeDetailed: 'Верхня',
@@ -279,14 +259,6 @@
             nightModeAuto: 'Автоматически',
             nightModeSystem: 'Как в устройстве',
             simpleUiLangLabel: 'Язык меню',
-            simpleQuickAccessLabel: 'Быстрый доступ',
-            simpleQuickAccessHint: 'Двойное нажатие на панели',
-            simpleQuickReadLabel: 'Читать — выбор книг',
-            simpleQuickSearchLabel: 'Поиск — диапазон поиска',
-            simpleQuickViewLabel: 'Вид — раздельное чтение',
-            simpleQuickSavedLabel: 'Избранное',
-            quickParallelOn: 'Параллельное чтение: включено',
-            quickParallelOff: 'Параллельное чтение: выключено',
             toolbarModeBtnText: 'Вид панели',
             toolbarModeSimple: 'Нижняя',
             toolbarModeDetailed: 'Верхняя',
@@ -388,14 +360,6 @@
             nightModeAuto: 'Automatic',
             nightModeSystem: 'Device setting',
             simpleUiLangLabel: 'Menu language',
-            simpleQuickAccessLabel: 'Quick access',
-            simpleQuickAccessHint: 'Double tap on control bar',
-            simpleQuickReadLabel: 'Read — book menu',
-            simpleQuickSearchLabel: 'Search — search range',
-            simpleQuickViewLabel: 'Appearance — split reading',
-            simpleQuickSavedLabel: 'Saved',
-            quickParallelOn: 'Parallel reading: on',
-            quickParallelOff: 'Parallel reading: off',
             toolbarModeBtnText: 'Toolbar layout',
             toolbarModeSimple: 'Bottom',
             toolbarModeDetailed: 'Top',
@@ -497,14 +461,6 @@
             nightModeAuto: 'Automático',
             nightModeSystem: 'Como el dispositivo',
             simpleUiLangLabel: 'Idioma del menú',
-            simpleQuickAccessLabel: 'Acceso rápido',
-            simpleQuickAccessHint: 'Doble toque en la barra',
-            simpleQuickReadLabel: 'Leer — menú de libros',
-            simpleQuickSearchLabel: 'Buscar — rango de búsqueda',
-            simpleQuickViewLabel: 'Aspecto — lectura dividida',
-            simpleQuickSavedLabel: 'Favoritos',
-            quickParallelOn: 'Lectura paralela: activada',
-            quickParallelOff: 'Lectura paralela: desactivada',
             toolbarModeBtnText: 'Vista del panel',
             toolbarModeSimple: 'Inferior',
             toolbarModeDetailed: 'Superior',
@@ -606,14 +562,6 @@
             nightModeAuto: 'Automatycznie',
             nightModeSystem: 'Jak w urządzeniu',
             simpleUiLangLabel: 'Język menu',
-            simpleQuickAccessLabel: 'Szybki dostęp',
-            simpleQuickAccessHint: 'Podwójne stuknięcie na pasku',
-            simpleQuickReadLabel: 'Czytaj — wybór ksiąg',
-            simpleQuickSearchLabel: 'Szukaj — zakres wyszukiwania',
-            simpleQuickViewLabel: 'Wygląd — czytanie dzielone',
-            simpleQuickSavedLabel: 'Ulubione',
-            quickParallelOn: 'Czytanie równoległe: włączone',
-            quickParallelOff: 'Czytanie równoległe: wyłączone',
             toolbarModeBtnText: 'Widok panelu',
             toolbarModeSimple: 'Dolny',
             toolbarModeDetailed: 'Górny',
@@ -3336,7 +3284,6 @@
                 btn.classList.toggle('active', btn.dataset.toolbarmode === activeMode);
             });
         }
-        syncSimpleQuickAccessUI();
     }
 
     function openSimpleSheet(sheetEl) {
@@ -4127,109 +4074,6 @@
     if (simpleAppearanceCloseBtn) {
         simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
     }
-    const QUICK_READ_ENABLED_KEY = 'simpleQuickReadEnabled';
-    const QUICK_SEARCH_ENABLED_KEY = 'simpleQuickSearchEnabled';
-    const QUICK_SAVED_ENABLED_KEY = 'simpleQuickSavedEnabled';
-    const QUICK_VIEW_ENABLED_KEY = 'simpleQuickViewEnabled';
-    const QUICK_SAVED_TARGET_KEY = 'simpleQuickSavedTarget';
-    const QUICK_SAVED_TARGETS = new Set(['bookmarks', 'notes', 'history', 'planProgress']);
-    const QUICK_ACCESS_TAP_MS = 280;
-
-    function isQuickReadEnabled() {
-        return localStorage.getItem(QUICK_READ_ENABLED_KEY) !== '0';
-    }
-    function isQuickSearchEnabled() {
-        return localStorage.getItem(QUICK_SEARCH_ENABLED_KEY) !== '0';
-    }
-    function isQuickViewEnabled() {
-        return localStorage.getItem(QUICK_VIEW_ENABLED_KEY) !== '0';
-    }
-    function getSimpleQuickSavedTarget() {
-        const raw = localStorage.getItem(QUICK_SAVED_TARGET_KEY);
-        return QUICK_SAVED_TARGETS.has(raw) ? raw : 'bookmarks';
-    }
-    function isQuickSavedEnabled() {
-        const stored = localStorage.getItem(QUICK_SAVED_ENABLED_KEY);
-        if (stored === '0') return false;
-        if (stored === '1') return true;
-        return localStorage.getItem(QUICK_SAVED_TARGET_KEY) !== 'off';
-    }
-    function hasAnyQuickAccessKey(keys) {
-        return (
-            keys.has(QUICK_READ_ENABLED_KEY) ||
-            keys.has(QUICK_SEARCH_ENABLED_KEY) ||
-            keys.has(QUICK_SAVED_ENABLED_KEY) ||
-            keys.has(QUICK_VIEW_ENABLED_KEY) ||
-            keys.has(QUICK_SAVED_TARGET_KEY)
-        );
-    }
-    function syncSimpleQuickAccessUI() {
-        const cfg = getActiveUIConfig();
-        const savedEnabled = isQuickSavedEnabled();
-        const target = getSimpleQuickSavedTarget();
-        const labels = {
-            bookmarks: cfg.bookmarksBtnText,
-            notes: cfg.notesBtnText,
-            history: cfg.recentHistoryText,
-            planProgress: cfg.planProgressText
-        };
-        if (simpleQuickAccessLabel) simpleQuickAccessLabel.innerText = cfg.simpleQuickAccessLabel;
-        if (simpleQuickAccessHint) simpleQuickAccessHint.innerText = cfg.simpleQuickAccessHint;
-        if (simpleQuickReadCheck) simpleQuickReadCheck.checked = isQuickReadEnabled();
-        if (simpleQuickReadLabel) simpleQuickReadLabel.innerText = cfg.simpleQuickReadLabel;
-        if (simpleQuickSearchCheck) simpleQuickSearchCheck.checked = isQuickSearchEnabled();
-        if (simpleQuickSearchLabel) simpleQuickSearchLabel.innerText = cfg.simpleQuickSearchLabel;
-        if (simpleQuickSavedCheck) simpleQuickSavedCheck.checked = savedEnabled;
-        if (simpleQuickSavedSub) simpleQuickSavedSub.classList.toggle('hidden', !savedEnabled);
-        if (simpleQuickSavedLabel) {
-            simpleQuickSavedLabel.innerText = `${cfg.simpleQuickSavedLabel} — ${labels[target] || cfg.bookmarksBtnText}`;
-        }
-        if (simpleQuickViewCheck) simpleQuickViewCheck.checked = isQuickViewEnabled();
-        if (simpleQuickViewLabel) simpleQuickViewLabel.innerText = cfg.simpleQuickViewLabel;
-        if (simpleQuickSavedRow) {
-            simpleQuickSavedRow.querySelectorAll('.simple-seg-btn[data-quicksaved]').forEach(btn => {
-                const k = btn.dataset.quicksaved;
-                if (labels[k]) btn.innerText = labels[k];
-                btn.classList.remove('active');
-            });
-        }
-    }
-    function bindSimpleQuickAccess(btn, isEnabledFn, onSingle, onDouble) {
-        if (!btn) return;
-        let tapTimer = null;
-        let lastTapAt = 0;
-        btn.addEventListener('click', (e) => {
-            if (e && e.detail > 0) btn.blur();
-            if (!e || e.detail === 0 || !isEnabledFn()) {
-                clearTimeout(tapTimer);
-                tapTimer = null;
-                lastTapAt = 0;
-                onSingle(e);
-                return;
-            }
-            e.stopPropagation();
-            const now = Date.now();
-            if (tapTimer && (now - lastTapAt) <= QUICK_ACCESS_TAP_MS) {
-                clearTimeout(tapTimer);
-                tapTimer = null;
-                lastTapAt = 0;
-                btn.classList.remove('quick-pulse');
-                void btn.offsetWidth;
-                btn.classList.add('quick-pulse');
-                setTimeout(() => btn.classList.remove('quick-pulse'), 320);
-                onDouble(e);
-                return;
-            }
-            lastTapAt = now;
-            clearTimeout(tapTimer);
-            tapTimer = setTimeout(() => {
-                tapTimer = null;
-                lastTapAt = 0;
-                onSingle(e);
-            }, QUICK_ACCESS_TAP_MS);
-        });
-    }
-
     const openReaderDeepLink = (modalName) => {
         closeSimpleSheets();
         if (resultsDiv && resultsDiv.innerHTML !== '') {
@@ -4238,49 +4082,31 @@
         flushSaveStateAndNavigate(`reader.html?openModal=${encodeURIComponent(modalName)}`);
     };
 
-    bindSimpleQuickAccess(
-        simpleNavReadBtn,
-        isQuickReadEnabled,
-        () => {
+    if (simpleNavReadBtn) {
+        simpleNavReadBtn.onclick = (e) => {
+            if (e && e.detail > 0) simpleNavReadBtn.blur();
             closeSimpleSheets();
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
             flushSaveStateAndNavigate('reader.html');
-        },
-        () => openReaderDeepLink('nav')
-    );
-    bindSimpleQuickAccess(
-        simpleNavSearchBtn,
-        isQuickSearchEnabled,
-        () => {
+        };
+    }
+    if (simpleNavSearchBtn) {
+        simpleNavSearchBtn.onclick = (e) => {
+            if (e && e.detail > 0) simpleNavSearchBtn.blur();
             closeSimpleSheets();
             if (isRangeModalOpen()) closeRangeModal();
             if (isAssistantModalOpen()) closeAssistantModal();
             if (searchInput) searchInput.focus();
-        },
-        () => {
-            closeSimpleSheets();
-            if (isAssistantModalOpen()) closeAssistantModal();
-            openRangeModal();
-        }
-    );
-    bindSimpleQuickAccess(
-        simpleNavSavedBtn,
-        isQuickSavedEnabled,
-        () => openSimpleSheet(simpleFavoritesSheet),
-        () => {
-            const target = getSimpleQuickSavedTarget();
-            if (target === 'planProgress') {
-                syncSimpleFavoritesState();
-                if (!simplePlanProgressBtn || simplePlanProgressBtn.disabled) {
-                    openSimpleSheet(simpleFavoritesSheet);
-                    return;
-                }
-            }
-            openReaderDeepLink(target);
-        }
-    );
+        };
+    }
+    if (simpleNavSavedBtn) {
+        simpleNavSavedBtn.onclick = (e) => {
+            if (e && e.detail > 0) simpleNavSavedBtn.blur();
+            openSimpleSheet(simpleFavoritesSheet);
+        };
+    }
     if (simpleNavAssistantBtn) {
         simpleNavAssistantBtn.onclick = (e) => {
             e.stopPropagation();
@@ -4292,20 +4118,12 @@
             if (e.detail > 0) simpleNavAssistantBtn.blur();
         };
     }
-    bindSimpleQuickAccess(
-        simpleNavViewBtn,
-        isQuickViewEnabled,
-        () => openSimpleSheet(simpleAppearanceSheet),
-        () => {
-            closeSimpleSheets();
-            const nextParallel = localStorage.getItem('parallelMode') !== '1';
-            localStorage.setItem('parallelMode', nextParallel ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            syncSimpleAppearanceState();
-            const cfg = getActiveUIConfig();
-            showSearchNotice(nextParallel ? cfg.quickParallelOn : cfg.quickParallelOff);
-        }
-    );
+    if (simpleNavViewBtn) {
+        simpleNavViewBtn.onclick = (e) => {
+            if (e && e.detail > 0) simpleNavViewBtn.blur();
+            openSimpleSheet(simpleAppearanceSheet);
+        };
+    }
 
     if (simpleReadTodayBtn) {
         simpleReadTodayBtn.onclick = () => {
@@ -4434,42 +4252,6 @@
             };
         });
     }
-    if (simpleQuickReadCheck) {
-        simpleQuickReadCheck.onchange = () => {
-            localStorage.setItem(QUICK_READ_ENABLED_KEY, simpleQuickReadCheck.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-        };
-    }
-    if (simpleQuickSearchCheck) {
-        simpleQuickSearchCheck.onchange = () => {
-            localStorage.setItem(QUICK_SEARCH_ENABLED_KEY, simpleQuickSearchCheck.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-        };
-    }
-    if (simpleQuickSavedCheck) {
-        simpleQuickSavedCheck.onchange = () => {
-            localStorage.setItem(QUICK_SAVED_ENABLED_KEY, simpleQuickSavedCheck.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            syncSimpleQuickAccessUI();
-        };
-    }
-    if (simpleQuickViewCheck) {
-        simpleQuickViewCheck.onchange = () => {
-            localStorage.setItem(QUICK_VIEW_ENABLED_KEY, simpleQuickViewCheck.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-        };
-    }
-    if (simpleQuickSavedRow) {
-        simpleQuickSavedRow.querySelectorAll('.simple-seg-btn[data-quicksaved]').forEach(btn => {
-            btn.onclick = () => {
-                const target = btn.dataset.quicksaved;
-                if (!QUICK_SAVED_TARGETS.has(target)) return;
-                localStorage.setItem(QUICK_SAVED_TARGET_KEY, target);
-                if (window.AppStateStore) window.AppStateStore.persistNow();
-                syncSimpleQuickAccessUI();
-            };
-        });
-    }
 
     let scrollSaveTimer = null;
     window.addEventListener('scroll', () => {
@@ -4533,9 +4315,6 @@
 
             if (keys.has('toolbarMode')) {
                 applyToolbarMode(getToolbarMode());
-            }
-            if (hasAnyQuickAccessKey(keys)) {
-                syncSimpleQuickAccessUI();
             }
             if (keys.has('readerFontSize')) {
                 syncSearchFontSize();
@@ -4863,9 +4642,6 @@
             const keys = new Set(changedKeys);
             if (keys.has('toolbarMode')) {
                 applyToolbarMode(getToolbarMode());
-            }
-            if (hasAnyQuickAccessKey(keys)) {
-                syncSimpleQuickAccessUI();
             }
             if (keys.has('readerFontSize')) syncSearchFontSize();
             if (keys.has('nightMode')) {
