@@ -6367,23 +6367,37 @@ function syncReadingPlanUI() {
         simplePlanProgressBtn.disabled = !hasActive;
         simplePlanProgressBtn.setAttribute('aria-disabled', hasActive ? 'false' : 'true');
     }
-    if (simpleReadTodaySub) {
-        if (hasActive) {
-            const uiLangForSub = normalizeLang(window.currentUILang);
-            const uiCfgForSub = LANG_CONFIG[uiLangForSub] || LANG_CONFIG.ukr;
-            const subNames = getLocalizedPlanNames(activePlan, uiLangForSub);
-            const subInfo = getTodayPlanPortions(activePlan, null, uiLangForSub);
-            if (subInfo) {
+    if (hasActive) {
+        const uiLangForSub = normalizeLang(window.currentUILang);
+        const uiCfgForSub = LANG_CONFIG[uiLangForSub] || LANG_CONFIG.ukr;
+        const subInfo = getTodayPlanPortions(activePlan, null, uiLangForSub);
+        let subPassage = '';
+        if (subInfo) {
+            const p1Short = subInfo.track1 ? formatPortionRange(subInfo.track1, uiLangForSub, true) : '';
+            const p2Short = subInfo.track2 ? formatPortionRange(subInfo.track2, uiLangForSub, true) : '';
+            subPassage = p2Short ? (p1Short ? `${p1Short} | ${p2Short}` : p2Short) : p1Short;
+            try {
+                localStorage.setItem('bsTodayPlanPreview', JSON.stringify({
+                    planId: String(activePlan.id),
+                    dayNum: subInfo.dayNum,
+                    totalDays: subInfo.totalDays,
+                    lang: uiLangForSub,
+                    passageShort: subPassage
+                }));
+            } catch (e) {}
+            if (simpleReadTodaySub) {
                 const subDay = uiCfgForSub.planDayOf
                     .replace('{d}', String(subInfo.dayNum))
                     .replace('{n}', String(subInfo.totalDays));
-                simpleReadTodaySub.innerText = `${subNames.shortName} • ${subDay}`;
-            } else {
-                simpleReadTodaySub.innerText = subNames.shortName || '';
+                simpleReadTodaySub.innerText = subPassage ? `${subPassage} • ${subDay}` : subDay;
             }
         } else {
-            simpleReadTodaySub.innerText = '';
+            try { localStorage.removeItem('bsTodayPlanPreview'); } catch (e) {}
+            if (simpleReadTodaySub) simpleReadTodaySub.innerText = '';
         }
+    } else {
+        try { localStorage.removeItem('bsTodayPlanPreview'); } catch (e) {}
+        if (simpleReadTodaySub) simpleReadTodaySub.innerText = '';
     }
 
     if (!todayReadingPopup) return;

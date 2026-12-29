@@ -3230,7 +3230,24 @@
                     const dayStr = (uiCfg.planDayOf || 'День {d}/{n}')
                         .replace('{d}', String(dayNum))
                         .replace('{n}', String(totalDays));
-                    subText = shortName ? `${shortName} • ${dayStr}` : dayStr;
+                    let passageShort = '';
+                    try {
+                        const rawPreview = localStorage.getItem('bsTodayPlanPreview');
+                        const preview = rawPreview ? JSON.parse(rawPreview) : null;
+                        if (
+                            preview &&
+                            String(preview.planId) === planId &&
+                            Number(preview.dayNum) === dayNum &&
+                            Number(preview.totalDays) === totalDays &&
+                            preview.lang === uiLang &&
+                            typeof preview.passageShort === 'string' &&
+                            preview.passageShort.trim()
+                        ) {
+                            passageShort = preview.passageShort.trim();
+                        }
+                    } catch (e) {}
+                    const prefix = passageShort || shortName;
+                    subText = prefix ? `${prefix} • ${dayStr}` : dayStr;
                 }
             }
         } catch (e) {}
