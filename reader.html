@@ -1038,31 +1038,62 @@
             margin-left: auto;
         }
         .note-editor-footer {
-            display: flex;
+            display: grid;
+            grid-template-columns: auto auto 1fr;
             align-items: center;
-            justify-content: flex-start;
             gap: 8px;
-            flex-wrap: wrap;
+        }
+        #noteEditorEditBtn,
+        #noteEditorCancelBtn {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        #noteEditorCopyBtn,
+        #noteEditorSaveBtn {
+            grid-column: 2;
+            grid-row: 1;
         }
         #noteEditorDeleteBtn {
-            margin-left: auto;
-        }
-        #noteEditorDeleteBtn[style*="display: none"] ~ #noteEditorCancelBtn {
-            margin-left: auto;
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
         }
         .note-editor-btn {
-            min-height: 28px;
+            min-height: 30px;
             padding: 4px 10px;
             border-radius: 7px;
             border: 1px solid #cbd5e1;
             background: transparent;
             color: #1a1a1a;
             font-family: Arial, sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             line-height: 1.2;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            white-space: nowrap;
             cursor: pointer;
             transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .note-editor-footer .note-editor-btn {
+            width: auto;
+            min-width: 92px;
+            height: 34px;
+            padding: 4px 9px;
+            font-size: 13px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 359px) {
+            .note-editor-footer {
+                gap: 6px;
+            }
+            .note-editor-footer .note-editor-btn {
+                min-width: 82px;
+                padding: 4px 6px;
+            }
         }
         .note-editor-btn:hover {
             background: rgba(15, 23, 42, 0.06);
@@ -5927,10 +5958,10 @@
             </div>
             <div class="note-editor-footer">
                 <button type="button" id="noteEditorEditBtn" class="note-editor-btn primary" style="display: none;">Редагувати</button>
-                <button type="button" id="noteEditorCopyBtn" class="note-editor-btn" style="display: none;">Копіювати</button>
-                <button type="button" id="noteEditorDeleteBtn" class="note-editor-btn danger" style="display: none;">Видалити</button>
                 <button type="button" id="noteEditorCancelBtn" class="note-editor-btn">Скасувати</button>
+                <button type="button" id="noteEditorCopyBtn" class="note-editor-btn" style="display: none;">Копіювати</button>
                 <button type="button" id="noteEditorSaveBtn" class="note-editor-btn primary">Зберегти</button>
+                <button type="button" id="noteEditorDeleteBtn" class="note-editor-btn danger" style="display: none;">Видалити</button>
             </div>
         </div>
     </div>
