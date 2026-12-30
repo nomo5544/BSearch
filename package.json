@@ -1,13 +1,13 @@
 {
   "name": "bible-read-and-search",
-  "version": "2.30.15",
+  "version": "2.30.17",
   "description": "Bible: Read & Search (BibleRS)",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js",
-    "lint": "node --check server.js && node --check search.js && node --check reader.js && node --check sw.js && node --check state-store.js && node --check cloud-sync.js"
+    "lint": "node --check server.js && node --check shared.js && node --check search.js && node --check reader.js && node --check sw.js && node --check state-store.js && node --check cloud-sync.js"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

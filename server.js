@@ -293,7 +293,7 @@ app.use(express.static(path.resolve(__dirname), {
     if (filePath.endsWith('.webmanifest')) {
       res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache');
-    } else if (filePath.endsWith('.html') || filePath.endsWith('.js')) {
+    } else if (filePath.endsWith('.html') || filePath.endsWith('.css') || filePath.endsWith('.js')) {
       res.setHeader('Cache-Control', 'no-cache');
     } else if (filePath.endsWith('.json') || filePath.endsWith('.jpg') || filePath.endsWith('.png')) {
       res.setHeader('Cache-Control', 'public, max-age=86400');

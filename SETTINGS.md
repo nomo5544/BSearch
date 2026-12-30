@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.30.15** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.30.17** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
@@ -25,7 +25,7 @@
 | :--- | :--- | :--- |
 | `PORT` (`process.env.PORT`) | `3000` | Порт HTTP-сервера Express. |
 | `HOST` | `'0.0.0.0'` | Інтерфейс прослуховування. |
-| `Cache-Control` (`.webmanifest`, `.html`, `.js`) | `no-cache` | Перевірка актуальності коду та маніфесту при кожному зверненні. |
+| `Cache-Control` (`.webmanifest`, `.html`, `.css`, `.js`) | `no-cache` | Перевірка актуальності коду, стилів та маніфесту при кожному зверненні. |
 | `Cache-Control` (`.json`, `.jpg`, `.png`) | `public, max-age=86400` | Доба кешування текстів Біблії та графіки. |
 | `Content-Type` (`.webmanifest`) | `application/manifest+json; charset=utf-8` | Коректний MIME-тип маніфесту. |
 | `GEMINI_API_KEY` | Змінна оточення | Серверний ключ для маршруту `POST /api/assistant` (у браузер не передається). |
@@ -49,15 +49,15 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.30.15'` (при зміні видаляє лише старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.30.17'` (при зміні видаляє лише старі кеші коду під час `activate`) |
 | `DATA_CACHE_NAME` | `'biblers-data-v1'` (постійний кеш текстів Біблії, `vendor/*` і шрифтів; зберігається та переноситься між оновленнями коду) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
-| `CORE_ASSETS` | `./`, `index.html`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `cloud-sync.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
+| `CORE_ASSETS` | `./`, `index.html`, `shared.css`, `shared.js`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `cloud-sync.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
 | `DATA_ASSETS` | `bibleTextUK.json`, `bibleTextRU.json`, `bibleTextEN.json`, `bibleTextES.json`, `bibleTextPL.json`, `vendor/pdf-lib.min.js`, `vendor/fontkit.umd.min.js`, `fonts/DejaVuSans.ttf`, `fonts/DejaVuSans-Bold.ttf` |
 
 Стратегії запитів:
 - Сторонні origin (Firebase Auth/Firestore/CDN), `/sw.js` та `/api/*` не перехоплюються кешем.
-- Навігація, `.html`, `.js` (окрім `DATA_ASSETS`) — **stale-while-revalidate** у `CACHE_NAME`.
+- Навігація, `.html`, `.css`, `.js` (окрім `DATA_ASSETS`) — **stale-while-revalidate** у `CACHE_NAME`.
 - `DATA_ASSETS` — **cache-first** у `DATA_CACHE_NAME` (міграція зі старих кешів при `activate`, фонове довантаження відсутніх файлів через `ensureOfflineCache`).
 
 ---

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'biblers-v2.30.15';
+const CACHE_NAME = 'biblers-v2.30.17';
 const DATA_CACHE_NAME = 'biblers-data-v1';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
   './',
   'index.html',
+  'shared.css',
+  'shared.js',
   'reader.html',
   'reader.js',
   'search.html',
@@ -147,6 +149,7 @@ self.addEventListener('fetch', (event) => {
   const isCodeOrPage =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js');
 
   if (isCodeOrPage && !isDataAsset(url.pathname)) {

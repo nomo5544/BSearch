@@ -903,143 +903,8 @@ function normalizeLang(lang) {
     return 'ukr';
 }
 
-const BOOKS = [
-    { ukr: "Буття", ru: "Бытие", en: "Genesis", es: "Génesis", pl: "1 Mojżeszowa – Rodzaju" },
-    { ukr: "Вихід", ru: "Исход", en: "Exodus", es: "Éxodo", pl: "2 Mojżeszowa - Wyjścia" },
-    { ukr: "Левит", ru: "Левит", en: "Leviticus", es: "Levítico", pl: "3 Mojżeszowa - Kapłańska" },
-    { ukr: "Числа", ru: "Числа", en: "Numbers", es: "Números", pl: "4 Mojżeszowa - Liczb" },
-    { ukr: "Повторення Закону", ru: "Второзаконие", en: "Deuteronomy", es: "Deuteronomio", pl: "5 Mojżeszowa - Powtórzonego Prawa" },
-    { ukr: "Ісус Навин", ru: "Иисус Навин", en: "Joshua", es: "Josué", pl: "Jozuego" },
-    { ukr: "Судді", ru: "Судьи", en: "Judges", es: "Jueces", pl: "Sędziów" },
-    { ukr: "Рут", ru: "Руфь", en: "Ruth", es: "Rut", pl: "Ruty" },
-    { ukr: "1 Самуїлова", ru: "1 Царств", en: "1 Samuel", es: "1 Samuel", pl: "1. Samuelowa" },
-    { ukr: "2 Самуїлова", ru: "2 Царств", en: "2 Samuel", es: "2 Samuel", pl: "2. Samuelowa" },
-    { ukr: "1 Царів", ru: "3 Царств", en: "1 Kings", es: "1 Reyes", pl: "1. Królewska" },
-    { ukr: "2 Царів", ru: "4 Царств", en: "2 Kings", es: "2 Reyes", pl: "2. Królewska" },
-    { ukr: "1 Хронік", ru: "1 Паралипоменон", en: "1 Chronicles", es: "1 Crónicas", pl: "1. Kronik" },
-    { ukr: "2 Хронік", ru: "2 Паралипоменон", en: "2 Chronicles", es: "2 Crónicas", pl: "2. Kronik" },
-    { ukr: "Ездра", ru: "Ездра", en: "Ezra", es: "Esdras", pl: "Ezdraszowa" },
-    { ukr: "Неемія", ru: "Неемия", en: "Nehemiah", es: "Nehemías", pl: "Nehemijaszowa" },
-    { ukr: "Естер", ru: "Есфирь", en: "Esther", es: "Esther", pl: "Estery" },
-    { ukr: "Йов", ru: "Иов", en: "Job", es: "Job", pl: "Ijobowa" },
-    { ukr: "Псалми", ru: "Псалтирь", en: "Psalms", es: "Salmos", pl: "Psalmów" },
-    { ukr: "Приповісті", ru: "Притчи", en: "Proverbs", es: "Proverbios", pl: "Przypowieści Salomonowych" },
-    { ukr: "Екклезіяст", ru: "Екклезиаст", en: "Ecclesiastes", es: "Ecclesiastés", pl: "Kaznodziei Salomona" },
-    { ukr: "Пісня Над Піснями", ru: "Песнь Песней", en: "Song of Solomon", es: "Canción de canciones", pl: "Pieśń Salomona" },
-    { ukr: "Ісая", ru: "Исаия", en: "Isaiah", es: "Isaías", pl: "Izajasz" },
-    { ukr: "Єремія", ru: "Иеремия", en: "Jeremiah", es: "Jeremías", pl: "Jeremijasz" },
-    { ukr: "Плач Єремії", ru: "Плач Иеремии", en: "Lamentations", es: "Lamentaciones", pl: "Treny Jeremijaszowe" },
-    { ukr: "Єзекіїль", ru: "Иезекииль", en: "Ezekiel", es: "Ezequiel", pl: "Ezechyjel" },
-    { ukr: "Даниїл", ru: "Даниил", en: "Daniel", es: "Daniel", pl: "Danijel" },
-    { ukr: "Осія", ru: "Осия", en: "Hosea", es: "Oseas", pl: "Ozeasza" },
-    { ukr: "Йоїл", ru: "Иоиль", en: "Joel", es: "Joel", pl: "Joel" },
-    { ukr: "Амос", ru: "Амос", en: "Amos", es: "Amós", pl: "Amos" },
-    { ukr: "Овадія", ru: "Авдий", en: "Obadiah", es: "Abdías", pl: "Abdyjasz" },
-    { ukr: "Йона", ru: "Иона", en: "Jonah", es: "Jonás", pl: "Jonasz" },
-    { ukr: "Михей", ru: "Михей", en: "Micah", es: "Miqueas", pl: "Micheasz" },
-    { ukr: "Наум", ru: "Наум", en: "Nahum", es: "Nahum", pl: "Nahum" },
-    { ukr: "Авакум", ru: "Аввакум", en: "Habakkuk", es: "Habacuc", pl: "Abakuk" },
-    { ukr: "Софонія", ru: "Софония", en: "Zephaniah", es: "Sofonías", pl: "Sofonijasz" },
-    { ukr: "Огій", ru: "Аггей", en: "Haggai", es: "Haggeo", pl: "Aggieusz" },
-    { ukr: "Захарія", ru: "Захария", en: "Zechariah", es: "Zacarías", pl: "Zacharyjasz" },
-    { ukr: "Малахія", ru: "Малахия", en: "Malachi", es: "Malaquías", pl: "Malachyjasz" },
-    { ukr: "Від Матвія", ru: "Матфея", en: "Matthew", es: "Mateo", pl: "Mateusza" },
-    { ukr: "Від Марка", ru: "Марка", en: "Mark", es: "Marcos", pl: "Marka" },
-    { ukr: "Від Луки", ru: "Луки", en: "Luke", es: "Lucas", pl: "Łukasza" },
-    { ukr: "Від Івана", ru: "Иоанна", en: "John", es: "Juan", pl: "Jana" },
-    { ukr: "Дії Апостолів", ru: "Деяния", en: "Acts", es: "Hechos", pl: "Dzieje Apostolskie" },
-    { ukr: "До Римлян", ru: "Римлянам", en: "Romans", es: "Romanos", pl: "Rzymian" },
-    { ukr: "1 до Коринтян", ru: "1 Коринфянам", en: "1 Corinthians", es: "1 Corintios", pl: "1. Koryntów" },
-    { ukr: "2 до Коринтян", ru: "2 Коринфянам", en: "2 Corinthians", es: "2 Corintios", pl: "2. Koryntów" },
-    { ukr: "До Галатів", ru: "Галатам", en: "Galatians", es: "Gálatas", pl: "Galatów" },
-    { ukr: "До Ефесян", ru: "Ефесянам", en: "Ephesians", es: "Efesios", pl: "Efezów" },
-    { ukr: "До Филип'ян", ru: "Филиппийцам", en: "Philippians", es: "Filipenses", pl: "Filipensów" },
-    { ukr: "До Колосян", ru: "Колоссянам", en: "Colossians", es: "Colosenses", pl: "Kolosensów" },
-    { ukr: "1 до Солунян", ru: "1 Фессалоникийцам", en: "1 Thessalonians", es: "1 Tesalonicenses", pl: "1. Tesalonicensów" },
-    { ukr: "2 до Солунян", ru: "2 Фессалоникийцам", en: "2 Thessalonians", es: "2 Tesalonicenses", pl: "2. Tesalonicensów" },
-    { ukr: "1 до Тимофія", ru: "1 Тимофею", en: "1 Timothy", es: "1 Timoteo", pl: "1. Tymoteusza" },
-    { ukr: "2 до Тимофія", ru: "2 Тимофею", en: "2 Timothy", es: "2 Timoteo", pl: "2. Tymoteusza" },
-    { ukr: "До Тита", ru: "Титу", en: "Titus", es: "Tito", pl: "Tytusa" },
-    { ukr: "До Филимона", ru: "Филимону", en: "Philemon", es: "Filemón", pl: "Filemona" },
-    { ukr: "До Євреїв", ru: "Евреям", en: "Hebrews", es: "Hebreos", pl: "Żydów" },
-    { ukr: "Якова", ru: "Иакова", en: "James", es: "Santiago", pl: "Jakóba" },
-    { ukr: "1 Петра", ru: "1 Петра", en: "1 Peter", es: "1 Pedro", pl: "1. Piotra" },
-    { ukr: "2 Петра", ru: "2 Петра", en: "2 Peter", es: "2 Pedro", pl: "2. Piotra" },
-    { ukr: "1 Івана", ru: "1 Иоанна", en: "1 John", es: "1 Juan", pl: "1. Jana" },
-    { ukr: "2 Івана", ru: "2 Иоанна", en: "2 John", es: "2 Juan", pl: "2. Jana" },
-    { ukr: "3 Івана", ru: "3 Иоанна", en: "3 John", es: "3 Juan", pl: "3. Jana" },
-    { ukr: "Юди", ru: "Иуды", en: "Jude", es: "Judas", pl: "Judasa" },
-    { ukr: "Об'явлення", ru: "Откровение", en: "Revelation", es: "Revelación", pl: "Objawienie Jana" }
-];
+const { BOOKS, BOOK_ABBR } = window.BibleShared;
 
-const BOOK_ABBR = [
-    { ukr: "Бут", ru: "Быт", en: "Gen", es: "Gén", pl: "Rdz" },
-    { ukr: "Вих", ru: "Исх", en: "Exod", es: "Éxo", pl: "Wj" },
-    { ukr: "Лев", ru: "Лев", en: "Lev", es: "Lev", pl: "Kpł" },
-    { ukr: "Чис", ru: "Чис", en: "Num", es: "Núm", pl: "Lb" },
-    { ukr: "Повт", ru: "Втор", en: "Deut", es: "Deut", pl: "Pwt" },
-    { ukr: "Іс.Н", ru: "Нав", en: "Josh", es: "Jos", pl: "Joz" },
-    { ukr: "Суд", ru: "Суд", en: "Judg", es: "Jue", pl: "Sdz" },
-    { ukr: "Рут", ru: "Руф", en: "Ruth", es: "Rut", pl: "Rt" },
-    { ukr: "1Сам", ru: "1Цар", en: "1Sam", es: "1Sam", pl: "1Sm" },
-    { ukr: "2Сам", ru: "2Цар", en: "2Sam", es: "2Sam", pl: "2Sm" },
-    { ukr: "1Цар", ru: "3Цар", en: "1Kgs", es: "1Rey", pl: "1Krl" },
-    { ukr: "2Цар", ru: "4Цар", en: "2Kgs", es: "2Rey", pl: "2Krl" },
-    { ukr: "1Хр", ru: "1Пар", en: "1Chr", es: "1Cr", pl: "1Krn" },
-    { ukr: "2Хр", ru: "2Пар", en: "2Chr", es: "2Cr", pl: "2Krn" },
-    { ukr: "Езд", ru: "Езд", en: "Ezra", es: "Esd", pl: "Ezd" },
-    { ukr: "Неєм", ru: "Неем", en: "Neh", es: "Neh", pl: "Ne" },
-    { ukr: "Ест", ru: "Есф", en: "Esth", es: "Est", pl: "Est" },
-    { ukr: "Йов", ru: "Иов", en: "Job", es: "Job", pl: "Hi" },
-    { ukr: "Пс", ru: "Пс", en: "Ps", es: "Sal", pl: "Ps" },
-    { ukr: "Прип", ru: "Прит", en: "Prov", es: "Prov", pl: "Prz" },
-    { ukr: "Еккл", ru: "Еккл", en: "Eccl", es: "Ecl", pl: "Kzn" },
-    { ukr: "Пісн", ru: "Песн", en: "Song", es: "Cant", pl: "Pnp" },
-    { ukr: "Іс", ru: "Ис", en: "Isa", es: "Isa", pl: "Iz" },
-    { ukr: "Єр", ru: "Иер", en: "Jer", es: "Jer", pl: "Jr" },
-    { ukr: "Плач", ru: "Плач", en: "Lam", es: "Lam", pl: "Lm" },
-    { ukr: "Єзк", ru: "Иез", en: "Ezek", es: "Ez", pl: "Ez" },
-    { ukr: "Дан", ru: "Дан", en: "Dan", es: "Dan", pl: "Dn" },
-    { ukr: "Ос", ru: "Ос", en: "Hos", es: "Os", pl: "Oz" },
-    { ukr: "Йоїл", ru: "Иоил", en: "Joel", es: "Joel", pl: "Jl" },
-    { ukr: "Ам", ru: "Ам", en: "Amos", es: "Am", pl: "Am" },
-    { ukr: "Овд", ru: "Авд", en: "Obad", es: "Abd", pl: "Ab" },
-    { ukr: "Йона", ru: "Ион", en: "Jonah", es: "Jon", pl: "Jon" },
-    { ukr: "Мих", ru: "Мих", en: "Mic", es: "Miq", pl: "Mi" },
-    { ukr: "Наум", ru: "Наум", en: "Nah", es: "Nah", pl: "Na" },
-    { ukr: "Авк", ru: "Авв", en: "Hab", es: "Hab", pl: "Ha" },
-    { ukr: "Соф", ru: "Соф", en: "Zeph", es: "Sof", pl: "So" },
-    { ukr: "Ог", ru: "Агг", en: "Hag", es: "Hag", pl: "Ag" },
-    { ukr: "Зах", ru: "Зах", en: "Zech", es: "Zac", pl: "Za" },
-    { ukr: "Мал", ru: "Мал", en: "Mal", es: "Mal", pl: "Ml" },
-    { ukr: "Мт", ru: "Мф", en: "Matt", es: "Mat", pl: "Mt" },
-    { ukr: "Мр", ru: "Мк", en: "Mark", es: "Mar", pl: "Mk" },
-    { ukr: "Лк", ru: "Лк", en: "Luke", es: "Luc", pl: "Łk" },
-    { ukr: "Ів", ru: "Ин", en: "John", es: "Juan", pl: "J" },
-    { ukr: "Дії", ru: "Деян", en: "Acts", es: "Hch", pl: "Dz" },
-    { ukr: "Рим", ru: "Рим", en: "Rom", es: "Rom", pl: "Rz" },
-    { ukr: "1Кор", ru: "1Кор", en: "1Cor", es: "1Cor", pl: "1Kor" },
-    { ukr: "2Кор", ru: "2Кор", en: "2Cor", es: "2Cor", pl: "2Kor" },
-    { ukr: "Гал", ru: "Гал", en: "Gal", es: "Gál", pl: "Ga" },
-    { ukr: "Еф", ru: "Еф", en: "Eph", es: "Ef", pl: "Ef" },
-    { ukr: "Фил", ru: "Флп", en: "Phil", es: "Fil", pl: "Flp" },
-    { ukr: "Кол", ru: "Кол", en: "Col", es: "Col", pl: "Kol" },
-    { ukr: "1Сол", ru: "1Фес", en: "1Thes", es: "1Tes", pl: "1Tes" },
-    { ukr: "2Сол", ru: "2Фес", en: "2Thes", es: "2Tes", pl: "2Tes" },
-    { ukr: "1Тим", ru: "1Тим", en: "1Tim", es: "1Tim", pl: "1Tm" },
-    { ukr: "2Тим", ru: "2Тим", en: "2Tim", es: "2Tim", pl: "2Tm" },
-    { ukr: "Тит", ru: "Тит", en: "Titus", es: "Tit", pl: "Tt" },
-    { ukr: "Флм", ru: "Флм", en: "Phlm", es: "Flm", pl: "Flm" },
-    { ukr: "Євр", ru: "Евр", en: "Heb", es: "Heb", pl: "Hbr" },
-    { ukr: "Як", ru: "Иак", en: "Jas", es: "Sant", pl: "Jk" },
-    { ukr: "1Пет", ru: "1Пет", en: "1Pet", es: "1Ped", pl: "1P" },
-    { ukr: "2Пет", ru: "2Пет", en: "2Pet", es: "2Ped", pl: "2P" },
-    { ukr: "1Ів", ru: "1Ин", en: "1John", es: "1Jn", pl: "1J" },
-    { ukr: "2Ів", ru: "2Ин", en: "2John", es: "2Jn", pl: "2J" },
-    { ukr: "3Ів", ru: "3Ин", en: "3John", es: "3Jn", pl: "3J" },
-    { ukr: "Юди", ru: "Иуд", en: "Jude", es: "Jud", pl: "Jud" },
-    { ukr: "Об'яв", ru: "Откр", en: "Rev", es: "Apoc", pl: "Ap" }
-];
 
 function getTranslatedBookName(name, toLang) {
     const clean = (name || '').trim();
@@ -1351,8 +1216,8 @@ function getOrCreateReaderDeviceId() {
     }
 }
 
-const BOOKMARKS_KEY = 'bibleBookmarks';
-const MAX_BOOKMARKS = 20;
+const BOOKMARKS_KEY = window.BibleShared.BOOKMARKS_KEY;
+const MAX_BOOKMARKS = window.BibleShared.MAX_BOOKMARKS;
 let bookmarksList = [];
 
 const NOTES_KEY = 'bibleNotes';
@@ -1360,7 +1225,7 @@ const MAX_NOTES = 200;
 const MAX_NOTE_TEXT_LEN = 2000;
 let notesList = [];
 let notesByKeyMap = {};
-let activeNoteEditor = null;
+let noteEditorController = null;
 
 const openPlanModal = document.getElementById('openPlanModal');
 const openPlanModalTitle = document.getElementById('openPlanModalTitle');
@@ -2087,46 +1952,16 @@ function syncParallelUIState() {
 }
 
 // 7. МЕНЮ ДІЙ ПО ДОВГОМУ НАТИСКАННЮ (КОПІЮВАТИ, ЗАКЛАДКА, ЗАФАРБУВАТИ, НАДІСЛАТИ)
-const VERSE_COLORS_KEY = 'bibleVerseColors';
-const VERSE_COLOR_KEYS = ['yellow', 'green', 'blue', 'pink', 'lavender'];
+const VERSE_COLORS_KEY = window.BibleShared.VERSE_COLORS_KEY;
+const VERSE_COLOR_KEYS = window.BibleShared.VERSE_COLOR_KEYS;
 let verseColorsMap = {};
 
 function loadVerseColorsState() {
-    try {
-        const raw = localStorage.getItem(VERSE_COLORS_KEY);
-        if (!raw) {
-            verseColorsMap = {};
-            return;
-        }
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            const clean = {};
-            for (const [k, v] of Object.entries(parsed)) {
-                if (typeof v === 'string' && VERSE_COLOR_KEYS.includes(v)) {
-                    clean[k] = v;
-                }
-            }
-            verseColorsMap = clean;
-        } else {
-            verseColorsMap = {};
-        }
-    } catch (e) {
-        verseColorsMap = {};
-    }
+    verseColorsMap = window.BibleShared.loadVerseColorsMap();
 }
 
 function saveVerseColorsState() {
-    try {
-        const serialized = JSON.stringify(verseColorsMap);
-        if (serialized === '{}') {
-            localStorage.removeItem(VERSE_COLORS_KEY);
-        } else {
-            localStorage.setItem(VERSE_COLORS_KEY, serialized);
-        }
-    } catch (e) {}
-    if (window.AppStateStore && typeof window.AppStateStore.persistNow === 'function') {
-        try { window.AppStateStore.persistNow(); } catch (e) {}
-    }
+    window.BibleShared.saveVerseColorsMap(verseColorsMap);
 }
 
 function getCanonicalVerseColorKey(bName, chapStr, vNum) {
@@ -2145,12 +1980,7 @@ function getVerseHighlightColor(bName, chapStr, vNum) {
 }
 
 function applyVerseColorClass(el, color) {
-    for (const c of VERSE_COLOR_KEYS) {
-        el.classList.remove(`vc-${c}`);
-    }
-    if (color && VERSE_COLOR_KEYS.includes(color)) {
-        el.classList.add(`vc-${color}`);
-    }
+    window.BibleShared.applyVerseColorClass(el, color);
 }
 
 function applyVerseColorsToDOM() {
@@ -2187,20 +2017,9 @@ function rebuildNotesByKeyMap() {
     notesByKeyMap = map;
 }
 
-function getNoteSortCoords(item) {
-    if (item && typeof item.key === 'string') {
-        const parts = item.key.split(':');
-        if (parts.length === 3) {
-            const b = parseInt(parts[0], 10);
-            const c = parseInt(parts[1], 10);
-            const v = parseInt(parts[2], 10);
-            if (Number.isFinite(b) && Number.isFinite(c) && Number.isFinite(v)) {
-                return [b, c, v];
-            }
-        }
-    }
-    if (item && typeof item.ref === 'string' && typeof parseRefString === 'function') {
-        const parsed = parseRefString(item.ref);
+function getNoteCoordsFromRef(ref) {
+    if (typeof ref === 'string' && typeof parseRefString === 'function') {
+        const parsed = parseRefString(ref);
         if (parsed && parsed.bookName) {
             const b = typeof getBookIndexByName === 'function' ? getBookIndexByName(parsed.bookName) : -1;
             const c = parseInt(parsed.chapterNum, 10);
@@ -2210,54 +2029,23 @@ function getNoteSortCoords(item) {
             }
         }
     }
-    return [999999, 999999, 999999];
+    return null;
 }
 
 function compareNotesByBibleOrder(a, b) {
-    const [ab, ac, av] = getNoteSortCoords(a);
-    const [bb, bc, bv] = getNoteSortCoords(b);
-    if (ab !== bb) return ab - bb;
-    if (ac !== bc) return ac - bc;
-    if (av !== bv) return av - bv;
-    return String((a && a.ref) || '').localeCompare(String((b && b.ref) || ''));
+    return window.BibleShared.compareNotesByBibleOrder(a, b, getNoteCoordsFromRef);
 }
 
 function loadNotesState() {
-    try {
-        const raw = localStorage.getItem(NOTES_KEY);
-        if (!raw) {
-            notesList = [];
-            notesByKeyMap = {};
-            return;
-        }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) {
-            notesList = [];
-            notesByKeyMap = {};
-            return;
-        }
-        const seen = new Set();
-        const clean = [];
-        for (let i = 0; i < parsed.length && clean.length < MAX_NOTES; i++) {
-            const item = parsed[i];
-            if (!item || typeof item !== 'object') continue;
-            const key = typeof item.key === 'string' ? item.key.trim().slice(0, 32) : '';
-            const ref = typeof item.ref === 'string' ? item.ref.trim().slice(0, 120) : '';
-            const text = typeof item.text === 'string' ? item.text.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
-            if (!key || !ref || !text || seen.has(key)) continue;
-            seen.add(key);
-            const lang = normalizeLang(item.lang || 'ukr');
-            const tsNum = Number(item.ts);
-            const ts = Number.isFinite(tsNum) && tsNum >= 0 ? Math.round(tsNum) : 0;
-            clean.push({ key, ref, lang, text, ts });
-        }
-        clean.sort(compareNotesByBibleOrder);
-        notesList = clean;
-        rebuildNotesByKeyMap();
-    } catch (e) {
-        notesList = [];
-        notesByKeyMap = {};
-    }
+    let raw = null;
+    try { raw = localStorage.getItem(NOTES_KEY); } catch (e) {}
+    notesList = window.BibleShared.parseAndSanitizeNotes(raw, {
+        maxNotes: MAX_NOTES,
+        maxTextLen: MAX_NOTE_TEXT_LEN,
+        normalizeLang,
+        getCoordsFromRef: getNoteCoordsFromRef
+    });
+    rebuildNotesByKeyMap();
 }
 
 function saveNotesState() {
@@ -2348,50 +2136,19 @@ function showCopiedNotice(message) {
     }, 1500);
 }
 
-async function copyTextToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        try {
-            await navigator.clipboard.writeText(text);
-            return true;
-        } catch (err) {}
-    }
-    try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.left = '-9999px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return Boolean(ok);
-    } catch (err) {
-        return false;
-    }
+function copyTextToClipboard(text) {
+    return window.BibleShared.copyTextToClipboard(text);
 }
 
-async function shareVerse(text, ref) {
+function shareVerse(text, ref) {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    const shareText = `«${text}» (${ref})\n\n`;
-    if (navigator.share) {
-        try {
-            await navigator.share({ title: uiCfg.shareTitle, text: shareText });
-            return 'shared';
-        } catch (err) {
-            return err && err.name === 'AbortError' ? 'cancelled' : 'error';
-        }
-    } else {
-        const ok = await copyTextToClipboard(shareText);
-        if (ok) {
-            showCopiedNotice(uiCfg.copied);
-            return 'copied';
-        }
-        return 'error';
-    }
+    return window.BibleShared.shareVerseText({
+        text,
+        ref,
+        shareTitle: uiCfg.shareTitle,
+        copiedNotice: uiCfg.copied,
+        showNotice: showCopiedNotice
+    });
 }
 
 const verseActionModal = document.getElementById('verseActionModal');
@@ -2422,7 +2179,7 @@ const verseSelectionShareBtn = document.getElementById('verseSelectionShareBtn')
 const verseSelectionShareLabel = document.getElementById('verseSelectionShareLabel');
 const verseSelectionCancelBtn = document.getElementById('verseSelectionCancelBtn');
 
-const sharedFlashTimers = new WeakMap();
+const verseFlashFader = window.BibleShared.createFlashFader();
 let activeVerseAction = null;
 let verseSelectionMode = false;
 let verseSelectionScope = null;
@@ -2570,42 +2327,25 @@ function reconcileVerseSelectionAfterRender() {
 }
 
 function clearSharedFlashTimer(el) {
-    if (!el) return;
-    const timerId = sharedFlashTimers.get(el);
-    if (timerId) {
-        clearTimeout(timerId);
-        sharedFlashTimers.delete(el);
-    }
+    verseFlashFader.clear(el);
 }
 
 function scheduleSharedFlashFade(el, delayMs) {
-    if (!el) return;
-    clearSharedFlashTimer(el);
-    const timerId = setTimeout(() => {
-        sharedFlashTimers.delete(el);
-        el.classList.remove('shared-flash');
-    }, delayMs);
-    sharedFlashTimers.set(el, timerId);
+    verseFlashFader.scheduleFade(el, delayMs);
 }
 
 function syncVerseActionLabels() {
     const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    if (verseActionCopyBtn) {
-        const copyLabel = uiCfg.verseActionCopy || 'Копіювати';
-        verseActionCopyBtn.setAttribute('aria-label', copyLabel);
-        verseActionCopyBtn.title = copyLabel;
-    }
-    if (verseActionSelectLabel) verseActionSelectLabel.textContent = uiCfg.verseActionSelect || 'Вибрати';
-    if (verseActionBookmarkLabel) verseActionBookmarkLabel.textContent = uiCfg.verseActionBookmark || 'Закладка';
-    if (verseActionNoteLabel) verseActionNoteLabel.textContent = uiCfg.noteActionLabel || 'Нотатка';
-    if (verseActionPaintLabel) verseActionPaintLabel.textContent = uiCfg.verseActionPaint || 'Колір';
-    if (verseActionShareLabel) verseActionShareLabel.textContent = uiCfg.verseActionShare || 'Надіслати';
-    if (verseActionCloseBtn) verseActionCloseBtn.setAttribute('aria-label', uiCfg.closeLabel || 'Закрити');
-    if (verseColorClearBtn) {
-        const clearLabel = uiCfg.verseActionClearColor || 'Прибрати колір';
-        verseColorClearBtn.setAttribute('aria-label', clearLabel);
-        verseColorClearBtn.title = clearLabel;
-    }
+    window.BibleShared.syncVerseActionLabels({
+        copyBtn: verseActionCopyBtn,
+        selectLabel: verseActionSelectLabel,
+        bookmarkLabel: verseActionBookmarkLabel,
+        noteLabel: verseActionNoteLabel,
+        paintLabel: verseActionPaintLabel,
+        shareLabel: verseActionShareLabel,
+        closeBtn: verseActionCloseBtn,
+        clearBtn: verseColorClearBtn
+    }, uiCfg);
 }
 
 function isVerseActionModalOpen() {
@@ -2613,22 +2353,7 @@ function isVerseActionModalOpen() {
 }
 
 function syncVerseActionColorUI(activeColor) {
-    let previewSwatch = null;
-    verseColorSwatches.forEach((swatch) => {
-        const isActive = Boolean(activeColor && swatch.dataset.color === activeColor);
-        swatch.classList.toggle('active', isActive);
-        swatch.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        if (isActive) previewSwatch = swatch;
-    });
-    if (verseColorDotPreview) {
-        if (previewSwatch) {
-            verseColorDotPreview.style.backgroundColor = getComputedStyle(previewSwatch).backgroundColor;
-            verseColorDotPreview.classList.add('visible');
-        } else {
-            verseColorDotPreview.style.backgroundColor = '';
-            verseColorDotPreview.classList.remove('visible');
-        }
-    }
+    window.BibleShared.syncVerseActionColorUI(verseColorSwatches, verseColorDotPreview, activeColor);
 }
 
 function closeVerseActionModal(fadeDelayMs = 280) {
@@ -3822,25 +3547,8 @@ function syncNightModeMenuUI() {
     }
 }
 
-const TOOLBAR_MODE_KEY = 'toolbarMode';
-const MOBILE_DEFAULT_TOOLBAR_QUERY = '(max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse)';
-const mobileToolbarMQ = window.matchMedia ? window.matchMedia(MOBILE_DEFAULT_TOOLBAR_QUERY) : null;
-function getDefaultToolbarMode() {
-    return (mobileToolbarMQ && mobileToolbarMQ.matches) ? 'simple' : 'detailed';
-}
-function getToolbarMode() {
-    const raw = localStorage.getItem(TOOLBAR_MODE_KEY);
-    if (raw === 'simple' || raw === 'detailed') return raw;
-    return getDefaultToolbarMode();
-}
-if (mobileToolbarMQ && typeof mobileToolbarMQ.addEventListener === 'function') {
-    mobileToolbarMQ.addEventListener('change', () => {
-        const stored = localStorage.getItem(TOOLBAR_MODE_KEY);
-        if (stored !== 'simple' && stored !== 'detailed') {
-            applyToolbarMode(getDefaultToolbarMode());
-        }
-    });
-}
+const { TOOLBAR_MODE_KEY, getToolbarMode, watchDefaultToolbarMode } = window.BibleShared;
+watchDefaultToolbarMode((mode) => applyToolbarMode(mode));
 function syncToolbarModeUI() {
     const activeMode = getToolbarMode();
     if (toolbarModeSublist) {
@@ -4087,87 +3795,45 @@ if (notesModal) {
     });
 }
 
-if (noteEditorCloseBtn) {
-    noteEditorCloseBtn.onclick = closeNoteEditorModal;
-}
-if (noteEditorTitle) {
-    noteEditorTitle.addEventListener('click', () => {
-        if (!activeNoteEditor || !activeNoteEditor.ref) return;
-        if (activeNoteEditor.mode !== 'view') return;
-        const targetRef = activeNoteEditor.ref;
-        const targetLang = activeNoteEditor.lang;
-        closeNoteEditorModal();
+noteEditorController = window.BibleShared.createNoteEditorController({
+    elements: {
+        modal: noteEditorModal,
+        title: noteEditorTitle,
+        closeBtn: noteEditorCloseBtn,
+        viewText: noteEditorViewText,
+        input: noteEditorInput,
+        meta: noteEditorMeta,
+        counter: noteEditorCounter,
+        deleteConfirm: noteEditorDeleteConfirm,
+        deleteConfirmText: noteEditorDeleteConfirmText,
+        deleteCancelBtn: noteEditorDeleteCancelBtn,
+        deleteConfirmBtn: noteEditorDeleteConfirmBtn,
+        deleteBtn: noteEditorDeleteBtn,
+        editBtn: noteEditorEditBtn,
+        copyBtn: noteEditorCopyBtn,
+        cancelBtn: noteEditorCancelBtn,
+        saveBtn: noteEditorSaveBtn
+    },
+    maxTextLen: MAX_NOTE_TEXT_LEN,
+    defaultViewOrigin: 'list',
+    normalizeLang,
+    getCurrentLang: () => currentLang,
+    getUIConfig: () => LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr,
+    getNote: (key) => notesByKeyMap[key] || null,
+    upsertNote: upsertNoteByKey,
+    deleteNote: deleteNoteByKey,
+    formatRef: formatLocalizedNoteRef,
+    showNotice: showCopiedNotice,
+    canUnlockScroll: () => !isNotesModalOpen() && !isBookmarksModalOpen() && !isRecentHistoryModalOpen(),
+    onNavigateRef: (targetRef, targetLang) => {
         if (isNotesModalOpen()) closeNotesModal();
         if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
             openPane2Ref(targetRef, targetLang);
         } else {
             openRefInPlace(targetRef, targetLang, true);
         }
-    });
-}
-if (noteEditorEditBtn) {
-    noteEditorEditBtn.addEventListener('click', () => {
-        if (!activeNoteEditor) return;
-        activeNoteEditor.confirmDelete = false;
-        activeNoteEditor.mode = 'edit';
-        syncNoteEditorUI();
-    });
-}
-if (noteEditorCopyBtn) {
-    noteEditorCopyBtn.addEventListener('click', async () => {
-        if (!activeNoteEditor) return;
-        const existing = notesByKeyMap[activeNoteEditor.key] || null;
-        if (!existing || !existing.text) return;
-        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-        const ok = await copyTextToClipboard(existing.text);
-        if (ok) showCopiedNotice(uiCfg.copied);
-    });
-}
-if (noteEditorCancelBtn) {
-    noteEditorCancelBtn.onclick = () => {
-        if (activeNoteEditor && activeNoteEditor.mode === 'edit' && notesByKeyMap[activeNoteEditor.key] && activeNoteEditor.origin !== 'new') {
-            activeNoteEditor.confirmDelete = false;
-            activeNoteEditor.mode = 'view';
-            syncNoteEditorUI();
-        } else {
-            closeNoteEditorModal();
-        }
-    };
-}
-if (noteEditorModal) {
-    noteEditorModal.addEventListener('click', (e) => {
-        if (e.target === noteEditorModal) closeNoteEditorModal();
-    });
-}
-if (noteEditorInput) {
-    noteEditorInput.addEventListener('input', syncNoteEditorCounter);
-    noteEditorInput.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            e.preventDefault();
-            saveActiveNoteEditor();
-        }
-    });
-}
-if (noteEditorSaveBtn) {
-    noteEditorSaveBtn.addEventListener('click', saveActiveNoteEditor);
-}
-if (noteEditorDeleteBtn) {
-    noteEditorDeleteBtn.addEventListener('click', () => {
-        if (!activeNoteEditor || !notesByKeyMap[activeNoteEditor.key]) return;
-        activeNoteEditor.confirmDelete = true;
-        syncNoteEditorUI();
-    });
-}
-if (noteEditorDeleteCancelBtn) {
-    noteEditorDeleteCancelBtn.addEventListener('click', () => {
-        if (!activeNoteEditor) return;
-        activeNoteEditor.confirmDelete = false;
-        syncNoteEditorUI();
-    });
-}
-if (noteEditorDeleteConfirmBtn) {
-    noteEditorDeleteConfirmBtn.addEventListener('click', deleteActiveNoteEditor);
-}
+    }
+});
 
 if (uiLangBtn && uiLangList) {
     uiLangBtn.onclick = () => {
@@ -4545,75 +4211,12 @@ function closeReaderAssistantModal() {
     document.body.style.overflow = '';
     syncSimpleBottomNavHighlight();
 }
-function appendHighlightedVerseHtml(parent, text, words) {
-    const cleanWords = Array.from(new Set(
-        (Array.isArray(words) ? words : [])
-            .filter(w => typeof w === 'string')
-            .map(w => w.trim())
-            .filter(w => w.length >= 2)
-    )).sort((a, b) => b.length - a.length);
-    if (cleanWords.length === 0) {
-        parent.appendChild(document.createTextNode(text));
-        return;
-    }
-    const pattern = cleanWords.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    let regex;
-    try {
-        regex = new RegExp(`(${pattern})`, 'giu');
-    } catch (e) {
-        parent.appendChild(document.createTextNode(text));
-        return;
-    }
-    let lastIndex = 0;
-    let match;
-    while ((match = regex.exec(text)) !== null) {
-        if (match[0].length === 0) {
-            regex.lastIndex++;
-            continue;
-        }
-        if (match.index > lastIndex) {
-            parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-        }
-        const mark = document.createElement('mark');
-        mark.textContent = match[0];
-        parent.appendChild(mark);
-        lastIndex = match.index + match[0].length;
-    }
-    if (lastIndex < text.length) {
-        parent.appendChild(document.createTextNode(text.slice(lastIndex)));
-    }
-}
 function resolveReaderAssistantEntries(items, allowedSet) {
-    const data = bibleDataCache[currentLang] || {};
-    const resolved = [];
-    const seenRefs = new Set();
-    for (const item of (Array.isArray(items) ? items : [])) {
-        if (!item || typeof item !== 'object') continue;
-        const bookIndex = Number(item.bookIndex);
-        const chapter = Number(item.chapter);
-        const verseStart = Number(item.verseStart);
-        const rawEnd = item.verseEnd !== undefined && item.verseEnd !== null ? Number(item.verseEnd) : verseStart;
-        if (!Number.isInteger(bookIndex) || bookIndex < 0 || bookIndex >= BOOKS.length) continue;
-        if (allowedSet && !allowedSet.has(bookIndex)) continue;
-        if (!Number.isInteger(chapter) || chapter < 1) continue;
-        if (!Number.isInteger(verseStart) || verseStart < 1) continue;
-        const verseEnd = Number.isInteger(rawEnd) && rawEnd >= verseStart ? Math.min(rawEnd, verseStart + 10) : verseStart;
-        const bName = BOOKS[bookIndex][currentLang];
-        if (!bName) continue;
-        for (let v = verseStart; v <= verseEnd; v++) {
-            const ref = `${bName} ${chapter}:${v}`;
-            if (seenRefs.has(ref)) continue;
-            const text = data[ref];
-            if (typeof text !== 'string' || !text) continue;
-            seenRefs.add(ref);
-            resolved.push({
-                ref,
-                text,
-                highlightWords: Array.isArray(item.highlightWords) ? item.highlightWords : []
-            });
-        }
-    }
-    return resolved;
+    return window.BibleShared.resolveAssistantEntries(items, {
+        data: bibleDataCache[currentLang] || {},
+        lang: currentLang,
+        isAllowedBook: allowedSet ? (idx) => allowedSet.has(idx) : null
+    });
 }
 if (simpleNavAssistantBtn) {
     simpleNavAssistantBtn.onclick = (e) => {
@@ -4679,30 +4282,22 @@ if (readerAssistantForm) {
                 }
             } catch (err) {}
 
-            const response = await fetch('/api/assistant', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query, lang: currentLang, allowedBooks }),
-                signal: controller.signal
+            const apiRes = await window.BibleShared.queryAssistantApi({
+                query,
+                lang: currentLang,
+                allowedBooks,
+                signal: controller.signal,
+                uiCfg
             });
             clearTimeout(timeoutId);
 
-            if (response.status === 401 || response.status === 403 || response.status === 404 || response.status === 405 || response.status === 503) {
-                setReaderAssistantNotice(uiCfg.assistantUnavailableNotice, true);
-                return;
-            }
-            if (response.status === 429) {
-                setReaderAssistantNotice(uiCfg.assistantRateLimitNotice, true);
-                return;
-            }
-            const payload = await response.json().catch(() => null);
-            if (!response.ok || !payload || !Array.isArray(payload.results)) {
-                setReaderAssistantNotice(uiCfg.assistantErrorNotice, true);
+            if (!apiRes.ok) {
+                setReaderAssistantNotice(apiRes.notice, true);
                 return;
             }
 
             await ensureBibleData(currentLang);
-            const entries = resolveReaderAssistantEntries(payload.results, allowedSet);
+            const entries = resolveReaderAssistantEntries(apiRes.results, allowedSet);
             if (entries.length === 0) {
                 setReaderAssistantNotice(uiCfg.assistantNoResultsNotice, false);
                 return;
@@ -4717,7 +4312,7 @@ if (readerAssistantForm) {
                 refSpan.textContent = entry.ref;
                 div.appendChild(refSpan);
                 div.appendChild(document.createTextNode(' '));
-                appendHighlightedVerseHtml(div, entry.text, entry.highlightWords);
+                window.BibleShared.appendHighlightedText(div, entry.text, entry.highlightWords);
                 container.appendChild(div);
             });
 
@@ -8731,115 +8326,46 @@ function initRecentViewsAtStartup() {
     }
 }
 
+const readerBookmarkOpts = {
+    normalizeLang,
+    parseRef: parseRefString,
+    alignBook: (parsed, lang) => getTranslatedBookName(parsed.bookName, lang) || parsed.bookName,
+    getKey: getRecentViewKey,
+    get fallbackLang() { return currentLang; }
+};
+
 function syncPrimaryBookmarkFromList(writeLegacyKeys) {
     const latest = bookmarksList[0] || null;
     if (latest) {
         bookmarkRef = latest.ref;
         bookmarkLang = normalizeLang(latest.lang || currentLang);
-        if (writeLegacyKeys) {
-            localStorage.setItem('bibleBookmarkRef', bookmarkRef);
-            localStorage.setItem('bibleBookmarkLang', bookmarkLang);
-        }
     } else {
         bookmarkRef = '';
         bookmarkLang = currentLang;
-        if (writeLegacyKeys) {
-            localStorage.removeItem('bibleBookmarkRef');
-            localStorage.removeItem('bibleBookmarkLang');
-        }
+    }
+    if (writeLegacyKeys) {
+        window.BibleShared.syncLegacyBookmarkKeys(bookmarksList, currentLang, normalizeLang);
     }
 }
 
 function loadBookmarksState() {
-    try {
-        const raw = localStorage.getItem(BOOKMARKS_KEY);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-                const seen = new Set();
-                const cleaned = [];
-                for (let i = 0; i < parsed.length; i++) {
-                    const item = parsed[i];
-                    if (!item || typeof item !== 'object' || typeof item.ref !== 'string') continue;
-                    const refParsed = parseRefString(item.ref);
-                    if (!refParsed.bookName) continue;
-                    const lang = normalizeLang(item.lang || 'ukr');
-                    const alignedBook = getTranslatedBookName(refParsed.bookName, lang) || refParsed.bookName;
-                    const vPart = refParsed.vStart !== null
-                        ? `:${refParsed.vStart}${refParsed.vEnd !== refParsed.vStart ? '-' + refParsed.vEnd : ''}`
-                        : '';
-                    const canonicalRef = `${alignedBook} ${refParsed.chapterNum}${vPart}`;
-                    const canonicalParsed = parseRefString(canonicalRef);
-                    const key = getRecentViewKey(canonicalParsed, lang);
-                    if (!key || seen.has(key)) continue;
-                    seen.add(key);
-                    cleaned.push({
-                        ref: canonicalRef,
-                        lang,
-                        ts: Number(item.ts) || 0
-                    });
-                    if (cleaned.length >= MAX_BOOKMARKS) break;
-                }
-                bookmarksList = cleaned;
-                syncPrimaryBookmarkFromList(false);
-                return;
-            }
-        }
-    } catch (e) {}
-
-    const legacyRef = localStorage.getItem('bibleBookmarkRef') || '';
-    const legacyParsed = parseRefString(legacyRef);
-    if (legacyRef && legacyParsed.bookName) {
-        const lang = normalizeLang(localStorage.getItem('bibleBookmarkLang') || currentLang);
-        const alignedBook = getTranslatedBookName(legacyParsed.bookName, lang) || legacyParsed.bookName;
-        const vPart = legacyParsed.vStart !== null
-            ? `:${legacyParsed.vStart}${legacyParsed.vEnd !== legacyParsed.vStart ? '-' + legacyParsed.vEnd : ''}`
-            : '';
-        bookmarksList = [{
-            ref: `${alignedBook} ${legacyParsed.chapterNum}${vPart}`,
-            lang,
-            ts: 0
-        }];
-    } else {
-        bookmarksList = [];
-    }
+    bookmarksList = window.BibleShared.loadBookmarksList(readerBookmarkOpts);
     syncPrimaryBookmarkFromList(false);
 }
 
 function saveBookmarksState(skipPersist) {
-    try {
-        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarksList));
-        syncPrimaryBookmarkFromList(true);
-        if (!skipPersist && window.AppStateStore) {
-            window.AppStateStore.persistNow();
-        }
-    } catch (e) {}
+    window.BibleShared.saveBookmarksList(bookmarksList, {
+        fallbackLang: currentLang,
+        normalizeLang,
+        skipPersist
+    });
+    syncPrimaryBookmarkFromList(false);
 }
 
 function addBookmarkEntry(refStr, langCode) {
-    if (!refStr) return;
-    const parsed = parseRefString(refStr);
-    if (!parsed.bookName) return;
-    const lang = normalizeLang(langCode || currentLang);
-    const alignedBook = getTranslatedBookName(parsed.bookName, lang) || parsed.bookName;
-    const vPart = parsed.vStart !== null
-        ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
-        : '';
-    const canonicalRef = `${alignedBook} ${parsed.chapterNum}${vPart}`;
-    const canonicalParsed = parseRefString(canonicalRef);
-    const targetKey = getRecentViewKey(canonicalParsed, lang);
-    if (!targetKey) return;
-
-    const filtered = bookmarksList.filter(item => {
-        const p = parseRefString(item.ref);
-        return getRecentViewKey(p, item.lang) !== targetKey;
-    });
-    filtered.unshift({
-        ref: canonicalRef,
-        lang,
-        ts: Date.now()
-    });
-    bookmarksList = filtered.slice(0, MAX_BOOKMARKS);
+    const res = window.BibleShared.upsertBookmarkEntry(bookmarksList, refStr, langCode, readerBookmarkOpts);
+    if (!res.added) return;
+    bookmarksList = res.list;
     bookmarkCycleIndex = -1;
     saveBookmarksState(false);
     syncBookmarkUI();
@@ -8978,21 +8504,15 @@ function closeNotesModal() {
 }
 
 function isNoteEditorModalOpen() {
-    return Boolean(noteEditorModal && noteEditorModal.style.display === 'flex');
+    return Boolean(noteEditorController && noteEditorController.isOpen());
 }
 
 function syncNoteEditorCounter() {
-    if (!noteEditorCounter || !noteEditorInput) return;
-    noteEditorCounter.textContent = `${noteEditorInput.value.length} / ${MAX_NOTE_TEXT_LEN}`;
+    if (noteEditorController) noteEditorController.syncCounter();
 }
 
 function closeNoteEditorModal() {
-    if (!noteEditorModal) return;
-    noteEditorModal.style.display = 'none';
-    activeNoteEditor = null;
-    if (!isNotesModalOpen() && !isBookmarksModalOpen() && !isRecentHistoryModalOpen()) {
-        document.body.style.overflow = '';
-    }
+    if (noteEditorController) noteEditorController.close();
 }
 
 function formatLocalizedNoteRef(refStr) {
@@ -9019,133 +8539,19 @@ function openVerseNoteOnDoubleTap(itemBook, itemChap, vNum) {
 }
 
 function syncNoteEditorUI() {
-    if (!activeNoteEditor || !noteEditorModal) return;
-    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    const existing = notesByKeyMap[activeNoteEditor.key] || null;
-    const isView = activeNoteEditor.mode === 'view' && Boolean(existing);
-    const confirming = Boolean(activeNoteEditor.confirmDelete && existing);
-    const displayRef = formatLocalizedNoteRef(activeNoteEditor.ref);
-
-    if (noteEditorTitle) {
-        noteEditorTitle.textContent = displayRef || uiCfg.noteActionLabel;
-        noteEditorTitle.disabled = !isView;
-        if (isView && displayRef) {
-            noteEditorTitle.title = displayRef;
-        } else {
-            noteEditorTitle.removeAttribute('title');
-        }
-    }
-    if (noteEditorViewText) {
-        if (isView) {
-            noteEditorViewText.textContent = existing.text;
-            noteEditorViewText.style.display = '';
-        } else {
-            noteEditorViewText.style.display = 'none';
-        }
-    }
-    if (noteEditorInput) {
-        noteEditorInput.style.display = isView ? 'none' : '';
-        noteEditorInput.placeholder = uiCfg.noteEditorPlaceholder;
-    }
-    if (noteEditorMeta) {
-        noteEditorMeta.style.display = isView ? 'none' : '';
-    }
-    if (noteEditorDeleteConfirm) {
-        noteEditorDeleteConfirm.style.display = confirming ? '' : 'none';
-    }
-    if (noteEditorDeleteConfirmText) noteEditorDeleteConfirmText.textContent = uiCfg.noteDeleteConfirmText;
-    if (noteEditorDeleteCancelBtn) noteEditorDeleteCancelBtn.textContent = uiCfg.noteCancelText;
-    if (noteEditorDeleteConfirmBtn) noteEditorDeleteConfirmBtn.textContent = uiCfg.noteDeleteText;
-
-    if (noteEditorDeleteBtn) {
-        noteEditorDeleteBtn.textContent = uiCfg.noteDeleteText;
-        noteEditorDeleteBtn.style.display = (existing && !confirming) ? '' : 'none';
-    }
-    if (noteEditorEditBtn) {
-        noteEditorEditBtn.textContent = uiCfg.noteEditLabel;
-        noteEditorEditBtn.style.display = (isView && !confirming) ? '' : 'none';
-    }
-    if (noteEditorCopyBtn) {
-        noteEditorCopyBtn.textContent = uiCfg.verseActionCopy || 'Копіювати';
-        noteEditorCopyBtn.style.display = (isView && !confirming) ? '' : 'none';
-    }
-    if (noteEditorCancelBtn) {
-        noteEditorCancelBtn.textContent = uiCfg.noteCancelText;
-        noteEditorCancelBtn.style.display = (!isView && !confirming) ? '' : 'none';
-    }
-    if (noteEditorSaveBtn) {
-        noteEditorSaveBtn.textContent = uiCfg.noteSaveText;
-        noteEditorSaveBtn.style.display = (!isView && !confirming) ? '' : 'none';
-    }
-    if (!isView) {
-        syncNoteEditorCounter();
-        setTimeout(() => {
-            try {
-                if (noteEditorInput && activeNoteEditor && activeNoteEditor.mode === 'edit') {
-                    noteEditorInput.focus();
-                    noteEditorInput.setSelectionRange(noteEditorInput.value.length, noteEditorInput.value.length);
-                }
-            } catch (e) {}
-        }, 20);
-    }
+    if (noteEditorController) noteEditorController.syncUI();
 }
 
 function openNoteEditorModal(info) {
-    if (!noteEditorModal || !noteEditorInput || !info || !info.key) return;
-    const existing = notesByKeyMap[info.key] || null;
-    const refStr = info.ref || (existing ? existing.ref : '');
-    const langCode = normalizeLang(info.lang || (existing ? existing.lang : currentLang));
-    const mode = (info.mode === 'view' && existing) ? 'view' : 'edit';
-    const origin = info.origin || (existing ? 'list' : 'new');
-
-    activeNoteEditor = {
-        key: info.key,
-        ref: refStr,
-        lang: langCode,
-        mode,
-        origin,
-        confirmDelete: false
-    };
-
-    noteEditorInput.value = existing ? existing.text : '';
-    noteEditorModal.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    syncNoteEditorUI();
+    if (noteEditorController) noteEditorController.open(info);
 }
 
 function saveActiveNoteEditor() {
-    if (!activeNoteEditor || !noteEditorInput) return;
-    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    const { key, ref, lang, origin } = activeNoteEditor;
-    const rawText = noteEditorInput.value || '';
-    const trimmed = rawText.trim();
-    const hadNote = Boolean(notesByKeyMap[key]);
-    if (!trimmed) {
-        if (hadNote) {
-            activeNoteEditor.confirmDelete = true;
-            syncNoteEditorUI();
-            return;
-        }
-        closeNoteEditorModal();
-        return;
-    }
-    upsertNoteByKey(key, ref, lang, trimmed);
-    showCopiedNotice(uiCfg.noteSavedNotice || 'Нотатку збережено!');
-    if (origin !== 'new') {
-        activeNoteEditor.mode = 'view';
-        activeNoteEditor.confirmDelete = false;
-        syncNoteEditorUI();
-    } else {
-        closeNoteEditorModal();
-    }
+    if (noteEditorController) noteEditorController.save();
 }
 
 function deleteActiveNoteEditor() {
-    if (!activeNoteEditor) return;
-    const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-    deleteNoteByKey(activeNoteEditor.key);
-    showCopiedNotice(uiCfg.noteDeletedNotice || 'Нотатку видалено!');
-    closeNoteEditorModal();
+    if (noteEditorController) noteEditorController.deleteActive();
 }
 
 function renderNotesModal() {
@@ -9257,298 +8663,14 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
 }
 
 (function initCloudSyncUI() {
-    const SYNC_UI_TEXT = {
-        ukr: {
-            label: 'Синхронізація пристроїв', signIn: 'Увійти через Google', signOut: 'Вийти',
-            quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
-            prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усе', none: 'Нічого', done: 'Готово',
-            groupData: 'Читання', groupSettings: 'Налаштування',
-            note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
-            cats: {
-                reading: 'Відкрите місце', bookmarks: 'Закладки', notes: 'Нотатки', highlights: 'Колір віршів',
-                history: 'Історія', plans: 'Плани читання', readingLang: 'Мови читання',
-                parallel: 'Паралельне читання', uiLang: 'Мова інтерфейсу', theme: 'Тема',
-                fontSize: 'Розмір шрифту', toolbarMode: 'Вигляд панелі', searchSettings: 'Фільтри пошуку'
-            }
-        },
-        ru: {
-            label: 'Синхронизация устройств', signIn: 'Войти через Google', signOut: 'Выйти',
-            quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
-            prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Всё', none: 'Ничего', done: 'Готово',
-            groupData: 'Чтение', groupSettings: 'Настройки',
-            note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
-            cats: {
-                reading: 'Открытое место', bookmarks: 'Закладки', notes: 'Заметки', highlights: 'Цвет стихов',
-                history: 'История', plans: 'Планы чтения', readingLang: 'Языки чтения',
-                parallel: 'Параллельное чтение', uiLang: 'Язык интерфейса', theme: 'Тема',
-                fontSize: 'Размер шрифта', toolbarMode: 'Вид панели', searchSettings: 'Фильтры поиска'
-            }
-        },
-        en: {
-            label: 'Device sync', signIn: 'Sign in with Google', signOut: 'Sign out',
-            quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
-            prefsBtn: 'Choose', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
-            groupData: 'Reading', groupSettings: 'Settings',
-            note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
-            cats: {
-                reading: 'Reading position', bookmarks: 'Bookmarks', notes: 'Notes', highlights: 'Verse color',
-                history: 'History', plans: 'Reading plans', readingLang: 'Reading languages',
-                parallel: 'Parallel reading', uiLang: 'UI language', theme: 'Theme',
-                fontSize: 'Font size', toolbarMode: 'Toolbar layout', searchSettings: 'Search filters'
-            }
-        },
-        es: {
-            label: 'Sincronización de dispositivos', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
-            quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
-            prefsBtn: 'Elegir', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
-            groupData: 'Lectura', groupSettings: 'Ajustes',
-            note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
-            cats: {
-                reading: 'Posición de lectura', bookmarks: 'Marcadores', notes: 'Notas', highlights: 'Color de versículos',
-                history: 'Historial', plans: 'Planes de lectura', readingLang: 'Idiomas de lectura',
-                parallel: 'Lectura paralela', uiLang: 'Idioma de interfaz', theme: 'Tema',
-                fontSize: 'Tamaño de fuente', toolbarMode: 'Vista de barra', searchSettings: 'Filtros de búsqueda'
-            }
-        },
-        pl: {
-            label: 'Synchronizacja urządzeń', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
-            quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
-            prefsBtn: 'Wybierz', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
-            groupData: 'Czytanie', groupSettings: 'Ustawienia',
-            note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
-            cats: {
-                reading: 'Ostatnia pozycja', bookmarks: 'Zakładki', notes: 'Notatki', highlights: 'Kolor wersetów',
-                history: 'Historia', plans: 'Plany czytania', readingLang: 'Języki czytania',
-                parallel: 'Czytanie równoległe', uiLang: 'Język interfejsu', theme: 'Motyw',
-                fontSize: 'Rozmiar czcionki', toolbarMode: 'Widok panelu', searchSettings: 'Filtry wyszukiwania'
-            }
-        }
-    };
-
-    const simpleSyncLabel = document.getElementById('simpleSyncLabel');
-    const simpleSyncSignedOut = document.getElementById('simpleSyncSignedOut');
-    const simpleSyncSignedIn = document.getElementById('simpleSyncSignedIn');
-    const simpleSyncSignInBtn = document.getElementById('simpleSyncSignInBtn');
-    const simpleSyncSignOutBtn = document.getElementById('simpleSyncSignOutBtn');
-    const simpleSyncEmail = document.getElementById('simpleSyncEmail');
-    const simpleSyncHint = document.getElementById('simpleSyncHint');
-    const simpleSyncPrefsBtn = document.getElementById('simpleSyncPrefsBtn');
-
-    const accountSyncBtn = document.getElementById('accountSyncBtn');
-    const accountSyncSublist = document.getElementById('accountSyncSublist');
-    const accountSyncEmail = document.getElementById('accountSyncEmail');
-    const accountSyncPrefsBtn = document.getElementById('accountSyncPrefsBtn');
-    const accountSyncSignInBtn = document.getElementById('accountSyncSignInBtn');
-    const accountSyncSignOutBtn = document.getElementById('accountSyncSignOutBtn');
-    const accountSyncHint = document.getElementById('accountSyncHint');
-
-    const syncPrefsModal = document.getElementById('syncPrefsModal');
-    const syncPrefsTitle = document.getElementById('syncPrefsTitle');
-    const syncPrefsAllBtn = document.getElementById('syncPrefsAllBtn');
-    const syncPrefsNoneBtn = document.getElementById('syncPrefsNoneBtn');
-    const syncPrefsGroupData = document.getElementById('syncPrefsGroupData');
-    const syncPrefsGroupSettings = document.getElementById('syncPrefsGroupSettings');
-    const syncPrefsNote = document.getElementById('syncPrefsNote');
-    const syncPrefsCloseBtn = document.getElementById('syncPrefsCloseBtn');
-    const syncPrefInputs = syncPrefsModal ? Array.from(syncPrefsModal.querySelectorAll('input[data-sync-cat]')) : [];
-
-    let latestState = { ready: false, user: null, status: 'idle', errorCode: '', syncPrefs: null };
-
-    function getText() {
-        const lang = normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr');
-        return SYNC_UI_TEXT[lang] || SYNC_UI_TEXT.ukr;
-    }
-
-    function readCurrentPrefs() {
-        if (latestState && latestState.syncPrefs) return latestState.syncPrefs;
-        if (window.BibleCloudSync && typeof window.BibleCloudSync.getSyncPrefs === 'function') {
-            return window.BibleCloudSync.getSyncPrefs();
-        }
-        return {};
-    }
-
-    function openSyncPrefsModal() {
-        if (!syncPrefsModal) return;
-        if (typeof closeAppMenu === 'function') closeAppMenu();
-        if (typeof closeSimpleSheets === 'function') closeSimpleSheets();
-        renderSyncUI();
-        syncPrefsModal.classList.add('open');
-    }
-
-    function closeSyncPrefsModal() {
-        if (!syncPrefsModal) return;
-        syncPrefsModal.classList.remove('open');
-    }
-
-    function renderSyncUI(state) {
-        if (state) latestState = state;
-        const t = getText();
-        const user = latestState.user;
-        const emailText = user ? (user.email || user.displayName || '') : '';
-        let hint = '';
-        if (latestState.errorCode === 'quota_exceeded') hint = t.quota;
-        else if (latestState.status === 'error' && latestState.errorCode && latestState.errorCode !== 'init_failed') hint = t.authErr;
-        else if (latestState.status === 'offline' && user) hint = t.offline;
-
-        if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
-        if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
-        if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
-        if (simpleSyncPrefsBtn) simpleSyncPrefsBtn.textContent = t.prefsBtn;
-        if (simpleSyncEmail) {
-            simpleSyncEmail.textContent = emailText;
-            simpleSyncEmail.title = emailText;
-            simpleSyncEmail.classList.toggle('hidden', !user);
-        }
-        if (simpleSyncSignedOut) simpleSyncSignedOut.classList.toggle('hidden', Boolean(user));
-        if (simpleSyncSignedIn) simpleSyncSignedIn.classList.toggle('hidden', !user);
-        if (simpleSyncHint) {
-            simpleSyncHint.textContent = hint;
-            simpleSyncHint.classList.toggle('hidden', !hint);
-        }
-
-        if (accountSyncBtn) {
-            accountSyncBtn.textContent = t.label;
-            accountSyncBtn.title = user ? emailText : t.label;
-        }
-        if (accountSyncEmail) {
-            accountSyncEmail.textContent = emailText;
-            accountSyncEmail.style.display = user ? 'block' : 'none';
-        }
-        if (accountSyncPrefsBtn) accountSyncPrefsBtn.textContent = t.prefsBtn;
-        if (accountSyncSignInBtn) {
-            accountSyncSignInBtn.textContent = t.signIn;
-            accountSyncSignInBtn.style.display = user ? 'none' : 'flex';
-        }
-        if (accountSyncSignOutBtn) {
-            accountSyncSignOutBtn.textContent = t.signOut;
-            accountSyncSignOutBtn.style.display = user ? 'flex' : 'none';
-        }
-        if (accountSyncHint) {
-            accountSyncHint.textContent = hint;
-            accountSyncHint.style.display = hint ? 'block' : 'none';
-        }
-
-        if (syncPrefsModal) {
-            if (syncPrefsTitle) syncPrefsTitle.textContent = t.prefsTitle;
-            if (syncPrefsAllBtn) syncPrefsAllBtn.textContent = t.all;
-            if (syncPrefsNoneBtn) syncPrefsNoneBtn.textContent = t.none;
-            if (syncPrefsGroupData) syncPrefsGroupData.textContent = t.groupData;
-            if (syncPrefsGroupSettings) syncPrefsGroupSettings.textContent = t.groupSettings;
-            if (syncPrefsNote) syncPrefsNote.textContent = t.note;
-            if (syncPrefsCloseBtn) syncPrefsCloseBtn.textContent = t.done;
-            const prefs = readCurrentPrefs();
-            syncPrefInputs.forEach((input) => {
-                const cat = input.getAttribute('data-sync-cat');
-                if (cat && Object.prototype.hasOwnProperty.call(prefs, cat)) {
-                    input.checked = Boolean(prefs[cat]);
-                }
-                const labelEl = syncPrefsModal.querySelector(`[data-sync-label="${cat}"]`);
-                if (labelEl && t.cats && t.cats[cat]) {
-                    labelEl.textContent = t.cats[cat];
-                }
-            });
-        }
-    }
-
-    if (simpleSyncSignInBtn) {
-        simpleSyncSignInBtn.onclick = () => {
-            if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
-                window.BibleCloudSync.signIn();
-            }
-        };
-    }
-    if (simpleSyncSignOutBtn) {
-        simpleSyncSignOutBtn.onclick = () => {
-            if (window.BibleCloudSync && typeof window.BibleCloudSync.signOut === 'function') {
-                window.BibleCloudSync.signOut();
-            }
-        };
-    }
-    if (simpleSyncPrefsBtn) {
-        simpleSyncPrefsBtn.onclick = openSyncPrefsModal;
-    }
-    if (accountSyncPrefsBtn) {
-        accountSyncPrefsBtn.onclick = openSyncPrefsModal;
-    }
-    if (accountSyncBtn) {
-        accountSyncBtn.onclick = () => {
-            if (accountSyncSublist) {
-                const isOpen = accountSyncSublist.classList.toggle('open');
-                accountSyncBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            }
-        };
-    }
-    if (accountSyncSignInBtn) {
-        accountSyncSignInBtn.onclick = () => {
-            if (window.BibleCloudSync && typeof window.BibleCloudSync.signIn === 'function') {
-                window.BibleCloudSync.signIn();
-            }
-        };
-    }
-    if (accountSyncSignOutBtn) {
-        accountSyncSignOutBtn.onclick = () => {
-            if (accountSyncSublist) accountSyncSublist.classList.remove('open');
-            if (accountSyncBtn) accountSyncBtn.setAttribute('aria-expanded', 'false');
-            if (window.BibleCloudSync && typeof window.BibleCloudSync.signOut === 'function') {
-                window.BibleCloudSync.signOut();
-            }
-        };
-    }
-    if (syncPrefsCloseBtn) {
-        syncPrefsCloseBtn.onclick = closeSyncPrefsModal;
-    }
-    if (syncPrefsModal) {
-        syncPrefsModal.addEventListener('click', (e) => {
-            if (e.target === syncPrefsModal) closeSyncPrefsModal();
-        });
-    }
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && syncPrefsModal && syncPrefsModal.classList.contains('open')) {
-            closeSyncPrefsModal();
+    const syncUI = window.BibleShared.initSyncUIControls({
+        getUILang: () => normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr'),
+        onBeforeOpenPrefs: () => {
+            if (typeof closeAppMenu === 'function') closeAppMenu();
+            if (typeof closeSimpleSheets === 'function') closeSimpleSheets();
         }
     });
-    syncPrefInputs.forEach((input) => {
-        input.addEventListener('change', () => {
-            const cat = input.getAttribute('data-sync-cat');
-            if (cat && window.BibleCloudSync && typeof window.BibleCloudSync.setSyncCategory === 'function') {
-                window.BibleCloudSync.setSyncCategory(cat, input.checked);
-            }
-        });
-    });
-    if (syncPrefsAllBtn) {
-        syncPrefsAllBtn.onclick = () => {
-            if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
-            const next = {};
-            syncPrefInputs.forEach((input) => {
-                const cat = input.getAttribute('data-sync-cat');
-                if (cat) next[cat] = true;
-            });
-            window.BibleCloudSync.setSyncPrefs(next);
-        };
-    }
-    if (syncPrefsNoneBtn) {
-        syncPrefsNoneBtn.onclick = () => {
-            if (!window.BibleCloudSync || typeof window.BibleCloudSync.setSyncPrefs !== 'function') return;
-            const next = {};
-            syncPrefInputs.forEach((input) => {
-                const cat = input.getAttribute('data-sync-cat');
-                if (cat) next[cat] = false;
-            });
-            window.BibleCloudSync.setSyncPrefs(next);
-        };
-    }
-
-    window.addEventListener('bible-sync-state', (e) => {
-        if (e && e.detail) renderSyncUI(e.detail);
-    });
-
-    const origApplyUILang = applyReaderUILanguage;
-    if (typeof origApplyUILang === 'function') {
-        const uiLangObserver = new MutationObserver(() => renderSyncUI());
-        if (document.documentElement) {
-            uiLangObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-        }
-    }
+    const renderSyncUI = syncUI.renderSyncUI;
 
     window.addEventListener('bible-cloud-sync-applied', (e) => {
         const changedKeys = (e && e.detail && Array.isArray(e.detail.changedKeys)) ? e.detail.changedKeys : [];
