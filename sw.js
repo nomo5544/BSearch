@@ -1,4 +1,5 @@
-const CACHE_NAME = 'biblers-v2.30.9';
+const CACHE_NAME = 'biblers-v2.30.15';
+const DATA_CACHE_NAME = 'biblers-data-v1';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 
 const CORE_ASSETS = [
@@ -33,20 +34,54 @@ function isDataAsset(pathname) {
   return DATA_ASSETS.some((asset) => pathname.endsWith('/' + asset) || pathname === asset);
 }
 
+function getAssetUrl(asset) {
+  const base = (self.registration && self.registration.scope) || self.location.href;
+  return new URL(asset, base).href;
+}
+
+async function migrateDataAssetsFromOldCaches() {
+  try {
+    const cacheNames = await caches.keys();
+    const oldCacheNames = cacheNames.filter(
+      (name) => name !== CACHE_NAME && name !== DATA_CACHE_NAME && name !== STATE_CACHE_NAME
+    );
+    if (oldCacheNames.length === 0) return;
+
+    const dataCache = await caches.open(DATA_CACHE_NAME);
+    for (const asset of DATA_ASSETS) {
+      const assetUrl = getAssetUrl(asset);
+      const alreadyInDataCache = await dataCache.match(assetUrl, MATCH_OPTIONS);
+      if (alreadyInDataCache) continue;
+
+      for (const oldName of oldCacheNames) {
+        try {
+          const oldCache = await caches.open(oldName);
+          const found = await oldCache.match(assetUrl, MATCH_OPTIONS);
+          if (found) {
+            await dataCache.put(assetUrl, found.clone());
+            break;
+          }
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+}
+
 let dataCachingPromise = null;
 
 function ensureDataAssetsCached() {
   if (dataCachingPromise) return dataCachingPromise;
   dataCachingPromise = (async () => {
     try {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(DATA_CACHE_NAME);
       for (const asset of DATA_ASSETS) {
-        const found = await cache.match(asset, MATCH_OPTIONS);
+        const assetUrl = getAssetUrl(asset);
+        const found = await cache.match(assetUrl, MATCH_OPTIONS);
         if (!found) {
           try {
-            const response = await fetch(asset, { cache: 'no-cache' });
+            const response = await fetch(assetUrl, { cache: 'no-cache' });
             if (response && response.ok) {
-              await cache.put(asset, response);
+              await cache.put(assetUrl, response);
             }
           } catch (e) {}
         }
@@ -77,11 +112,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
+    migrateDataAssetsFromOldCaches()
+      .then(() => caches.keys())
       .then((cacheNames) =>
         Promise.all(
           cacheNames.map((cache) => {
-            if (cache !== CACHE_NAME && cache !== STATE_CACHE_NAME) {
+            if (cache !== CACHE_NAME && cache !== DATA_CACHE_NAME && cache !== STATE_CACHE_NAME) {
               return caches.delete(cache);
             }
           })
@@ -113,7 +149,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.js');
 
-  if (isCodeOrPage) {
+  if (isCodeOrPage && !isDataAsset(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request, MATCH_OPTIONS);
@@ -152,19 +188,28 @@ self.addEventListener('fetch', (event) => {
 
   if (isDataAsset(url.pathname)) {
     event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cachedResponse = await cache.match(event.request, MATCH_OPTIONS);
+      const dataCache = await caches.open(DATA_CACHE_NAME);
+      const cachedResponse = await dataCache.match(event.request, MATCH_OPTIONS);
       if (cachedResponse) return cachedResponse;
+
+      const legacyMatch = await caches.match(event.request, MATCH_OPTIONS);
+      if (legacyMatch) {
+        dataCache.put(url.origin + url.pathname, legacyMatch.clone()).catch(() => {});
+        return legacyMatch;
+      }
 
       try {
         const networkResponse = await fetch(event.request);
         if (networkResponse && networkResponse.ok) {
-          cache.put(url.origin + url.pathname, networkResponse.clone());
+          dataCache.put(url.origin + url.pathname, networkResponse.clone());
           return networkResponse;
         }
       } catch (e) {}
-      
-      return cachedResponse || new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+      if (url.pathname.endsWith('.json')) {
+        return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response('', { status: 503, statusText: 'Offline' });
     })());
     return;
   }

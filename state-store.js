@@ -699,6 +699,7 @@
     }
 
     let suppressCloudNotify = false;
+    const pendingCloudChanges = [];
 
     function captureLocalChanges() {
         const prevTs = lastSyncedState.ts || 0;
@@ -738,13 +739,24 @@
             lastSyncedState.ts = stamp;
             writeLocalMeta(lastSyncedState);
             writeCookieObj(buildCookieObjFromState(lastSyncedState));
-            if (!suppressCloudNotify && global.BibleCloudSync && typeof global.BibleCloudSync.notifyLocalChanges === 'function') {
-                try {
-                    global.BibleCloudSync.notifyLocalChanges(changedKeys, stamp);
-                } catch (e) {}
+            if (!suppressCloudNotify) {
+                if (global.BibleCloudSync && typeof global.BibleCloudSync.notifyLocalChanges === 'function') {
+                    try {
+                        global.BibleCloudSync.notifyLocalChanges(changedKeys, stamp);
+                    } catch (e) {}
+                } else {
+                    pendingCloudChanges.push({ keys: changedKeys.slice(), ts: stamp });
+                }
             }
         }
         return anyChange;
+    }
+
+    function consumePendingCloudChanges() {
+        if (pendingCloudChanges.length === 0) return [];
+        const out = pendingCloudChanges.slice();
+        pendingCloudChanges.length = 0;
+        return out;
     }
 
     function applyExternalChanges(updatesMap, stampMs) {
@@ -1097,6 +1109,7 @@
         schedulePersist,
         flushAndNavigate,
         applyExternalChanges,
+        consumePendingCloudChanges,
         getKeyTsMap,
         getDeletedMap
     };

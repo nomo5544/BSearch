@@ -1070,8 +1070,32 @@ function parseRefString(refStr) {
 
 // 2. СТАН ДОДАТКА ТА ЗБЕРЕЖЕННЯ ПОЗИЦІЇ
 const urlParams = new URLSearchParams(window.location.search);
-const hasUrlRef = urlParams.has('ref') && urlParams.get('ref').trim() !== '';
+const hasRawUrlRef = urlParams.has('ref') && urlParams.get('ref').trim() !== '';
+let urlNavType = 'navigate';
+try {
+    const navEntries = window.performance && typeof window.performance.getEntriesByType === 'function'
+        ? window.performance.getEntriesByType('navigation')
+        : null;
+    if (navEntries && navEntries[0] && navEntries[0].type) {
+        urlNavType = navEntries[0].type;
+    } else if (window.performance && window.performance.navigation) {
+        const navCode = window.performance.navigation.type;
+        if (navCode === 1) urlNavType = 'reload';
+        else if (navCode === 2) urlNavType = 'back_forward';
+    }
+} catch (e) {}
+const hasUrlRef = Boolean(hasRawUrlRef && urlNavType !== 'reload' && urlNavType !== 'back_forward');
 const rawUrlRef = hasUrlRef ? decodeURIComponent(urlParams.get('ref')).replace(/\+/g, ' ').trim() : '';
+if (hasRawUrlRef && window.history && typeof window.history.replaceState === 'function') {
+    try {
+        const cleanedParams = new URLSearchParams(window.location.search);
+        cleanedParams.delete('ref');
+        cleanedParams.delete('lang');
+        const cleanedQs = cleanedParams.toString();
+        const cleanedUrl = window.location.pathname + (cleanedQs ? '?' + cleanedQs : '') + (window.location.hash || '');
+        window.history.replaceState(null, '', cleanedUrl);
+    } catch (e) {}
+}
 
 let parallelMode = localStorage.getItem('parallelMode') === '1';
 let syncParallel = localStorage.getItem('syncParallel') !== '0';
@@ -1301,9 +1325,9 @@ const noteEditorSaveBtn = document.getElementById('noteEditorSaveBtn');
 
 const RECENT_VIEWS_KEY = 'recentBibleViews';
 const DEVICE_ID_KEY = 'bsDeviceId';
-const MAX_HISTORY_TODAY = 50;
-const MAX_HISTORY_EARLIER = 100;
-const MAX_HISTORY_OTHERS = 150;
+const MAX_HISTORY_TODAY = 20;
+const MAX_HISTORY_EARLIER = 20;
+const MAX_HISTORY_OTHERS = 40;
 let historyTodayList = [];
 let historyEarlierList = [];
 let historyOthersList = [];
@@ -2028,9 +2052,6 @@ function setActiveParallelPane(pane) {
 function syncParallelUIState() {
     if (!parallelMode || syncParallel) {
         activeParallelPane = 'pane1';
-        if (localStorage.getItem('activeParallelPane') === 'pane2') {
-            localStorage.setItem('activeParallelPane', 'pane1');
-        }
     }
     document.body.classList.toggle('parallel-mode', parallelMode);
     document.body.classList.toggle('independent-parallel', isIndependentParallel());
@@ -9590,7 +9611,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
                 if (parallelMode && !syncParallel) needsRerender = true;
             }
         }
-        if (!urlTargetsPane1 && (keys.has('lastBibleRef') || keys.has('lastBibleLang'))) {
+        if (keys.has('lastBibleRef') || keys.has('lastBibleLang')) {
             const nextLang = normalizeLang(localStorage.getItem('lastBibleLang') || localStorage.getItem('selectedLang') || currentLang);
             const nextRef = localStorage.getItem('lastBibleRef') || fullRef;
             const parsedNext = parseRefString(nextRef);

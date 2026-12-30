@@ -9,6 +9,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
 import {
     getFirestore,
+    initializeFirestore,
     collection,
     doc,
     getDoc,
@@ -42,10 +43,15 @@ const LAST_HASHES_KEY = 'bsCloudLastHashes';
 const LAST_UID_KEY = 'bsCloudLastUid';
 const SYNC_PREFS_KEY = 'bsCloudSyncPrefs';
 const DEVICE_ID_KEY = 'bsDeviceId';
-const MAX_LOCAL_HISTORY = 150;
-const MAX_OTHER_HISTORY = 150;
-const MAX_TOTAL_HISTORY = 300;
+const PROFILE_CACHE_KEY = 'bsCloudProfileCache';
+const CONN_TESTED_SESSION_KEY = 'bsCloudConnTested';
+const PROFILE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const MAX_LOCAL_HISTORY = 40;
+const MAX_OTHER_HISTORY = 40;
+const MAX_TOTAL_HISTORY = 80;
 const DEBOUNCE_MS = 1200;
+const READING_DEBOUNCE_MS = 4000;
+const HISTORY_DEBOUNCE_MS = 12000;
 
 const SYNC_CATEGORIES = Object.freeze([
     'reading',
@@ -80,7 +86,7 @@ const DEFAULT_SYNC_PREFS = Object.freeze({
 });
 
 const CATEGORY_KEYS = {
-    reading: ['lastBibleRef', 'parallelRef', 'activeParallelPane'],
+    reading: ['lastBibleRef', 'parallelRef'],
     bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
     notes: ['bibleNotes'],
     highlights: ['bibleVerseColors'],
@@ -116,7 +122,7 @@ const SECTION_CATEGORY_FIELDS = {
         toolbarMode: ['toolbarMode']
     },
     reading: {
-        reading: ['lastBibleRef', 'parallelRef', 'activeParallelPane'],
+        reading: ['lastBibleRef', 'parallelRef'],
         readingLang: ['lastBibleLang']
     },
     bookmarks: {
@@ -138,7 +144,7 @@ const SECTION_CATEGORY_FIELDS = {
 
 const SECTION_KEYS = {
     preferences: ['uiLang', 'readerFontSize', 'nightMode', 'selectedLang', 'parallelMode', 'syncParallel', 'parallelLang', 'toolbarMode', 'searchRangeBooks', 'lastSearchExact'],
-    reading: ['lastBibleRef', 'lastBibleLang', 'parallelRef', 'activeParallelPane'],
+    reading: ['lastBibleRef', 'lastBibleLang', 'parallelRef'],
     bookmarks: ['bibleBookmarks', 'bibleBookmarkRef', 'bibleBookmarkLang'],
     notes: ['bibleNotes'],
     highlights: ['bibleVerseColors'],
@@ -180,12 +186,14 @@ let syncErrorCode = '';
 let unsubscribeSync = null;
 let initialSnapshotDone = false;
 let pushTimer = null;
+let pushTimerTargetAt = 0;
 let flushInFlight = false;
 let flushInFlightPromise = null;
 let consecutiveTransientErrors = 0;
 let syncPrefs = loadSyncPrefs();
 
 const dirtySections = new Set();
+const inFlightSections = new Set();
 const existingRemoteDocs = new Set();
 const lastRemoteDocs = {};
 const lastSyncedHashes = {};
@@ -822,7 +830,6 @@ function remoteToLocalUpdates(section, data, onlyCats) {
         if (allow('reading')) {
             if (typeof data.lastBibleRef === 'string' && data.lastBibleRef.trim()) out.lastBibleRef = data.lastBibleRef.trim();
             if (typeof data.parallelRef === 'string' && data.parallelRef.trim()) out.parallelRef = data.parallelRef.trim();
-            if (data.activeParallelPane === 'pane1' || data.activeParallelPane === 'pane2') out.activeParallelPane = data.activeParallelPane;
         }
         if (allow('readingLang') && VALID_LANGS.has(data.lastBibleLang)) out.lastBibleLang = data.lastBibleLang;
         return out;
@@ -870,6 +877,8 @@ function isNonTransientFirestoreError(error) {
     return code === 'permission-denied' ||
         code === 'invalid-argument' ||
         code === 'failed-precondition' ||
+        code === 'resource-exhausted' ||
+        msg.includes('quota exceeded') ||
         msg.includes('missing or insufficient permissions');
 }
 
@@ -942,23 +951,63 @@ function setSyncState(nextStatus, errorCode) {
 async function testConnection() {
     if (!db) return;
     try {
-        await getDocFromServer(doc(db, 'test', 'connection'));
-    } catch (error) {
-        if (error instanceof Error && error.message.includes('the client is offline')) {
-            console.error('Please check your Firebase configuration.');
+        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(CONN_TESTED_SESSION_KEY) === '1') {
+            return;
+        }
+    } catch (e) {}
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (syncStatus !== 'synced') {
             setSyncState('offline', 'offline');
+        }
+        return;
+    }
+    try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+        try {
+            if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(CONN_TESTED_SESSION_KEY, '1');
+        } catch (e) {}
+    } catch (error) {
+        const code = error && error.code ? String(error.code) : '';
+        const msg = error instanceof Error ? error.message : String(error || '');
+        if (msg.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+            if (syncStatus !== 'synced') {
+                setSyncState('offline', 'offline');
+            }
+        } else if (code === 'unavailable' && syncStatus !== 'synced') {
+            setSyncState('offline', 'offline');
+        } else {
+            try {
+                if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(CONN_TESTED_SESSION_KEY, '1');
+            } catch (e) {}
         }
     }
 }
 
 async function ensureUserProfile(user) {
     if (!db || !user || !user.uid) return;
+    const safeEmail = String(user.email || '').slice(0, 254);
+    const safeName = String(user.displayName || '').slice(0, 120);
+    try {
+        const cachedRaw = safeLSGet(PROFILE_CACHE_KEY);
+        if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (
+                cached &&
+                cached.uid === user.uid &&
+                cached.email === safeEmail &&
+                cached.displayName === safeName &&
+                (Date.now() - (Number(cached.ts) || 0)) < PROFILE_CACHE_TTL_MS
+            ) {
+                return;
+            }
+        }
+    } catch (e) {}
+
     const path = `users/${user.uid}/private/profile`;
     const ref = doc(db, 'users', user.uid, 'private', 'profile');
     try {
         const snap = await getDoc(ref);
-        const safeEmail = String(user.email || '').slice(0, 254);
-        const safeName = String(user.displayName || '').slice(0, 120);
         if (!snap.exists()) {
             await setDoc(ref, {
                 uid: user.uid,
@@ -977,6 +1026,12 @@ async function ensureUserProfile(user) {
                 });
             }
         }
+        safeLSSet(PROFILE_CACHE_KEY, JSON.stringify({
+            uid: user.uid,
+            email: safeEmail,
+            displayName: safeName,
+            ts: Date.now()
+        }));
     } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, path);
     }
@@ -1048,8 +1103,10 @@ async function pushSection(section, explicitCatsSet) {
             writeLocalCatTs(cat, tsMs);
             hashUpdates[cat] = stableHashForCats(section, lastRemoteDocs[section], [cat]);
         });
-        setLastSyncedCatHashes(hashUpdates);
-        clearDirtyCategories(pushedCats);
+        if (!dirtySections.has(section)) {
+            setLastSyncedCatHashes(hashUpdates);
+            clearDirtyCategories(pushedCats);
+        }
     } catch (error) {
         handleFirestoreError(error, OperationType.WRITE, path);
     }
@@ -1065,6 +1122,7 @@ async function flushDirtySections() {
     flushInFlight = true;
     const toPush = Array.from(dirtySections);
     dirtySections.clear();
+    toPush.forEach((sec) => inFlightSections.add(sec));
     setSyncState('syncing');
 
     flushInFlightPromise = (async () => {
@@ -1081,6 +1139,8 @@ async function flushDirtySections() {
                         dirtySections.add(sec);
                         hadTransientError = true;
                     }
+                } finally {
+                    inFlightSections.delete(sec);
                 }
             }
             if (hadTransientError) {
@@ -1106,21 +1166,46 @@ async function flushDirtySections() {
     return flushInFlightPromise;
 }
 
+function getAdaptiveDebounceMs() {
+    if (dirtySections.size === 0) return DEBOUNCE_MS;
+    if (dirtySections.size === 1 && dirtySections.has('history')) {
+        return HISTORY_DEBOUNCE_MS;
+    }
+    let onlyReadingOrHistory = true;
+    dirtySections.forEach((sec) => {
+        if (sec !== 'reading' && sec !== 'history') {
+            onlyReadingOrHistory = false;
+        }
+    });
+    return onlyReadingOrHistory ? READING_DEBOUNCE_MS : DEBOUNCE_MS;
+}
+
 function schedulePush(delayMs) {
     if (!currentUser || !firebaseReady || !initialSnapshotDone) return;
+    if (syncStatus === 'error' && syncErrorCode === 'quota_exceeded') return;
+    const effectiveDelay = typeof delayMs === 'number' ? delayMs : getAdaptiveDebounceMs();
+    const now = Date.now();
+    const targetAt = now + effectiveDelay;
+    if (pushTimer && pushTimerTargetAt > now && pushTimerTargetAt <= targetAt && effectiveDelay > DEBOUNCE_MS) {
+        return;
+    }
     if (pushTimer) clearTimeout(pushTimer);
+    pushTimerTargetAt = targetAt;
     pushTimer = setTimeout(() => {
         pushTimer = null;
+        pushTimerTargetAt = 0;
         flushDirtySections();
-    }, typeof delayMs === 'number' ? delayMs : DEBOUNCE_MS);
+    }, effectiveDelay);
 }
 
 async function flushNow() {
     if (pushTimer) {
         clearTimeout(pushTimer);
         pushTimer = null;
+        pushTimerTargetAt = 0;
     }
     if (!db || !currentUser || !initialSnapshotDone) return;
+    if (syncStatus === 'error' && syncErrorCode === 'quota_exceeded') return;
     if (flushInFlight) return flushInFlightPromise || Promise.resolve();
     if (dirtySections.size === 0) return;
     return flushDirtySections();
@@ -1177,10 +1262,13 @@ function decideCategoryDirection(section, cat, remoteData, localFieldsWithDefaul
 
     const catTs = getEffectiveLocalCatTs(cat);
     const delTs = getExplicitLocalDeletionTs(cat);
-    if (isLocallyDirty || delTs > 0) {
+    if (isLocallyDirty) {
         return (remoteTs === 0 || catTs >= remoteTs)
             ? { action: 'push', rCatHash }
             : { action: 'pull', rCatHash };
+    }
+    if (delTs > 0 && (remoteTs === 0 || delTs > remoteTs)) {
+        return { action: 'push', rCatHash };
     }
     // Upgrading from older builds without bsCloudDirtyCats: push only if meaningfully edited locally more recently
     if (!hasPrevSync && hasMeaningfulLocalCategory(cat) && catTs > remoteTs && remoteTs > 0) {
@@ -1328,9 +1416,11 @@ function attachSyncListener(user) {
             const data = docSnap.data() || {};
             remoteSeen.add(section);
             existingRemoteDocs.add(section);
-            lastRemoteDocs[section] = data;
+            if (!inFlightSections.has(section)) {
+                lastRemoteDocs[section] = data;
+            }
 
-            if (initialSnapshotDone && hasPending) {
+            if (initialSnapshotDone && (hasPending || inFlightSections.has(section))) {
                 return;
             }
 
@@ -1433,9 +1523,19 @@ function attachSyncListener(user) {
 
                 let sectionStillPendingLocalPush = false;
                 enabledCats.forEach((cat) => {
-                    if (dirtyMap[cat] && dirtySections.has(section)) {
+                    if (inFlightSections.has(section)) {
                         sectionStillPendingLocalPush = true;
                         return;
+                    }
+                    if (dirtyMap[cat]) {
+                        const localDirtyTs = Math.max(Number(dirtyMap[cat]) || 0, getEffectiveLocalCatTs(cat));
+                        if (dirtySections.has(section) || remoteTs === 0 || localDirtyTs >= remoteTs) {
+                            sectionStillPendingLocalPush = true;
+                            if (!sectionsToPushLater.includes(section)) {
+                                sectionsToPushLater.push(section);
+                            }
+                            return;
+                        }
                     }
                     const rCatHash = stableHashForCats(section, data, [cat]);
                     const lCatHash = stableHashForCats(section, localFields, [cat]);
@@ -1496,7 +1596,7 @@ function attachSyncListener(user) {
 
         if (dirtySections.size > 0) {
             schedulePush(50);
-        } else {
+        } else if (inFlightSections.size === 0) {
             setSyncState('synced');
         }
     }, (error) => {
@@ -1516,6 +1616,7 @@ function detachSyncListener() {
     if (pushTimer) {
         clearTimeout(pushTimer);
         pushTimer = null;
+        pushTimerTargetAt = 0;
     }
     initialSnapshotDone = false;
     dirtySections.clear();
@@ -1550,6 +1651,9 @@ async function signOut() {
 
 async function syncNow() {
     if (!currentUser) return;
+    if (syncErrorCode === 'quota_exceeded') {
+        syncErrorCode = '';
+    }
     Object.keys(SECTION_KEYS).forEach((sec) => {
         if (hasMeaningfulEnabledLocalSection(sec)) dirtySections.add(sec);
     });
@@ -1571,7 +1675,11 @@ const initPromise = (async () => {
         });
         app = getApps().length ? getApp() : initializeApp(cfg);
         auth = getAuth(app);
-        db = getFirestore(app, cfg.firestoreDatabaseId);
+        try {
+            db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true }, cfg.firestoreDatabaseId);
+        } catch (err) {
+            db = getFirestore(app, cfg.firestoreDatabaseId);
+        }
         googleProvider = new GoogleAuthProvider();
         firebaseReady = true;
 
@@ -1595,6 +1703,9 @@ const initPromise = (async () => {
 })();
 
 window.addEventListener('online', () => {
+    if (firebaseReady && syncStatus === 'offline') {
+        testConnection();
+    }
     if (currentUser && initialSnapshotDone && dirtySections.size > 0) {
         schedulePush(200);
     }
@@ -1629,3 +1740,13 @@ window.BibleCloudSync = {
     getDeviceId: getOrCreateDeviceId,
     SYNC_CATEGORIES
 };
+
+if (window.AppStateStore && typeof window.AppStateStore.consumePendingCloudChanges === 'function') {
+    const earlyChanges = window.AppStateStore.consumePendingCloudChanges();
+    for (let i = 0; i < earlyChanges.length; i++) {
+        const entry = earlyChanges[i];
+        if (entry && Array.isArray(entry.keys) && entry.keys.length > 0) {
+            notifyLocalChanges(entry.keys, entry.ts);
+        }
+    }
+}

@@ -6527,7 +6527,7 @@
             const cacheNames = await caches.keys();
             await Promise.all(
               cacheNames
-                .filter(name => name !== 'bible-searcher-user-state')
+                .filter(name => name !== 'bible-searcher-user-state' && !name.startsWith('biblers-data-'))
                 .map(name => caches.delete(name))
             );
           }
