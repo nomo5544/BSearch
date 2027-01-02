@@ -166,6 +166,7 @@
             label: 'Синхронізація пристроїв', signIn: 'Увійти через Google', signOut: 'Вийти',
             quota: 'Перевищено денний ліміт хмари', authErr: 'Не вдалося увійти в акаунт', offline: 'Немає з’єднання з мережею',
             prefsBtn: 'Вибрати', prefsTitle: 'Що синхронізувати', all: 'Усе', none: 'Нічого', done: 'Готово',
+            syncNow: 'Синхронізувати', syncing: 'Перевірка...', synced: 'Синхронізовано',
             groupData: 'Читання', groupSettings: 'Налаштування',
             note: 'Кеш результатів пошуку, відкриті посилання та позиція прокручування завжди залишаються локально. Цей вибір діє окремо для кожного пристрою.',
             cats: {
@@ -179,6 +180,7 @@
             label: 'Синхронизация устройств', signIn: 'Войти через Google', signOut: 'Выйти',
             quota: 'Превышен дневной лимит облака', authErr: 'Не удалось войти в аккаунт', offline: 'Нет соединения с сетью',
             prefsBtn: 'Выбрать', prefsTitle: 'Что синхронизировать', all: 'Всё', none: 'Ничего', done: 'Готово',
+            syncNow: 'Синхронизировать', syncing: 'Проверка...', synced: 'Синхронизировано',
             groupData: 'Чтение', groupSettings: 'Настройки',
             note: 'Кеш результатов поиска, открытые ссылки и позиция прокрутки всегда остаются локально. Этот выбор задаётся отдельно для каждого устройства.',
             cats: {
@@ -192,6 +194,7 @@
             label: 'Device sync', signIn: 'Sign in with Google', signOut: 'Sign out',
             quota: 'Daily cloud limit exceeded', authErr: 'Could not sign in', offline: 'No network connection',
             prefsBtn: 'Choose', prefsTitle: 'What to sync', all: 'All', none: 'None', done: 'Done',
+            syncNow: 'Sync now', syncing: 'Checking...', synced: 'Synced',
             groupData: 'Reading', groupSettings: 'Settings',
             note: 'Search results cache, opened links, and scroll position always stay local. This selection applies per device.',
             cats: {
@@ -205,6 +208,7 @@
             label: 'Sincronización de dispositivos', signIn: 'Iniciar sesión con Google', signOut: 'Salir',
             quota: 'Límite diario superado', authErr: 'No se pudo iniciar sesión', offline: 'Sin conexión a internet',
             prefsBtn: 'Elegir', prefsTitle: 'Qué sincronizar', all: 'Todo', none: 'Nada', done: 'Listo',
+            syncNow: 'Sincronizar', syncing: 'Comprobando...', synced: 'Sincronizado',
             groupData: 'Lectura', groupSettings: 'Ajustes',
             note: 'La caché de búsqueda, los enlaces abiertos y el desplazamiento siempre quedan locales. Esta selección se aplica por dispositivo.',
             cats: {
@@ -218,6 +222,7 @@
             label: 'Synchronizacja urządzeń', signIn: 'Zaloguj się przez Google', signOut: 'Wyloguj',
             quota: 'Przekroczono dzienny limit chmury', authErr: 'Nie udało się zalogować', offline: 'Brak połączenia z siecią',
             prefsBtn: 'Wybierz', prefsTitle: 'Co synchronizować', all: 'Wszystko', none: 'Nic', done: 'Gotowe',
+            syncNow: 'Synchronizuj', syncing: 'Sprawdzanie...', synced: 'Zsynchronizowano',
             groupData: 'Czytanie', groupSettings: 'Ustawienia',
             note: 'Pamięć podręczna wyszukiwania, otwarte odnośniki i przewijanie zawsze pozostają lokalne. Ten wybór działa osobno na każdym urządzeniu.',
             cats: {
@@ -229,10 +234,406 @@
         }
     };
 
+    const SHARED_LANG_CONFIG = {
+        ukr: {
+            label: 'UA',
+            htmlLang: 'uk',
+            file: 'bibleTextUK.json',
+            copied: 'Текст скопійовано!',
+            shareTitle: 'Біблія',
+            verseActionCopy: 'Копіювати',
+            verseActionSelect: 'Вибрати',
+            verseActionBookmark: 'Закладка',
+            verseActionPaint: 'Колір',
+            verseActionShare: 'Надіслати',
+            verseActionClearColor: 'Прибрати колір',
+            verseSelectionAriaLabel: 'Вибрані вірші',
+            verseSelectionCountLabel: 'Вибрано: {n}',
+            verseSelectionCancelTitle: 'Скасувати вибір',
+            bookmarkAdded: 'Закладку додано!',
+            parallelTitle: 'Паралельне читання',
+            fontSizeLabel: 'Розмір шрифту',
+            nightModeBtnText: 'Тема',
+            nightModeDark: 'Темна',
+            nightModePaper: 'Папір',
+            nightModeLight: 'Світла',
+            nightModeAuto: 'Автоматично',
+            nightModeSystem: 'Як у пристрої',
+            simpleNavAriaLabel: 'Панель керування',
+            toolbarModeBtnText: 'Вигляд панелі',
+            toolbarModeSimple: 'Нижня',
+            toolbarModeDetailed: 'Верхня',
+            simpleNavRead: 'Читати',
+            simpleNavSearch: 'Пошук',
+            simpleNavSaved: 'Вибране',
+            simpleNavAssistant: 'Асистент',
+            simpleNavView: 'Вигляд',
+            simpleTextLangLabel: 'Мова тексту',
+            simpleLang2Label: 'Другий переклад',
+            simpleUiLangLabel: 'Мова меню',
+            assistantTitle: 'ШІ-асистент пошуку',
+            assistantPlaceholder: 'Асистент відповідає тільки віршами із Біблії. Постав питання чи опиши тему.',
+            assistantSubmit: 'Знайти',
+            assistantLoading: 'Пошук...',
+            assistantCancel: 'Скасувати',
+            assistantErrorNotice: 'Не вдалося отримати відповідь від асистента. Спробуй ще раз пізніше.',
+            assistantRateLimitNotice: 'Перевищено ліміт запитів. Спробуй ще раз трохи згодом.',
+            assistantTooShortNotice: 'Введи щонайменше 2 символи для запиту.',
+            assistantNoResultsNotice: 'За цим запитом не знайдено відповідних віршів у поточному перекладі.',
+            syncParallelText: 'Синхронізувати тексти',
+            aboutBtnText: 'Про програму',
+            closeLabel: 'Закрити',
+            otLabel: 'Старий Завіт',
+            ntLabel: 'Новий Завіт',
+            readTodayText: 'Читати сьогодні',
+            recentHistoryText: 'Історія',
+            bookmarksBtnText: 'Закладки',
+            notesBtnText: 'Нотатки',
+            noteActionLabel: 'Нотатка',
+            noteEditLabel: 'Редагувати',
+            noteEditorPlaceholder: 'Напишіть нотатку до цього вірша...',
+            noteSaveText: 'Зберегти',
+            noteCancelText: 'Скасувати',
+            noteDeleteText: 'Видалити',
+            noteSavedNotice: 'Нотатку збережено!',
+            noteDeletedNotice: 'Нотатку видалено!',
+            noteDeleteConfirmText: 'Видалити цю нотатку?',
+            readingPlanText: 'План читання',
+            openPlanText: 'Відкрити план',
+            createPlanText: 'Створити план',
+            planProgressText: 'Прогрес',
+            planDayOf: 'День {d}/{n}'
+        },
+        ru: {
+            label: 'RU',
+            htmlLang: 'ru',
+            file: 'bibleTextRU.json',
+            copied: 'Текст скопирован!',
+            shareTitle: 'Библия',
+            verseActionCopy: 'Копировать',
+            verseActionSelect: 'Выбрать',
+            verseActionBookmark: 'Закладка',
+            verseActionPaint: 'Цвет',
+            verseActionShare: 'Отправить',
+            verseActionClearColor: 'Убрать цвет',
+            verseSelectionAriaLabel: 'Выбранные стихи',
+            verseSelectionCountLabel: 'Выбрано: {n}',
+            verseSelectionCancelTitle: 'Отменить выбор',
+            bookmarkAdded: 'Закладка добавлена!',
+            parallelTitle: 'Параллельное чтение',
+            fontSizeLabel: 'Размер шрифта',
+            nightModeBtnText: 'Тема',
+            nightModeDark: 'Тёмная',
+            nightModePaper: 'Бумага',
+            nightModeLight: 'Светлая',
+            nightModeAuto: 'Автоматически',
+            nightModeSystem: 'Как в устройстве',
+            simpleNavAriaLabel: 'Панель управления',
+            toolbarModeBtnText: 'Вид панели',
+            toolbarModeSimple: 'Нижняя',
+            toolbarModeDetailed: 'Верхняя',
+            simpleNavRead: 'Читать',
+            simpleNavSearch: 'Поиск',
+            simpleNavSaved: 'Избранное',
+            simpleNavAssistant: 'Ассистент',
+            simpleNavView: 'Вид',
+            simpleTextLangLabel: 'Язык текста',
+            simpleLang2Label: 'Второй перевод',
+            simpleUiLangLabel: 'Язык меню',
+            assistantTitle: 'ИИ-ассистент поиска',
+            assistantPlaceholder: 'Ассистент отвечает только стихами из Библии. Задайте вопрос или опишите тему.',
+            assistantSubmit: 'Найти',
+            assistantLoading: 'Поиск...',
+            assistantCancel: 'Отмена',
+            assistantErrorNotice: 'Не удалось получить ответ от ассистента. Попробуйте ещё раз позже.',
+            assistantRateLimitNotice: 'Превышен лимит запросов. Попробуйте снова чуть позже.',
+            assistantTooShortNotice: 'Введите не менее 2 символов для запроса.',
+            assistantNoResultsNotice: 'По этому запросу не найдено подходящих стихов в текущем переводе.',
+            syncParallelText: 'Синхронизировать тексты',
+            aboutBtnText: 'О программе',
+            closeLabel: 'Закрыть',
+            otLabel: 'Ветхий Завет',
+            ntLabel: 'Новый Завет',
+            readTodayText: 'Читать сегодня',
+            recentHistoryText: 'История',
+            bookmarksBtnText: 'Закладки',
+            notesBtnText: 'Заметки',
+            noteActionLabel: 'Заметка',
+            noteEditLabel: 'Редактировать',
+            noteEditorPlaceholder: 'Напишите заметку к этому стиху...',
+            noteSaveText: 'Сохранить',
+            noteCancelText: 'Отмена',
+            noteDeleteText: 'Удалить',
+            noteSavedNotice: 'Заметка сохранена!',
+            noteDeletedNotice: 'Заметка удалена!',
+            noteDeleteConfirmText: 'Удалить эту заметку?',
+            readingPlanText: 'План чтения',
+            openPlanText: 'Открыть план',
+            createPlanText: 'Создать план',
+            planProgressText: 'Прогресс',
+            planDayOf: 'День {d}/{n}'
+        },
+        en: {
+            label: 'EN',
+            htmlLang: 'en',
+            file: 'bibleTextEN.json',
+            copied: 'Text copied!',
+            shareTitle: 'Bible',
+            verseActionCopy: 'Copy',
+            verseActionSelect: 'Select',
+            verseActionBookmark: 'Bookmark',
+            verseActionPaint: 'Color',
+            verseActionShare: 'Share',
+            verseActionClearColor: 'Remove color',
+            verseSelectionAriaLabel: 'Selected verses',
+            verseSelectionCountLabel: 'Selected: {n}',
+            verseSelectionCancelTitle: 'Cancel selection',
+            bookmarkAdded: 'Bookmark added!',
+            parallelTitle: 'Parallel reading',
+            fontSizeLabel: 'Font size',
+            nightModeBtnText: 'Theme',
+            nightModeDark: 'Dark',
+            nightModePaper: 'Paper',
+            nightModeLight: 'Light',
+            nightModeAuto: 'Automatic',
+            nightModeSystem: 'Device setting',
+            simpleNavAriaLabel: 'Control bar',
+            toolbarModeBtnText: 'Toolbar layout',
+            toolbarModeSimple: 'Bottom',
+            toolbarModeDetailed: 'Top',
+            simpleNavRead: 'Read',
+            simpleNavSearch: 'Search',
+            simpleNavSaved: 'Saved',
+            simpleNavAssistant: 'Assistant',
+            simpleNavView: 'Appearance',
+            simpleTextLangLabel: 'Text language',
+            simpleLang2Label: 'Second translation',
+            simpleUiLangLabel: 'Menu language',
+            assistantTitle: 'AI Search Assistant',
+            assistantPlaceholder: 'The assistant responds only with Bible verses. Ask a question or describe a topic.',
+            assistantSubmit: 'Find',
+            assistantLoading: 'Searching...',
+            assistantCancel: 'Cancel',
+            assistantErrorNotice: 'Could not get a response from the assistant. Please try again later.',
+            assistantRateLimitNotice: 'Rate limit reached. Please try again shortly.',
+            assistantTooShortNotice: 'Please enter at least 2 characters.',
+            assistantNoResultsNotice: 'No matching verses were found in the current translation.',
+            syncParallelText: 'Sync parallel texts',
+            aboutBtnText: 'About',
+            closeLabel: 'Close',
+            otLabel: 'Old Testament',
+            ntLabel: 'New Testament',
+            readTodayText: 'Read today',
+            recentHistoryText: 'History',
+            bookmarksBtnText: 'Bookmarks',
+            notesBtnText: 'Notes',
+            noteActionLabel: 'Note',
+            noteEditLabel: 'Edit',
+            noteEditorPlaceholder: 'Write a note for this verse...',
+            noteSaveText: 'Save',
+            noteCancelText: 'Cancel',
+            noteDeleteText: 'Delete',
+            noteSavedNotice: 'Note saved!',
+            noteDeletedNotice: 'Note deleted!',
+            noteDeleteConfirmText: 'Delete this note?',
+            readingPlanText: 'Reading plan',
+            openPlanText: 'Open plan',
+            createPlanText: 'Create plan',
+            planProgressText: 'Progress',
+            planDayOf: 'Day {d}/{n}'
+        },
+        es: {
+            label: 'ES',
+            htmlLang: 'es',
+            file: 'bibleTextES.json',
+            copied: '¡Texto copiado!',
+            shareTitle: 'Biblia',
+            verseActionCopy: 'Copiar',
+            verseActionSelect: 'Elegir',
+            verseActionBookmark: 'Marcador',
+            verseActionPaint: 'Color',
+            verseActionShare: 'Enviar',
+            verseActionClearColor: 'Quitar color',
+            verseSelectionAriaLabel: 'Versículos seleccionados',
+            verseSelectionCountLabel: 'Elegidos: {n}',
+            verseSelectionCancelTitle: 'Cancelar selección',
+            bookmarkAdded: '¡Marcador añadido!',
+            parallelTitle: 'Lectura paralela',
+            fontSizeLabel: 'Tamaño de fuente',
+            nightModeBtnText: 'Tema',
+            nightModeDark: 'Oscuro',
+            nightModePaper: 'Papel',
+            nightModeLight: 'Claro',
+            nightModeAuto: 'Automático',
+            nightModeSystem: 'Como el dispositivo',
+            simpleNavAriaLabel: 'Barra de control',
+            toolbarModeBtnText: 'Vista del panel',
+            toolbarModeSimple: 'Inferior',
+            toolbarModeDetailed: 'Superior',
+            simpleNavRead: 'Leer',
+            simpleNavSearch: 'Buscar',
+            simpleNavSaved: 'Favoritos',
+            simpleNavAssistant: 'Asistente',
+            simpleNavView: 'Aspecto',
+            simpleTextLangLabel: 'Idioma del texto',
+            simpleLang2Label: 'Segundo texto',
+            simpleUiLangLabel: 'Idioma del menú',
+            assistantTitle: 'Asistente de búsqueda con IA',
+            assistantPlaceholder: 'El asistente responde solo con versículos de la Biblia. Haz una pregunta o describe un tema.',
+            assistantSubmit: 'Buscar',
+            assistantLoading: 'Buscando...',
+            assistantCancel: 'Cancelar',
+            assistantErrorNotice: 'No se pudo obtener respuesta del asistente. Inténtalo de nuevo más tarde.',
+            assistantRateLimitNotice: 'Se alcanzó el límite de solicitudes. Inténtalo de nuevo en un momento.',
+            assistantTooShortNotice: 'Introduce al menos 2 caracteres.',
+            assistantNoResultsNotice: 'No se encontraron versículos coincidentes en la traducción actual.',
+            syncParallelText: 'Sincronizar textos',
+            aboutBtnText: 'Acerca de',
+            closeLabel: 'Cerrar',
+            otLabel: 'Antiguo Testamento',
+            ntLabel: 'Nuevo Testamento',
+            readTodayText: 'Leer hoy',
+            recentHistoryText: 'Historial',
+            bookmarksBtnText: 'Marcadores',
+            notesBtnText: 'Notas',
+            noteActionLabel: 'Nota',
+            noteEditLabel: 'Editar',
+            noteEditorPlaceholder: 'Escribe una nota para este versículo...',
+            noteSaveText: 'Guardar',
+            noteCancelText: 'Cancelar',
+            noteDeleteText: 'Eliminar',
+            noteSavedNotice: '¡Nota guardada!',
+            noteDeletedNotice: '¡Nota eliminada!',
+            noteDeleteConfirmText: '¿Eliminar esta nota?',
+            readingPlanText: 'Plan de lectura',
+            openPlanText: 'Abrir plan',
+            createPlanText: 'Crear plan',
+            planProgressText: 'Progreso',
+            planDayOf: 'Día {d}/{n}'
+        },
+        pl: {
+            label: 'PL',
+            htmlLang: 'pl',
+            file: 'bibleTextPL.json',
+            copied: 'Tekst skopiowany!',
+            shareTitle: 'Biblia',
+            verseActionCopy: 'Kopiuj',
+            verseActionSelect: 'Wybierz',
+            verseActionBookmark: 'Zakładka',
+            verseActionPaint: 'Kolor',
+            verseActionShare: 'Wyślij',
+            verseActionClearColor: 'Usuń kolor',
+            verseSelectionAriaLabel: 'Wybrane wersety',
+            verseSelectionCountLabel: 'Wybrano: {n}',
+            verseSelectionCancelTitle: 'Anuluj wybór',
+            bookmarkAdded: 'Zakładka dodana!',
+            parallelTitle: 'Czytanie równoległe',
+            fontSizeLabel: 'Rozmiar czcionki',
+            nightModeBtnText: 'Motyw',
+            nightModeDark: 'Ciemny',
+            nightModePaper: 'Papier',
+            nightModeLight: 'Jasny',
+            nightModeAuto: 'Automatycznie',
+            nightModeSystem: 'Jak w urządzeniu',
+            simpleNavAriaLabel: 'Pasek sterowania',
+            toolbarModeBtnText: 'Widok panelu',
+            toolbarModeSimple: 'Dolny',
+            toolbarModeDetailed: 'Górny',
+            simpleNavRead: 'Czytaj',
+            simpleNavSearch: 'Szukaj',
+            simpleNavSaved: 'Ulubione',
+            simpleNavAssistant: 'Asystent',
+            simpleNavView: 'Wygląd',
+            simpleTextLangLabel: 'Język tekstu',
+            simpleLang2Label: 'Drugi przekład',
+            simpleUiLangLabel: 'Język menu',
+            assistantTitle: 'Asystent wyszukiwania AI',
+            assistantPlaceholder: 'Asystent odpowiada tylko wersetami z Biblii. Zadaj pytanie lub opisz temat.',
+            assistantSubmit: 'Szukaj',
+            assistantLoading: 'Szukanie...',
+            assistantCancel: 'Anuluj',
+            assistantErrorNotice: 'Nie udało się uzyskać odpowiedzi od asystenta. Spróbuj ponownie później.',
+            assistantRateLimitNotice: 'Przekroczono limit zapytań. Spróbuj ponownie za chwilę.',
+            assistantTooShortNotice: 'Wpisz co najmniej 2 znaki.',
+            assistantNoResultsNotice: 'Nie znaleziono pasujących wersetów w bieżącym tłumaczeniu.',
+            syncParallelText: 'Synchronizuj teksty',
+            aboutBtnText: 'O programie',
+            closeLabel: 'Zamknij',
+            otLabel: 'Stary Testament',
+            ntLabel: 'Nowy Testament',
+            readTodayText: 'Czytaj dzisiaj',
+            recentHistoryText: 'Historia',
+            bookmarksBtnText: 'Zakładki',
+            notesBtnText: 'Notatki',
+            noteActionLabel: 'Notatka',
+            noteEditLabel: 'Edytuj',
+            noteEditorPlaceholder: 'Napisz notatkę do tego wersetu...',
+            noteSaveText: 'Zapisz',
+            noteCancelText: 'Anuluj',
+            noteDeleteText: 'Usuń',
+            noteSavedNotice: 'Notatka zapisana!',
+            noteDeletedNotice: 'Notatka usunięta!',
+            noteDeleteConfirmText: 'Usunąć tę notatkę?',
+            readingPlanText: 'Plan czytania',
+            openPlanText: 'Otwórz plan',
+            createPlanText: 'Utwórz plan',
+            planProgressText: 'Postęp',
+            planDayOf: 'Dzień {d}/{n}'
+        }
+    };
+
+    function mergeLangConfig(overrides) {
+        const merged = {};
+        for (const lang of Object.keys(SHARED_LANG_CONFIG)) {
+            merged[lang] = Object.assign({}, SHARED_LANG_CONFIG[lang], (overrides && overrides[lang]) || {});
+        }
+        return merged;
+    }
+
     function normalizeUiLangCode(lang) {
         if (lang === 'rus') return 'ru';
         if (SYNC_UI_TEXT[lang]) return lang;
         return 'ukr';
+    }
+
+    function normalizeAscii(str) {
+        return String(str || '')
+            .toLowerCase()
+            .replace(/ł/g, 'l')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\./g, '')
+            .replace(/[–—]/g, '-')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function getTranslatedBookName(rawName, targetLang, resolveIndexFn) {
+        const clean = String(rawName || '').trim();
+        if (!clean) return rawName;
+        const lang = normalizeUiLangCode(targetLang);
+        if (typeof resolveIndexFn === 'function') {
+            const idx = resolveIndexFn(clean);
+            if (idx >= 0 && BOOKS[idx]) {
+                return BOOKS[idx][lang] || rawName;
+            }
+        }
+        const lower = clean.toLowerCase();
+        const entry = BOOKS.find((b) =>
+            Object.values(b).some((val) => val.toLowerCase() === lower) ||
+            (clean === '1 до Тімофія' && b.en === '1 Timothy') ||
+            (clean === '2 до Тімофія' && b.en === '2 Timothy')
+        );
+        return (entry && entry[lang]) ? entry[lang] : rawName;
+    }
+
+    function getCanonicalVerseKey(bookIdx, chap, vnum) {
+        const b = parseInt(bookIdx, 10);
+        const c = parseInt(chap, 10);
+        const v = parseInt(vnum, 10);
+        if (!Number.isInteger(b) || b < 0 || b >= BOOKS.length) return '';
+        if (!Number.isFinite(c) || !Number.isFinite(v)) return '';
+        return `${b}:${c}:${v}`;
     }
 
     function initSyncUIControls(options) {
@@ -245,6 +646,7 @@
         const simpleSyncEmail = document.getElementById('simpleSyncEmail');
         const simpleSyncHint = document.getElementById('simpleSyncHint');
         const simpleSyncPrefsBtn = document.getElementById('simpleSyncPrefsBtn');
+        const simpleSyncNowBtn = document.getElementById('simpleSyncNowBtn');
 
         const accountSyncBtn = document.getElementById('accountSyncBtn');
         const accountSyncSublist = document.getElementById('accountSyncSublist');
@@ -252,6 +654,7 @@
         const accountSyncPrefsBtn = document.getElementById('accountSyncPrefsBtn');
         const accountSyncSignInBtn = document.getElementById('accountSyncSignInBtn');
         const accountSyncSignOutBtn = document.getElementById('accountSyncSignOutBtn');
+        const accountSyncNowBtn = document.getElementById('accountSyncNowBtn');
         const accountSyncHint = document.getElementById('accountSyncHint');
 
         const syncPrefsModal = document.getElementById('syncPrefsModal');
@@ -265,6 +668,9 @@
         const syncPrefInputs = syncPrefsModal ? Array.from(syncPrefsModal.querySelectorAll('input[data-sync-cat]')) : [];
 
         let latestState = { ready: false, user: null, status: 'idle', errorCode: '', syncPrefs: null };
+        let manualSyncActive = false;
+        let manualSyncDoneTimer = null;
+        let manualSyncDoneVisible = false;
 
         function getText() {
             const raw = (typeof opts.getUILang === 'function' ? opts.getUILang() : null) || global.currentUILang || localStorage.getItem('uiLang') || 'ukr';
@@ -301,10 +707,19 @@
             else if (latestState.status === 'error' && latestState.errorCode && latestState.errorCode !== 'init_failed') hint = t.authErr;
             else if (latestState.status === 'offline' && user) hint = t.offline;
 
+            const isBusy = manualSyncActive || latestState.status === 'syncing';
+            const syncBtnLabel = isBusy ? t.syncing : (manualSyncDoneVisible ? t.synced : t.syncNow);
+
             if (simpleSyncLabel) simpleSyncLabel.textContent = t.label;
             if (simpleSyncSignInBtn) simpleSyncSignInBtn.textContent = t.signIn;
             if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.textContent = t.signOut;
             if (simpleSyncPrefsBtn) simpleSyncPrefsBtn.textContent = t.prefsBtn;
+            if (simpleSyncNowBtn) {
+                simpleSyncNowBtn.textContent = syncBtnLabel;
+                simpleSyncNowBtn.disabled = Boolean(!user || isBusy);
+                simpleSyncNowBtn.classList.toggle('hidden', !user);
+                simpleSyncNowBtn.classList.toggle('active', Boolean(user && manualSyncDoneVisible && !isBusy));
+            }
             if (simpleSyncEmail) {
                 simpleSyncEmail.textContent = emailText;
                 simpleSyncEmail.title = emailText;
@@ -333,6 +748,12 @@
             if (accountSyncSignOutBtn) {
                 accountSyncSignOutBtn.textContent = t.signOut;
                 accountSyncSignOutBtn.style.display = user ? 'flex' : 'none';
+            }
+            if (accountSyncNowBtn) {
+                accountSyncNowBtn.textContent = syncBtnLabel;
+                accountSyncNowBtn.disabled = Boolean(!user || isBusy);
+                accountSyncNowBtn.style.display = user ? 'flex' : 'none';
+                accountSyncNowBtn.classList.toggle('active', Boolean(user && manualSyncDoneVisible && !isBusy));
             }
             if (accountSyncHint) {
                 accountSyncHint.textContent = hint;
@@ -372,10 +793,38 @@
             }
         };
 
+        const doSyncNow = async () => {
+            if (manualSyncActive) return;
+            if (!global.BibleCloudSync || typeof global.BibleCloudSync.syncNow !== 'function') return;
+            manualSyncActive = true;
+            manualSyncDoneVisible = false;
+            if (manualSyncDoneTimer) {
+                clearTimeout(manualSyncDoneTimer);
+                manualSyncDoneTimer = null;
+            }
+            renderSyncUI();
+            try {
+                const res = await global.BibleCloudSync.syncNow();
+                if (res && res.ok) {
+                    manualSyncDoneVisible = true;
+                    manualSyncDoneTimer = setTimeout(() => {
+                        manualSyncDoneVisible = false;
+                        manualSyncDoneTimer = null;
+                        renderSyncUI();
+                    }, 1600);
+                }
+            } finally {
+                manualSyncActive = false;
+                renderSyncUI();
+            }
+        };
+
         if (simpleSyncSignInBtn) simpleSyncSignInBtn.onclick = doSignIn;
         if (simpleSyncSignOutBtn) simpleSyncSignOutBtn.onclick = doSignOut;
+        if (simpleSyncNowBtn) simpleSyncNowBtn.onclick = doSyncNow;
         if (simpleSyncPrefsBtn) simpleSyncPrefsBtn.onclick = openSyncPrefsModal;
         if (accountSyncPrefsBtn) accountSyncPrefsBtn.onclick = openSyncPrefsModal;
+        if (accountSyncNowBtn) accountSyncNowBtn.onclick = doSyncNow;
         if (accountSyncBtn) {
             accountSyncBtn.onclick = () => {
                 if (accountSyncSublist) {
@@ -1105,9 +1554,303 @@
             .catch(() => {});
     }
 
+    const NOTES_KEY = 'bibleNotes';
+    const MAX_NOTES = 200;
+    const MAX_NOTE_TEXT_LEN = 2000;
+
+    function createNotesStore(opts) {
+        const o = opts || {};
+        const normLang = typeof o.normalizeLang === 'function' ? o.normalizeLang : normalizeUiLangCode;
+        const getCoordsFromRef = o.getCoordsFromRef;
+        let list = [];
+        let byKey = {};
+
+        function rebuildMap() {
+            const map = {};
+            for (let i = 0; i < list.length; i++) {
+                const item = list[i];
+                if (item && item.key) map[item.key] = item;
+            }
+            byKey = map;
+        }
+
+        function compare(a, b) {
+            return compareNotesByBibleOrder(a, b, getCoordsFromRef);
+        }
+
+        function load() {
+            let raw = null;
+            try { raw = localStorage.getItem(NOTES_KEY); } catch (e) {}
+            list = parseAndSanitizeNotes(raw, {
+                maxNotes: MAX_NOTES,
+                maxTextLen: MAX_NOTE_TEXT_LEN,
+                normalizeLang: normLang,
+                getCoordsFromRef
+            });
+            rebuildMap();
+            return { list, byKey };
+        }
+
+        function save() {
+            try {
+                if (!list || list.length === 0) {
+                    localStorage.removeItem(NOTES_KEY);
+                } else {
+                    localStorage.setItem(NOTES_KEY, JSON.stringify(list));
+                }
+            } catch (e) {}
+            if (global.AppStateStore && typeof global.AppStateStore.persistNow === 'function') {
+                try { global.AppStateStore.persistNow(); } catch (e) {}
+            }
+        }
+
+        function remove(key) {
+            const prevLen = list.length;
+            list = list.filter((item) => item.key !== key);
+            if (list.length === prevLen) return false;
+            rebuildMap();
+            save();
+            if (typeof o.onAfterMutate === 'function') o.onAfterMutate('delete', key, list, byKey);
+            return true;
+        }
+
+        function upsert(key, ref, langCode, rawText) {
+            const cleanKey = (typeof key === 'string' ? key.trim() : '').slice(0, 32);
+            if (!cleanKey) return false;
+            const text = typeof rawText === 'string' ? rawText.trim().slice(0, MAX_NOTE_TEXT_LEN) : '';
+            if (!text) return remove(cleanKey);
+            const cleanRef = (typeof ref === 'string' ? ref.trim() : '').slice(0, 120);
+            if (!cleanRef) return false;
+            const fallbackLang = typeof o.getFallbackLang === 'function' ? o.getFallbackLang() : 'ukr';
+            const lang = normLang(langCode || fallbackLang);
+            const ts = Date.now();
+            list = list.filter((item) => item.key !== cleanKey);
+            list.unshift({ key: cleanKey, ref: cleanRef, lang, text, ts });
+            if (list.length > MAX_NOTES) {
+                list = list.slice(0, MAX_NOTES);
+            }
+            list.sort(compare);
+            rebuildMap();
+            save();
+            if (typeof o.onAfterMutate === 'function') o.onAfterMutate('upsert', cleanKey, list, byKey);
+            return true;
+        }
+
+        return {
+            load,
+            save,
+            compare,
+            upsert,
+            remove,
+            getList: () => list,
+            getMap: () => byKey,
+            getNote: (key) => (key ? (byKey[key] || null) : null)
+        };
+    }
+
+    function syncVerseSelectionUI(els, uiCfg, isActive, count) {
+        const e = els || {};
+        const cfg = uiCfg || {};
+        const safeCount = Number(count) || 0;
+        if (e.bar) {
+            e.bar.setAttribute('aria-label', cfg.verseSelectionAriaLabel || 'Вибрані вірші');
+            e.bar.style.display = isActive ? 'flex' : 'none';
+        }
+        if (e.countEl) {
+            const tpl = cfg.verseSelectionCountLabel || 'Вибрано: {n}';
+            e.countEl.textContent = tpl.replace('{n}', String(safeCount));
+        }
+        if (e.copyLabel) e.copyLabel.textContent = cfg.verseActionCopy || 'Копіювати';
+        if (e.shareLabel) e.shareLabel.textContent = cfg.verseActionShare || 'Надіслати';
+        if (e.cancelBtn) {
+            const cancelText = cfg.verseSelectionCancelTitle || 'Скасувати вибір';
+            e.cancelBtn.setAttribute('aria-label', cancelText);
+            e.cancelBtn.title = cancelText;
+        }
+        if (e.copyBtn) e.copyBtn.disabled = safeCount === 0;
+        if (e.shareBtn) e.shareBtn.disabled = safeCount === 0;
+    }
+
+    function syncSegButtons(container, attrName, activeValue, selector) {
+        if (!container) return;
+        const sel = selector || '.simple-seg-btn';
+        container.querySelectorAll(sel).forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset[attrName] === activeValue);
+        });
+    }
+
+    function attachVerseGestureHandlers(opts) {
+        const o = opts || {};
+        const container = o.container;
+        const verseSelector = o.verseSelector || '.verse-item';
+        if (!container) return { cancelPress: () => {} };
+
+        let pressTimer = null;
+        let pressVisualTimer = null;
+        let activePressEl = null;
+        let pressStartX = 0;
+        let pressStartY = 0;
+        let twoFingerStart = null;
+        let mouseDownX = 0;
+        let mouseDownY = 0;
+
+        const isBlocked = () => typeof o.isBlocked === 'function' && Boolean(o.isBlocked());
+        const isSelMode = () => typeof o.isSelectionMode === 'function' && Boolean(o.isSelectionMode());
+
+        function cancelPress() {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
+            if (pressVisualTimer) {
+                clearTimeout(pressVisualTimer);
+                pressVisualTimer = null;
+            }
+            if (activePressEl) {
+                activePressEl.classList.remove('pressing');
+                activePressEl = null;
+            }
+        }
+
+        function startPress(e) {
+            if (e.type === 'mousedown' && e.button !== 0) return;
+            if (isSelMode() || isBlocked()) return;
+            const item = e.target && e.target.closest ? e.target.closest(verseSelector) : null;
+            if (!item || !container.contains(item)) return;
+            cancelPress();
+            if (typeof o.onPressStart === 'function') o.onPressStart();
+            activePressEl = item;
+            if (e.touches && e.touches[0]) {
+                pressStartX = e.touches[0].clientX;
+                pressStartY = e.touches[0].clientY;
+            } else if (e.type === 'mousedown') {
+                pressStartX = e.clientX;
+                pressStartY = e.clientY;
+                mouseDownX = e.clientX;
+                mouseDownY = e.clientY;
+            }
+            pressVisualTimer = setTimeout(() => {
+                pressVisualTimer = null;
+                if (activePressEl === item) {
+                    item.classList.add('pressing');
+                }
+            }, 110);
+            pressTimer = setTimeout(() => {
+                pressTimer = null;
+                if (pressVisualTimer) {
+                    clearTimeout(pressVisualTimer);
+                    pressVisualTimer = null;
+                }
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(40); } catch (err) {}
+                }
+                activePressEl = null;
+                if (typeof o.onOpenAction === 'function') o.onOpenAction(item, 'longpress');
+            }, 700);
+        }
+
+        container.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 2) {
+                cancelPress();
+                const t0 = e.touches[0];
+                const t1 = e.touches[1];
+                const targetItem = (t0.target && t0.target.closest ? t0.target.closest(verseSelector) : null)
+                    || (e.target && e.target.closest ? e.target.closest(verseSelector) : null);
+                twoFingerStart = {
+                    time: Date.now(),
+                    x0: t0.clientX,
+                    y0: t0.clientY,
+                    x1: t1.clientX,
+                    y1: t1.clientY,
+                    moved: false,
+                    item: (targetItem && container.contains(targetItem)) ? targetItem : null
+                };
+                return;
+            }
+            if (e.touches && e.touches.length > 2) {
+                twoFingerStart = null;
+                cancelPress();
+                return;
+            }
+            twoFingerStart = null;
+            if (e.touches && e.touches[0] && typeof o.onSingleTouchStart === 'function') {
+                o.onSingleTouchStart(e.touches[0], e);
+            }
+            startPress(e);
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            if (twoFingerStart && e.touches && e.touches.length >= 2) {
+                const t0 = e.touches[0];
+                const t1 = e.touches[1];
+                if (Math.hypot(t0.clientX - twoFingerStart.x0, t0.clientY - twoFingerStart.y0) > 16
+                    || Math.hypot(t1.clientX - twoFingerStart.x1, t1.clientY - twoFingerStart.y1) > 16) {
+                    twoFingerStart.moved = true;
+                }
+            }
+            if (e.touches && e.touches[0] && typeof o.onSingleTouchMove === 'function') {
+                o.onSingleTouchMove(e.touches[0], e);
+            }
+            if (!activePressEl || !e.touches || !e.touches[0]) return;
+            if (Math.abs(e.touches[0].clientX - pressStartX) > 10 || Math.abs(e.touches[0].clientY - pressStartY) > 10) {
+                cancelPress();
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            cancelPress();
+            if (twoFingerStart && e.touches && e.touches.length === 0) {
+                const gesture = twoFingerStart;
+                twoFingerStart = null;
+                const elapsed = Date.now() - gesture.time;
+                if (!gesture.moved && elapsed <= 450 && gesture.item && !isSelMode() && !isBlocked()) {
+                    if (typeof o.onOpenAction === 'function') o.onOpenAction(gesture.item, 'twofinger');
+                }
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchcancel', () => {
+            twoFingerStart = null;
+            cancelPress();
+        }, { passive: true });
+
+        container.addEventListener('mousedown', startPress);
+        if (o.trackMouseMove) {
+            container.addEventListener('mousemove', (e) => {
+                if (!activePressEl) return;
+                if (Math.abs(e.clientX - mouseDownX) > 6 || Math.abs(e.clientY - mouseDownY) > 6) {
+                    cancelPress();
+                }
+            });
+        }
+        container.addEventListener('mouseup', cancelPress);
+        container.addEventListener('mouseleave', cancelPress);
+
+        if ('PointerEvent' in global && typeof o.onPointerDown === 'function') {
+            container.addEventListener('pointerdown', o.onPointerDown, { passive: true });
+        }
+
+        container.addEventListener('contextmenu', (e) => {
+            const item = e.target && e.target.closest ? e.target.closest(verseSelector) : null;
+            if (!item || !container.contains(item)) return;
+            e.preventDefault();
+            if (isSelMode() || isBlocked()) return;
+            cancelPress();
+            if (typeof o.onOpenAction === 'function') o.onOpenAction(item, 'contextmenu');
+        });
+
+        return { cancelPress };
+    }
+
     global.BibleShared = {
         BOOKS,
         BOOK_ABBR,
+        SHARED_LANG_CONFIG,
+        mergeLangConfig,
+        normalizeLangCode: normalizeUiLangCode,
+        normalizeAscii,
+        getTranslatedBookName,
+        getCanonicalVerseKey,
         TOOLBAR_MODE_KEY,
         getDefaultToolbarMode,
         getToolbarMode,
@@ -1117,6 +1860,10 @@
         getNoteSortCoords,
         compareNotesByBibleOrder,
         parseAndSanitizeNotes,
+        NOTES_KEY,
+        MAX_NOTES,
+        MAX_NOTE_TEXT_LEN,
+        createNotesStore,
         VERSE_COLORS_KEY,
         VERSE_COLOR_KEYS,
         BOOKMARKS_KEY,
@@ -1133,6 +1880,9 @@
         createFlashFader,
         syncVerseActionColorUI,
         syncVerseActionLabels,
+        syncVerseSelectionUI,
+        syncSegButtons,
+        attachVerseGestureHandlers,
         createNoteEditorController,
         appendHighlightedText,
         resolveAssistantEntries,

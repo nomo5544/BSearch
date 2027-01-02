@@ -206,50 +206,8 @@
             flex-shrink: 0;
         }
 
-        .lang-menu {
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            width: max-content;
-            background: #ffffff;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            padding: 4px;
-            z-index: 2000;
-            display: none;
-            flex-direction: column;
-            gap: 2px;
-            box-sizing: border-box;
-        }
-
-        .lang-menu.open {
-            display: flex;
-        }
-
         .lang-option {
-            display: flex;
-            align-items: center;
-            width: 100%;
             padding: 6px 8px;
-            border: none;
-            background: transparent;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            color: #1a1a1a;
-            text-align: left;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        .lang-option:hover {
-            background: #e2e2e2;
-        }
-
-        .lang-option.active {
-            display: none;
         }
 
         .search-input-wrap {
@@ -511,10 +469,6 @@
 
         #assistantModal {
             --assistant-top-offset: calc(58px + 20px);
-            align-items: flex-start;
-            padding-top: var(--assistant-top-offset);
-            padding-bottom: 14px;
-            overflow-y: auto;
         }
         html[data-toolbar-mode="simple"] #assistantModal {
             --assistant-top-offset: calc(47px + 20px);
@@ -608,17 +562,6 @@
             background: #1d354f;
             border-color: var(--accent-color);
             color: #6cb6ff;
-        }
-        html.dark-theme .lang-menu {
-            background: #1d2026;
-            border-color: #383e48;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
-        }
-        html.dark-theme .lang-option {
-            color: #e4e6eb;
-        }
-        html.dark-theme .lang-option:hover {
-            background: #2d323b;
         }
         html.dark-theme:not([data-toolbar-mode="simple"]) .search-input-wrap {
             background: transparent;
@@ -719,17 +662,6 @@
             background: #efefde;
             border-color: var(--accent-color);
             color: var(--accent-color);
-        }
-        html.paper-theme .lang-menu {
-            background: #fcfcf2;
-            border-color: #d6d6c0;
-            box-shadow: 0 4px 16px rgba(50, 46, 30, 0.14);
-        }
-        html.paper-theme .lang-option {
-            color: #24211a;
-        }
-        html.paper-theme .lang-option:hover {
-            background: #efefde;
         }
         html.paper-theme:not([data-toolbar-mode="simple"]) .search-input-wrap {
             background: #fffff5;
@@ -942,23 +874,25 @@
         .simple-search-top-row {
             display: flex;
             align-items: stretch;
+            flex-wrap: nowrap;
             gap: 6px;
+            min-width: 0;
         }
         .simple-search-inline-tile {
             flex: 0 0 auto;
-            min-width: 43%;
+            min-width: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            min-height: 32px;
-            padding: 4px 10px;
+            gap: 6px;
+            min-height: 36px;
+            padding: 4px 9px;
             border: 1px solid #dedede;
             border-radius: 10px;
             background: #fafafa;
             color: inherit;
             font-family: Arial, sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
             line-height: 1.2;
             cursor: pointer;
@@ -966,70 +900,68 @@
             box-sizing: border-box;
             white-space: nowrap;
         }
-        .simple-search-inline-tile span {
+        .simple-search-inline-tile span,
+        .simple-search-copy-opt span {
             min-width: 0;
             white-space: nowrap;
         }
-        .simple-search-inline-tile input[type="checkbox"] {
+        .simple-search-inline-tile input[type="checkbox"],
+        .simple-search-copy-opt input[type="checkbox"] {
             -webkit-appearance: none;
             appearance: none;
             position: relative;
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             margin: 0;
             cursor: pointer;
             flex-shrink: 0;
             background: #ffffff;
             border: 1.5px solid #8a8a8a;
-            border-radius: 5px;
+            border-radius: 4px;
             box-sizing: border-box;
         }
-        .simple-search-inline-tile input[type="checkbox"]:checked {
+        .simple-search-inline-tile input[type="checkbox"]:checked,
+        .simple-search-copy-opt input[type="checkbox"]:checked {
             background: var(--accent-color);
             border-color: var(--accent-color);
         }
-        .simple-search-inline-tile input[type="checkbox"]:checked::after {
+        .simple-search-inline-tile input[type="checkbox"]:checked::after,
+        .simple-search-copy-opt input[type="checkbox"]:checked::after {
             content: '';
             position: absolute;
-            left: 6px;
+            left: 5px;
             top: 2px;
-            width: 5px;
-            height: 10px;
+            width: 4.5px;
+            height: 8.5px;
             border: solid #ffffff;
             border-width: 0 2px 2px 0;
             transform: rotate(45deg);
         }
-        html.dark-theme .simple-search-inline-tile {
-            background: #14171c;
-            border-color: #2e333b;
+        .simple-search-copy-group {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            align-items: stretch;
+            flex-wrap: nowrap;
+            border: 1px solid #d4d4d4;
+            border-radius: 10px;
+            background: #fafafa;
+            overflow: hidden;
+            box-sizing: border-box;
         }
-        html.dark-theme .simple-search-inline-tile input[type="checkbox"] {
-            background: #14171c;
-            border-color: #5b6578;
-        }
-        html.dark-theme .simple-search-inline-tile input[type="checkbox"]:checked {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-        html.paper-theme .simple-search-inline-tile {
-            background: #f5f5e5;
-            border-color: #d6d6c0;
-        }
-        html.paper-theme .simple-search-inline-tile input[type="checkbox"] {
-            background: #fcfcf2;
-            border-color: #9d9884;
-        }
-        html.paper-theme .simple-search-inline-tile input[type="checkbox"]:checked {
-            background: var(--accent-color);
+        .simple-search-copy-group.copied {
             border-color: var(--accent-color);
         }
         .simple-sheet-btn.simple-search-inline-copy {
             flex: 1 1 auto;
+            width: auto;
             min-width: 0;
-            min-height: 32px;
-            padding: 4px 9px;
-            gap: 6px;
-            font-size: 13.5px;
+            min-height: 34px;
+            padding: 4px 8px;
+            gap: 5px;
+            border: 0;
+            border-radius: 0;
+            font-size: 13px;
             line-height: 1.2;
             white-space: nowrap;
         }
@@ -1042,9 +974,131 @@
         .simple-search-inline-copy .simple-sheet-btn-sub {
             max-width: none;
             flex-shrink: 0;
+            font-size: 11px;
         }
         .simple-search-inline-copy .simple-sheet-btn-sub:empty {
             display: none;
+        }
+        .simple-search-copy-opt {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-left: 1px solid #d4d4d4;
+            background: #fafafa;
+            color: inherit;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        html.dark-theme .simple-search-inline-tile,
+        html.dark-theme .simple-search-copy-opt {
+            background: #14171c;
+            border-color: #2e333b;
+        }
+        html.dark-theme .simple-search-copy-group {
+            background: #14171c;
+            border-color: #3a404a;
+        }
+        html.dark-theme .simple-search-copy-group.copied {
+            border-color: var(--accent-color);
+        }
+        html.dark-theme .simple-search-copy-opt {
+            border-left-color: #3a404a;
+        }
+        html.dark-theme .simple-search-inline-tile input[type="checkbox"],
+        html.dark-theme .simple-search-copy-opt input[type="checkbox"] {
+            background: #14171c;
+            border-color: #5b6578;
+        }
+        html.dark-theme .simple-search-inline-tile input[type="checkbox"]:checked,
+        html.dark-theme .simple-search-copy-opt input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .simple-search-inline-tile,
+        html.paper-theme .simple-search-copy-opt {
+            background: #f5f5e5;
+            border-color: #d6d6c0;
+        }
+        html.paper-theme .simple-search-copy-group {
+            background: #f5f5e5;
+            border-color: #d2d2bc;
+        }
+        html.paper-theme .simple-search-copy-group.copied {
+            border-color: var(--accent-color);
+        }
+        html.paper-theme .simple-search-copy-opt {
+            border-left-color: #d2d2bc;
+        }
+        html.paper-theme .simple-search-inline-tile input[type="checkbox"],
+        html.paper-theme .simple-search-copy-opt input[type="checkbox"] {
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme .simple-search-inline-tile input[type="checkbox"]:checked,
+        html.paper-theme .simple-search-copy-opt input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        @media (max-width: 480px) {
+            .simple-search-top-row {
+                gap: 5px;
+            }
+            .simple-search-inline-tile,
+            .simple-search-copy-opt {
+                font-size: 11.5px;
+                gap: 4px;
+                padding: 4px 6px;
+                min-height: 34px;
+            }
+            .simple-sheet-btn.simple-search-inline-copy {
+                font-size: 11.5px;
+                padding: 4px 6px;
+                gap: 4px;
+                min-height: 32px;
+            }
+            .simple-search-inline-tile input[type="checkbox"],
+            .simple-search-copy-opt input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+            }
+            .simple-search-inline-tile input[type="checkbox"]:checked::after,
+            .simple-search-copy-opt input[type="checkbox"]:checked::after {
+                left: 4.5px;
+                top: 1.5px;
+                width: 4px;
+                height: 7.5px;
+            }
+        }
+        @media (max-width: 375px) {
+            .simple-search-top-row {
+                gap: 4px;
+            }
+            .simple-search-inline-tile,
+            .simple-search-copy-opt,
+            .simple-sheet-btn.simple-search-inline-copy {
+                font-size: 11px;
+                padding: 4px 5px;
+            }
+            .simple-search-inline-tile input[type="checkbox"],
+            .simple-search-copy-opt input[type="checkbox"] {
+                width: 15px;
+                height: 15px;
+            }
+            .simple-search-inline-tile input[type="checkbox"]:checked::after,
+            .simple-search-copy-opt input[type="checkbox"]:checked::after {
+                left: 4px;
+                top: 1.5px;
+                width: 3.5px;
+                height: 7px;
+            }
         }
         html[data-toolbar-mode="simple"] .simple-books-heading {
             display: block;
@@ -1095,16 +1149,6 @@
             background: rgba(26, 115, 232, 0.08);
             font-weight: 600;
         }
-        html.dark-theme .simple-parallel-sub::before {
-            background: #2e333b;
-        }
-        html.paper-theme .simple-parallel-sub::before {
-            background: #dcdcc8;
-        }
-        .simple-parallel-sub.hidden {
-            display: none;
-        }
-
         /* Клікабельні вірші на сторінці пошуку */
         #results .verse {
             cursor: pointer;
@@ -1370,10 +1414,16 @@
                             <span id="simpleExactLabel">Точний пошук</span>
                             <input type="checkbox" id="simpleExactCheckbox">
                         </label>
-                        <button type="button" id="simpleCopyRefsBtn" class="simple-sheet-btn simple-search-inline-copy" disabled>
-                            <span id="simpleCopyRefsLabel">Копіювати посилання</span>
-                            <span id="simpleCopyRefsSub" class="simple-sheet-btn-sub"></span>
-                        </button>
+                        <div id="simpleCopyRefsGroup" class="simple-search-copy-group">
+                            <button type="button" id="simpleCopyRefsBtn" class="simple-sheet-btn simple-search-inline-copy" disabled>
+                                <span id="simpleCopyRefsLabel">Копіювати посилання</span>
+                                <span id="simpleCopyRefsSub" class="simple-sheet-btn-sub"></span>
+                            </button>
+                            <label class="simple-search-copy-opt" for="simpleCopyWithVersesCheckbox">
+                                <span id="simpleCopyWithVersesLabel">з віршами</span>
+                                <input type="checkbox" id="simpleCopyWithVersesCheckbox">
+                            </label>
+                        </div>
                     </div>
                     <div class="simple-sheet-group">
                         <div id="simpleSearchLangLabel" class="simple-sheet-group-label">Мова пошуку</div>
@@ -1511,8 +1561,8 @@
             <div class="simple-sheet-group">
                 <div id="simpleToolbarModeLabel" class="simple-sheet-group-label">Вигляд панелі</div>
                 <div id="simpleToolbarModeRow" class="simple-seg-row">
-                    <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Нижня</button>
                     <button type="button" class="simple-seg-btn" data-toolbarmode="detailed">Верхня</button>
+                    <button type="button" class="simple-seg-btn" data-toolbarmode="simple">Нижня</button>
                 </div>
             </div>
             <div class="simple-sheet-group">
@@ -1529,6 +1579,7 @@
                         <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
                     </div>
                 </div>
+                <button type="button" id="simpleSyncNowBtn" class="simple-seg-btn simple-sync-now-btn hidden">Синхронізувати</button>
                 <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
             </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">

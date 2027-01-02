@@ -1,6 +1,6 @@
 # Конфігурація та налаштування — BibleRS
 
-Версія: **2.30.17** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
+Версія: **2.30.28** · Повний довідник серверних параметрів, маніфесту PWA, Service Worker, сховищ і ключів стану. Загальний огляд проєкту — у [README.md](./README.md), користувацькі сценарії — у [FEATURES.md](./FEATURES.md).
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Константа | Значення |
 | :--- | :--- |
-| `CACHE_NAME` | `'biblers-v2.30.17'` (при зміні видаляє лише старі кеші коду під час `activate`) |
+| `CACHE_NAME` | `'biblers-v2.30.28'` (при зміні видаляє лише старі кеші коду під час `activate`) |
 | `DATA_CACHE_NAME` | `'biblers-data-v1'` (постійний кеш текстів Біблії, `vendor/*` і шрифтів; зберігається та переноситься між оновленнями коду) |
 | `STATE_CACHE_NAME` | `'bible-searcher-user-state'` (зберігається при оновленнях) |
 | `CORE_ASSETS` | `./`, `index.html`, `shared.css`, `shared.js`, `reader.html`, `reader.js`, `search.html`, `search.js`, `state-store.js`, `cloud-sync.js`, `manifest.webmanifest`, `icon192.png`, `icon512.png` |
@@ -98,6 +98,7 @@
 - `bsCloudSectionTs` — локальні мітки часу секцій для хмарної синхронізації через `cloud-sync.js` (`preferences`, `reading`, `bookmarks`, `notes`, `highlights`, `history`, `plans`).
 - `bsCloudCatTs` — локальні мітки часу окремих категорій вибіркової синхронізації.
 - `bsCloudDirtyCats`, `bsCloudLastHashes`, `bsCloudLastUid` — локальні позначки невідправлених змін категорій, останні синхронізовані хеші та UID акаунта для тристороннього узгодження без перетирання хмари стандартними налаштуваннями чи розбіжністю годинників.
+- `bsCloudLastPullAt`, `bsCloudLastPullUid`, `bsCloudRemoteDocsCache` — мітка часу останньої перевірки хмари (пауза `5 хв` між автоматичними читаннями при переходах і поверненні в застосунок) та кеш останніх документів секцій для точного визначення змін перед записом на закритті.
 - `bsCloudSyncPrefs` — локальний для пристрою вибір 13 категорій синхронізації (`reading`, `bookmarks`, `notes`, `highlights`, `history`, `plans`, `readingLang`, `parallel`, `uiLang`, `theme`, `fontSize`, `toolbarMode`, `searchSettings`).
 - `bsDeviceId` — локальний ідентифікатор пристрою для розділення історії на вкладки «Цей пристрій» і «Інші пристрої».
 
