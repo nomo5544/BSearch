@@ -985,7 +985,11 @@
         });
     }
 
-    const refRegex = /^(.+?)(?:\s*[\s.:]\s*|(?<=[^\d\s.:]))(\d+)(?:[\s:.\-]+(\d+)(?:-(\d+))?)?$/;
+    const refRegexSpaced = /^(.+?)\s*[\s.:]\s*(\d+)(?:[\s:.\-]+(\d+)(?:-(\d+))?)?$/;
+    const refRegexTight = /^(.+?[^\d\s.:])(\d+)(?:[\s:.\-]+(\d+)(?:-(\d+))?)?$/;
+    function matchRefQuery(q) {
+        return q.match(refRegexSpaced) || q.match(refRegexTight);
+    }
 
     function getClickedRefs() {
         try {
@@ -1844,7 +1848,7 @@
         const allBooksSelected = selectedRangeBooks.size === BOOKS.length;
         const allowedBookSet = allBooksSelected ? null : getAllowedBookSet(window.currentLang);
 
-        const match = query.match(refRegex);
+        const match = matchRefQuery(query);
         if (match && /\p{L}/u.test(match[1])) {
             const fullBookName = lookupBook(match[1], window.currentLang);
             const chapter = match[2];
@@ -1890,8 +1894,8 @@
             let highlightRegex;
             try {
                 const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                testRegex = new RegExp(`(?<![\\p{L}\\p{N}])${escapedQuery}(?![\\p{L}\\p{N}])`, 'iu');
-                highlightRegex = new RegExp(`(?<![\\p{L}\\p{N}])${escapedQuery}(?![\\p{L}\\p{N}])`, 'giu');
+                testRegex = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapedQuery}(?![\\p{L}\\p{N}])`, 'iu');
+                highlightRegex = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapedQuery})(?![\\p{L}\\p{N}])`, 'giu');
             } catch (e) { return; }
             for (let i = 0; i < total; i++) {
                 if (allowedBookSet && !allowedBookSet.has(bookNames[i])) continue;
@@ -1900,7 +1904,7 @@
                     count++;
                     const ref = refs[i];
                     const cls = clickedSet.has(ref) ? 'ref clicked' : 'ref';
-                    htmlParts.push(`<div class="verse"><span class="${cls}">${ref}</span> ${text.replace(highlightRegex, '<mark>$&</mark>')}</div>`);
+                    htmlParts.push(`<div class="verse"><span class="${cls}">${ref}</span> ${text.replace(highlightRegex, '$1<mark>$2</mark>')}</div>`);
                     if (count >= 999) break;
                 }
             }
@@ -2859,7 +2863,7 @@
                 clearTimeout(searchDebounceTimer);
                 searchDebounceTimer = null;
                 const query = searchInput.value.trim();
-                const match = query.match(refRegex);
+                const match = matchRefQuery(query);
                 if (match && /\p{L}/u.test(match[1])) {
                     const book = lookupBook(match[1], window.currentLang);
                     if (book) {

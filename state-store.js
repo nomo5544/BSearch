@@ -880,8 +880,23 @@
 
     function flushAndNavigate(url) {
         if (!url) return;
+        let isSameOrigin = true;
+        try {
+            const baseHref = (global.location && global.location.href) ? global.location.href : undefined;
+            const targetOrigin = new URL(url, baseHref).origin;
+            if (global.location && global.location.origin) {
+                isSameOrigin = targetOrigin === global.location.origin;
+            }
+        } catch (e) {}
+
+        if (isSameOrigin && global.BibleCloudSync && typeof global.BibleCloudSync.markInternalNavigation === 'function') {
+            try {
+                global.BibleCloudSync.markInternalNavigation(4000);
+            } catch (e) {}
+        }
+
         const persistPromise = persistNow();
-        const cloudFlushPromise = (global.BibleCloudSync && typeof global.BibleCloudSync.flushNow === 'function')
+        const cloudFlushPromise = (!isSameOrigin && global.BibleCloudSync && typeof global.BibleCloudSync.flushNow === 'function')
             ? Promise.resolve(global.BibleCloudSync.flushNow()).catch(() => {})
             : Promise.resolve();
         let navigated = false;
@@ -890,7 +905,8 @@
             navigated = true;
             global.location.href = url;
         };
-        const timer = setTimeout(go, 280);
+        const waitMs = isSameOrigin ? 40 : 280;
+        const timer = setTimeout(go, waitMs);
         Promise.all([
             Promise.resolve(persistPromise).catch(() => {}),
             cloudFlushPromise

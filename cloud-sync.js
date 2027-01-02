@@ -193,6 +193,7 @@ let pushTimer = null;
 let flushInFlight = false;
 let flushInFlightPromise = null;
 let consecutiveTransientErrors = 0;
+let suppressHideFlushUntil = 0;
 let syncPrefs = loadSyncPrefs();
 
 const dirtySections = new Set();
@@ -1733,9 +1734,21 @@ window.addEventListener('online', () => {
     }
 });
 
+function markInternalNavigation(durationMs) {
+    const ms = Math.max(500, Math.min(15000, Number(durationMs) || 4000));
+    suppressHideFlushUntil = Date.now() + ms;
+}
+
 const flushSyncOnHide = () => {
+    if (Date.now() < suppressHideFlushUntil) return;
     flushNow().catch(() => {});
 };
+window.addEventListener('pageshow', (event) => {
+    suppressHideFlushUntil = 0;
+    if (event && event.persisted && currentUser) {
+        pullAndReconcile(currentUser, { force: false }).catch(() => {});
+    }
+});
 window.addEventListener('pagehide', flushSyncOnHide);
 window.addEventListener('beforeunload', flushSyncOnHide);
 if (typeof document !== 'undefined') {
@@ -1755,6 +1768,7 @@ window.BibleCloudSync = {
     signOut,
     syncNow,
     flushNow,
+    markInternalNavigation,
     notifyLocalChanges,
     getState: getPublicState,
     onStateChange,
