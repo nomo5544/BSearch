@@ -50,7 +50,8 @@ const LAST_PULL_AT_KEY = 'bsCloudLastPullAt';
 const LAST_PULL_UID_KEY = 'bsCloudLastPullUid';
 const REMOTE_CACHE_KEY = 'bsCloudRemoteDocsCache';
 const PROFILE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const PULL_COOLDOWN_MS = 5 * 60 * 1000;
+const PULL_COOLDOWN_MS = 15 * 1000;
+const AUTO_PUSH_DEBOUNCE_MS = 2500;
 const MAX_LOCAL_HISTORY = 40;
 const MAX_OTHER_HISTORY = 40;
 const MAX_TOTAL_HISTORY = 80;
@@ -1233,14 +1234,32 @@ async function flushDirtySections() {
         } finally {
             flushInFlight = false;
             flushInFlightPromise = null;
-            if (dirtySections.size > 0 && currentUser && hadTransientError) {
-                const backoff = Math.min(30000, 1500 * Math.pow(2, consecutiveTransientErrors));
-                scheduleRetry(backoff);
+            if (dirtySections.size > 0 && currentUser) {
+                if (hadTransientError) {
+                    const backoff = Math.min(30000, 1500 * Math.pow(2, consecutiveTransientErrors));
+                    scheduleRetry(backoff);
+                } else {
+                    schedulePush(AUTO_PUSH_DEBOUNCE_MS);
+                }
             }
         }
     })();
 
     return flushInFlightPromise;
+}
+
+function schedulePush(delayMs) {
+    if (!currentUser || !firebaseReady || !initialSnapshotDone) return;
+    if (dirtySections.size === 0) return;
+    if (syncStatus === 'error' && syncErrorCode === 'quota_exceeded') return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => {
+        pushTimer = null;
+        if (currentUser && dirtySections.size > 0) {
+            flushDirtySections();
+        }
+    }, Math.max(500, Number(delayMs) || AUTO_PUSH_DEBOUNCE_MS));
 }
 
 function scheduleRetry(delayMs) {
@@ -1275,6 +1294,7 @@ async function flushNow() {
 function notifyLocalChanges(changedKeys, stampMs) {
     if (!Array.isArray(changedKeys) || changedKeys.length === 0) return;
     const now = Number(stampMs) || Date.now();
+    let touchedEnabledSection = false;
     for (let i = 0; i < changedKeys.length; i++) {
         const key = changedKeys[i];
         const cat = KEY_TO_CATEGORY[key];
@@ -1288,8 +1308,12 @@ function notifyLocalChanges(changedKeys, stampMs) {
             if (!cat || isCategoryEnabled(cat)) {
                 writeLocalSectionTs(sec, now);
                 dirtySections.add(sec);
+                touchedEnabledSection = true;
             }
         });
+    }
+    if (touchedEnabledSection) {
+        schedulePush(AUTO_PUSH_DEBOUNCE_MS);
     }
 }
 
@@ -1560,10 +1584,14 @@ async function pullAndReconcile(user, options) {
     const uid = user.uid;
     ensureLastHashesUid(uid);
 
-    if (!force && isPullCooldownActive(uid) && loadRemoteDocsCache(uid)) {
+    if (!force && syncStatus !== 'offline' && isPullCooldownActive(uid) && loadRemoteDocsCache(uid)) {
         initialSnapshotDone = true;
         seedDirtySectionsFromPersistedCats();
-        setSyncState('synced');
+        if (dirtySections.size > 0) {
+            await flushDirtySections();
+        } else {
+            setSyncState('synced');
+        }
         return { ok: true, cached: true };
     }
 
@@ -1624,7 +1652,7 @@ async function pullAndReconcile(user, options) {
 
 function attachSyncListener(user) {
     if (!user || !user.uid) return;
-    pullAndReconcile(user, { force: false }).catch(() => {});
+    pullAndReconcile(user, { force: true }).catch(() => {});
 }
 
 function detachSyncListener() {
@@ -1722,15 +1750,13 @@ const initPromise = (async () => {
 })();
 
 window.addEventListener('online', () => {
-    if (firebaseReady && syncStatus === 'offline') {
+    consecutiveTransientErrors = 0;
+    const wasOffline = syncStatus === 'offline';
+    if (firebaseReady && wasOffline) {
         testConnection();
     }
     if (currentUser) {
-        pullAndReconcile(currentUser, { force: false }).catch(() => {});
-        seedDirtySectionsFromPersistedCats();
-        if (initialSnapshotDone && dirtySections.size > 0) {
-            flushDirtySections();
-        }
+        pullAndReconcile(currentUser, { force: wasOffline }).catch(() => {});
     }
 });
 
@@ -1746,6 +1772,11 @@ const flushSyncOnHide = () => {
 window.addEventListener('pageshow', (event) => {
     suppressHideFlushUntil = 0;
     if (event && event.persisted && currentUser) {
+        pullAndReconcile(currentUser, { force: false }).catch(() => {});
+    }
+});
+window.addEventListener('focus', () => {
+    if (currentUser && (typeof document === 'undefined' || document.visibilityState !== 'hidden')) {
         pullAndReconcile(currentUser, { force: false }).catch(() => {});
     }
 });
