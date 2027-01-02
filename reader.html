@@ -35,7 +35,7 @@
             document.documentElement.dataset.toolbarMode = isMobileViewport ? 'simple' : 'detailed';
           }
           var sp = new URLSearchParams(window.location.search);
-          document.documentElement.dataset.activeView = sp.get(view) === search ? search : reader;
+          document.documentElement.dataset.activeView = sp.get('view') === 'search' ? 'search' : 'reader';
         } catch (e) {}
       })();
     </script>
@@ -4662,9 +4662,9 @@
     <script>
       (function () {
         try {
-          var q = (localStorage.getItem(lastSearchQuery) || ).trim();
-          if (localStorage.getItem(lastSearchResults) || q.length >= 2) {
-            document.body.classList.add(has-results);
+          var q = (localStorage.getItem('lastSearchQuery') || '').trim();
+          if (localStorage.getItem('lastSearchResults') || q.length >= 2) {
+            document.body.classList.add('has-results');
           }
         } catch (e) {}
       })();

@@ -1541,7 +1541,7 @@
     function registerServiceWorker() {
         if (!('serviceWorker' in navigator)) return;
         navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
-            .then((reg) => setTimeout(() => reg.update().catch(() => {}), 1500))
+            .then((reg) => reg.update().catch(() => {}))
             .catch((err) => console.log(err));
         navigator.serviceWorker.ready
             .then((reg) => {
