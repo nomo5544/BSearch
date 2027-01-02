@@ -1,4 +1,4 @@
-const CACHE_NAME = 'biblers-v2.30.32';
+const CACHE_NAME = 'biblers-v2.30.33';
 const DATA_CACHE_NAME = 'biblers-data-v1';
 const STATE_CACHE_NAME = 'bible-searcher-user-state';
 

@@ -3396,9 +3396,6 @@ function syncSimpleBottomNavHighlight() {
         simpleNavAssistantBtn.classList.toggle('active', assistantOpen);
         simpleNavAssistantBtn.setAttribute('aria-expanded', assistantOpen ? 'true' : 'false');
     }
-    if (simpleNavReadBtn) {
-        simpleNavReadBtn.classList.toggle('active', !savedOpen && !viewOpen && !assistantOpen);
-    }
 }
 window.syncSimpleBottomNavHighlight = syncSimpleBottomNavHighlight;
 function closeSimpleSheets() {
