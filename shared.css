@@ -140,21 +140,22 @@ html.paper-theme .modal-card {
 }
 .note-editor-footer {
     display: grid;
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
     gap: 8px;
 }
-#noteEditorEditBtn,
-#noteEditorSaveBtn {
+#noteEditorDeleteBtn {
     grid-column: 1;
     grid-row: 1;
+    justify-self: start;
 }
 #noteEditorCopyBtn,
 #noteEditorCancelBtn {
     grid-column: 2;
     grid-row: 1;
 }
-#noteEditorDeleteBtn {
+#noteEditorEditBtn,
+#noteEditorSaveBtn {
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
