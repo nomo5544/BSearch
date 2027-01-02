@@ -623,9 +623,9 @@ if (hasUrlRef && window.history && typeof window.history.replaceState === 'funct
     } catch (e) {}
 }
 
-function notifySearchSync(keys) {
+function notifySearchSync(keys, meta) {
     if (window.BibleSearchController && typeof window.BibleSearchController.syncFromReader === 'function') {
-        try { window.BibleSearchController.syncFromReader(keys); } catch (e) {}
+        try { window.BibleSearchController.syncFromReader(keys, meta); } catch (e) {}
     }
 }
 
@@ -1325,7 +1325,7 @@ function applyReaderFontSize(size) {
     });
     if (fontSizeVal) fontSizeVal.textContent = String(clamped);
     if (simpleFontSizeVal) simpleFontSizeVal.textContent = String(clamped);
-    notifySearchSync(['readerFontSize']);
+    notifySearchSync(['readerFontSize'], { readerFontSize: String(clamped) });
 }
 
 if (fontSizeRange) {
@@ -1333,12 +1333,15 @@ if (fontSizeRange) {
     const savedSize = localStorage.getItem('readerFontSize') || defaultSize;
     applyReaderFontSize(savedSize);
     fontSizeRange.oninput = () => {
-        applyReaderFontSize(fontSizeRange.value);
-        localStorage.setItem('readerFontSize', fontSizeRange.value);
+        const val = fontSizeRange.value;
+        localStorage.setItem('readerFontSize', val);
+        applyReaderFontSize(val);
         if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
     };
     fontSizeRange.onchange = () => {
-        localStorage.setItem('readerFontSize', fontSizeRange.value);
+        const val = fontSizeRange.value;
+        localStorage.setItem('readerFontSize', val);
+        applyReaderFontSize(val);
         if (window.AppStateStore) window.AppStateStore.persistNow();
     };
 }
@@ -3878,12 +3881,15 @@ if (simpleFontSizeRange) {
     const savedSize = localStorage.getItem('readerFontSize') || defaultSize;
     applyReaderFontSize(savedSize);
     simpleFontSizeRange.oninput = () => {
-        applyReaderFontSize(simpleFontSizeRange.value);
-        localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
+        const val = simpleFontSizeRange.value;
+        localStorage.setItem('readerFontSize', val);
+        applyReaderFontSize(val);
         if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
     };
     simpleFontSizeRange.onchange = () => {
-        localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
+        const val = simpleFontSizeRange.value;
+        localStorage.setItem('readerFontSize', val);
+        applyReaderFontSize(val);
         if (window.AppStateStore) window.AppStateStore.persistNow();
     };
 }

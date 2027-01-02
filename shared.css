@@ -1462,14 +1462,18 @@ html.paper-theme .simple-seg-btn.active {
     gap: 8px;
 }
 .simple-sync-btn-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: nowrap;
     gap: 4px;
     align-items: stretch;
 }
 .simple-sync-slot {
     display: flex;
+    flex: 1 1 auto;
     min-width: 0;
+}
+#simpleSyncSignedOut {
+    flex: 1.6 1 auto;
 }
 .simple-sync-slot.hidden,
 .simple-sync-email.hidden,
@@ -1481,14 +1485,24 @@ html.paper-theme .simple-seg-btn.active {
 #simpleAppearanceSheet .simple-sync-signout-btn,
 #simpleAppearanceSheet .simple-sync-prefs-btn,
 #simpleAppearanceSheet .simple-sync-now-btn {
-    width: 100%;
     min-width: 0;
     justify-content: center;
     text-align: center;
     padding: 2px 8px;
 }
+#simpleAppearanceSheet .simple-sync-prefs-btn {
+    flex: 1 1 auto;
+    width: auto;
+}
 #simpleAppearanceSheet .simple-sync-now-btn {
-    margin-top: 4px;
+    flex: 1.6 1 auto;
+    width: auto;
+    margin-top: 0;
+}
+#simpleAppearanceSheet .simple-sync-action-btn,
+#simpleAppearanceSheet .simple-sync-signout-btn {
+    width: 100%;
+    flex: 1 1 auto;
 }
 #simpleAppearanceSheet .simple-sync-action-btn {
     white-space: normal;

@@ -215,7 +215,8 @@
             position: absolute;
             top: calc(100% + 6px);
             left: 0;
-            width: 248px;
+            width: 292px;
+            max-width: calc(100vw - 16px);
             background: #ffffff;
             border: 1px solid #ccc;
             border-radius: 8px;
@@ -3506,26 +3507,28 @@
             white-space: nowrap;
         }
         .app-menu-sync-btn-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            flex-wrap: nowrap;
             gap: 4px;
             padding: 0 4px 2px;
             align-items: stretch;
         }
         .app-menu-sync-btn-row .app-menu-subbtn {
-            width: 100%;
+            flex: 1 1 auto;
+            width: auto;
             min-width: 0;
             height: auto;
             min-height: 34px;
             padding: 4px 6px;
             text-align: center;
             line-height: 1.15;
+            white-space: nowrap;
             align-self: stretch;
         }
-        .app-menu-sync-now-btn {
-            width: calc(100% - 8px);
-            min-height: 34px;
-            margin: 0 4px 2px;
+        .app-menu-sync-btn-row .app-menu-sync-now-btn {
+            flex: 1.6 1 auto;
+            width: auto;
+            margin: 0;
         }
         .app-menu-sync-now-btn:disabled {
             opacity: 0.6;
@@ -4721,10 +4724,10 @@
                         <div id="accountSyncEmail" class="app-menu-sync-email" style="display:none;"></div>
                         <div class="app-menu-sync-btn-row">
                             <button type="button" id="accountSyncPrefsBtn" class="app-menu-subbtn" role="menuitem">Вибрати</button>
+                            <button type="button" id="accountSyncNowBtn" class="app-menu-subbtn app-menu-sync-now-btn" role="menuitem" style="display:none;">Синхронізувати</button>
                             <button type="button" id="accountSyncSignInBtn" class="app-menu-subbtn" role="menuitem">Увійти через Google</button>
                             <button type="button" id="accountSyncSignOutBtn" class="app-menu-subbtn" role="menuitem" style="display:none;">Вийти</button>
                         </div>
-                        <button type="button" id="accountSyncNowBtn" class="app-menu-subbtn app-menu-sync-now-btn" role="menuitem" style="display:none;">Синхронізувати</button>
                     </div>
                     <div id="accountSyncHint" class="app-menu-sync-hint" style="display:none;"></div>
                     <button type="button" id="aboutBtn" class="app-menu-btn" role="menuitem">Про програму</button>
@@ -5404,6 +5407,7 @@
                 </div>
                 <div class="simple-sync-btn-row">
                     <button type="button" id="simpleSyncPrefsBtn" class="simple-seg-btn simple-sync-prefs-btn">Вибрати</button>
+                    <button type="button" id="simpleSyncNowBtn" class="simple-seg-btn simple-sync-now-btn hidden">Синхронізувати</button>
                     <div id="simpleSyncSignedOut" class="simple-sync-slot">
                         <button type="button" id="simpleSyncSignInBtn" class="simple-seg-btn simple-sync-action-btn">Увійти через Google</button>
                     </div>
@@ -5411,7 +5415,6 @@
                         <button type="button" id="simpleSyncSignOutBtn" class="simple-seg-btn simple-sync-signout-btn">Вийти</button>
                     </div>
                 </div>
-                <button type="button" id="simpleSyncNowBtn" class="simple-seg-btn simple-sync-now-btn hidden">Синхронізувати</button>
                 <div id="simpleSyncHint" class="simple-sync-hint hidden"></div>
             </div>
             <button type="button" id="simpleAboutBtn" class="simple-sheet-btn">

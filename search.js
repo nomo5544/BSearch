@@ -2989,7 +2989,7 @@
         }
     });
 
-    function syncFromReader(changedKeys) {
+    function syncFromReader(changedKeys, meta) {
         const keys = new Set(Array.isArray(changedKeys) ? changedKeys : []);
         if (keys.size === 0) return;
 
@@ -2997,7 +2997,7 @@
             applyToolbarMode(getToolbarMode());
         }
         if (keys.has('readerFontSize')) {
-            syncSearchFontSize();
+            syncSearchFontSize(meta && meta.readerFontSize);
         }
         if (keys.has('searchRangeBooks')) {
             selectedRangeBooks = loadSelectedRange();
