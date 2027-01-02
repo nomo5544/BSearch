@@ -608,16 +608,249 @@ try {
 } catch (e) {}
 const hasUrlRef = Boolean(hasRawUrlRef && urlNavType !== 'reload' && urlNavType !== 'back_forward');
 const rawUrlRef = hasUrlRef ? decodeURIComponent(urlParams.get('ref')).replace(/\+/g, ' ').trim() : '';
-if (hasRawUrlRef && window.history && typeof window.history.replaceState === 'function') {
+const hasUrlViewSearch = urlParams.get('view') === 'search';
+let activeView = (hasUrlRef ? 'reader' : (hasUrlViewSearch || document.documentElement.dataset.activeView === 'search' ? 'search' : 'reader'));
+document.documentElement.dataset.activeView = activeView;
+if (hasUrlRef && window.history && typeof window.history.replaceState === 'function') {
     try {
         const cleanedParams = new URLSearchParams(window.location.search);
         cleanedParams.delete('ref');
         cleanedParams.delete('lang');
+        cleanedParams.delete('view');
         const cleanedQs = cleanedParams.toString();
         const cleanedUrl = window.location.pathname + (cleanedQs ? '?' + cleanedQs : '') + (window.location.hash || '');
         window.history.replaceState(null, '', cleanedUrl);
     } catch (e) {}
 }
+
+function notifySearchSync(keys) {
+    if (window.BibleSearchController && typeof window.BibleSearchController.syncFromReader === 'function') {
+        try { window.BibleSearchController.syncFromReader(keys); } catch (e) {}
+    }
+}
+
+function getActiveView() {
+    return activeView;
+}
+
+function setActiveView(nextView, opts) {
+    const target = nextView === 'search' ? 'search' : 'reader';
+    const options = opts || {};
+    const wasSame = (target === activeView);
+
+    if (!wasSame) {
+        if (activeView === 'reader') {
+            saveCurrentScroll(false);
+        } else if (window.BibleSearchController && typeof window.BibleSearchController.onViewDeactivated === 'function') {
+            window.BibleSearchController.onViewDeactivated();
+        }
+        if (isVerseActionModalOpen()) closeVerseActionModal(null);
+        if (typeof verseSelectionMode !== 'undefined' && verseSelectionMode && activeView === 'reader') {
+            exitVerseSelectionMode();
+        }
+        closeAllMenus();
+        activeView = target;
+        document.documentElement.dataset.activeView = target;
+    } else if (options.closeMenus !== false) {
+        closeAllMenus();
+    }
+
+    if (options.pushHistory && window.history && typeof window.history.pushState === 'function') {
+        const nextUrl = target === 'search'
+            ? `${window.location.pathname}?view=search`
+            : window.location.pathname;
+        try {
+            window.history.pushState({ view: target }, '', nextUrl);
+        } catch (e) {}
+    } else if (options.replaceHistory && window.history && typeof window.history.replaceState === 'function') {
+        const nextUrl = target === 'search'
+            ? `${window.location.pathname}?view=search`
+            : window.location.pathname;
+        try {
+            window.history.replaceState({ view: target }, '', nextUrl);
+        } catch (e) {}
+    }
+
+    if (target === 'search') {
+        if (window.BibleSearchController && typeof window.BibleSearchController.onViewActivated === 'function') {
+            window.BibleSearchController.onViewActivated({
+                focusSearch: Boolean(options.focusSearch),
+                skipScrollRestore: Boolean(options.skipScrollRestore),
+                wasSame
+            });
+        }
+    } else {
+        if (!wasSame && !options.skipScrollRestore) {
+            if (parallelMode && (!syncParallel || isMobilePortraitParallel())) {
+                if (window.scrollY > 0) window.scrollTo(0, 0);
+            } else {
+                const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                window.scrollTo(0, savedScroll > 0 ? savedScroll : 0);
+            }
+        }
+        if (typeof syncActiveHeaderText === 'function') syncActiveHeaderText();
+        if (typeof applyReaderUILanguage === 'function') {
+            const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            document.title = uiCfg.readerTitle;
+        }
+        if (typeof positionTodayReadingPopup === 'function') positionTodayReadingPopup();
+        if (typeof syncMobileParallelArrowsPosition === 'function') {
+            requestAnimationFrame(() => {
+                syncMobileParallelArrowsPosition();
+                positionTodayReadingPopup();
+            });
+        }
+    }
+
+    if (typeof syncSimpleBottomNavHighlight === 'function') {
+        syncSimpleBottomNavHighlight();
+    }
+}
+
+function openModalFromSearch(modalName) {
+    setActiveView('reader', { replaceHistory: true });
+    if (modalName === 'today') {
+        if (typeof openTodayReading === 'function') openTodayReading();
+    } else if (modalName === 'nav') {
+        const targetPane = getEffectiveActivePane();
+        const targetLang = targetPane === 'pane2' ? parallelLang : currentLang;
+        ensureBibleData(targetLang)
+            .then(() => openNavModal(targetPane))
+            .catch(() => {});
+    } else if (modalName === 'bookmarks') {
+        openBookmarksModal();
+    } else if (modalName === 'notes') {
+        openNotesModal();
+    } else if (modalName === 'history') {
+        openRecentHistoryModal();
+    } else if (modalName === 'openPlan') {
+        openOpenPlanModal();
+    } else if (modalName === 'createPlan') {
+        openCreatePlanModal();
+    } else if (modalName === 'planProgress') {
+        openPlanProgressModal();
+    } else if (modalName === 'about') {
+        if (typeof window.openAboutModal === 'function') window.openAboutModal();
+    }
+}
+
+window.BibleAppShell = {
+    getActiveView,
+    setActiveView,
+    ensureBibleData: (langCode) => ensureBibleData(langCode),
+    getCachedBibleData: (langCode) => bibleDataCache[normalizeLang(langCode)] || null,
+    openRefFromSearch: (refStr, langCode) => {
+        setActiveView('reader', { skipScrollRestore: true });
+        if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
+            openPane2Ref(refStr, langCode);
+        } else {
+            openRefInPlace(refStr, langCode, true);
+        }
+    },
+    openModal: openModalFromSearch,
+    openSharedVerseAction: (info) => {
+        if (!verseActionModal || !info) return;
+        if (activeVerseAction && activeVerseAction.el && activeVerseAction.el !== info.el) {
+            scheduleSharedFlashFade(activeVerseAction.el, 120);
+        }
+        closeAllMenus();
+        syncVerseActionLabels();
+        try {
+            const sel = window.getSelection();
+            if (sel) sel.removeAllRanges();
+        } catch (err) {}
+        if (info.el) {
+            clearSharedFlashTimer(info.el);
+            info.el.classList.remove('pressing');
+            info.el.classList.add('shared-flash');
+        }
+        if (verseActionRefEl) {
+            verseActionRefEl.textContent = info.displayRef || info.ref || '';
+        }
+        if (verseColorRow) verseColorRow.classList.remove('open');
+        if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
+        activeVerseAction = {
+            source: 'search',
+            el: info.el || null,
+            lang: info.lang || currentLang,
+            book: info.book || '',
+            chap: info.chap,
+            vnum: info.vnum,
+            key: info.key || '',
+            text: info.text || '',
+            ref: info.ref || '',
+            isRange: Boolean(info.isRange),
+            handlers: info.handlers || {}
+        };
+        if (verseNoteDotPreview) {
+            verseNoteDotPreview.classList.toggle('visible', Boolean(info.hasNote));
+        }
+        verseActionModal.style.display = 'flex';
+        syncVerseActionColorUI(info.currentColor || '');
+    },
+    closeSharedVerseAction: (fadeDelayMs) => closeVerseActionModal(fadeDelayMs),
+    isSharedVerseActionOpen: () => isVerseActionModalOpen(),
+    syncSharedVerseActionColor: (color) => syncVerseActionColorUI(color),
+    openSharedNoteEditor: (snapshot) => openNoteEditorModal(snapshot),
+    isSharedNoteEditorOpen: () => isNoteEditorModalOpen(),
+    closeSharedNoteEditor: () => closeNoteEditorModal(),
+    syncSharedNoteEditorUI: () => {
+        if (typeof syncNoteEditorUI === 'function') syncNoteEditorUI();
+    },
+    syncSearchSelectionBar: (active, count, canAct) => {
+        if (!verseSelectionBar) return;
+        document.body.classList.toggle('verse-selecting', Boolean(active));
+        verseSelectionBar.classList.toggle('open', Boolean(active));
+        verseSelectionBar.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (!active) return;
+        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const fmt = uiCfg.selectionCount || ((n) => `${n}`);
+        if (verseSelectionCount) {
+            verseSelectionCount.textContent = typeof fmt === 'function' ? fmt(count) : String(count);
+        }
+        if (verseSelectionCopyBtn) {
+            verseSelectionCopyBtn.disabled = !canAct;
+            const span = verseSelectionCopyBtn.querySelector('span');
+            if (span && uiCfg.selectionCopy) span.textContent = uiCfg.selectionCopy;
+        }
+        if (verseSelectionShareBtn) {
+            verseSelectionShareBtn.disabled = !canAct;
+            const span = verseSelectionShareBtn.querySelector('span');
+            if (span && uiCfg.selectionShare) span.textContent = uiCfg.selectionShare;
+        }
+        if (verseSelectionCancelBtn && uiCfg.selectionCancel) {
+            verseSelectionCancelBtn.setAttribute('aria-label', uiCfg.selectionCancel);
+            verseSelectionCancelBtn.setAttribute('title', uiCfg.selectionCancel);
+        }
+    },
+    isAnySimpleSheetOpen: () => isSimpleSheetOpen(),
+    closeSimpleSheets: () => closeSimpleSheets(),
+    syncBottomNavHighlight: () => syncSimpleBottomNavHighlight(),
+    getUIState: () => ({
+        currentLang,
+        currentUILang: window.currentUILang,
+        parallelMode,
+        syncParallel,
+        parallelLang
+    }),
+    onReaderDataReloaded: (keys) => {
+        if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+            loadBookmarksState();
+            syncBookmarkUI();
+            if (isBookmarksModalOpen()) renderBookmarksModal();
+        }
+        if (keys.has(VERSE_COLORS_KEY)) {
+            loadVerseColorsState();
+            applyVerseColorsToDOM();
+        }
+        if (keys.has(NOTES_KEY)) {
+            loadNotesState();
+            applyVerseNotesToDOM();
+            if (isNotesModalOpen()) renderNotesModal();
+        }
+    }
+};
+
 
 let parallelMode = localStorage.getItem('parallelMode') === '1';
 let syncParallel = localStorage.getItem('syncParallel') !== '0';
@@ -1092,6 +1325,7 @@ function applyReaderFontSize(size) {
     });
     if (fontSizeVal) fontSizeVal.textContent = String(clamped);
     if (simpleFontSizeVal) simpleFontSizeVal.textContent = String(clamped);
+    notifySearchSync(['readerFontSize']);
 }
 
 if (fontSizeRange) {
@@ -1131,7 +1365,9 @@ function applyReaderUILanguage(uiCode) {
     const uiCfg = LANG_CONFIG[normalizedUI] || LANG_CONFIG.ukr;
 
     document.documentElement.lang = uiCfg.htmlLang;
-    document.title = uiCfg.readerTitle;
+    if (activeView === 'reader') {
+        document.title = uiCfg.readerTitle;
+    }
 
     if (menuBtn) menuBtn.title = uiCfg.menuTitle;
     if (prevBtn) { prevBtn.title = uiCfg.prevTitle; prevBtn.setAttribute('aria-label', uiCfg.prevTitle); }
@@ -1645,6 +1881,7 @@ function setVerseHighlightColor(bName, chapStr, vNum, color) {
     }
     saveVerseColorsState();
     applyVerseColorsToDOM();
+    notifySearchSync([VERSE_COLORS_KEY]);
 }
 
 loadVerseColorsState();
@@ -1673,6 +1910,7 @@ const notesStore = window.BibleShared.createNotesStore({
         notesByKeyMap = byKey;
         applyVerseNotesToDOM();
         if (isNotesModalOpen()) renderNotesModal();
+        notifySearchSync([NOTES_KEY]);
     }
 });
 
@@ -2027,6 +2265,10 @@ if (verseActionCloseBtn) {
 if (verseActionCopyBtn) {
     verseActionCopyBtn.addEventListener('click', async () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onCopy) {
+            await activeVerseAction.handlers.onCopy();
+            return;
+        }
         const { text, ref } = activeVerseAction;
         const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
         const copyStr = text ? `«${text}» (${ref})\n\n` : `${ref}`;
@@ -2038,6 +2280,10 @@ if (verseActionCopyBtn) {
 if (verseActionSelectBtn) {
     verseActionSelectBtn.addEventListener('click', () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onSelect) {
+            activeVerseAction.handlers.onSelect();
+            return;
+        }
         const snapshot = {
             lang: activeVerseAction.lang,
             book: activeVerseAction.book,
@@ -2056,6 +2302,10 @@ if (verseActionSelectBtn) {
 if (verseActionBookmarkBtn) {
     verseActionBookmarkBtn.addEventListener('click', () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onBookmark) {
+            activeVerseAction.handlers.onBookmark();
+            return;
+        }
         const { ref, lang } = activeVerseAction;
         const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
         addBookmarkEntry(ref, lang);
@@ -2066,6 +2316,10 @@ if (verseActionBookmarkBtn) {
 if (verseActionNoteBtn) {
     verseActionNoteBtn.addEventListener('click', () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onNote) {
+            activeVerseAction.handlers.onNote();
+            return;
+        }
         const key = getCanonicalVerseColorKey(activeVerseAction.book, activeVerseAction.chap, activeVerseAction.vnum);
         if (!key) return;
         const existing = notesByKeyMap[key] || null;
@@ -2096,6 +2350,10 @@ verseColorSwatches.forEach((swatch) => {
     swatch.addEventListener('click', () => {
         if (!activeVerseAction) return;
         const color = swatch.dataset.color || '';
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onColor) {
+            activeVerseAction.handlers.onColor(color);
+            return;
+        }
         const { book, chap, vnum } = activeVerseAction;
         setVerseHighlightColor(book, chap, vnum, color);
         syncVerseActionColorUI(color);
@@ -2105,6 +2363,10 @@ verseColorSwatches.forEach((swatch) => {
 if (verseColorClearBtn) {
     verseColorClearBtn.addEventListener('click', () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onColor) {
+            activeVerseAction.handlers.onColor('');
+            return;
+        }
         const { book, chap, vnum } = activeVerseAction;
         setVerseHighlightColor(book, chap, vnum, '');
         syncVerseActionColorUI('');
@@ -2114,6 +2376,10 @@ if (verseColorClearBtn) {
 if (verseActionShareBtn) {
     verseActionShareBtn.addEventListener('click', async () => {
         if (!activeVerseAction) return;
+        if (activeVerseAction.source === 'search' && activeVerseAction.handlers && activeVerseAction.handlers.onShare) {
+            await activeVerseAction.handlers.onShare();
+            return;
+        }
         const { el, text, ref } = activeVerseAction;
         closeVerseActionModal(null);
         if (text) {
@@ -2126,6 +2392,10 @@ if (verseActionShareBtn) {
 }
 if (verseSelectionCopyBtn) {
     verseSelectionCopyBtn.addEventListener('click', async () => {
+        if (activeView === 'search' && window.BibleSearchController && typeof window.BibleSearchController.copySelectedVerses === 'function') {
+            await window.BibleSearchController.copySelectedVerses();
+            return;
+        }
         const formatted = buildMultiVerseFormattedText();
         if (!formatted) return;
         const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
@@ -2138,6 +2408,10 @@ if (verseSelectionCopyBtn) {
 }
 if (verseSelectionShareBtn) {
     verseSelectionShareBtn.addEventListener('click', async () => {
+        if (activeView === 'search' && window.BibleSearchController && typeof window.BibleSearchController.shareSelectedVerses === 'function') {
+            await window.BibleSearchController.shareSelectedVerses();
+            return;
+        }
         const formatted = buildMultiVerseFormattedText();
         if (!formatted) return;
         const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
@@ -2165,6 +2439,10 @@ if (verseSelectionShareBtn) {
 }
 if (verseSelectionCancelBtn) {
     verseSelectionCancelBtn.addEventListener('click', () => {
+        if (activeView === 'search' && window.BibleSearchController && typeof window.BibleSearchController.exitVerseSelectionMode === 'function') {
+            window.BibleSearchController.exitVerseSelectionMode();
+            return;
+        }
         exitVerseSelectionMode();
     });
 }
@@ -2484,6 +2762,7 @@ function saveCurrentScroll(flushAll) {
 }
 
 window.addEventListener('scroll', () => {
+    if (activeView !== 'reader') return;
     if (parallelMode && (!syncParallel || isMobilePortraitParallel())) return;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => saveCurrentScroll(false), 200);
@@ -2541,7 +2820,7 @@ function renderAll() {
 
                 if (vStart !== null) {
                     const el = document.getElementById('target');
-                    if (el) {
+                    if (el && activeView === 'reader') {
                         const rect = el.getBoundingClientRect();
                         const headerOffset = 57;
                         const availableHeight = window.innerHeight - headerOffset;
@@ -2550,10 +2829,12 @@ function renderAll() {
                     }
                     readerLayoutEl.style.visibility = 'visible';
                 } else {
-                    const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
-                    if (savedScroll > 0) {
-                        window.scrollTo(0, savedScroll);
-                        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+                    if (activeView === 'reader') {
+                        const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
+                        if (savedScroll > 0) {
+                            window.scrollTo(0, savedScroll);
+                            requestAnimationFrame(() => { if (activeView === 'reader') window.scrollTo(0, savedScroll); });
+                        }
                     }
                     readerLayoutEl.style.visibility = 'visible';
                 }
@@ -2634,24 +2915,24 @@ function renderAll() {
                         const headerOffset = 57;
                         const availableHeight = window.innerHeight - headerOffset;
                         const targetY = rect.top + window.scrollY - headerOffset - Math.max(12, (availableHeight - rect.height) / 2);
-                        window.scrollTo(0, Math.max(0, targetY));
+                        if (activeView === 'reader') window.scrollTo(0, Math.max(0, targetY));
                     }
                     readerLayoutEl.style.visibility = 'visible';
                 } else if (pendingRotateAnchor) {
                     const anchor = pendingRotateAnchor;
                     pendingRotateAnchor = null;
                     const targetEl = readerLayoutEl.querySelector(`.verse-item[data-lang="${currentLang}"][data-vnum="${anchor.vNum}"]`);
-                    if (targetEl) {
+                    if (targetEl && activeView === 'reader') {
                         const rect = targetEl.getBoundingClientRect();
                         const y = Math.max(0, rect.top + window.scrollY - 57 + anchor.ratio * rect.height);
                         window.scrollTo(0, y);
-                        requestAnimationFrame(() => window.scrollTo(0, y));
+                        requestAnimationFrame(() => { if (activeView === 'reader') window.scrollTo(0, y); });
                     }
-                } else {
+                } else if (activeView === 'reader') {
                     const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
                     if (savedScroll > 0) {
                         window.scrollTo(0, savedScroll);
-                        requestAnimationFrame(() => window.scrollTo(0, savedScroll));
+                        requestAnimationFrame(() => { if (activeView === 'reader') window.scrollTo(0, savedScroll); });
                     }
                 }
                 hasRenderedChapterOnce = true;
@@ -2660,7 +2941,7 @@ function renderAll() {
             } else {
                 // Два окремі вікна: вертикально на мобільному (основне зверху) або незалежний паралельний режим
                 readerLayoutEl.classList.add('async-panes');
-                if (window.scrollY > 0) {
+                if (activeView === 'reader' && window.scrollY > 0) {
                     window.scrollTo(0, 0);
                 }
                 const p2Parsed = syncParallel ? null : parseRefString(parallelRef);
@@ -2966,6 +3247,7 @@ function openPane2Ref(nextRef, nextLang, transitionDir, fromNavMenu) {
 window.addEventListener('popstate', () => {
     const params = new URLSearchParams(window.location.search);
     const refParam = params.get('ref');
+    const viewParam = params.get('view');
     const langParam = params.get('lang') || currentLang;
     if (isNavModalOpen()) closeNavModal();
     if (isRecentHistoryModalOpen()) closeRecentHistoryModal();
@@ -2973,8 +3255,15 @@ window.addEventListener('popstate', () => {
     if (isNotesModalOpen()) closeNotesModal();
     if (isNoteEditorModalOpen()) closeNoteEditorModal();
     closeAllMenus();
+    if (viewParam === 'search') {
+        setActiveView('search');
+        return;
+    }
     if (refParam) {
+        setActiveView('reader', { skipScrollRestore: true });
         openRefInPlace(decodeURIComponent(refParam).replace(/\+/g, ' '), langParam, false);
+    } else if (activeView !== 'reader') {
+        setActiveView('reader');
     }
 });
 
@@ -3048,6 +3337,7 @@ function applyToolbarMode(mode) {
         syncMobileParallelArrowsPosition();
         positionTodayReadingPopup();
     });
+    notifySearchSync(['toolbarMode']);
 }
 
 let activeSimpleSheetEl = null;
@@ -3055,7 +3345,8 @@ function isSimpleSheetOpen() {
     return Boolean(activeSimpleSheetEl && activeSimpleSheetEl.classList.contains('open'));
 }
 function syncSimpleBottomNavHighlight() {
-    const navOpen = isNavModalOpen();
+    const isSearch = activeView === 'search';
+    const navOpen = !isSearch && isNavModalOpen();
     if (refHeaderEl) {
         refHeaderEl.classList.toggle('active', navOpen);
         refHeaderEl.setAttribute('aria-expanded', navOpen ? 'true' : 'false');
@@ -3080,7 +3371,19 @@ function syncSimpleBottomNavHighlight() {
         (aboutModalEl && aboutModalEl.style.display === 'flex') ||
         (helpModalEl && helpModalEl.style.display === 'flex')
     );
-    const assistantOpen = isReaderAssistantModalOpen();
+    const searchAssistantOpen = Boolean(
+        window.BibleSearchController &&
+        typeof window.BibleSearchController.isAssistantModalOpen === 'function' &&
+        window.BibleSearchController.isAssistantModalOpen()
+    );
+    const assistantOpen = isSearch ? searchAssistantOpen : isReaderAssistantModalOpen();
+    const anyModalOrSheet = savedOpen || viewOpen || assistantOpen;
+    if (simpleNavReadBtn) {
+        simpleNavReadBtn.classList.toggle('active', !isSearch && !anyModalOrSheet);
+    }
+    if (simpleNavSearchBtn) {
+        simpleNavSearchBtn.classList.toggle('active', isSearch && !anyModalOrSheet);
+    }
     if (simpleNavSavedBtn) {
         simpleNavSavedBtn.classList.toggle('active', savedOpen);
         simpleNavSavedBtn.setAttribute('aria-expanded', savedOpen ? 'true' : 'false');
@@ -3299,6 +3602,9 @@ noteEditorController = window.BibleShared.createNoteEditorController({
     canUnlockScroll: () => !isNotesModalOpen() && !isBookmarksModalOpen() && !isRecentHistoryModalOpen(),
     onNavigateRef: (targetRef, targetLang) => {
         if (isNotesModalOpen()) closeNotesModal();
+        if (activeView === 'search') {
+            setActiveView('reader', { skipScrollRestore: true });
+        }
         if (isIndependentParallel() && getEffectiveActivePane() === 'pane2') {
             openPane2Ref(targetRef, targetLang);
         } else {
@@ -3328,6 +3634,7 @@ if (uiLangBtn && uiLangList) {
             localStorage.setItem('uiLang', nextUILang);
             if (window.AppStateStore) window.AppStateStore.persistNow();
             applyReaderUILanguage(nextUILang);
+            notifySearchSync(['uiLang']);
             if (uiLangList) uiLangList.classList.remove('open');
             uiLangBtn.setAttribute('aria-expanded', 'false');
         };
@@ -3407,25 +3714,29 @@ if (simpleFavoritesCloseBtn) {
 if (simpleAppearanceCloseBtn) {
     simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
 }
-function navigateToSearchPage(targetUrl) {
-    saveCurrentScroll(false);
-    if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
-        window.AppStateStore.flushAndNavigate(targetUrl);
-    } else {
-        window.location.href = targetUrl;
-    }
+function navigateToSearchPage() {
+    setActiveView('search', { pushHistory: true });
 }
 if (simpleNavReadBtn) {
     simpleNavReadBtn.onclick = (e) => {
         if (e && e.detail > 0) simpleNavReadBtn.blur();
         closeSimpleSheets();
+        if (activeView !== 'reader') {
+            setActiveView('reader', { pushHistory: true });
+        }
     };
 }
 if (simpleNavSearchBtn) {
     simpleNavSearchBtn.onclick = (e) => {
         if (e && e.detail > 0) simpleNavSearchBtn.blur();
         closeSimpleSheets();
-        navigateToSearchPage('search.html');
+        if (activeView === 'search') {
+            if (window.BibleSearchController && typeof window.BibleSearchController.focusSearchOrCloseModals === 'function') {
+                window.BibleSearchController.focusSearchOrCloseModals();
+            }
+        } else {
+            setActiveView('search', { pushHistory: true });
+        }
     };
 }
 if (simpleNavSavedBtn) {
@@ -3444,24 +3755,28 @@ if (simpleReadTodayBtn) {
     simpleReadTodayBtn.onclick = () => {
         if (simpleReadTodayBtn.disabled) return;
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openTodayReading();
     };
 }
 if (simpleBookmarksBtn) {
     simpleBookmarksBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openBookmarksModal();
     };
 }
 if (simpleNotesBtn) {
     simpleNotesBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openNotesModal();
     };
 }
 if (simpleHistoryBtn) {
     simpleHistoryBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openRecentHistoryModal();
     };
 }
@@ -3469,18 +3784,21 @@ if (simplePlanProgressBtn) {
     simplePlanProgressBtn.onclick = () => {
         if (simplePlanProgressBtn.disabled) return;
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openPlanProgressModal();
     };
 }
 if (simpleOpenPlanBtn) {
     simpleOpenPlanBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openOpenPlanModal();
     };
 }
 if (simpleCreatePlanBtn) {
     simpleCreatePlanBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         openCreatePlanModal();
     };
 }
@@ -3521,10 +3839,15 @@ if (simpleTextLangRow) {
         btn.onclick = () => {
             const nextLang = normalizeLang(btn.dataset.lang);
             if (isIndependentParallel()) setActiveParallelPane('pane1');
+            if (activeView === 'search') {
+                localStorage.setItem('selectedLang', nextLang);
+                localStorage.setItem('lastBibleLang', nextLang);
+                notifySearchSync(['selectedLang', 'lastBibleLang']);
+            }
             if (nextLang === currentLang) return;
             const translatedBook = getTranslatedBookName(bookName, nextLang);
             const versePart = vStart !== null ? `:${vStart}${vEnd !== vStart ? '-' + vEnd : ''}` : '';
-            openRefInPlace(`${translatedBook} ${chapterNum}${versePart}`, nextLang, true);
+            openRefInPlace(`${translatedBook} ${chapterNum}${versePart}`, nextLang, activeView === 'reader');
         };
     });
 }
@@ -3588,6 +3911,7 @@ if (simpleUiLangRow) {
             localStorage.setItem('uiLang', nextUILang);
             if (window.AppStateStore) window.AppStateStore.persistNow();
             applyReaderUILanguage(nextUILang);
+            notifySearchSync(['uiLang']);
         };
     });
 }
@@ -3604,6 +3928,7 @@ if (simpleToolbarModeRow) {
 if (simpleAboutBtn) {
     simpleAboutBtn.onclick = () => {
         closeSimpleSheets();
+        if (activeView !== 'reader') setActiveView('reader', { replaceHistory: true });
         if (typeof window.openAboutModal === 'function') {
             window.openAboutModal();
         }
@@ -3693,6 +4018,15 @@ function resolveReaderAssistantEntries(items, allowedSet) {
 if (simpleNavAssistantBtn) {
     simpleNavAssistantBtn.onclick = (e) => {
         e.stopPropagation();
+        if (activeView === 'search' && window.BibleSearchController) {
+            if (typeof window.BibleSearchController.isAssistantModalOpen === 'function' && window.BibleSearchController.isAssistantModalOpen()) {
+                window.BibleSearchController.closeAssistant();
+            } else if (typeof window.BibleSearchController.openAssistant === 'function') {
+                window.BibleSearchController.openAssistant();
+            }
+            if (e && e.detail > 0) simpleNavAssistantBtn.blur();
+            return;
+        }
         if (isReaderAssistantModalOpen()) closeReaderAssistantModal();
         else openReaderAssistantModal();
     };
@@ -3800,10 +4134,15 @@ if (readerAssistantForm) {
             localStorage.setItem('lastSearchLang', currentLang);
             if (readerAssistantInput) readerAssistantInput.value = '';
             closeReaderAssistantModal();
-            if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
-                window.AppStateStore.flushAndNavigate('search.html');
+            if (window.BibleSearchController && typeof window.BibleSearchController.showExternalResults === 'function') {
+                window.BibleSearchController.showExternalResults({
+                    entries,
+                    lang: currentLang,
+                    html: container.innerHTML
+                });
+                setActiveView('search', { pushHistory: true, skipScrollRestore: true });
             } else {
-                window.location.href = 'search.html';
+                setActiveView('search', { pushHistory: true });
             }
         } catch (err) {
             clearTimeout(timeoutId);
@@ -3998,12 +4337,7 @@ if (parallelBtn) {
 
 if (searchBackBtn) {
     searchBackBtn.onclick = () => {
-        saveCurrentScroll(false);
-        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
-            window.AppStateStore.flushAndNavigate('search.html');
-        } else {
-            window.location.href = 'search.html';
-        }
+        setActiveView('search', { pushHistory: true });
     };
 }
 
@@ -4411,6 +4745,7 @@ document.addEventListener('keydown', (e) => {
     if (aboutModalEl && aboutModalEl.style.display === 'flex') return;
     if (helpModalEl && helpModalEl.style.display === 'flex') return;
     if (installGuideModalEl && installGuideModalEl.style.display === 'flex') return;
+    if (activeView !== 'reader') return;
     if (isNoteEditorModalOpen()) {
         if (e.key === 'Escape') closeNoteEditorModal();
         return;
@@ -4494,12 +4829,7 @@ document.addEventListener('keydown', (e) => {
             return;
         }
         e.preventDefault();
-        saveCurrentScroll(false);
-        if (window.AppStateStore && typeof window.AppStateStore.flushAndNavigate === 'function') {
-            window.AppStateStore.flushAndNavigate('search.html');
-        } else {
-            window.location.href = 'search.html';
-        }
+        setActiveView('search', { pushHistory: true });
     }
 });
 
@@ -4507,14 +4837,14 @@ let xDown = null;
 let yDown = null;
 let swipeTargetPane2 = false;
 document.addEventListener('touchstart', (e) => {
-    if (isNavModalOpen() || !e.touches || !e.touches[0]) return;
+    if (activeView !== 'reader' || isNavModalOpen() || !e.touches || !e.touches[0]) return;
     xDown = e.touches[0].clientX;
     yDown = e.touches[0].clientY;
     swipeTargetPane2 = Boolean(parallelMode && !syncParallel && e.target && typeof e.target.closest === 'function' && e.target.closest('#parallelPane2'));
 }, { passive: true });
 
 document.addEventListener('touchend', (e) => {
-    if (xDown === null || yDown === null || isNavModalOpen() || !e.changedTouches || !e.changedTouches[0]) {
+    if (activeView !== 'reader' || xDown === null || yDown === null || isNavModalOpen() || !e.changedTouches || !e.changedTouches[0]) {
         xDown = null;
         yDown = null;
         swipeTargetPane2 = false;
@@ -4691,13 +5021,14 @@ if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') 
         if (needsRerender) {
             if (refChanged) hasRenderedChapterOnce = false;
             renderAll();
-        } else if (needsScrollOnly) {
+        } else if (needsScrollOnly && activeView === 'reader') {
             const savedScroll = parseInt(localStorage.getItem('lastBibleScroll') || '0', 10);
             if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 8) {
                 window.scrollTo(0, savedScroll);
             }
         }
-        maybeAutoOpenCompanionReading();
+        notifySearchSync(res.changedKeys || []);
+        if (activeView === 'reader') maybeAutoOpenCompanionReading();
     });
 }
 
@@ -7832,6 +8163,7 @@ function saveBookmarksState(skipPersist) {
         skipPersist
     });
     syncPrimaryBookmarkFromList(false);
+    notifySearchSync([BOOKMARKS_KEY, 'bibleBookmarkRef', 'bibleBookmarkLang']);
 }
 
 function addBookmarkEntry(refStr, langCode) {
@@ -8099,7 +8431,7 @@ renderAll();
 (function handleDeepLinkedModal() {
     const p = new URLSearchParams(window.location.search);
     const openModal = p.get('openModal');
-    if (!openModal) return;
+    if (!openModal || openModal === 'range') return;
     if (window.history && typeof window.history.replaceState === 'function') {
         p.delete('openModal');
         const nextSearch = p.toString();
@@ -8258,6 +8590,7 @@ if (!window.AppStateStore || typeof window.AppStateStore.hydrate !== 'function')
             if (refChanged) hasRenderedChapterOnce = false;
             renderAll();
         }
+        notifySearchSync(changedKeys);
         renderSyncUI();
     });
 

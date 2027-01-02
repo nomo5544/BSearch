@@ -1,10 +1,20 @@
 // Логіка сторінки пошуку (search.html)
 (function() {
+    const searchViewEl = document.getElementById('searchView');
+    const isSearchViewActive = () => {
+        if (window.BibleAppShell && typeof window.BibleAppShell.getActiveView === 'function') {
+            return window.BibleAppShell.getActiveView() === 'search';
+        }
+        return document.documentElement.dataset.activeView === 'search';
+    };
+    let searchActivatedOnce = isSearchViewActive();
+    let searchDataLoaded = false;
+
     const searchInput = document.getElementById('searchInput');
     const resultsDiv = document.getElementById('results');
     const countDisplay = document.getElementById('resultCount');
     const langToggle = document.getElementById('langToggle');
-    const langMenu = document.getElementById('langMenu');
+    const langMenu = document.getElementById('searchLangMenu');
     const exactMatch = document.getElementById('exactMatch');
     const copyRefsBtn = document.getElementById('copyRefsBtn');
     const assistantBtn = document.getElementById('assistantBtn');
@@ -92,7 +102,7 @@
     const simpleNavAssistantLabel = document.getElementById('simpleNavAssistantLabel');
     const simpleNavViewBtn = document.getElementById('simpleNavViewBtn');
     const simpleNavViewLabel = document.getElementById('simpleNavViewLabel');
-    const titleHeading = document.querySelector('.main-container h1');
+    const titleHeading = searchViewEl ? searchViewEl.querySelector('.main-container h1') : document.querySelector('.main-container h1');
 
     const LANG_CONFIG = window.BibleShared.mergeLangConfig({
         ukr: {
@@ -319,7 +329,7 @@
     }
 
     function restoreScrollPosition(scrollY) {
-        if (!(scrollY > 0)) return;
+        if (!isSearchViewActive() || !(scrollY > 0)) return;
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
@@ -327,7 +337,9 @@
             searchInput.blur();
         }
         window.scrollTo(0, scrollY);
-        requestAnimationFrame(() => window.scrollTo(0, scrollY));
+        requestAnimationFrame(() => {
+            if (isSearchViewActive()) window.scrollTo(0, scrollY);
+        });
     }
 
     function resetSearchAndFocus() {
@@ -335,7 +347,7 @@
         searchDebounceTimer = null;
         if (searchInput) searchInput.value = '';
         if (resultsDiv) resultsDiv.textContent = '';
-        window.updateCounterUI(0);
+        updateCounterUI(0);
         document.body.classList.remove('has-results');
         clearSavedSearch();
         if (window.scrollY > 0) window.scrollTo(0, 0);
@@ -361,7 +373,7 @@
     function syncSimpleCounterAndCopyUI(count) {
         const numericCount = Number.isFinite(count) ? Math.max(0, Math.round(count)) : 0;
         lastDisplayedCount = numericCount;
-        const uiCfg = LANG_CONFIG[normalizeLang(window.currentUILang)] || LANG_CONFIG.ukr;
+        const uiCfg = LANG_CONFIG[normalizeLang(searchUILang)] || LANG_CONFIG.ukr;
         if (simpleResultTextLabel) {
             simpleResultTextLabel.textContent = (uiCfg.simpleResultText || 'Знайдено: {n}').replace('{n}', String(numericCount));
         }
@@ -378,7 +390,7 @@
         syncSearchClearBtn();
     }
 
-    window.updateCounterUI = (count) => {
+    const updateCounterUI = (count) => {
         if (countDisplay) {
             countDisplay.textContent = count;
             if (count > 0) {
@@ -393,14 +405,14 @@
     const savedSearchLang = localStorage.getItem('lastSearchLang');
     const savedSearchQuery = localStorage.getItem('lastSearchQuery') || '';
     const hasSavedSearch = Boolean(localStorage.getItem('lastSearchResults') || savedSearchQuery.trim().length >= 2);
-    window.currentLang = normalizeLang(
+    let searchLang = normalizeLang(
         (hasSavedSearch && savedSearchLang)
             ? savedSearchLang
             : (localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || 'ukr')
     );
-    window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
-    window.currentEmptyFile = null;
-    window.currentLangData = {};
+    let searchUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+    let currentEmptyFile = null;
+    let currentLangData = {};
     const dataCacheByLang = {};
     const searchIndexByLang = {};
 
@@ -852,7 +864,7 @@
         if (searchInput && searchInput.value.trim().length >= 2) {
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = null;
-            window.performSearch();
+            performSearch();
         }
     }
 
@@ -866,7 +878,7 @@
     function renderRangeModal() {
         const booksTarget = rangeBooksGridContainer || rangeModalBody;
         if (!searchRangeModal || !booksTarget || !rangeModalTitle) return;
-        const uiLang = normalizeLang(window.currentUILang);
+        const uiLang = normalizeLang(searchUILang);
         const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
         rangeModalTitle.innerText = uiCfg.rangeTitle;
         if (rangeCloseBtn) {
@@ -885,7 +897,7 @@
             simpleCopyWithVersesLabel.textContent = uiCfg.simpleCopyWithVersesLabel;
         }
         if (rangeBooksSectionLabel) rangeBooksSectionLabel.textContent = uiCfg.simpleBooksSectionLabel;
-        applySearchLangIndicator(window.currentLang);
+        applySearchLangIndicator(searchLang);
         syncSimpleCounterAndCopyUI(lastDisplayedCount);
 
         booksTarget.innerHTML = '';
@@ -1015,8 +1027,11 @@
         }
         el.classList.add('clicked');
         saveScrollPosition(false);
-        const targetUrl = `reader.html?ref=${encodeURIComponent(cleanRef)}&lang=${window.currentLang}`;
-        flushSaveStateAndNavigate(targetUrl);
+        if (window.BibleAppShell && typeof window.BibleAppShell.openRefFromSearch === 'function') {
+            window.BibleAppShell.openRefFromSearch(cleanRef, searchLang);
+        } else {
+            flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(cleanRef)}&lang=${searchLang}`);
+        }
     }
 
     function renderDirectResult(ref, text) {
@@ -1096,7 +1111,7 @@
     let suppressClickResetTimer = null;
 
     function getActiveUIConfig() {
-        return LANG_CONFIG[normalizeLang(window.currentUILang)] || LANG_CONFIG.ukr;
+        return LANG_CONFIG[normalizeLang(searchUILang)] || LANG_CONFIG.ukr;
     }
 
     function showSearchNotice(message) {
@@ -1161,7 +1176,7 @@
         const vStart = m[3] !== undefined ? parseInt(m[3], 10) : null;
         const vEnd = m[4] !== undefined ? parseInt(m[4], 10) : vStart;
         return {
-            bookName: bookIdx >= 0 ? (BOOKS[bookIdx][normalizeLang(window.currentLang)] || rawBook) : rawBook,
+            bookName: bookIdx >= 0 ? (BOOKS[bookIdx][normalizeLang(searchLang)] || rawBook) : rawBook,
             rawBookName: rawBook,
             chapterNum: Number.isFinite(chapterNum) ? chapterNum : null,
             vStart: Number.isFinite(vStart) ? vStart : null,
@@ -1177,7 +1192,7 @@
 
     function getRecentViewKeyFromParsed(parsed, lang) {
         if (!parsed || parsed.bookIdx < 0 || parsed.chapterNum === null) return '';
-        const l = normalizeLang(lang || window.currentLang);
+        const l = normalizeLang(lang || searchLang);
         return `${l}|${parsed.bookIdx}|${parsed.chapterNum}|${parsed.vStart !== null ? parsed.vStart : ''}|${parsed.vEnd !== null ? parsed.vEnd : ''}`;
     }
 
@@ -1188,7 +1203,7 @@
         const rawRef = (refEl.textContent || '').replace('● ', '').trim();
         if (!rawRef) return null;
         const parsed = parseVerseRefString(rawRef);
-        const lang = normalizeLang(window.currentLang);
+        const lang = normalizeLang(searchLang);
         const bookIdx = parsed.bookIdx >= 0 ? parsed.bookIdx : getBookIndexByName(parsed.rawBookName || parsed.bookName);
         const bookName = bookIdx >= 0 ? (BOOKS[bookIdx][lang] || parsed.rawBookName || parsed.bookName) : (parsed.rawBookName || parsed.bookName);
         const vNum = parsed.vStart !== null ? parsed.vStart : 1;
@@ -1196,8 +1211,8 @@
         const canonicalKey = getCanonicalVerseKey(bookIdx, parsed.chapterNum, vNum);
 
         let text = '';
-        if (!isRange && window.currentLangData) {
-            const direct = window.currentLangData[rawRef];
+        if (!isRange && currentLangData) {
+            const direct = currentLangData[rawRef];
             if (typeof direct === 'string' && direct.trim()) {
                 text = direct.trim();
             }
@@ -1231,12 +1246,12 @@
         parseRef: parseVerseRefString,
         alignBook: (parsed, lang) => BOOKS[parsed.bookIdx][lang] || parsed.rawBookName || parsed.bookName,
         getKey: getRecentViewKeyFromParsed,
-        get fallbackLang() { return window.currentLang; }
+        get fallbackLang() { return searchLang; }
     };
 
     function syncPrimaryBookmarkFromList(writeLegacyKeys) {
         if (writeLegacyKeys) {
-            window.BibleShared.syncLegacyBookmarkKeys(bookmarksList, window.currentLang, normalizeLang);
+            window.BibleShared.syncLegacyBookmarkKeys(bookmarksList, searchLang, normalizeLang);
         }
     }
 
@@ -1246,9 +1261,12 @@
 
     function saveBookmarksState() {
         window.BibleShared.saveBookmarksList(bookmarksList, {
-            fallbackLang: window.currentLang,
+            fallbackLang: searchLang,
             normalizeLang
         });
+        if (window.BibleAppShell && typeof window.BibleAppShell.onReaderDataReloaded === 'function') {
+            window.BibleAppShell.onReaderDataReloaded(new Set([BOOKMARKS_KEY, 'bibleBookmarkRef', 'bibleBookmarkLang']));
+        }
     }
 
     function addBookmarkEntry(refStr, langCode) {
@@ -1277,6 +1295,9 @@
         }
         saveVerseColorsState();
         applyVerseMetaToDOM();
+        if (window.BibleAppShell && typeof window.BibleAppShell.onReaderDataReloaded === 'function') {
+            window.BibleAppShell.onReaderDataReloaded(new Set([VERSE_COLORS_KEY]));
+        }
     }
 
     // --- Notes (shared key with reader.js) ---
@@ -1291,7 +1312,7 @@
     }
 
     const notesStore = window.BibleShared.createNotesStore({
-        getFallbackLang: () => window.currentLang,
+        getFallbackLang: () => searchLang,
         normalizeLang,
         getCoordsFromRef: getNoteCoordsFromRef,
         onAfterMutate: (_op, _key, list, byKey) => {
@@ -1373,10 +1394,16 @@
     }
 
     function isVerseActionModalOpen() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.isSharedVerseActionOpen === 'function') {
+            return window.BibleAppShell.isSharedVerseActionOpen();
+        }
         return Boolean(verseActionModal && verseActionModal.style.display === 'flex');
     }
 
     function isNoteEditorModalOpen() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.isSharedNoteEditorOpen === 'function') {
+            return window.BibleAppShell.isSharedNoteEditorOpen();
+        }
         return Boolean(noteEditorController && noteEditorController.isOpen());
     }
 
@@ -1399,6 +1426,11 @@
     }
 
     function closeVerseActionModal(fadeDelayMs = 280) {
+        if (window.BibleAppShell && typeof window.BibleAppShell.closeSharedVerseAction === 'function') {
+            activeVerseAction = null;
+            window.BibleAppShell.closeSharedVerseAction(fadeDelayMs);
+            return;
+        }
         if (!verseActionModal) return;
         const prevEl = activeVerseAction ? activeVerseAction.el : null;
         verseActionModal.style.display = 'none';
@@ -1411,45 +1443,87 @@
     }
 
     function openVerseActionModal(verseEl) {
-        if (!verseActionModal || !verseEl) return;
+        if (!verseEl) return;
         const info = extractVerseInfoFromElement(verseEl);
         if (!info || !info.ref) return;
-
-        if (activeVerseAction && activeVerseAction.el && activeVerseAction.el !== verseEl) {
-            scheduleSharedFlashFade(activeVerseAction.el, 120);
-        }
-        closeSimpleSheets();
-        syncVerseActionLabels();
-        try {
-            const sel = window.getSelection();
-            if (sel) sel.removeAllRanges();
-        } catch (err) {}
-
-        clearSharedFlashTimer(verseEl);
-        verseEl.classList.remove('pressing');
-        verseEl.classList.add('shared-flash');
-
-        const uiBook = getTranslatedBookName(info.book, window.currentUILang) || info.book;
-        if (verseActionRefEl) {
-            if (info.chap !== null) {
-                const vPart = info.isRange ? `:${info.vnum}-${info.vEnd}` : `:${info.vnum}`;
-                verseActionRefEl.textContent = `${uiBook} ${info.chap}${vPart}`;
-            } else {
-                verseActionRefEl.textContent = info.ref;
-            }
-        }
-
-        if (verseColorRow) verseColorRow.classList.remove('open');
-        if (verseActionPaintBtn) verseActionPaintBtn.setAttribute('aria-expanded', 'false');
-
-        activeVerseAction = info;
+        const uiBook = getTranslatedBookName(info.book, searchUILang) || info.book;
+        const displayRef = info.chap !== null
+            ? `${uiBook} ${info.chap}${info.isRange ? `:${info.vnum}-${info.vEnd}` : `:${info.vnum}`}`
+            : info.ref;
         const currentColor = info.key ? (verseColorsMap[info.key] || '') : '';
         const hasNote = Boolean(info.key && notesByKeyMap[info.key]);
-        if (verseNoteDotPreview) {
-            verseNoteDotPreview.classList.toggle('visible', hasNote);
+        activeVerseAction = info;
+
+        if (window.BibleAppShell && typeof window.BibleAppShell.openSharedVerseAction === 'function') {
+            window.BibleAppShell.openSharedVerseAction({
+                ...info,
+                displayRef,
+                currentColor,
+                hasNote,
+                handlers: {
+                    onCopy: async () => {
+                        const uiCfg = getActiveUIConfig();
+                        const copyStr = info.text ? `«${info.text}» (${info.ref})\n\n` : `${info.ref}`;
+                        const ok = await copyTextToClipboard(copyStr);
+                        if (ok) showSearchNotice(uiCfg.copied);
+                        closeVerseActionModal(450);
+                    },
+                    onSelect: () => {
+                        const selectedRef = info.ref;
+                        const prevEl = info.el;
+                        closeVerseActionModal(null);
+                        if (prevEl) {
+                            clearSharedFlashTimer(prevEl);
+                            prevEl.classList.remove('shared-flash');
+                        }
+                        enterVerseSelectionMode(selectedRef);
+                    },
+                    onBookmark: () => {
+                        const uiCfg = getActiveUIConfig();
+                        if (addBookmarkEntry(info.ref, info.lang)) {
+                            showSearchNotice(uiCfg.bookmarkAdded);
+                        }
+                        closeVerseActionModal(450);
+                    },
+                    onNote: () => {
+                        if (!info.key) return;
+                        const existing = notesByKeyMap[info.key] || null;
+                        const noteRef = info.isRange && info.chap !== null
+                            ? `${info.book} ${info.chap}:${info.vnum}`
+                            : info.ref;
+                        const snapshot = {
+                            key: info.key,
+                            ref: noteRef,
+                            lang: info.lang,
+                            mode: existing ? 'view' : 'edit',
+                            origin: existing ? 'verseView' : 'new'
+                        };
+                        const prevEl = info.el;
+                        closeVerseActionModal(null);
+                        if (prevEl) {
+                            clearSharedFlashTimer(prevEl);
+                            prevEl.classList.remove('shared-flash');
+                        }
+                        openNoteEditorModal(snapshot);
+                    },
+                    onColor: (color) => {
+                        if (!info.key) return;
+                        setVerseHighlightColorByKey(info.key, color);
+                        window.BibleAppShell.syncSharedVerseActionColor(color);
+                        closeVerseActionModal(180);
+                    },
+                    onShare: async () => {
+                        closeVerseActionModal(null);
+                        if (info.text) {
+                            const outcome = await shareVerseText(info.text, info.ref);
+                            scheduleSharedFlashFade(info.el, outcome === 'copied' ? 450 : 280);
+                        } else {
+                            scheduleSharedFlashFade(info.el, 280);
+                        }
+                    }
+                }
+            });
         }
-        verseActionModal.style.display = 'flex';
-        syncVerseActionColorUI(currentColor);
     }
 
     // --- Selection Mode ---
@@ -1463,6 +1537,14 @@
     }
 
     function syncVerseSelectionUI() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.syncSearchSelectionBar === 'function') {
+            if (isSearchViewActive() || !verseSelectionMode) {
+                if (isSearchViewActive()) {
+                    window.BibleAppShell.syncSearchSelectionBar(verseSelectionMode, selectedVerseRefs.size, selectedVerseRefs.size > 0);
+                }
+            }
+            return;
+        }
         const uiCfg = getActiveUIConfig();
         window.BibleShared.syncVerseSelectionUI({
             bar: verseSelectionBar,
@@ -1564,7 +1646,7 @@
         if (!refStr) return '';
         const parsed = parseVerseRefString(refStr);
         if (parsed.bookIdx < 0 || parsed.chapterNum === null) return refStr;
-        const uiBook = BOOKS[parsed.bookIdx][normalizeLang(window.currentUILang)] || parsed.rawBookName || parsed.bookName;
+        const uiBook = BOOKS[parsed.bookIdx][normalizeLang(searchUILang)] || parsed.rawBookName || parsed.bookName;
         const vPart = parsed.vStart !== null
             ? `:${parsed.vStart}${parsed.vEnd !== parsed.vStart ? '-' + parsed.vEnd : ''}`
             : '';
@@ -1576,14 +1658,26 @@
     }
 
     function closeNoteEditorModal() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.closeSharedNoteEditor === 'function') {
+            window.BibleAppShell.closeSharedNoteEditor();
+            return;
+        }
         if (noteEditorController) noteEditorController.close();
     }
 
     function syncNoteEditorUI() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.syncSharedNoteEditorUI === 'function') {
+            window.BibleAppShell.syncSharedNoteEditorUI();
+            return;
+        }
         if (noteEditorController) noteEditorController.syncUI();
     }
 
     function openNoteEditorModal(info) {
+        if (window.BibleAppShell && typeof window.BibleAppShell.openSharedNoteEditor === 'function') {
+            window.BibleAppShell.openSharedNoteEditor(info);
+            return;
+        }
         if (noteEditorController) noteEditorController.open(info);
     }
 
@@ -1599,192 +1693,7 @@
     loadVerseColorsState();
     loadNotesState();
 
-    // Wire Verse Action Modal buttons
-    if (verseActionModal) {
-        verseActionModal.addEventListener('click', (e) => {
-            if (e.target === verseActionModal) closeVerseActionModal(280);
-        });
-    }
-    if (verseActionCloseBtn) {
-        verseActionCloseBtn.addEventListener('click', () => closeVerseActionModal(280));
-    }
-    if (verseActionCopyBtn) {
-        verseActionCopyBtn.addEventListener('click', async () => {
-            if (!activeVerseAction) return;
-            const { text, ref } = activeVerseAction;
-            const uiCfg = getActiveUIConfig();
-            const copyStr = text ? `«${text}» (${ref})\n\n` : `${ref}`;
-            const ok = await copyTextToClipboard(copyStr);
-            if (ok) showSearchNotice(uiCfg.copied);
-            closeVerseActionModal(450);
-        });
-    }
-    if (verseActionSelectBtn) {
-        verseActionSelectBtn.addEventListener('click', () => {
-            if (!activeVerseAction) return;
-            const selectedRef = activeVerseAction.ref;
-            const prevEl = activeVerseAction.el;
-            closeVerseActionModal(null);
-            if (prevEl) {
-                clearSharedFlashTimer(prevEl);
-                prevEl.classList.remove('shared-flash');
-            }
-            enterVerseSelectionMode(selectedRef);
-        });
-    }
-    if (verseActionBookmarkBtn) {
-        verseActionBookmarkBtn.addEventListener('click', () => {
-            if (!activeVerseAction) return;
-            const { ref, lang } = activeVerseAction;
-            const uiCfg = getActiveUIConfig();
-            if (addBookmarkEntry(ref, lang)) {
-                showSearchNotice(uiCfg.bookmarkAdded);
-            }
-            closeVerseActionModal(450);
-        });
-    }
-    if (verseActionNoteBtn) {
-        verseActionNoteBtn.addEventListener('click', () => {
-            if (!activeVerseAction || !activeVerseAction.key) return;
-            const key = activeVerseAction.key;
-            const existing = notesByKeyMap[key] || null;
-            const noteRef = activeVerseAction.isRange && activeVerseAction.chap !== null
-                ? `${activeVerseAction.book} ${activeVerseAction.chap}:${activeVerseAction.vnum}`
-                : activeVerseAction.ref;
-            const snapshot = {
-                key,
-                ref: noteRef,
-                lang: activeVerseAction.lang,
-                mode: existing ? 'view' : 'edit',
-                origin: existing ? 'verseView' : 'new'
-            };
-            const prevEl = activeVerseAction.el;
-            closeVerseActionModal(null);
-            if (prevEl) {
-                clearSharedFlashTimer(prevEl);
-                prevEl.classList.remove('shared-flash');
-            }
-            openNoteEditorModal(snapshot);
-        });
-    }
-    if (verseActionPaintBtn && verseColorRow) {
-        verseActionPaintBtn.addEventListener('click', () => {
-            const willOpen = !verseColorRow.classList.contains('open');
-            verseColorRow.classList.toggle('open', willOpen);
-            verseActionPaintBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        });
-    }
-    verseColorSwatches.forEach((swatch) => {
-        swatch.addEventListener('click', () => {
-            if (!activeVerseAction || !activeVerseAction.key) return;
-            const color = swatch.dataset.color || '';
-            setVerseHighlightColorByKey(activeVerseAction.key, color);
-            syncVerseActionColorUI(color);
-            closeVerseActionModal(180);
-        });
-    });
-    if (verseColorClearBtn) {
-        verseColorClearBtn.addEventListener('click', () => {
-            if (!activeVerseAction || !activeVerseAction.key) return;
-            setVerseHighlightColorByKey(activeVerseAction.key, '');
-            syncVerseActionColorUI('');
-            closeVerseActionModal(180);
-        });
-    }
-    if (verseActionShareBtn) {
-        verseActionShareBtn.addEventListener('click', async () => {
-            if (!activeVerseAction) return;
-            const { el, text, ref } = activeVerseAction;
-            closeVerseActionModal(null);
-            if (text) {
-                const outcome = await shareVerseText(text, ref);
-                scheduleSharedFlashFade(el, outcome === 'copied' ? 450 : 280);
-            } else {
-                scheduleSharedFlashFade(el, 280);
-            }
-        });
-    }
-
-    // Wire Selection Bar buttons
-    if (verseSelectionCopyBtn) {
-        verseSelectionCopyBtn.addEventListener('click', async () => {
-            const formatted = buildSelectedSearchVersesText();
-            if (!formatted) return;
-            const uiCfg = getActiveUIConfig();
-            const ok = await copyTextToClipboard(formatted);
-            if (ok) {
-                showSearchNotice(uiCfg.copied);
-                exitVerseSelectionMode();
-            }
-        });
-    }
-    if (verseSelectionShareBtn) {
-        verseSelectionShareBtn.addEventListener('click', async () => {
-            const formatted = buildSelectedSearchVersesText();
-            if (!formatted) return;
-            const uiCfg = getActiveUIConfig();
-            if (navigator.share) {
-                try {
-                    await navigator.share({ title: uiCfg.shareTitle, text: formatted });
-                    exitVerseSelectionMode();
-                } catch (err) {
-                    if (!err || err.name !== 'AbortError') {
-                        const ok = await copyTextToClipboard(formatted);
-                        if (ok) {
-                            showSearchNotice(uiCfg.copied);
-                            exitVerseSelectionMode();
-                        }
-                    }
-                }
-            } else {
-                const ok = await copyTextToClipboard(formatted);
-                if (ok) {
-                    showSearchNotice(uiCfg.copied);
-                    exitVerseSelectionMode();
-                }
-            }
-        });
-    }
-    if (verseSelectionCancelBtn) {
-        verseSelectionCancelBtn.addEventListener('click', () => exitVerseSelectionMode());
-    }
-
-    // Wire Note Editor Modal buttons
-    noteEditorController = window.BibleShared.createNoteEditorController({
-        elements: {
-            modal: noteEditorModal,
-            title: noteEditorTitle,
-            closeBtn: noteEditorCloseBtn,
-            viewText: noteEditorViewText,
-            input: noteEditorInput,
-            meta: noteEditorMeta,
-            counter: noteEditorCounter,
-            deleteConfirm: noteEditorDeleteConfirm,
-            deleteConfirmText: noteEditorDeleteConfirmText,
-            deleteCancelBtn: noteEditorDeleteCancelBtn,
-            deleteConfirmBtn: noteEditorDeleteConfirmBtn,
-            deleteBtn: noteEditorDeleteBtn,
-            editBtn: noteEditorEditBtn,
-            copyBtn: noteEditorCopyBtn,
-            cancelBtn: noteEditorCancelBtn,
-            saveBtn: noteEditorSaveBtn
-        },
-        maxTextLen: MAX_NOTE_TEXT_LEN,
-        defaultViewOrigin: 'verseView',
-        normalizeLang,
-        getCurrentLang: () => window.currentLang,
-        getUIConfig: getActiveUIConfig,
-        getNote: (key) => notesByKeyMap[key] || null,
-        upsertNote: upsertNoteByKey,
-        deleteNote: deleteNoteByKey,
-        formatRef: formatLocalizedNoteRef,
-        showNotice: showSearchNotice,
-        canUnlockScroll: () => !isRangeModalOpen() && !isAssistantModalOpen(),
-        onNavigateRef: (targetRef, targetLang) => {
-            saveScrollPosition(false);
-            flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(targetRef)}&lang=${targetLang}`);
-        }
-    });
+    // Shared verseActionModal, verseSelectionBar, and noteEditorModal are owned by reader.js (via BibleAppShell)
 
     // Wire resultsDiv interactions: click anywhere on .verse navigates; long-press / two-finger / right-click opens verse action menu
     if (resultsDiv) {
@@ -1827,7 +1736,7 @@
         };
     }
 
-    window.performSearch = function(preserveScroll) {
+    const performSearch = function(preserveScroll) {
         const isRestoring = preserveScroll === true;
         const query = searchInput.value.trim();
         if (!resultsDiv) return;
@@ -1838,7 +1747,7 @@
         if (query.length < 2) {
             if (resultsDiv.firstChild) resultsDiv.textContent = '';
             document.body.classList.remove('has-results');
-            window.updateCounterUI(0);
+            updateCounterUI(0);
             clearSavedSearch();
             return;
         }
@@ -1846,11 +1755,11 @@
         syncSearchClearBtn();
 
         const allBooksSelected = selectedRangeBooks.size === BOOKS.length;
-        const allowedBookSet = allBooksSelected ? null : getAllowedBookSet(window.currentLang);
+        const allowedBookSet = allBooksSelected ? null : getAllowedBookSet(searchLang);
 
         const match = matchRefQuery(query);
         if (match && /\p{L}/u.test(match[1])) {
-            const fullBookName = lookupBook(match[1], window.currentLang);
+            const fullBookName = lookupBook(match[1], searchLang);
             const chapter = match[2];
             const vStart = parseInt(match[3] || '1', 10);
             const vEnd = match[4] ? parseInt(match[4], 10) : vStart;
@@ -1861,7 +1770,7 @@
                 for (let v = vStart; v <= vEnd; v++) {
                     const ref = `${fullBookName} ${chapter}:${v}`;
                     const refPadded = `${fullBookName} ${chapter}:${String(v).padStart(2, '0')}`;
-                    const text = window.currentLangData[ref] || window.currentLangData[refPadded];
+                    const text = currentLangData[ref] || currentLangData[refPadded];
                     if (text) {
                         combinedText += `<b style="color: #888; font-size: 0.8em; margin-left: 5px;">${v}</b> ${text} `;
                         foundAny = true;
@@ -1871,14 +1780,14 @@
                     let displayRef = `${fullBookName} ${chapter}:${vStart}`;
                     if (match[4]) displayRef += `-${vEnd}`;
                     renderDirectResult(displayRef, combinedText);
-                    if (countDisplay) window.updateCounterUI(1);
+                    if (countDisplay) updateCounterUI(1);
                     scheduleSaveState();
                     return;
                 }
             }
         }
 
-        const index = getSearchIndex(window.currentLang, window.currentLangData);
+        const index = getSearchIndex(searchLang, currentLangData);
         const refs = index.refs;
         const texts = index.texts;
         const lowerTexts = index.lowerTexts;
@@ -1913,7 +1822,7 @@
             const wordCount = searchWords.length;
             if (wordCount === 0) {
                 if (resultsDiv.firstChild) resultsDiv.textContent = '';
-                if (countDisplay) window.updateCounterUI(0);
+                if (countDisplay) updateCounterUI(0);
                 return;
             }
             const sortedWords = searchWords.slice().sort((a, b) => b.length - a.length);
@@ -1942,7 +1851,7 @@
 
         resultsDiv.innerHTML = htmlParts.join('');
         applyVerseMetaToDOM();
-        if (countDisplay) window.updateCounterUI(count);
+        if (countDisplay) updateCounterUI(count);
         scheduleSaveState();
     };
 
@@ -1954,7 +1863,7 @@
         }
         localStorage.setItem('lastSearchQuery', searchInput.value);
         localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
-        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchLang', searchLang);
         localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
         if (window.AppStateStore) window.AppStateStore.persistNow();
     }
@@ -1963,7 +1872,7 @@
         // Одразу фіксуємо метадані пошуку в cookie + localStorage, а повний HTML — з невеликою затримкою
         localStorage.setItem('lastSearchQuery', searchInput.value);
         localStorage.setItem('lastResultCount', countDisplay ? countDisplay.textContent : '0');
-        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchLang', searchLang);
         localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
         if (window.AppStateStore) window.AppStateStore.schedulePersist(250);
         clearTimeout(saveStateTimer);
@@ -2008,8 +1917,8 @@
             if (localStorage.getItem('lastResultCount') !== nextCount) {
                 localStorage.setItem('lastResultCount', nextCount);
             }
-            if (localStorage.getItem('lastSearchLang') !== window.currentLang) {
-                localStorage.setItem('lastSearchLang', window.currentLang);
+            if (localStorage.getItem('lastSearchLang') !== searchLang) {
+                localStorage.setItem('lastSearchLang', searchLang);
             }
             const nextExact = exactMatch && exactMatch.checked ? '1' : '0';
             if (localStorage.getItem('lastSearchExact') !== nextExact) {
@@ -2053,21 +1962,21 @@
 
     function updateEmptyFileHeading() {
         if (!titleHeading) return;
-        if (!window.currentEmptyFile) {
+        if (!currentEmptyFile) {
             titleHeading.textContent = '';
             return;
         }
-        const uiCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
-        titleHeading.textContent = `${uiCfg.emptyFilePrefix} ${window.currentEmptyFile} ${uiCfg.emptyFileSuffix}`;
+        const uiCfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
+        titleHeading.textContent = `${uiCfg.emptyFilePrefix} ${currentEmptyFile} ${uiCfg.emptyFileSuffix}`;
     }
 
-    window.applyUILanguage = function(uiLangCode) {
+    const applyUILanguage = function(uiLangCode) {
         const normalizedUI = normalizeLang(uiLangCode);
-        window.currentUILang = normalizedUI;
+        searchUILang = normalizedUI;
         const cfg = LANG_CONFIG[normalizedUI] || LANG_CONFIG.ukr;
 
         document.documentElement.lang = cfg.htmlLang;
-        document.title = cfg.appTitle;
+        if (isSearchViewActive()) document.title = cfg.appTitle;
         if (langToggle) langToggle.title = cfg.langTitle;
         if (searchInput) searchInput.placeholder = cfg.placeholder;
         if (copyRefsBtn) {
@@ -2082,7 +1991,7 @@
             searchClearBtn.title = cfg.clearTitle;
             searchClearBtn.setAttribute('aria-label', cfg.clearTitle);
         }
-        const exactLabel = document.querySelector('.toggle-label');
+        const exactLabel = searchViewEl ? searchViewEl.querySelector('.toggle-label') : document.querySelector('.toggle-label');
         if (exactLabel) exactLabel.title = cfg.exactTitle;
         if (openReaderBtn) {
             openReaderBtn.title = cfg.readerBtnTitle;
@@ -2130,6 +2039,9 @@
     }
 
     function isAnySimpleSheetOpen() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.isAnySimpleSheetOpen === 'function') {
+            return window.BibleAppShell.isAnySimpleSheetOpen();
+        }
         return Boolean(
             (simpleFavoritesSheet && simpleFavoritesSheet.classList.contains('open')) ||
             (simpleAppearanceSheet && simpleAppearanceSheet.classList.contains('open'))
@@ -2137,6 +2049,10 @@
     }
 
     function syncSimpleBottomNavState() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.syncBottomNavHighlight === 'function') {
+            window.BibleAppShell.syncBottomNavHighlight();
+            return;
+        }
         const savedOpen = Boolean(simpleFavoritesSheet && simpleFavoritesSheet.classList.contains('open'));
         const viewOpen = Boolean(simpleAppearanceSheet && simpleAppearanceSheet.classList.contains('open'));
         const assistantOpen = isAssistantModalOpen();
@@ -2158,6 +2074,10 @@
     }
 
     function closeSimpleSheets() {
+        if (window.BibleAppShell && typeof window.BibleAppShell.closeSimpleSheets === 'function') {
+            window.BibleAppShell.closeSimpleSheets();
+            return;
+        }
         if (simpleFavoritesSheet) simpleFavoritesSheet.classList.remove('open');
         if (simpleAppearanceSheet) simpleAppearanceSheet.classList.remove('open');
         if (simpleSheetBackdrop) simpleSheetBackdrop.classList.remove('open');
@@ -2172,7 +2092,7 @@
             const raw = localStorage.getItem('activeReadingPlan');
             const parsed = raw ? JSON.parse(raw) : null;
             if (parsed && parsed.planId) {
-                const uiLang = normalizeLang(window.currentUILang || 'ukr');
+                const uiLang = normalizeLang(searchUILang || 'ukr');
                 const uiCfg = LANG_CONFIG[uiLang] || LANG_CONFIG.ukr;
                 const planId = String(parsed.planId);
                 let shortName = '';
@@ -2253,7 +2173,7 @@
         const isParallel = localStorage.getItem('parallelMode') === '1';
         const isSync = localStorage.getItem('syncParallel') !== '0';
         const pLang = normalizeLang(localStorage.getItem('parallelLang') || 'en');
-        const mainLang = normalizeLang(localStorage.getItem('lastBibleLang') || window.currentLang || 'ukr');
+        const mainLang = normalizeLang(localStorage.getItem('lastBibleLang') || searchLang || 'ukr');
 
         if (simpleParallelCheckbox) simpleParallelCheckbox.checked = isParallel;
         if (simpleParallelSub) simpleParallelSub.classList.toggle('hidden', !isParallel);
@@ -2263,7 +2183,7 @@
         window.BibleShared.syncSegButtons(simpleTextLangRow, 'lang', mainLang, '.simple-seg-btn[data-lang]');
         const activeTheme = window.BibleTheme ? window.BibleTheme.getMode() : (localStorage.getItem('nightMode') || 'light');
         window.BibleShared.syncSegButtons(simpleThemeRow, 'nightmode', activeTheme, '.simple-seg-btn[data-nightmode]');
-        const normalizedUI = normalizeLang(window.currentUILang);
+        const normalizedUI = normalizeLang(searchUILang);
         window.BibleShared.syncSegButtons(simpleUiLangRow, 'uilang', normalizedUI, '.simple-seg-btn[data-uilang]');
         const activeMode = getToolbarMode();
         window.BibleShared.syncSegButtons(simpleToolbarModeRow, 'toolbarmode', activeMode, '.simple-seg-btn[data-toolbarmode]');
@@ -2285,7 +2205,7 @@
     }
 
     function syncSimpleUILabels() {
-        const normalizedUI = normalizeLang(window.currentUILang);
+        const normalizedUI = normalizeLang(searchUILang);
         const cfg = LANG_CONFIG[normalizedUI] || LANG_CONFIG.ukr;
         if (simpleBottomNav) simpleBottomNav.setAttribute('aria-label', cfg.simpleNavAriaLabel);
         if (simpleNavReadLabel) simpleNavReadLabel.innerText = cfg.simpleNavRead;
@@ -2371,9 +2291,9 @@
         if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
     }
 
-    window.loadLanguage = function(langCode) {
+    const loadLanguage = function(langCode) {
         const normalized = normalizeLang(langCode);
-        window.currentLang = normalized;
+        searchLang = normalized;
         const cfg = LANG_CONFIG[normalized];
         applySearchLangIndicator(normalized);
 
@@ -2394,7 +2314,7 @@
                 if (simpleExactCheckbox) simpleExactCheckbox.checked = preSavedExact;
                 updateRangeBtnState();
                 const restoredCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
-                window.updateCounterUI(restoredCount);
+                updateCounterUI(restoredCount);
                 restoreScrollPosition(preSavedScroll);
                 resultsDiv.style.visibility = 'visible';
                 syncResultRefLinks();
@@ -2407,7 +2327,7 @@
         const scheduleWarmSearchIndex = (lang, data) => {
             if (searchIndexByLang[lang] || !data || Object.keys(data).length === 0) return;
             const run = () => {
-                if (window.currentLang === lang && !searchIndexByLang[lang]) {
+                if (searchLang === lang && !searchIndexByLang[lang]) {
                     getSearchIndex(lang, data);
                 }
             };
@@ -2419,15 +2339,15 @@
         };
 
         const applyLoadedData = (data) => {
-            if (window.currentLang !== normalized) return;
-            window.currentLangData = data;
+            if (searchLang !== normalized) return;
+            currentLangData = data;
 
-            window.currentEmptyFile = Object.keys(data).length === 0 ? cfg.file : null;
+            currentEmptyFile = Object.keys(data).length === 0 ? cfg.file : null;
             updateEmptyFileHeading();
 
             if (restoredSynchronously) {
                 if (searchInput && searchInput.value !== preSavedQuery && searchInput.value.trim().length >= 2) {
-                    window.performSearch();
+                    performSearch();
                 } else {
                     scheduleWarmSearchIndex(normalized, data);
                 }
@@ -2449,7 +2369,7 @@
                 if (simpleExactCheckbox) simpleExactCheckbox.checked = savedExact;
                 updateRangeBtnState();
                 const savedCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
-                window.updateCounterUI(savedCount);
+                updateCounterUI(savedCount);
                 restoreScrollPosition(savedScroll);
                 resultsDiv.style.visibility = 'visible';
                 syncResultRefLinks();
@@ -2459,35 +2379,50 @@
                 if (exactMatch) exactMatch.checked = savedExact;
                 if (simpleExactCheckbox) simpleExactCheckbox.checked = savedExact;
                 updateRangeBtnState();
-                window.performSearch(true);
+                performSearch(true);
                 restoreScrollPosition(savedScroll);
                 resultsDiv.style.visibility = 'visible';
             } else if (searchInput.value.trim().length >= 2) {
-                window.performSearch();
+                performSearch();
             } else {
                 if (resultsDiv.firstChild) resultsDiv.textContent = '';
                 document.body.classList.remove('has-results');
-                if (countDisplay) window.updateCounterUI(0);
+                if (countDisplay) updateCounterUI(0);
             }
             scheduleWarmSearchIndex(normalized, data);
         };
 
+        const sharedCached = (window.BibleAppShell && typeof window.BibleAppShell.getCachedBibleData === 'function')
+            ? window.BibleAppShell.getCachedBibleData(normalized)
+            : null;
+        if (sharedCached && !dataCacheByLang[normalized]) {
+            dataCacheByLang[normalized] = sharedCached;
+        }
+
         if (dataCacheByLang[normalized]) {
+            searchDataLoaded = true;
             applyLoadedData(dataCacheByLang[normalized]);
             return;
         }
 
+        if (!searchActivatedOnce) {
+            return;
+        }
+
         const startFetch = () => {
-            if (window.currentLang !== normalized || dataCacheByLang[normalized]) return;
-            fetch(cfg.file)
-                .then(res => {
+            if (searchLang !== normalized || dataCacheByLang[normalized]) return;
+            const loadPromise = (window.BibleAppShell && typeof window.BibleAppShell.ensureBibleData === 'function')
+                ? window.BibleAppShell.ensureBibleData(normalized)
+                : fetch(cfg.file).then(res => {
                     if (res.status === 404 || res.headers.get('content-length') === '0') return {};
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     return res.json().catch(() => ({}));
-                })
+                });
+            loadPromise
                 .then(parsed => {
                     const data = (parsed && typeof parsed === 'object') ? parsed : {};
                     dataCacheByLang[normalized] = data;
+                    searchDataLoaded = true;
                     applyLoadedData(data);
                 })
                 .catch((err) => {
@@ -2515,11 +2450,11 @@
                 e.stopPropagation();
                 const nextLang = normalizeLang(btn.dataset.lang);
                 closeLangMenu();
-                if (nextLang !== window.currentLang) {
-                    window.currentLang = nextLang;
+                if (nextLang !== searchLang) {
+                    searchLang = nextLang;
                     localStorage.setItem('selectedLang', nextLang);
                     if (window.AppStateStore) window.AppStateStore.persistNow();
-                    window.loadLanguage(nextLang);
+                    loadLanguage(nextLang);
                 }
             };
         });
@@ -2530,11 +2465,16 @@
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 saveScrollPosition(false);
             }
-            flushSaveStateAndNavigate('reader.html');
+            if (window.BibleAppShell && typeof window.BibleAppShell.setActiveView === 'function') {
+                window.BibleAppShell.setActiveView('reader', { pushHistory: true });
+            } else {
+                flushSaveStateAndNavigate('reader.html');
+            }
         };
     }
 
     document.addEventListener('click', (e) => {
+        if (!isSearchViewActive()) return;
         if (langMenu && !langMenu.contains(e.target) && e.target !== langToggle) {
             closeLangMenu();
         }
@@ -2561,7 +2501,7 @@
 
     function syncAssistantConnectivityUI() {
         const offline = navigator.onLine === false;
-        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
         if (assistantBtn) {
             assistantBtn.classList.toggle('offline', offline);
         }
@@ -2581,7 +2521,7 @@
     function syncAssistantModalOffset() {
         if (!assistantModal) return;
         const isSimple = document.documentElement.dataset.toolbarMode === 'simple';
-        const refEl = document.querySelector(isSimple ? '.top-bar' : '.header');
+        const refEl = searchViewEl ? searchViewEl.querySelector(isSimple ? '.top-bar' : '.header') : document.querySelector(isSimple ? '.top-bar' : '.header');
         if (!refEl) return;
         const bottom = Math.max(0, Math.round(refEl.getBoundingClientRect().bottom));
         const offset = bottom + 20;
@@ -2591,6 +2531,7 @@
     }
 
     window.addEventListener('resize', () => {
+        if (!isSearchViewActive()) return;
         if (isAssistantModalOpen()) syncAssistantModalOffset();
     });
 
@@ -2599,7 +2540,7 @@
         closeLangMenu();
         closeSimpleSheets();
         if (isRangeModalOpen()) closeRangeModal();
-        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
         setAssistantNotice('', false);
         syncAssistantConnectivityUI();
         if (assistantSubmitBtn) {
@@ -2622,7 +2563,7 @@
             assistantAbortController = null;
         }
         assistantBusy = false;
-        const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+        const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
         if (assistantSubmitBtn) assistantSubmitBtn.textContent = cfg.assistantSubmit;
         syncAssistantConnectivityUI();
         assistantModal.classList.remove('open');
@@ -2633,8 +2574,8 @@
 
     function resolveAssistantVerses(items) {
         return window.BibleShared.resolveAssistantEntries(items, {
-            data: window.currentLangData || {},
-            lang: window.currentLang,
+            data: currentLangData || {},
+            lang: searchLang,
             isAllowedBook: (idx) => selectedRangeBooks.has(idx)
         });
     }
@@ -2668,7 +2609,7 @@
         resultsDiv.appendChild(fragment);
         applyVerseMetaToDOM();
         document.body.classList.add('has-results');
-        if (countDisplay) window.updateCounterUI(entries.length);
+        if (countDisplay) updateCounterUI(entries.length);
         localStorage.setItem('lastSearchScroll', '0');
         try {
             localStorage.setItem('lastSearchResults', getCleanResultsHTML());
@@ -2677,7 +2618,7 @@
         }
         localStorage.setItem('lastSearchQuery', '');
         localStorage.setItem('lastResultCount', String(entries.length));
-        localStorage.setItem('lastSearchLang', window.currentLang);
+        localStorage.setItem('lastSearchLang', searchLang);
         localStorage.setItem('lastSearchExact', exactMatch && exactMatch.checked ? '1' : '0');
         if (window.AppStateStore) window.AppStateStore.persistNow();
         if (window.scrollY > 0) window.scrollTo(0, 0);
@@ -2717,7 +2658,7 @@
             e.preventDefault();
             if (assistantBusy) return;
 
-            const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
             if (navigator.onLine === false) {
                 syncAssistantConnectivityUI();
                 return;
@@ -2746,7 +2687,7 @@
 
                 const apiRes = await window.BibleShared.queryAssistantApi({
                     query,
-                    lang: window.currentLang,
+                    lang: searchLang,
                     allowedBooks,
                     signal: controller.signal,
                     uiCfg: cfg
@@ -2760,14 +2701,22 @@
                 }
                 const payload = { results: apiRes.results };
 
-                if (!window.currentLangData || Object.keys(window.currentLangData).length === 0) {
-                    const langCfg = LANG_CONFIG[window.currentLang] || LANG_CONFIG.ukr;
-                    const dataRes = await fetch(langCfg.file);
-                    if (dataRes.ok) {
-                        const parsedData = await dataRes.json().catch(() => ({}));
+                if (!currentLangData || Object.keys(currentLangData).length === 0) {
+                    if (window.BibleAppShell && typeof window.BibleAppShell.ensureBibleData === 'function') {
+                        const parsedData = await window.BibleAppShell.ensureBibleData(searchLang);
                         if (parsedData && typeof parsedData === 'object') {
-                            dataCacheByLang[window.currentLang] = parsedData;
-                            window.currentLangData = parsedData;
+                            dataCacheByLang[searchLang] = parsedData;
+                            currentLangData = parsedData;
+                        }
+                    } else {
+                        const langCfg = LANG_CONFIG[searchLang] || LANG_CONFIG.ukr;
+                        const dataRes = await fetch(langCfg.file);
+                        if (dataRes.ok) {
+                            const parsedData = await dataRes.json().catch(() => ({}));
+                            if (parsedData && typeof parsedData === 'object') {
+                                dataCacheByLang[searchLang] = parsedData;
+                                currentLangData = parsedData;
+                            }
                         }
                     }
                 }
@@ -2798,7 +2747,7 @@
                     assistantAbortController = null;
                 }
                 assistantBusy = false;
-                const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+                const activeCfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
                 if (assistantSubmitBtn) assistantSubmitBtn.textContent = activeCfg.assistantSubmit;
                 syncAssistantConnectivityUI();
             }
@@ -2809,6 +2758,7 @@
     window.addEventListener('offline', syncAssistantConnectivityUI);
 
     document.addEventListener('keydown', (e) => {
+        if (!isSearchViewActive()) return;
         if (e.key === 'Escape') {
             if (isNoteEditorModalOpen()) {
                 closeNoteEditorModal();
@@ -2849,12 +2799,12 @@
             clearTimeout(searchDebounceTimer);
             const q = searchInput.value.trim();
             if (q.length < 2) {
-                window.performSearch();
+                performSearch();
                 return;
             }
             searchDebounceTimer = setTimeout(() => {
                 searchDebounceTimer = null;
-                window.performSearch();
+                performSearch();
             }, 70);
         };
         searchInput.onkeydown = (e) => {
@@ -2865,16 +2815,20 @@
                 const query = searchInput.value.trim();
                 const match = matchRefQuery(query);
                 if (match && /\p{L}/u.test(match[1])) {
-                    const book = lookupBook(match[1], window.currentLang);
+                    const book = lookupBook(match[1], searchLang);
                     if (book) {
                         let r = `${book} ${match[2]}:${match[3] || '1'}`;
                         if (match[4]) r += `-${match[4]}`;
                         saveScrollPosition(false);
-                        flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(r)}&lang=${window.currentLang}`);
+                        if (window.BibleAppShell && typeof window.BibleAppShell.openRefFromSearch === 'function') {
+                            window.BibleAppShell.openRefFromSearch(r, searchLang);
+                        } else {
+                            flushSaveStateAndNavigate(`reader.html?ref=${encodeURIComponent(r)}&lang=${searchLang}`);
+                        }
                         return;
                     }
                 }
-                window.performSearch();
+                performSearch();
             }
         };
     }
@@ -2885,7 +2839,7 @@
             updateRangeBtnState();
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = null;
-            window.performSearch();
+            performSearch();
         };
     }
     if (simpleExactCheckbox) {
@@ -2894,18 +2848,18 @@
             updateRangeBtnState();
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = null;
-            window.performSearch();
+            performSearch();
         };
     }
     if (simpleSearchLangRow) {
         simpleSearchLangRow.querySelectorAll('.simple-seg-btn[data-searchlang]').forEach(btn => {
             btn.onclick = () => {
                 const nextLang = normalizeLang(btn.dataset.searchlang);
-                if (nextLang === window.currentLang) return;
-                window.currentLang = nextLang;
+                if (nextLang === searchLang) return;
+                searchLang = nextLang;
                 localStorage.setItem('selectedLang', nextLang);
                 if (window.AppStateStore) window.AppStateStore.persistNow();
-                window.loadLanguage(nextLang);
+                loadLanguage(nextLang);
             };
         });
     }
@@ -2935,12 +2889,12 @@
             const refs = Array.from(resultsDiv.querySelectorAll('.ref')).map(el => (el.textContent || '').replace('● ', '').trim()).filter(Boolean).join(', ');
             if (!refs) return;
             navigator.clipboard.writeText(refs).then(() => {
-                const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+                const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
                 copyRefsBtn.classList.add('copied');
                 copyRefsBtn.title = cfg.copiedTitle;
                 clearTimeout(copyFeedbackTimer);
                 copyFeedbackTimer = setTimeout(() => {
-                    const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+                    const activeCfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
                     copyRefsBtn.classList.remove('copied');
                     copyRefsBtn.title = activeCfg.copyTitle;
                 }, 1500);
@@ -2978,7 +2932,7 @@
             if (!payload) return;
             const ok = await copyTextToClipboard(payload);
             if (!ok) return;
-            const cfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+            const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
             simpleCopyRefsBtn.classList.add('copied');
             if (simpleCopyRefsGroup) simpleCopyRefsGroup.classList.add('copied');
             if (simpleCopyRefsLabel) {
@@ -2986,7 +2940,7 @@
             }
             clearTimeout(simpleCopyTimer);
             simpleCopyTimer = setTimeout(() => {
-                const activeCfg = LANG_CONFIG[window.currentUILang] || LANG_CONFIG.ukr;
+                const activeCfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
                 simpleCopyRefsBtn.classList.remove('copied');
                 if (simpleCopyRefsGroup) simpleCopyRefsGroup.classList.remove('copied');
                 if (simpleCopyRefsLabel) simpleCopyRefsLabel.textContent = activeCfg.simpleCopyRefsLabel;
@@ -2994,206 +2948,22 @@
         };
     }
 
-    if (simpleSheetBackdrop) {
-        simpleSheetBackdrop.onclick = closeSimpleSheets;
-    }
-    if (simpleFavoritesCloseBtn) {
-        simpleFavoritesCloseBtn.onclick = closeSimpleSheets;
-    }
-    if (simpleAppearanceCloseBtn) {
-        simpleAppearanceCloseBtn.onclick = closeSimpleSheets;
-    }
-    const openReaderDeepLink = (modalName) => {
-        closeSimpleSheets();
-        if (resultsDiv && resultsDiv.innerHTML !== '') {
-            saveScrollPosition(false);
-        }
-        flushSaveStateAndNavigate(`reader.html?openModal=${encodeURIComponent(modalName)}`);
-    };
-
-    if (simpleNavReadBtn) {
-        simpleNavReadBtn.onclick = (e) => {
-            if (e && e.detail > 0) simpleNavReadBtn.blur();
-            closeSimpleSheets();
-            if (resultsDiv && resultsDiv.innerHTML !== '') {
-                saveScrollPosition(false);
-            }
-            flushSaveStateAndNavigate('reader.html');
-        };
-    }
-    if (simpleNavSearchBtn) {
-        simpleNavSearchBtn.onclick = (e) => {
-            if (e && e.detail > 0) simpleNavSearchBtn.blur();
-            closeSimpleSheets();
-            if (isRangeModalOpen()) closeRangeModal();
-            if (isAssistantModalOpen()) closeAssistantModal();
-            if (searchInput) searchInput.focus();
-        };
-    }
-    if (simpleNavSavedBtn) {
-        simpleNavSavedBtn.onclick = (e) => {
-            if (e && e.detail > 0) simpleNavSavedBtn.blur();
-            openSimpleSheet(simpleFavoritesSheet);
-        };
-    }
-    if (simpleNavAssistantBtn) {
-        simpleNavAssistantBtn.onclick = (e) => {
-            e.stopPropagation();
-            if (isAssistantModalOpen()) {
-                closeAssistantModal();
-            } else {
-                openAssistantModal();
-            }
-            if (e.detail > 0) simpleNavAssistantBtn.blur();
-        };
-    }
-    if (simpleNavViewBtn) {
-        simpleNavViewBtn.onclick = (e) => {
-            if (e && e.detail > 0) simpleNavViewBtn.blur();
-            openSimpleSheet(simpleAppearanceSheet);
-        };
-    }
-
-    if (simpleReadTodayBtn) {
-        simpleReadTodayBtn.onclick = () => {
-            if (!simpleReadTodayBtn.disabled) openReaderDeepLink('today');
-        };
-    }
-    if (simpleBookmarksBtn) {
-        simpleBookmarksBtn.onclick = () => openReaderDeepLink('bookmarks');
-    }
-    if (simpleNotesBtn) {
-        simpleNotesBtn.onclick = () => openReaderDeepLink('notes');
-    }
-    if (simpleHistoryBtn) {
-        simpleHistoryBtn.onclick = () => openReaderDeepLink('history');
-    }
-    if (simplePlanProgressBtn) {
-        simplePlanProgressBtn.onclick = () => {
-            if (!simplePlanProgressBtn.disabled) openReaderDeepLink('planProgress');
-        };
-    }
-    if (simpleOpenPlanBtn) {
-        simpleOpenPlanBtn.onclick = () => openReaderDeepLink('openPlan');
-    }
-    if (simpleCreatePlanBtn) {
-        simpleCreatePlanBtn.onclick = () => openReaderDeepLink('createPlan');
-    }
-    if (simpleAboutBtn) {
-        simpleAboutBtn.onclick = () => openReaderDeepLink('about');
-    }
-
-    if (simpleParallelCheckbox) {
-        simpleParallelCheckbox.onchange = () => {
-            localStorage.setItem('parallelMode', simpleParallelCheckbox.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            syncSimpleAppearanceState();
-        };
-    }
-    if (simpleSyncParallelCheckbox) {
-        simpleSyncParallelCheckbox.onchange = () => {
-            localStorage.setItem('syncParallel', simpleSyncParallelCheckbox.checked ? '1' : '0');
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            syncSimpleAppearanceState();
-        };
-    }
-    if (simpleLang2Row) {
-        simpleLang2Row.querySelectorAll('.simple-seg-btn[data-lang2]').forEach(btn => {
-            btn.onclick = () => {
-                if (localStorage.getItem('parallelMode') !== '1') return;
-                const nextLang2 = normalizeLang(btn.dataset.lang2);
-                localStorage.setItem('parallelLang', nextLang2);
-                if (window.AppStateStore) window.AppStateStore.persistNow();
-                syncSimpleAppearanceState();
-            };
-        });
-    }
-    if (simpleSwapLangsBtn) {
-        simpleSwapLangsBtn.onclick = () => {
-            const lang1 = normalizeLang(localStorage.getItem('lastBibleLang') || window.currentLang || 'ukr');
-            const lang2 = normalizeLang(localStorage.getItem('parallelLang') || 'en');
-            if (lang1 === lang2) return;
-            localStorage.setItem('lastBibleLang', lang2);
-            localStorage.setItem('selectedLang', lang2);
-            localStorage.setItem('parallelLang', lang1);
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-            window.loadLanguage(lang2);
-            syncSimpleAppearanceState();
-        };
-    }
-    if (simpleTextLangRow) {
-        simpleTextLangRow.querySelectorAll('.simple-seg-btn[data-lang]').forEach(btn => {
-            btn.onclick = () => {
-                const nextLang = normalizeLang(btn.dataset.lang);
-                localStorage.setItem('lastBibleLang', nextLang);
-                localStorage.setItem('selectedLang', nextLang);
-                if (window.AppStateStore) window.AppStateStore.persistNow();
-                if (nextLang !== window.currentLang) {
-                    window.loadLanguage(nextLang);
-                }
-                syncSimpleAppearanceState();
-            };
-        });
-    }
-    if (simpleFontSizeRange) {
-        simpleFontSizeRange.oninput = () => {
-            localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
-            syncSearchFontSize(simpleFontSizeRange.value);
-            if (window.AppStateStore) window.AppStateStore.schedulePersist(150);
-        };
-        simpleFontSizeRange.onchange = () => {
-            localStorage.setItem('readerFontSize', simpleFontSizeRange.value);
-            syncSearchFontSize(simpleFontSizeRange.value);
-            if (window.AppStateStore) window.AppStateStore.persistNow();
-        };
-    }
-    if (simpleThemeRow) {
-        simpleThemeRow.querySelectorAll('.simple-seg-btn[data-nightmode]').forEach(btn => {
-            btn.onclick = () => {
-                const mode = btn.dataset.nightmode || 'light';
-                if (window.BibleTheme) {
-                    window.BibleTheme.setMode(mode);
-                } else {
-                    localStorage.setItem('nightMode', mode);
-                    if (window.AppStateStore) window.AppStateStore.persistNow();
-                }
-                syncSimpleAppearanceState();
-            };
-        });
-    }
-    if (simpleUiLangRow) {
-        simpleUiLangRow.querySelectorAll('.simple-seg-btn[data-uilang]').forEach(btn => {
-            btn.onclick = () => {
-                const nextUILang = normalizeLang(btn.dataset.uilang);
-                localStorage.setItem('uiLang', nextUILang);
-                if (window.AppStateStore) window.AppStateStore.persistNow();
-                window.applyUILanguage(nextUILang);
-            };
-        });
-    }
-    if (simpleToolbarModeRow) {
-        simpleToolbarModeRow.querySelectorAll('.simple-seg-btn[data-toolbarmode]').forEach(btn => {
-            btn.onclick = () => {
-                const mode = btn.dataset.toolbarmode === 'simple' ? 'simple' : 'detailed';
-                localStorage.setItem(TOOLBAR_MODE_KEY, mode);
-                if (window.AppStateStore) window.AppStateStore.persistNow();
-                applyToolbarMode(mode);
-            };
-        });
-    }
+    // Shared simpleSheetBackdrop, simpleFavoritesSheet, simpleAppearanceSheet, simpleBottomNav, hydrate & cloud-sync UI are owned by reader.js
 
     let scrollSaveTimer = null;
     window.addEventListener('scroll', () => {
+        if (!isSearchViewActive()) return;
         if (!resultsDiv || resultsDiv.innerHTML === '') return;
         clearTimeout(scrollSaveTimer);
         scrollSaveTimer = setTimeout(() => saveScrollPosition(false), 200);
     }, { passive: true });
 
     const flushSearchOnLifecycle = () => {
+        if (!searchActivatedOnce) return;
         if (window.AppStateStore && !window.AppStateStore.isHydrated() && (!resultsDiv || resultsDiv.innerHTML === '')) {
             return;
         }
-        if (resultsDiv && resultsDiv.innerHTML !== '') {
+        if (isSearchViewActive() && resultsDiv && resultsDiv.innerHTML !== '') {
             saveScrollPosition(false);
         }
         flushSaveState();
@@ -3208,7 +2978,7 @@
     });
 
     window.addEventListener('pageshow', (e) => {
-        if (e.persisted) {
+        if (e.persisted && isSearchViewActive()) {
             syncResultRefLinks();
             if (resultsDiv && resultsDiv.innerHTML !== '') {
                 const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
@@ -3219,181 +2989,242 @@
         }
     });
 
+    function syncFromReader(changedKeys) {
+        const keys = new Set(Array.isArray(changedKeys) ? changedKeys : []);
+        if (keys.size === 0) return;
+
+        if (keys.has('toolbarMode')) {
+            applyToolbarMode(getToolbarMode());
+        }
+        if (keys.has('readerFontSize')) {
+            syncSearchFontSize();
+        }
+        if (keys.has('searchRangeBooks')) {
+            selectedRangeBooks = loadSelectedRange();
+            updateRangeBtnState();
+            if (isRangeModalOpen()) renderRangeModal();
+        }
+        if (keys.has('uiLang')) {
+            searchUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
+            applyUILanguage(searchUILang);
+        }
+        if (keys.has('clickedRefs')) {
+            syncResultRefLinks();
+        }
+        if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
+            loadBookmarksState();
+        }
+        if (keys.has(VERSE_COLORS_KEY)) {
+            loadVerseColorsState();
+            applyVerseMetaToDOM();
+        }
+        if (keys.has(NOTES_KEY)) {
+            loadNotesState();
+            applyVerseMetaToDOM();
+            if (isNoteEditorModalOpen()) syncNoteEditorUI();
+        }
+        if (keys.has('lastSearchExact')) {
+            const isExact = localStorage.getItem('lastSearchExact') === '1';
+            if (exactMatch) exactMatch.checked = isExact;
+            if (simpleExactCheckbox) simpleExactCheckbox.checked = isExact;
+        }
+        if (keys.has('lastSearchQuery') || keys.has('lastSearchResults') || keys.has('lastSearchLang') || keys.has('lastSearchExact')) {
+            const recoveredQuery = localStorage.getItem('lastSearchQuery') || '';
+            const recoveredLang = normalizeLang(
+                localStorage.getItem('lastSearchLang') ||
+                localStorage.getItem('selectedLang') ||
+                localStorage.getItem('lastBibleLang') ||
+                searchLang
+            );
+            const recoveredExact = localStorage.getItem('lastSearchExact') === '1';
+            const prevExact = Boolean(exactMatch && exactMatch.checked);
+            if (exactMatch) exactMatch.checked = recoveredExact;
+            if (simpleExactCheckbox) simpleExactCheckbox.checked = recoveredExact;
+            updateRangeBtnState();
+            const recoveredResults = localStorage.getItem('lastSearchResults') || '';
+            const alreadyMatching =
+                Boolean(resultsDiv && recoveredResults && resultsDiv.innerHTML === recoveredResults) &&
+                recoveredLang === searchLang &&
+                recoveredExact === prevExact &&
+                (!searchInput || searchInput.value === recoveredQuery);
+
+            if (alreadyMatching) {
+                if (isSearchViewActive() && keys.has('lastSearchScroll')) {
+                    const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
+                    if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 8) restoreScrollPosition(savedScroll);
+                }
+            } else if (searchInput && recoveredQuery.trim().length >= 2) {
+                searchInput.value = recoveredQuery;
+                if (resultsDiv) resultsDiv.textContent = '';
+                loadLanguage(recoveredLang);
+            } else if (recoveredResults) {
+                if (searchInput) searchInput.value = '';
+                if (resultsDiv) resultsDiv.textContent = '';
+                loadLanguage(recoveredLang);
+            } else if (keys.has('lastSearchQuery') && recoveredQuery.trim().length < 2) {
+                if (searchInput) searchInput.value = '';
+                if (resultsDiv) resultsDiv.textContent = '';
+                document.body.classList.remove('has-results');
+                if (countDisplay) updateCounterUI(0);
+            }
+        } else if (keys.has('lastSearchScroll') && isSearchViewActive() && resultsDiv && resultsDiv.innerHTML !== '') {
+            const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
+            if (savedScroll > 0) restoreScrollPosition(savedScroll);
+        } else if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
+            const nextLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || searchLang);
+            if (nextLang !== searchLang) loadLanguage(nextLang);
+        }
+    }
+
+    function onViewActivated(opts) {
+        const options = opts || {};
+        const firstActivation = !searchActivatedOnce;
+        searchActivatedOnce = true;
+
+        const cfg = LANG_CONFIG[searchUILang] || LANG_CONFIG.ukr;
+        document.title = cfg.appTitle;
+        applySearchLangIndicator(searchLang);
+        syncSearchFontSize();
+        syncResultRefLinks();
+        applyVerseMetaToDOM();
+        updateRangeBtnState();
+
+        if (firstActivation || !searchDataLoaded) {
+            loadLanguage(searchLang);
+        } else if (resultsDiv && resultsDiv.innerHTML !== '') {
+            const savedCount = parseInt(localStorage.getItem('lastResultCount') || '0', 10);
+            updateCounterUI(savedCount);
+            document.body.classList.add('has-results');
+        }
+
+        if (!options.skipScrollRestore) {
+            if (resultsDiv && resultsDiv.innerHTML !== '') {
+                const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
+                window.scrollTo(0, savedScroll > 0 ? savedScroll : 0);
+            } else {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        if (options.focusSearch && searchInput) {
+            try { searchInput.focus({ preventScroll: true }); } catch (e) { searchInput.focus(); }
+        }
+        if (isAssistantModalOpen()) syncAssistantModalOffset();
+        syncVerseSelectionUI();
+    }
+
+    function onViewDeactivated() {
+        if (resultsDiv && resultsDiv.innerHTML !== '') {
+            saveScrollPosition(false);
+        }
+        clearTimeout(scrollSaveTimer);
+        closeLangMenu();
+        if (isRangeModalOpen()) closeRangeModal();
+        if (isAssistantModalOpen()) closeAssistantModal();
+        if (verseSelectionMode) exitVerseSelectionMode();
+    }
+
+    function showExternalResults(payload) {
+        if (!payload) return;
+        searchActivatedOnce = true;
+        if (payload.lang) {
+            searchLang = normalizeLang(payload.lang);
+            applySearchLangIndicator(searchLang);
+        }
+        if (searchInput) searchInput.value = '';
+        if (Array.isArray(payload.entries) && payload.entries.length > 0) {
+            renderAssistantResults(payload.entries);
+        } else if (payload.html && resultsDiv) {
+            resultsDiv.innerHTML = payload.html;
+            document.body.classList.add('has-results');
+            syncResultRefLinks();
+            applyVerseMetaToDOM();
+            updateCounterUI(resultsDiv.querySelectorAll('.verse').length);
+            window.scrollTo(0, 0);
+        }
+        if (!searchDataLoaded) loadLanguage(searchLang);
+    }
+
+    async function copySelectedVerses() {
+        const formatted = buildSelectedSearchVersesText();
+        if (!formatted) return;
+        const uiCfg = getActiveUIConfig();
+        const ok = await copyTextToClipboard(formatted);
+        if (ok) {
+            showSearchNotice(uiCfg.copied);
+            exitVerseSelectionMode();
+        }
+    }
+
+    async function shareSelectedVerses() {
+        const formatted = buildSelectedSearchVersesText();
+        if (!formatted) return;
+        const uiCfg = getActiveUIConfig();
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: uiCfg.shareTitle, text: formatted });
+                exitVerseSelectionMode();
+            } catch (err) {
+                if (!err || err.name !== 'AbortError') {
+                    const ok = await copyTextToClipboard(formatted);
+                    if (ok) {
+                        showSearchNotice(uiCfg.copied);
+                        exitVerseSelectionMode();
+                    }
+                }
+            }
+        } else {
+            const ok = await copyTextToClipboard(formatted);
+            if (ok) {
+                showSearchNotice(uiCfg.copied);
+                exitVerseSelectionMode();
+            }
+        }
+    }
+
+    function focusSearchOrCloseModals() {
+        if (isRangeModalOpen()) closeRangeModal();
+        if (isAssistantModalOpen()) closeAssistantModal();
+        if (searchInput) {
+            try { searchInput.focus({ preventScroll: true }); } catch (e) { searchInput.focus(); }
+        }
+    }
+
+    window.BibleSearchController = {
+        onViewActivated,
+        onViewDeactivated,
+        syncFromReader,
+        openAssistant: openAssistantModal,
+        closeAssistant: closeAssistantModal,
+        isAssistantModalOpen,
+        openRangeModal,
+        isRangeModalOpen,
+        focusSearchOrCloseModals,
+        showExternalResults,
+        copySelectedVerses,
+        shareSelectedVerses,
+        exitVerseSelectionMode
+    };
+
     applyToolbarMode(getToolbarMode());
-    window.applyUILanguage(window.currentUILang);
-    window.loadLanguage(window.currentLang);
+    applyUILanguage(searchUILang);
+    loadLanguage(searchLang);
+
+    if (isSearchViewActive()) {
+        onViewActivated({ skipScrollRestore: false, wasSame: true });
+    }
 
     (function handleDeepLinkedModal() {
         const p = new URLSearchParams(window.location.search);
         const openModal = p.get('openModal');
-        if (!openModal) return;
+        if (openModal !== 'range') return;
         if (window.history && typeof window.history.replaceState === 'function') {
             p.delete('openModal');
             const nextSearch = p.toString();
             window.history.replaceState(null, '', window.location.pathname + (nextSearch ? '?' + nextSearch : ''));
         }
         requestAnimationFrame(() => {
-            if (openModal === 'range') openRangeModal();
+            if (isSearchViewActive()) openRangeModal();
         });
-    })();
-
-    if (window.AppStateStore && typeof window.AppStateStore.hydrate === 'function') {
-        window.AppStateStore.hydrate().then((res) => {
-            if (!res || !res.restored) return;
-            const keys = new Set(res.changedKeys || []);
-
-            if (keys.has('toolbarMode')) {
-                applyToolbarMode(getToolbarMode());
-            }
-            if (keys.has('readerFontSize')) {
-                syncSearchFontSize();
-            }
-            if (keys.has('searchRangeBooks')) {
-                selectedRangeBooks = loadSelectedRange();
-                updateRangeBtnState();
-                if (isRangeModalOpen()) renderRangeModal();
-            }
-            if (keys.has('uiLang')) {
-                window.applyUILanguage(localStorage.getItem('uiLang') || 'ukr');
-            }
-            if (keys.has('nightMode')) {
-                if (window.BibleTheme) window.BibleTheme.refresh();
-                syncSimpleAppearanceState();
-            }
-            if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('lastBibleLang')) {
-                syncSimpleAppearanceState();
-            }
-            if (keys.has('activeReadingPlan') || keys.has('bibleReadingPlans')) {
-                syncSimpleFavoritesState();
-            }
-            if (keys.has('clickedRefs')) {
-                syncResultRefLinks();
-            }
-            if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
-                loadBookmarksState();
-            }
-            if (keys.has(VERSE_COLORS_KEY)) {
-                loadVerseColorsState();
-                applyVerseMetaToDOM();
-            }
-            if (keys.has(NOTES_KEY)) {
-                loadNotesState();
-                applyVerseMetaToDOM();
-            }
-
-            if (keys.has('lastSearchQuery') || keys.has('lastSearchResults') || keys.has('lastSearchLang') || keys.has('lastSearchExact')) {
-                const recoveredQuery = localStorage.getItem('lastSearchQuery') || '';
-                const recoveredLang = normalizeLang(
-                    localStorage.getItem('lastSearchLang') ||
-                    localStorage.getItem('selectedLang') ||
-                    localStorage.getItem('lastBibleLang') ||
-                    window.currentLang
-                );
-                const recoveredExact = localStorage.getItem('lastSearchExact') === '1';
-                const prevExact = Boolean(exactMatch && exactMatch.checked);
-                if (exactMatch) exactMatch.checked = recoveredExact;
-                if (simpleExactCheckbox) simpleExactCheckbox.checked = recoveredExact;
-                updateRangeBtnState();
-                const recoveredResults = localStorage.getItem('lastSearchResults') || '';
-                const alreadyMatching =
-                    Boolean(resultsDiv && recoveredResults && resultsDiv.innerHTML === recoveredResults) &&
-                    recoveredLang === window.currentLang &&
-                    recoveredExact === prevExact &&
-                    (!searchInput || searchInput.value === recoveredQuery);
-
-                if (alreadyMatching) {
-                    if (keys.has('lastSearchScroll')) {
-                        const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
-                        if (savedScroll > 0 && Math.abs(window.scrollY - savedScroll) > 8) restoreScrollPosition(savedScroll);
-                    }
-                } else if (searchInput && recoveredQuery.trim().length >= 2) {
-                    searchInput.value = recoveredQuery;
-                    if (resultsDiv) resultsDiv.textContent = '';
-                    window.loadLanguage(recoveredLang);
-                } else if (recoveredResults) {
-                    if (searchInput) searchInput.value = '';
-                    if (resultsDiv) resultsDiv.textContent = '';
-                    window.loadLanguage(recoveredLang);
-                } else if (keys.has('lastSearchQuery') && recoveredQuery.trim().length < 2) {
-                    if (searchInput) searchInput.value = '';
-                    if (resultsDiv) resultsDiv.textContent = '';
-                    document.body.classList.remove('has-results');
-                    if (countDisplay) window.updateCounterUI(0);
-                }
-            } else if (keys.has('lastSearchScroll') && resultsDiv && resultsDiv.innerHTML !== '') {
-                const savedScroll = parseInt(localStorage.getItem('lastSearchScroll') || '0', 10);
-                if (savedScroll > 0) restoreScrollPosition(savedScroll);
-            } else if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
-                const restoredLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);
-                if (restoredLang !== window.currentLang) {
-                    window.loadLanguage(restoredLang);
-                }
-            }
-        });
-    }
-
-    (function initCloudSyncUI() {
-        const syncUI = window.BibleShared.initSyncUIControls({
-            getUILang: () => normalizeLang(window.currentUILang || localStorage.getItem('uiLang') || 'ukr'),
-            onBeforeOpenPrefs: () => {
-                if (typeof closeSimpleSheets === 'function') closeSimpleSheets();
-            }
-        });
-        const renderSyncUI = syncUI.renderSyncUI;
-
-        window.addEventListener('bible-cloud-sync-applied', (e) => {
-            const changedKeys = (e && e.detail && Array.isArray(e.detail.changedKeys)) ? e.detail.changedKeys : [];
-            if (changedKeys.length === 0) return;
-            const keys = new Set(changedKeys);
-            if (keys.has('toolbarMode')) {
-                applyToolbarMode(getToolbarMode());
-            }
-            if (keys.has('readerFontSize')) syncSearchFontSize();
-            if (keys.has('nightMode')) {
-                if (window.BibleTheme) window.BibleTheme.refresh();
-                syncSimpleAppearanceState();
-            }
-            if (keys.has('uiLang')) {
-                window.currentUILang = normalizeLang(localStorage.getItem('uiLang') || 'ukr');
-                window.applyUILanguage(window.currentUILang);
-            }
-            if (keys.has('searchRangeBooks')) {
-                selectedRangeBooks = loadSelectedRange();
-                updateRangeBtnState();
-                if (isRangeModalOpen()) renderRangeModal();
-            }
-            if (keys.has('lastSearchExact')) {
-                const isExact = localStorage.getItem('lastSearchExact') === '1';
-                if (exactMatch) exactMatch.checked = isExact;
-                if (simpleExactCheckbox) simpleExactCheckbox.checked = isExact;
-            }
-            if (keys.has('selectedLang') || keys.has('lastBibleLang')) {
-                const nextLang = normalizeLang(localStorage.getItem('selectedLang') || localStorage.getItem('lastBibleLang') || window.currentLang);
-                if (nextLang !== window.currentLang) window.loadLanguage(nextLang);
-            }
-            if (keys.has('parallelMode') || keys.has('syncParallel') || keys.has('parallelLang') || keys.has('activeReadingPlan') || keys.has('bibleReadingPlans')) {
-                syncSimpleAppearanceState();
-                if (typeof syncSimpleFavoritesState === 'function') syncSimpleFavoritesState();
-            }
-            if (keys.has(BOOKMARKS_KEY) || keys.has('bibleBookmarkRef') || keys.has('bibleBookmarkLang')) {
-                loadBookmarksState();
-            }
-            if (keys.has(VERSE_COLORS_KEY)) {
-                loadVerseColorsState();
-                applyVerseMetaToDOM();
-            }
-            if (keys.has(NOTES_KEY)) {
-                loadNotesState();
-                applyVerseMetaToDOM();
-                if (isNoteEditorModalOpen()) syncNoteEditorUI();
-            }
-            renderSyncUI();
-        });
-
-        if (window.BibleCloudSync && typeof window.BibleCloudSync.getState === 'function') {
-            renderSyncUI(window.BibleCloudSync.getState());
-        } else {
-            renderSyncUI();
-        }
     })();
 })();

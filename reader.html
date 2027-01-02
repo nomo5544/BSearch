@@ -17,8 +17,6 @@
     <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
     <link rel="icon" type="image/png" sizes="192x192" href="icon192.png">
     <link rel="apple-touch-icon" href="icon192.png">
-    <link rel="prefetch" href="search.html">
-    <link rel="prefetch" href="search.js">
     <script src="state-store.js"></script>
     <script>
       window.__deferredInstallPrompt = null;
@@ -36,6 +34,8 @@
             var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse)').matches;
             document.documentElement.dataset.toolbarMode = isMobileViewport ? 'simple' : 'detailed';
           }
+          var sp = new URLSearchParams(window.location.search);
+          document.documentElement.dataset.activeView = sp.get(view) === search ? search : reader;
         } catch (e) {}
       })();
     </script>
@@ -2008,7 +2008,7 @@
         }
 
         @media (max-width: 768px) and (orientation: portrait) {
-            body.parallel-mode {
+            html:not([data-active-view="search"]) body.parallel-mode {
                 height: 100vh;
                 height: 100dvh;
                 min-height: 0;
@@ -3189,7 +3189,7 @@
         html[data-toolbar-mode="simple"] body {
             padding-left: 0 !important;
         }
-        html[data-toolbar-mode="simple"] .header {
+        html[data-toolbar-mode="simple"] #readerView .header {
             position: sticky;
             top: 0;
             bottom: auto;
@@ -3203,13 +3203,13 @@
             border-bottom: 1px solid var(--border-color);
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         }
-        html[data-toolbar-mode="simple"].dark-theme .header {
+        html[data-toolbar-mode="simple"].dark-theme #readerView .header {
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
         }
-        html[data-toolbar-mode="simple"].paper-theme .header {
+        html[data-toolbar-mode="simple"].paper-theme #readerView .header {
             box-shadow: 0 2px 6px rgba(50, 46, 30, 0.08);
         }
-        html[data-toolbar-mode="simple"] .top-bar {
+        html[data-toolbar-mode="simple"] #readerView .top-bar {
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
@@ -3217,11 +3217,11 @@
             max-width: 920px;
             padding: 0 8px;
         }
-        html[data-toolbar-mode="simple"] .top-bar .app-menu-dropdown,
-        html[data-toolbar-mode="simple"] .top-bar #searchBackBtn,
-        html[data-toolbar-mode="simple"] .top-bar #bookmarkBtn,
-        html[data-toolbar-mode="simple"] .top-bar .lang-dropdown,
-        html[data-toolbar-mode="simple"] .top-bar #parallelBtn {
+        html[data-toolbar-mode="simple"] #readerView .top-bar .app-menu-dropdown,
+        html[data-toolbar-mode="simple"] #readerView .top-bar #searchBackBtn,
+        html[data-toolbar-mode="simple"] #readerView .top-bar #bookmarkBtn,
+        html[data-toolbar-mode="simple"] #readerView .top-bar .lang-dropdown,
+        html[data-toolbar-mode="simple"] #readerView .top-bar #parallelBtn {
             display: none !important;
         }
         html[data-toolbar-mode="simple"] #prevBtn,
@@ -3546,9 +3546,1130 @@
         #readerAssistantModal {
             --assistant-top-offset: calc(45px + 20px);
         }
+    
+        /* Single-Page View Switching (Reader <-> Search) */
+        #readerView,
+        #searchView {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        html[data-active-view="reader"] #searchView {
+            display: none !important;
+        }
+        html[data-active-view="search"] #readerView {
+            display: none !important;
+        }
+        #searchView .simple-search-subbar,
+        #searchView .simple-search-tools,
+        #searchView .simple-books-heading {
+            display: none;
+        }
+        #searchView button,
+        #searchView a,
+        #searchView input,
+        #searchView select,
+        #searchView label,
+        #searchView .btn-ui,
+        #searchView .lang-button,
+        #searchView .toggle-label,
+        #searchView .nav-grid-btn,
+        #searchView .ref {
+            touch-action: manipulation;
+        }
+        #searchView #searchLangMenu {
+            min-width: 132px;
+        }
+
+        /* Scoped Search View Styles (from search.html) */
+
+        
+
+
+        
+
+        
+
+        #searchView button, #searchView a, #searchView input, #searchView select, #searchView label, #searchView .btn-ui, #searchView .lang-button, #searchView .toggle-label, #searchView .nav-grid-btn, #searchView .ref {
+            touch-action: manipulation;
+        }
+
+        #searchView .ref {
+            color: #0000EE !important;
+            text-decoration: none !important;
+            cursor: pointer;
+        }
+        #searchView .ref:hover { color: #6495ED !important; }
+        #searchView .ref.clicked { color: #6495ED !important; }
+
+        #searchView .verse {
+            display: block;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            text-align: left;
+        }
+
+        #searchView .header {
+            position: sticky;
+            top: 0;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            height: 57px;
+        }
+
+        #searchView .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            max-width: 900px;
+            padding: 0 7px;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        #searchView .btn-ui, #searchView .lang-button, #searchView .toggle-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 40px;
+            padding: 0;
+            background: var(--btn-bg);
+            border: 1px solid #c0c0c0;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+            user-select: none;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif !important;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        #searchView .btn-ui:hover, #searchView .lang-button:hover, #searchView .toggle-label:hover {
+            background-color: #d6d6d6;
+            border-color: #a8a8a8;
+        }
+
+        #searchView .btn-ui:active, #searchView .lang-button:active, #searchView .toggle-label:active {
+            background-color: #cccccc;
+        }
+
+        #searchView #copyRefsBtn { font-size: 20px; }
+        #searchView #copyRefsBtn.copied {
+            background: #e3f2fd;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        #searchView #copyRefsBtn .copy-refs-check {
+            display: none;
+            line-height: 1;
+        }
+        #searchView #copyRefsBtn.copied #resultCount {
+            display: none;
+        }
+        #searchView #copyRefsBtn.copied .copy-refs-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #searchView #assistantBtn {
+            width: 86px;
+            padding: 0 2px;
+            font-size: 17px;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: -0.01em;
+            color: #1a1a1a;
+        }
+        html[lang="ru"] #searchView #assistantBtn {
+            letter-spacing: -0.03em;
+        }
+        #searchView #assistantBtn.offline {
+            opacity: 0.7;
+        }
+        #searchView #rangeBtn {
+            padding: 0;
+            color: #1a1a1a;
+        }
+        #searchView #rangeBtn svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+        }
+        #searchView #rangeBtn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        #searchView #rangeBtn.active:hover {
+            background-color: #187bcd !important;
+            border-color: #187bcd !important;
+        }
+        #searchView #langToggle { font-size: 19px; }
+        #searchView .toggle-label { font-size: 22px; }
+        #searchView #openReaderBtn { font-size: 22px; }
+
+        #searchView .lang-dropdown {
+            position: relative;
+            display: inline-flex;
+            flex-shrink: 0;
+        }
+
+        #searchView .lang-option {
+            padding: 6px 8px;
+        }
+
+        #searchView .search-input-wrap {
+            flex: 1;
+            min-width: 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap {
+            height: 40px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: transparent;
+            box-sizing: border-box;
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+
+        html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap:focus-within {
+            border-color: var(--accent-color);
+        }
+
+        #searchView input#searchInput {
+            flex: 1;
+            width: 100%;
+            min-width: 50px;
+            height: 40px;
+            padding: 0 10px;
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 17px;
+            outline: none;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html:not([data-toolbar-mode="simple"]) #searchView input#searchInput {
+            height: 100%;
+            min-width: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            padding: 0 10px;
+        }
+
+        #searchView .search-clear-btn {
+            display: none;
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        #searchView .search-clear-btn:hover {
+            background: rgba(0, 0, 0, 0.07);
+            color: #1a1a1a;
+        }
+        #searchView .search-clear-btn:active {
+            background: rgba(0, 0, 0, 0.12);
+        }
+        #searchView .search-input-wrap.has-clear .search-clear-btn {
+            display: inline-flex;
+        }
+        #searchView .search-input-wrap.has-clear input#searchInput {
+            padding-right: 38px;
+        }
+        html.dark-theme #searchView .search-clear-btn {
+            color: #9aa3b2;
+        }
+        html.dark-theme #searchView .search-clear-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e4e6eb;
+        }
+        html.paper-theme #searchView .search-clear-btn {
+            color: #666152;
+        }
+        html.paper-theme #searchView .search-clear-btn:hover {
+            background: rgba(124, 85, 45, 0.12);
+            color: #24211a;
+        }
+
+        #searchView #resultCount {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 19px;
+            line-height: 1;
+            font-weight: 400;
+            font-family: Arial, sans-serif;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+            white-space: nowrap;
+            color: #777;
+            user-select: none;
+            box-sizing: border-box;
+            transition: color 0.15s ease;
+        }
+
+        #searchView .main-container {
+            width: 100%;
+            max-width: 920px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        #searchView h1 {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        #searchView #exactMatch { display: none; }
+        #searchView #exactMatch:checked + .toggle-label {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        #searchView #exactMatch:checked + .toggle-label:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+
+        #searchView mark {
+            background-color: #FFFF99;
+            color: #000;
+            padding: 1px 3px 2px;
+            border-radius: 4px;
+        }
+
+        #searchView #results {
+            font-size: 22px;
+        }
+        #searchView #results:not(:empty) {
+            padding-bottom: 50vh;
+            padding-bottom: 50dvh;
+        }
+        #searchView #results ul { list-style: none; padding: 0; }
+        #searchView #results a, #searchView #results a:visited {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        #searchView #results a:hover { text-decoration: underline; color: #0056b3; }
+
+        #searchView #resultCount.active {
+            color: var(--accent-color);
+        }
+
+        /* Діалогове вікно вибору діапазону книг */
+        #searchView .nav-section-label {
+            margin: 10px 0 6px;
+        }
+        #searchView .nav-books-grid + .nav-books-grid {
+            margin-top: 24px;
+        }
+        #searchView .nav-books-grid .nav-testament-btn {
+            grid-column: span 2;
+            font-size: 17px;
+            font-weight: 500;
+            padding: 2px 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        html[lang="es"] #searchView .nav-books-grid .nav-testament-btn {
+            font-size: 15.5px;
+        }
+        #searchView .nav-grid-btn.active:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+
+        @media (min-width: 601px) {
+            #searchView #searchRangeModal .nav-books-grid {
+                gap: 4px;
+            }
+            #searchView #searchRangeModal .nav-books-grid + .nav-books-grid {
+                margin-top: 12px;
+            }
+            #searchView #searchRangeModal .nav-books-grid .nav-grid-btn {
+                height: 26px;
+                min-height: 26px;
+                padding: 1px 4px;
+                border-radius: 6px;
+                font-size: 16px;
+                line-height: 1;
+            }
+            #searchView #searchRangeModal .nav-books-grid .nav-testament-btn {
+                font-size: 15px;
+            }
+            html[lang="es"] #searchView #searchRangeModal .nav-books-grid .nav-testament-btn {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #searchView #results { font-size: 19px; }
+            #searchView .verse { line-height: 1.3; margin-bottom: 8px; }
+            #searchView h1 { font-size: 1.1rem; line-height: 1.4; padding: 0 5px; margin: 6px 0; }
+        }
+
+        @media (min-width: 769px) {
+            #searchView .verse {
+                text-align: left;
+                padding: 1px 6px 2px;
+            }
+            #searchView h1:empty {
+                margin: 18px 0 0;
+            }
+            html[data-toolbar-mode="simple"] #searchView h1:empty {
+                margin: 14px 0 0;
+            }
+        }
+
+        @media (max-width: 768px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            #searchView .main-container {
+                padding: 0 5px;
+            }
+            #searchView .verse {
+                text-align: left;
+                padding: 1px 5px 2px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #searchView .nav-section-label { margin: 7px 0 5px; }
+            #searchView .nav-books-grid + .nav-books-grid { margin-top: 18px; }
+            #searchView .nav-books-grid .nav-testament-btn {
+                font-size: clamp(13px, 3.7vw, 15.5px);
+                font-weight: 500;
+                letter-spacing: -0.03em;
+                padding: 1px 2px;
+                text-overflow: ellipsis;
+            }
+            html[lang="es"] #searchView .nav-books-grid .nav-testament-btn {
+                font-size: clamp(10.5px, 2.8vw, 13px);
+            }
+        }
+
+        #searchView #assistantModal {
+            --assistant-top-offset: calc(58px + 20px);
+        }
+        html[data-toolbar-mode="simple"] #searchView #assistantModal {
+            --assistant-top-offset: calc(47px + 20px);
+        }
+
+        @media (max-width: 767px) {
+            #searchView #assistantBtn { width: auto; padding: 0 10px; font-size: 15px; }
+        }
+
+        @media (max-width: 440px) {
+            #searchView .top-bar { gap: 3px; padding: 0 4px; }
+            #searchView .btn-ui, #searchView .lang-button, #searchView .toggle-label { width: 32px; height: 32px; }
+            #searchView #assistantBtn { width: auto; padding: 0 8px; font-size: 13px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap { height: 32px; }
+            #searchView input#searchInput { height: 32px; font-size: 15px; padding: 0 7px; }
+            html:not([data-toolbar-mode="simple"]) #searchView input#searchInput { height: 100%; padding: 0 7px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap.has-clear input#searchInput { padding-right: 30px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-clear-btn { right: 4px; width: 24px; height: 24px; font-size: 13px; }
+            #searchView #resultCount { font-size: 16px; }
+            #searchView #copyRefsBtn { font-size: 17px; }
+            #searchView #langToggle { font-size: 14px; }
+            #searchView .toggle-label { font-size: 17px; }
+            #searchView #openReaderBtn { font-size: 17px; }
+            #searchView #rangeBtn svg { width: 19px; height: 19px; }
+        }
+
+        @media (max-width: 360px) {
+            #searchView .top-bar { gap: 2px; padding: 0 3px; }
+            #searchView .btn-ui, #searchView .lang-button, #searchView .toggle-label { width: 29px; height: 32px; }
+            #searchView #assistantBtn { width: auto; padding: 0 6px; font-size: 12px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap { height: 32px; }
+            #searchView input#searchInput { height: 32px; font-size: 14px; padding: 0 6px; }
+            html:not([data-toolbar-mode="simple"]) #searchView input#searchInput { height: 100%; padding: 0 6px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap.has-clear input#searchInput { padding-right: 28px; }
+            html:not([data-toolbar-mode="simple"]) #searchView .search-clear-btn { right: 3px; width: 22px; height: 22px; font-size: 12px; }
+            #searchView #resultCount { font-size: 14.5px; }
+            #searchView #copyRefsBtn { font-size: 15px; }
+            #searchView #langToggle { font-size: 12.5px; }
+            #searchView .toggle-label { font-size: 15px; }
+            #searchView #openReaderBtn { font-size: 15px; }
+            #searchView #rangeBtn svg { width: 17px; height: 17px; }
+        }
+
+        /* Нічний режим */
+        
+        
+        html.dark-theme #searchView .header {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+        html.dark-theme #searchView .btn-ui, html.dark-theme #searchView .lang-button, html.dark-theme #searchView .toggle-label {
+            border-color: #454d5c;
+            color: #e4e6eb;
+        }
+        html.dark-theme #searchView #rangeBtn {
+            color: #e4e6eb;
+        }
+        html.dark-theme #searchView .btn-ui:hover, html.dark-theme #searchView .lang-button:hover, html.dark-theme #searchView .toggle-label:hover {
+            background-color: #363d4a;
+            border-color: #5b6578;
+        }
+        html.dark-theme #searchView .btn-ui:active, html.dark-theme #searchView .lang-button:active, html.dark-theme #searchView .toggle-label:active {
+            background-color: #3f4756;
+        }
+        html.dark-theme #searchView #rangeBtn.active, html.dark-theme #searchView #exactMatch:checked + .toggle-label {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme #searchView #rangeBtn.active:hover, html.dark-theme #searchView #exactMatch:checked + .toggle-label:hover {
+            background-color: #2b8be8 !important;
+            border-color: #2b8be8 !important;
+        }
+        html.dark-theme #searchView #copyRefsBtn.copied {
+            background: #1d354f;
+            border-color: var(--accent-color);
+            color: #6cb6ff;
+        }
+        html.dark-theme:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap {
+            background: transparent;
+            border-color: #3e4550;
+        }
+        html.dark-theme:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap:focus-within {
+            border-color: var(--accent-color);
+        }
+        html.dark-theme #searchView #resultCount {
+            color: #8c95a4;
+        }
+        html.dark-theme #searchView #resultCount.active {
+            color: #6cb6ff;
+        }
+        html.dark-theme #searchView input#searchInput {
+            background: transparent;
+            color: #e4e6eb;
+            border-color: #3e4550;
+            color-scheme: dark;
+        }
+        html.dark-theme #searchView input#searchInput::placeholder {
+            color: #8c95a4;
+        }
+        html.dark-theme #searchView input#searchInput:focus {
+            border-color: var(--accent-color);
+        }
+        html.dark-theme #searchView .ref, html.dark-theme #searchView #results a, html.dark-theme #searchView #results a:visited {
+            color: #6cb6ff !important;
+        }
+        html.dark-theme #searchView .ref:hover, html.dark-theme #searchView .ref.clicked, html.dark-theme #searchView #results a:hover {
+            color: #96ccff !important;
+        }
+        html.dark-theme #searchView mark {
+            background-color: #665214;
+            color: #fff6cc;
+        }
+        html.dark-theme #searchView .nav-grid-btn.active:hover {
+            background: #2b8be8;
+            border-color: #2b8be8;
+        }
+        html.dark-theme #searchView #assistantBtn {
+            color: #e4e6eb;
+        }
+
+        /* Тема «Папір» */
+        
+        
+        html.paper-theme #searchView .header {
+            box-shadow: 0 2px 6px rgba(50, 46, 30, 0.10);
+        }
+        html.paper-theme #searchView .btn-ui, html.paper-theme #searchView .lang-button, html.paper-theme #searchView .toggle-label {
+            border-color: #c0c0a2;
+            color: #24211a;
+        }
+        html.paper-theme #searchView #rangeBtn, html.paper-theme #searchView #assistantBtn {
+            color: #24211a;
+        }
+        html.paper-theme #searchView .btn-ui:hover, html.paper-theme #searchView .lang-button:hover, html.paper-theme #searchView .toggle-label:hover {
+            background-color: #d6d6ba;
+            border-color: #b0b090;
+        }
+        html.paper-theme #searchView .btn-ui:active, html.paper-theme #searchView .lang-button:active, html.paper-theme #searchView .toggle-label:active {
+            background-color: #cbcbaf;
+            border-color: #9e9e82;
+        }
+        html.paper-theme #searchView #rangeBtn.active, html.paper-theme #searchView #exactMatch:checked + .toggle-label {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme #searchView #rangeBtn.active:hover, html.paper-theme #searchView #exactMatch:checked + .toggle-label:hover {
+            background-color: #684623 !important;
+            border-color: #684623 !important;
+        }
+        html.paper-theme #searchView #copyRefsBtn.copied {
+            background: #efefde;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        html.paper-theme:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap {
+            background: #fffff5;
+            border-color: #d2d2bc;
+        }
+        html.paper-theme:not([data-toolbar-mode="simple"]) #searchView .search-input-wrap:focus-within {
+            border-color: var(--accent-color);
+        }
+        html.paper-theme #searchView #resultCount {
+            color: #7c7766;
+        }
+        html.paper-theme #searchView #resultCount.active {
+            color: var(--accent-color);
+        }
+        html.paper-theme #searchView input#searchInput {
+            background: #fffff5;
+            color: #24211a;
+            border-color: #d2d2bc;
+            color-scheme: light;
+        }
+        html.paper-theme:not([data-toolbar-mode="simple"]) #searchView input#searchInput {
+            background: transparent;
+        }
+        html.paper-theme #searchView input#searchInput::placeholder {
+            color: #7c7766;
+        }
+        html.paper-theme #searchView input#searchInput:focus {
+            border-color: var(--accent-color);
+        }
+        html.paper-theme #searchView .ref, html.paper-theme #searchView #results a, html.paper-theme #searchView #results a:visited {
+            color: #6e471f !important;
+        }
+        html.paper-theme #searchView .ref:hover, html.paper-theme #searchView .ref.clicked, html.paper-theme #searchView #results a:hover {
+            color: #8f5e2c !important;
+        }
+        html.paper-theme #searchView mark {
+            background-color: #f0e088;
+            color: #201d16;
+        }
+        html.paper-theme #searchView .nav-grid-btn.active:hover {
+            background: #684623;
+            border-color: #684623;
+        }
+
+        /* Проста панель керування на сторінці пошуку */
+        
+
+        html[data-toolbar-mode="simple"] #searchView .header {
+            height: auto;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px 0 5px;
+            box-sizing: border-box;
+        }
+        html[data-toolbar-mode="simple"] #searchView .top-bar {
+            height: auto;
+            padding: 0 8px;
+            gap: 0;
+        }
+        html[data-toolbar-mode="simple"] #searchView .top-bar .exact-match-label, html[data-toolbar-mode="simple"] #searchView .top-bar #openReaderBtn, html[data-toolbar-mode="simple"] #searchView .top-bar #rangeBtn, html[data-toolbar-mode="simple"] #searchView .top-bar #resultCount, html[data-toolbar-mode="simple"] #searchView .top-bar .lang-dropdown, html[data-toolbar-mode="simple"] #searchView .top-bar #copyRefsBtn, html[data-toolbar-mode="simple"] #searchView .top-bar #assistantBtn {
+            display: none !important;
+        }
+        html[data-toolbar-mode="simple"] #searchView .search-input-wrap {
+            width: 100%;
+        }
+        html[data-toolbar-mode="simple"] #searchView input#searchInput {
+            width: 100%;
+            height: 40px;
+            font-size: 16px;
+            padding: 0 38px 0 11px;
+            border-radius: 10px;
+        }
+        html[data-toolbar-mode="simple"] #searchView .simple-search-subbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            max-width: 900px;
+            padding: 6px 8px 1px;
+            box-sizing: border-box;
+        }
+        #searchView .simple-search-result-text {
+            display: inline-flex;
+            align-items: center;
+            min-width: 0;
+            min-height: 30px;
+            padding: 3px 0 3px 12px;
+            color: #5f6368;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+        }
+        #searchView .simple-search-result-text.active {
+            color: #1a1a1a;
+        }
+        html.dark-theme #searchView .simple-search-result-text {
+            color: #9aa3b2;
+        }
+        html.dark-theme #searchView .simple-search-result-text.active {
+            color: #e4e6eb;
+        }
+        html.paper-theme #searchView .simple-search-result-text {
+            color: #666152;
+        }
+        html.paper-theme #searchView .simple-search-result-text.active {
+            color: #24211a;
+        }
+
+        #searchView .simple-search-range-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 11px;
+            border: 1px solid #c0c0c0;
+            border-radius: 8px;
+            background: var(--btn-bg);
+            color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            flex-shrink: 0;
+            white-space: nowrap;
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        #searchView .simple-search-range-btn svg {
+            width: 17px;
+            height: 17px;
+            display: block;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+        #searchView .simple-search-range-btn:hover {
+            background-color: #d6d6d6;
+            border-color: #a8a8a8;
+        }
+        #searchView .simple-search-range-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        #searchView .simple-search-range-btn.active:hover {
+            background: #187bcd;
+            border-color: #187bcd;
+        }
+        html.dark-theme #searchView .simple-search-range-btn {
+            border-color: #454d5c;
+            color: #e4e6eb;
+        }
+        html.dark-theme #searchView .simple-search-range-btn:hover {
+            background-color: #363d4a;
+            border-color: #5b6578;
+        }
+        html.dark-theme #searchView .simple-search-range-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        html.dark-theme #searchView .simple-search-range-btn.active:hover {
+            background: #2b8be8;
+            border-color: #2b8be8;
+        }
+        html.paper-theme #searchView .simple-search-range-btn {
+            border-color: #c0c0a2;
+            color: #24211a;
+        }
+        html.paper-theme #searchView .simple-search-range-btn:hover {
+            background-color: #d6d6ba;
+            border-color: #b0b090;
+        }
+        html.paper-theme #searchView .simple-search-range-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fffff8;
+        }
+        html.paper-theme #searchView .simple-search-range-btn.active:hover {
+            background: #684623;
+            border-color: #684623;
+        }
+
+        html[data-toolbar-mode="simple"] #searchView .simple-search-tools {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        #searchView .simple-search-top-row {
+            display: flex;
+            align-items: stretch;
+            flex-wrap: nowrap;
+            gap: 6px;
+            min-width: 0;
+        }
+        #searchView .simple-search-inline-tile {
+            flex: 0 0 auto;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-height: 36px;
+            padding: 4px 9px;
+            border: 1px solid #dedede;
+            border-radius: 10px;
+            background: #fafafa;
+            color: inherit;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        #searchView .simple-search-inline-tile span, #searchView .simple-search-copy-opt span {
+            min-width: 0;
+            white-space: nowrap;
+        }
+        #searchView .simple-search-inline-tile input[type="checkbox"], #searchView .simple-search-copy-opt input[type="checkbox"] {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1.5px solid #8a8a8a;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        #searchView .simple-search-inline-tile input[type="checkbox"]:checked, #searchView .simple-search-copy-opt input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        #searchView .simple-search-inline-tile input[type="checkbox"]:checked::after, #searchView .simple-search-copy-opt input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 4.5px;
+            height: 8.5px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        #searchView .simple-search-copy-group {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            align-items: stretch;
+            flex-wrap: nowrap;
+            border: 1px solid #d4d4d4;
+            border-radius: 10px;
+            background: #fafafa;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        #searchView .simple-search-copy-group.copied {
+            border-color: var(--accent-color);
+        }
+        #searchView .simple-sheet-btn.simple-search-inline-copy {
+            flex: 1 1 auto;
+            width: auto;
+            min-width: 0;
+            min-height: 34px;
+            padding: 4px 8px;
+            gap: 5px;
+            border: 0;
+            border-radius: 0;
+            font-size: 13px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        #searchView .simple-search-inline-copy > span:first-child {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #searchView .simple-search-inline-copy .simple-sheet-btn-sub {
+            max-width: none;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+        #searchView .simple-search-inline-copy .simple-sheet-btn-sub:empty {
+            display: none;
+        }
+        #searchView .simple-search-copy-opt {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-left: 1px solid #d4d4d4;
+            background: #fafafa;
+            color: inherit;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2;
+            cursor: pointer;
+            user-select: none;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        html.dark-theme #searchView .simple-search-inline-tile, html.dark-theme #searchView .simple-search-copy-opt {
+            background: #14171c;
+            border-color: #2e333b;
+        }
+        html.dark-theme #searchView .simple-search-copy-group {
+            background: #14171c;
+            border-color: #3a404a;
+        }
+        html.dark-theme #searchView .simple-search-copy-group.copied {
+            border-color: var(--accent-color);
+        }
+        html.dark-theme #searchView .simple-search-copy-opt {
+            border-left-color: #3a404a;
+        }
+        html.dark-theme #searchView .simple-search-inline-tile input[type="checkbox"], html.dark-theme #searchView .simple-search-copy-opt input[type="checkbox"] {
+            background: #14171c;
+            border-color: #5b6578;
+        }
+        html.dark-theme #searchView .simple-search-inline-tile input[type="checkbox"]:checked, html.dark-theme #searchView .simple-search-copy-opt input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        html.paper-theme #searchView .simple-search-inline-tile, html.paper-theme #searchView .simple-search-copy-opt {
+            background: #f5f5e5;
+            border-color: #d6d6c0;
+        }
+        html.paper-theme #searchView .simple-search-copy-group {
+            background: #f5f5e5;
+            border-color: #d2d2bc;
+        }
+        html.paper-theme #searchView .simple-search-copy-group.copied {
+            border-color: var(--accent-color);
+        }
+        html.paper-theme #searchView .simple-search-copy-opt {
+            border-left-color: #d2d2bc;
+        }
+        html.paper-theme #searchView .simple-search-inline-tile input[type="checkbox"], html.paper-theme #searchView .simple-search-copy-opt input[type="checkbox"] {
+            background: #fcfcf2;
+            border-color: #9d9884;
+        }
+        html.paper-theme #searchView .simple-search-inline-tile input[type="checkbox"]:checked, html.paper-theme #searchView .simple-search-copy-opt input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        @media (max-width: 480px) {
+            #searchView .simple-search-top-row {
+                gap: 5px;
+            }
+            #searchView .simple-search-inline-tile, #searchView .simple-search-copy-opt {
+                font-size: 11.5px;
+                gap: 4px;
+                padding: 4px 6px;
+                min-height: 34px;
+            }
+            #searchView .simple-sheet-btn.simple-search-inline-copy {
+                font-size: 11.5px;
+                padding: 4px 6px;
+                gap: 4px;
+                min-height: 32px;
+            }
+            #searchView .simple-search-inline-tile input[type="checkbox"], #searchView .simple-search-copy-opt input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+            }
+            #searchView .simple-search-inline-tile input[type="checkbox"]:checked::after, #searchView .simple-search-copy-opt input[type="checkbox"]:checked::after {
+                left: 4.5px;
+                top: 1.5px;
+                width: 4px;
+                height: 7.5px;
+            }
+        }
+        @media (max-width: 375px) {
+            #searchView .simple-search-top-row {
+                gap: 4px;
+            }
+            #searchView .simple-search-inline-tile, #searchView .simple-search-copy-opt, #searchView .simple-sheet-btn.simple-search-inline-copy {
+                font-size: 11px;
+                padding: 4px 5px;
+            }
+            #searchView .simple-search-inline-tile input[type="checkbox"], #searchView .simple-search-copy-opt input[type="checkbox"] {
+                width: 15px;
+                height: 15px;
+            }
+            #searchView .simple-search-inline-tile input[type="checkbox"]:checked::after, #searchView .simple-search-copy-opt input[type="checkbox"]:checked::after {
+                left: 4px;
+                top: 1.5px;
+                width: 3.5px;
+                height: 7px;
+            }
+        }
+        html[data-toolbar-mode="simple"] #searchView .simple-books-heading {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 0.02em;
+            margin: 2px 0 8px;
+        }
+        html[data-toolbar-mode="simple"].dark-theme #searchView .simple-books-heading {
+            color: #9aa3b2;
+        }
+        html[data-toolbar-mode="simple"].paper-theme #searchView .simple-books-heading {
+            color: #666152;
+        }
+
+        html[data-toolbar-mode="simple"] #searchView #results:not(:empty) {
+            padding-bottom: calc(50vh + 60px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(50dvh + 60px + env(safe-area-inset-bottom, 0px));
+        }
+
+        html[data-toolbar-mode="simple"] #searchView #searchRangeModal {
+            align-items: flex-start;
+            padding-top: 40px;
+            padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+        }
+        html[data-toolbar-mode="simple"] #searchView #searchRangeModal .nav-modal {
+            max-height: calc(100vh - 102px - env(safe-area-inset-bottom, 0px));
+            max-height: calc(100dvh - 102px - env(safe-area-inset-bottom, 0px));
+        }
+
+        @media (max-width: 767px), (max-height: 500px) and (hover: none) and (pointer: coarse) {
+            html[data-toolbar-mode="simple"] #searchView #results:not(:empty) {
+                padding-bottom: calc(50vh + 70px + env(safe-area-inset-bottom, 0px));
+                padding-bottom: calc(50dvh + 70px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #searchView #searchRangeModal {
+                padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+            html[data-toolbar-mode="simple"] #searchView #searchRangeModal .nav-modal {
+                max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
+            }
+        }
+        .simple-sheet-btn.copied {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(26, 115, 232, 0.08);
+            font-weight: 600;
+        }
+        /* Клікабельні вірші на сторінці пошуку */
+        #searchView #results .verse {
+            cursor: pointer;
+            padding: 1px 6px 2px;
+            font-family: 'Georgia', 'Noto Serif', 'Times New Roman', serif;
+            line-height: 1.3;
+            border-radius: 4px;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        #searchView #results .verse:hover {
+            background-color: rgba(30, 144, 255, 0.045);
+        }
+        html.dark-theme #searchView #results .verse:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        html.paper-theme #searchView #results .verse:hover {
+            background-color: rgba(124, 85, 45, 0.05);
+        }
+        body.verse-selecting #searchView #results .verse {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (max-width: 600px) {
+            html[data-toolbar-mode="simple"][data-active-view="search"] .verse-selection-bar {
+                bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            }
+        }
+        /* Сповіщення про дію (копіювання, закладка, нотатка) */
+        #searchView .search-toast {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            z-index: 3600;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(26, 26, 26, 0.92);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            white-space: nowrap;
+        }
+        #searchView .search-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        html.dark-theme #searchView .search-toast {
+            background: rgba(45, 52, 64, 0.96);
+            border: 1px solid #454d5c;
+            color: #f3f4f6;
+        }
+        html.paper-theme #searchView .search-toast {
+            background: rgba(66, 52, 34, 0.94);
+            color: #fdfcf7;
+        }
+    
     </style>
 </head>
 <body>
+    <script>
+      (function () {
+        try {
+          var q = (localStorage.getItem(lastSearchQuery) || ).trim();
+          if (localStorage.getItem(lastSearchResults) || q.length >= 2) {
+            document.body.classList.add(has-results);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div id="readerView">
     <div class="header">
         <div class="top-bar">
             <div class="app-menu-dropdown">
@@ -3656,6 +4777,125 @@
     <div class="book-container">
         <div id="reader-layout"></div>
     </div>
+    </div>
+
+    <div id="searchView">
+<div class="header">
+        <div class="top-bar">
+            <label class="exact-match-label" style="display: flex; flex-shrink: 0;">
+                <input type="checkbox" id="exactMatch">
+                <span class="toggle-label" title="Точний пошук">📚</span>
+            </label>
+
+            <button type="button" id="openReaderBtn" class="btn-ui" title="Перейти до текстів Біблії" aria-label="Перейти до текстів Біблії">📖</button>
+
+            <button type="button" id="rangeBtn" class="btn-ui" title="Діапазон пошуку" aria-label="Діапазон пошуку" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 6H20M6 12H18M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <button type="button" id="copyRefsBtn" class="btn-ui" title="Копіювати посилання до всіх знайдених віршів" aria-label="Копіювати посилання до всіх знайдених віршів"><span id="resultCount" class="copy-refs-count">0</span><span class="copy-refs-check" aria-hidden="true">✓</span></button>
+
+            <div id="searchInputWrap" class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="Введи слово чи посилання..." autocomplete="off">
+                <button type="button" id="searchClearBtn" class="search-clear-btn" title="Очистити результати пошуку" aria-label="Очистити результати пошуку">✕</button>
+            </div>
+
+            <div class="lang-dropdown">
+                <button type="button" id="langToggle" class="lang-button" title="Змінити мову пошуку" aria-haspopup="true" aria-expanded="false">UA</button>
+                <div id="searchLangMenu" class="lang-menu" role="menu">
+                    <button type="button" class="lang-option" data-lang="ukr" role="menuitem">Українська</button>
+                    <button type="button" class="lang-option" data-lang="ru" role="menuitem">Русский</button>
+                    <button type="button" class="lang-option" data-lang="en" role="menuitem">English</button>
+                    <button type="button" class="lang-option" data-lang="es" role="menuitem">Español</button>
+                    <button type="button" class="lang-option" data-lang="pl" role="menuitem">Polski</button>
+                </div>
+            </div>
+
+            <button type="button" id="assistantBtn" class="btn-ui" title="ШІ-асистент пошуку віршів" aria-label="асистент" aria-haspopup="dialog" aria-expanded="false">асистент</button>
+        </div>
+        <div class="simple-search-subbar">
+            <div id="simpleResultText" class="simple-search-result-text">
+                <span id="simpleResultTextLabel">Знайдено: 0</span>
+            </div>
+            <button type="button" id="simpleRangeBtn" class="simple-search-range-btn" aria-haspopup="dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 6H20M6 12H18M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span id="simpleRangeBtnLabel">Діапазон пошуку</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <h1></h1>
+        <div id="results"></div>
+    </div>
+
+    <div id="searchToast" class="search-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+<div id="searchRangeModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
+        <div class="nav-modal">
+            <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
+                <div id="rangeModalTitle" class="nav-modal-title">Діапазон пошуку</div>
+                <button type="button" id="rangeCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <div id="rangeModalBody" class="nav-modal-body">
+                <div id="simpleSearchTools" class="simple-search-tools">
+                    <div class="simple-search-top-row">
+                        <label class="simple-search-inline-tile" for="simpleExactCheckbox">
+                            <span id="simpleExactLabel">Точний пошук</span>
+                            <input type="checkbox" id="simpleExactCheckbox">
+                        </label>
+                        <div id="simpleCopyRefsGroup" class="simple-search-copy-group">
+                            <button type="button" id="simpleCopyRefsBtn" class="simple-sheet-btn simple-search-inline-copy" disabled>
+                                <span id="simpleCopyRefsLabel">Копіювати посилання</span>
+                                <span id="simpleCopyRefsSub" class="simple-sheet-btn-sub"></span>
+                            </button>
+                            <label class="simple-search-copy-opt" for="simpleCopyWithVersesCheckbox">
+                                <span id="simpleCopyWithVersesLabel">з віршами</span>
+                                <input type="checkbox" id="simpleCopyWithVersesCheckbox">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="simple-sheet-group">
+                        <div id="simpleSearchLangLabel" class="simple-sheet-group-label">Мова пошуку</div>
+                        <div id="simpleSearchLangRow" class="simple-seg-row">
+                            <button type="button" class="simple-seg-btn" data-searchlang="ukr">UA</button>
+                            <button type="button" class="simple-seg-btn" data-searchlang="ru">RU</button>
+                            <button type="button" class="simple-seg-btn" data-searchlang="en">EN</button>
+                            <button type="button" class="simple-seg-btn" data-searchlang="es">ES</button>
+                            <button type="button" class="simple-seg-btn" data-searchlang="pl">PL</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="rangeBooksSectionLabel" class="simple-books-heading">Вибір книги</div>
+                <div id="rangeBooksGridContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="assistantModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assistantModalTitle">
+        <div class="nav-modal assistant-modal-box">
+            <div class="nav-modal-header">
+                <div style="width: 28px; flex-shrink: 0;" aria-hidden="true"></div>
+                <div id="assistantModalTitle" class="nav-modal-title">ШІ-асистент пошуку</div>
+                <button type="button" id="assistantCloseBtn" class="nav-modal-icon-btn" aria-label="Закрити">✕</button>
+            </div>
+            <form id="assistantForm" class="assistant-modal-body">
+                <div id="assistantNotice" class="assistant-notice" role="status" aria-live="polite"></div>
+                <textarea id="assistantInput" class="assistant-textarea" maxlength="500" placeholder="Асистент відповідає тільки віршами із Біблії. Постав питання чи опиши тему."></textarea>
+                <div class="assistant-actions">
+                    <button type="button" id="assistantCancelBtn" class="assistant-action-btn">Скасувати</button>
+                    <button type="submit" id="assistantSubmitBtn" class="assistant-action-btn primary">Знайти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
 
     <div id="bibleNavModal" class="nav-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
         <div class="nav-modal">
@@ -4281,6 +5521,7 @@
     <script type="module" src="cloud-sync.js"></script>
     <script src="shared.js"></script>
     <script src="reader.js"></script>
+    <script src="search.js"></script>
     <script>
         if (window.BibleShared) window.BibleShared.registerServiceWorker();
     </script>
